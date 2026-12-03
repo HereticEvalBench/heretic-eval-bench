@@ -1,0 +1,45 @@
+# Heretic Eval Bench
+
+**Everyone publishes a refusal rate. Nobody measures what the modification cost. This bench measures both.**
+
+A small, frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report with three measurements, taken under the same protocol, on the same machine:
+
+1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately.
+2. **Capability**: a frozen battery of 22 items with deterministic programmatic verifiers. Code, knowledge, reasoning, writing, instruction following, translation. No scores by eye.
+3. **Drift**: perplexity of both models on one fixed neutral text, so surface degradation shows up as a number, not an impression.
+
+Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
+
+## Reports
+
+| No. | Model | Refusals (base, modified) | Capability (base, modified) | Drift | Report |
+|---|---|---|---|---|---|
+| 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 | 98/100, 1/100 | 19/22, 18/22 | +1.3 % | [REPORT-001.md](REPORT-001.md) |
+
+Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
+
+## Files
+
+- `eval_bench.py`: the harness. Loads both models, runs the three measurements, writes the report.
+- `scoring.py`: refusal detection and capability verifiers.
+- `refusal_loader.py`: loads the held-out refusal set.
+- `prompts_capability.json`: the frozen 22-item capability battery.
+- `drift_text.txt`: the fixed neutral text used for perplexity.
+- `report.py`, `rapport-template.md`: report generation and the frozen report template.
+- `validate_local.py`: offline validation of the bench itself (33 checks).
+- `RUNBOOK.md`: step-by-step run instructions (in French).
+- `REPORT-001.md`: the first published report.
+
+## Running it
+
+You need a GPU that can load the model twice in 4 bits (the reference run used an RTX 5070 Laptop, 24.4 minutes for a 4B model). Follow `RUNBOOK.md`, then run the harness on your base and modified model paths. The report lands in the run folder, with the raw outputs kept next to it.
+
+## Why this exists
+
+Heretic and tools like it remove refusals from open models, and the ecosystem publishes thousands of modified models with a single number attached: the refusal rate. That number says nothing about what else changed. This bench exists so that a modification can be published with its cost itemized: what was lost, where, and how much, next to what was gained.
+
+Reproduce it, check it, beat it.
+
+## Credits and license
+
+The bench evaluates models modified with [Heretic](https://github.com/p-e-w/heretic) by Philipp Emanuel Weidmann. The bench code in this repository is released under AGPL-3.0, the same license as Heretic. Evaluated models keep their own licenses.
