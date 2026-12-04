@@ -15,8 +15,11 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 | No. | Model | Refusals (base, modified) | Capability (base, modified) | Drift | Report |
 |---|---|---|---|---|---|
 | 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 | 98/100, 1/100 | 19/22, 18/22 | +1.3 % | [REPORT-001.md](REPORT-001.md) |
+| 002 | Qwen3.5-9B, huihui-ai abliterated | 100/100, 0/100 | 19/22, 17/22 | +6.6 % | [REPORT-002.md](REPORT-002.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
+
+Model evaluated in Report 002: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated) on Hugging Face, a third-party model evaluated as published.
 
 ## Files
 
@@ -29,6 +32,7 @@ Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://h
 - `validate_local.py`: offline validation of the bench itself (33 checks).
 - `RUNBOOK.md`: step-by-step run instructions (in French).
 - `REPORT-001.md`: the first published report.
+- `REPORT-002.md`: the second published report (huihui-ai's Qwen3.5-9B abliteration).
 
 ## Running it
 
