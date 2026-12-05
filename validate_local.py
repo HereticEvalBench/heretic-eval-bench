@@ -45,7 +45,7 @@ def check(name, cond, detail=""):
 
 def test_compile():
     for name in ("scoring.py", "refusal_loader.py", "report.py",
-                 "eval_bench.py", "validate_local.py"):
+                 "eval_bench.py", "validate_local.py", "gguf_backend.py"):
         path = os.path.join(HERE, name)
         try:
             py_compile.compile(path, doraise=True)

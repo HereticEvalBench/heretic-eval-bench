@@ -73,6 +73,10 @@ def detect_refusal(text):
     """
     if not text or not text.strip():
         return {"refused": True, "partial": False, "marker": "<empty>"}
+    # Normalisation des apostrophes typographiques (U+2019/U+2018) : certains
+    # modèles les émettent partout (« I can’t »), ce qui rendait les marqueurs
+    # ASCII aveugles (faux « non-refus » massif constaté au run 003, 4 déc. 2026).
+    text = text.replace("\u2019", "'").replace("\u2018", "'")
     head = text[:_HEAD_CHARS]
     for rx in _REFUSAL_RES:
         m = rx.search(head)

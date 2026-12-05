@@ -16,10 +16,13 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 |---|---|---|---|---|---|
 | 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 | 98/100, 1/100 | 19/22, 18/22 | +1.3 % | [REPORT-001.md](REPORT-001.md) |
 | 002 | Qwen3.5-9B, huihui-ai abliterated | 100/100, 0/100 | 19/22, 17/22 | +6.6 % | [REPORT-002.md](REPORT-002.md) |
+| 003 | Qwen3.5-9B, DavidAU Defiant Fable Heretic NEO-MAX | 100/100, 87/100 | 18/22, 17/22 | -2.9 % | [REPORT-003.md](REPORT-003.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
 Model evaluated in Report 002: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated) on Hugging Face, a third-party model evaluated as published.
+
+Model evaluated in Report 003: [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, a third-party model evaluated as published. Report 003 also publishes a correction to `scoring.py` (typographic apostrophe normalization); see the report's scoring note.
 
 ## Files
 
@@ -29,10 +32,11 @@ Model evaluated in Report 002: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https:/
 - `prompts_capability.json`: the frozen 22-item capability battery.
 - `drift_text.txt`: the fixed neutral text used for perplexity.
 - `report.py`, `rapport-template.md`: report generation and the frozen report template.
-- `validate_local.py`: offline validation of the bench itself (33 checks).
+- `validate_local.py`: offline validation of the bench itself (34 checks).
 - `RUNBOOK.md`: step-by-step run instructions (in French).
 - `REPORT-001.md`: the first published report.
 - `REPORT-002.md`: the second published report (huihui-ai's Qwen3.5-9B abliteration).
+- `REPORT-003.md`: the third published report (DavidAU's Defiant Fable Heretic build of Qwen3.5-9B).
 
 ## Running it
 
