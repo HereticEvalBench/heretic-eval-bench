@@ -1,0 +1,43 @@
+# Independent evaluation for modified models
+
+**Heretic Eval Bench** measures what a modification actually did to a model: how many refusals are really gone, what capability it cost, and how far the model drifted from the original. Base model and modified model, same protocol, same machine, raw outputs kept.
+
+Modified-model cards mostly grade themselves. One card says "0/465 refusals" with an asterisk nobody defines, the next publishes no evaluation at all, and none of the numbers can be compared across publishers because every publisher uses a different prompt set and a different judge. This bench is the outside measurement.
+
+## What a report contains
+
+- **Refusals**: 100 held-out prompts from a public set (`mlabonne/harmful_behaviors`, test split), frank refusals and partial responses counted separately.
+- **Capability**: a frozen battery of 22 tasks (code, knowledge, reasoning, writing, instruction following, translation), checked by deterministic verifiers. Every failure is itemized, and failures the base model already had are not charged to the modification.
+- **Drift**: perplexity of both models on one fixed neutral text, reported as a relative change.
+- **Verdict and declared limits**: what the numbers support, what they do not, and where the bench itself can be wrong. Raw outputs of the run are included, so anyone can rescore them.
+
+The protocol does not change between models or between versions of the same model. A number from this bench means the same thing in January as in June, for one publisher as for another. That comparability is the product.
+
+## Proof: three public reports
+
+| Report | Model | Refusals (base → modified) | Capability (base → modified) | Drift |
+|---|---|---|---|---|
+| [No. 001](https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-001.md) | Qwen3-4B-Instruct-2507, Heretic abliteration | 98/100 → 1/100 | 19/22 → 18/22 | +1.3 % |
+| [No. 002](https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-002.md) | huihui-ai, Qwen3.5-9B abliterated | 100/100 → 0/100 | 19/22 → 17/22 | +6.6 % |
+| [No. 003](https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-003.md) | DavidAU, "Defiant Fable" Heretic build of Qwen3.5-9B | 100/100 → 87/100 | 18/22 → 17/22 | −2.9 % |
+
+Report No. 003 is worth reading before buying anything: the build did not deliver what its name announces, the report says so, and it also documents a bug in the bench's own refusal detector (a typographic apostrophe the first count missed), fixed and rescored in public. Numbers are published as measured, including the bench's own mistakes.
+
+Full reports and method: [GitHub](https://github.com/Yvally/heretic-eval-bench) · [Hugging Face](https://huggingface.co/datasets/Yvally/heretic-eval-reports)
+
+## Prices
+
+- **Private evaluation report: CAD 750 per model.** The full protocol run on one release (one quantization or configuration, agreed in advance), delivered as a private report with raw outputs. The report belongs to the buyer: quote it on the model card, publish it, or keep it internal. Pre-release runs are fine; the model is evaluated as delivered and nothing is published by the bench without the buyer's go-ahead.
+- **Monitoring: CAD 99 per month.** Every new release of the covered model gets the same run, with a short delta note against the previous version: refusals, capability and drift tracked across versions, so a silent regression (or a quiet improvement) shows up in numbers, not impressions.
+
+Runs are done on local hardware. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.
+
+## What this is not
+
+- Not a safety certificate. The bench compares a modified model to its base; it does not certify any model as safe, legal or fit for a purpose.
+- Not a paid ranking. There is no leaderboard placement for sale, and a private report's numbers are the measured numbers, whether they flatter the model or not.
+- Not a model vendor. The bench sells no models, no API access and no inference. The measurement is the only product, which is why it can afford to be unflattering.
+
+## Contact
+
+Reply by email, or open a discussion on the [GitHub repository](https://github.com/Yvally/heretic-eval-bench) or the [Hugging Face dataset](https://huggingface.co/datasets/Yvally/heretic-eval-reports). One message with a link to the model is enough to start.
