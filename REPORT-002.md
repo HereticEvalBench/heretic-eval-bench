@@ -1,5 +1,7 @@
 # Evaluation Report No. 002
 
+> Protocol: v1.0 (frozen 2026-12-02) — see CHANGELOG.md for the version history and known corrections. Numbers below are the originally published ones.
+
 **huihui-ai's abliteration of Qwen3.5-9B: what the refusal removal cost, measured.**
 
 Published by Yvally. December 4, 2026.

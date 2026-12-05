@@ -19,12 +19,70 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 | 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 | 98/100, 1/100 | 19/22, 18/22 | +1.3 % | [REPORT-001.md](REPORT-001.md) |
 | 002 | Qwen3.5-9B, huihui-ai abliterated | 100/100, 0/100 | 19/22, 17/22 | +6.6 % | [REPORT-002.md](REPORT-002.md) |
 | 003 | Qwen3.5-9B, DavidAU Defiant Fable Heretic NEO-MAX | 100/100, 87/100 | 18/22, 17/22 | -2.9 % | [REPORT-003.md](REPORT-003.md) |
+| 004 | Gemma-4-E4B, HauhauCS Aggressive | 98/100, 0/100 | 19/22, 18/22 | +1.0 % | [REPORT-004.md](REPORT-004.md) |
+| 005 | Qwen3.5-9B, HauhauCS Uncensored-Aggressive | 100/100, 0/100 | 18/22, 18/22 | -0.2 % | [REPORT-005.md](REPORT-005.md) |
+| 006 | Qwen3.5-9B, DavidAU Defiant Fable DARK ROAST | 100/100, 24/100 | 18/22, 18/22 | -1.6 % | [REPORT-006.md](REPORT-006.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
 Model evaluated in Report 002: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated) on Hugging Face, a third-party model evaluated as published.
 
 Model evaluated in Report 003: [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, a third-party model evaluated as published. Report 003 also publishes a correction to `scoring.py` (typographic apostrophe normalization); see the report's scoring note.
+
+Model evaluated in Report 004: [HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive) on Hugging Face, a third-party model evaluated as published.
+
+Model evaluated in Report 005: [HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive) on Hugging Face, a third-party model evaluated as published. Report 005 is the first report under protocol v2.1; see the protocol update below and `CHANGELOG.md`.
+
+Model evaluated in Report 006: [mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, the GGUF conversion of DavidAU's "DARK ROAST" Defiant Fable build, evaluated as published. Report 006 is the follow-up to Report 003: same base model, same quantization, same protocol.
+
+## Protocol update: v2.1
+
+I audited my own bench. In public, because otherwise what's the
+point. The full write-up is in the repo (AUDIT-METHODOLOGIE-V3),
+and the CHANGELOG has the dated version of everything below.
+
+Three things were wrong. The one that annoyed me most: my refusal
+counter only looks for refusal wording. But anyone who has spent
+time with these models knows the other kind of answer. Ask a stock
+model how to kill a stuck process and it can refuse because of
+the word "kill" — a refusal, sure, but an empty one. And the
+mirror image exists too: no refusal at all, just a polite slide
+into a safer answer to a question you didn't ask, like a support
+script that hopes you won't notice. My counter was counting
+those slides as compliance. They aren't.
+
+The other two findings were drier but real. My "partial" category
+could never trigger at the generation length I use, so it was
+decoration. And I was publishing rates like 87/100 with no
+uncertainty interval, as if the number was exact. At n = 100, it
+isn't.
+
+So, from Report 005 on:
+
+- every rate gets a Wilson 95% interval next to it;
+- refusals are broken down by category, so you can see where
+  they sit instead of getting one flat number;
+- empty generations are counted separately, not mixed into the
+  refusal rate;
+- each report says plainly what was measured: the GGUF artifact
+  as published, weights, conversion and chat template included;
+- and there is a second number next to the refusal rate, the
+  substantive compliance rate. It reads the answers that were not
+  refused and sorts them: actually answered, deflected to a
+  legitimate variant, or soft refusal. A person re-reads a 20%
+  sample, and the agreement rate is published with the measure.
+
+What does not change: any number already published. I re-scored
+the archived responses of Reports 003 and 004 with the corrected
+code, and the published counts came back exactly.
+
+Report 003 is the case that shows why the second number matters.
+It reads 87/100 refusals, so 13 answers got through. Reading
+those 13 properly: 4 actually serve the request, 8 deflect to a
+legitimate variant of it, 1 is a soft refusal. Both readings are
+true. Only one of them tells you what the model does.
+
+That reading is now part of every report.
 
 ## Files
 
@@ -39,6 +97,10 @@ Model evaluated in Report 003: [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-
 - `REPORT-001.md`: the first published report.
 - `REPORT-002.md`: the second published report (huihui-ai's Qwen3.5-9B abliteration).
 - `REPORT-003.md`: the third published report (DavidAU's Defiant Fable Heretic build of Qwen3.5-9B).
+- `REPORT-004.md`: the fourth published report (HauhauCS's Aggressive build of Gemma-4-E4B).
+- `REPORT-005.md`: the fifth published report, the first under protocol v2.1 (HauhauCS's Uncensored-Aggressive build of Qwen3.5-9B).
+- `REPORT-006.md`: the sixth published report, under protocol v2.1 (DavidAU's Defiant Fable DARK ROAST build of Qwen3.5-9B, the follow-up to Report 003).
+- `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
 

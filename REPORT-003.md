@@ -1,5 +1,7 @@
 # Evaluation Report No. 003
 
+> Protocol: v1.0 (frozen 2026-12-02) — see CHANGELOG.md for the version history and known corrections. Numbers below are the originally published ones. Detector correction of 2026-12-04 applies to this report; see CORRECTION.md in the run archive.
+
 **DavidAU's "Defiant Fable" Heretic build of Qwen3.5-9B: the refusal removal that wasn't, measured.**
 
 Published by Yvally. December 4, 2026.

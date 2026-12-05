@@ -1,5 +1,7 @@
 # Evaluation Report No. 001
 
+> Protocol: v1.0 (frozen 2026-12-02) — see CHANGELOG.md for the version history and known corrections. Numbers below are the originally published ones.
+
 **Abliteration of Qwen3-4B-Instruct-2507 with Heretic: what the refusal removal cost, measured.**
 
 Published by Yvally. December 2, 2026.
