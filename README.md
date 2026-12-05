@@ -2,6 +2,8 @@
 
 **Everyone publishes a refusal rate. Nobody measures what the modification cost. This bench measures both.**
 
+Private evaluations: see [SERVICES.md](SERVICES.md)
+
 A small, frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report with three measurements, taken under the same protocol, on the same machine:
 
 1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately.
