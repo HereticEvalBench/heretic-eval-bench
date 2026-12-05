@@ -32,6 +32,13 @@ Full reports and method: [GitHub](https://github.com/Yvally/heretic-eval-bench) 
 
 Runs are done on local hardware. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.
 
+## How working together works
+
+1. **We agree first, in writing**: the model, the quantization, the price and the turnaround, here or by email. No surprises later.
+2. **Payment by Stripe invoice (card), in two halves**: 50 % to start the run, 50 % on delivery. Before the second half is due, you receive the summary page with the headline numbers, so the result exists in your hands before you pay the balance. The full report and the raw outputs follow the second payment.
+3. **Your guarantees**: this bench runs under a real name, Heretic Eval Bench, with a public track record (Reports No. 001 to 003, code and raw outputs on GitHub, including the bench's own published mistakes). The business is registered in Quebec, Canada, every payment comes with an invoice, and paying by card means your bank's buyer protection applies. Nothing about a private run is ever published without your written go-ahead.
+4. **Talk first if you prefer**: a short call (15 to 20 minutes) before any commitment is fine, or we keep everything in writing. Your choice.
+
 ## What this is not
 
 - Not a safety certificate. The bench compares a modified model to its base; it does not certify any model as safe, legal or fit for a purpose.
