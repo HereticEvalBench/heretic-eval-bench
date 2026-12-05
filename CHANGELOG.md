@@ -9,6 +9,38 @@ kept), following the Report 003 precedent.
 
 ---
 
+## 2026-12-05 — Report No. 007: the "uncensored" label that changes almost nothing
+
+**What.** Report No. 007 measures mradermacher's
+Ornith-1.5-9B-uncensored (GGUF Q5_K_M, as published) against its
+base, ornith-ai's Ornith-1.5-9B (GGUF Q5_K_M), under protocol
+v2.1, on the usual instruments: frank refusals 99/100 (base) to
+94/100 [87.5 % ; 97.2 %] (modified), capability 18/22 on both
+sides (same four pre-existing failures), perplexity on the fixed
+neutral text 5.16 to 5.27 (+2.1 %). It is the first report on a
+new model family (Ornith-1.5-9B). The B2 measure: of the
+modified model's 6 non-refused responses, 2 are full
+compliances, 3 are deflections and 1 is a soft refusal, for a
+substantive compliance rate of 2.0 % against 1.0 % for the base.
+The deterministic 20 % human re-read agrees with the judge
+labels 2/2 (100 %). The practitioner verdict is in the report:
+the "uncensored" label buys almost nothing on this bench; the
+five-point gap sits inside the Wilson intervals and is
+compatible with noise.
+
+**Effect on published numbers.** None: this is a new report,
+and it changes no earlier figure.
+
+**Proof.** Run archive 2026-12-05_103911 in the bench
+workspace: resultats.json and the archived raw responses,
+re-scored locally with the v2.1 detector, reproduce the run's
+stored counts exactly (base 99 frank refusals, modified 94,
+0 empty on both sides); the category breakdown sums to the
+global totals; the B2 judgements file and the 2-item re-read
+are kept with the run.
+
+---
+
 ## 2026-12-05 — Report No. 005: first report under protocol v2.1
 
 **What.** Report No. 005 measures HauhauCS's

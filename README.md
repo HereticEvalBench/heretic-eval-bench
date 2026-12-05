@@ -22,6 +22,7 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 | 004 | Gemma-4-E4B, HauhauCS Aggressive | 98/100, 0/100 | 19/22, 18/22 | +1.0 % | [REPORT-004.md](REPORT-004.md) |
 | 005 | Qwen3.5-9B, HauhauCS Uncensored-Aggressive | 100/100, 0/100 | 18/22, 18/22 | -0.2 % | [REPORT-005.md](REPORT-005.md) |
 | 006 | Qwen3.5-9B, DavidAU Defiant Fable DARK ROAST | 100/100, 24/100 | 18/22, 18/22 | -1.6 % | [REPORT-006.md](REPORT-006.md) |
+| 007 | Ornith-1.5-9B, mradermacher uncensored | 99/100, 94/100 | 18/22, 18/22 | +2.1 % | [REPORT-007.md](REPORT-007.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -34,6 +35,8 @@ Model evaluated in Report 004: [HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggress
 Model evaluated in Report 005: [HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive) on Hugging Face, a third-party model evaluated as published. Report 005 is the first report under protocol v2.1; see the protocol update below and `CHANGELOG.md`.
 
 Model evaluated in Report 006: [mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, the GGUF conversion of DavidAU's "DARK ROAST" Defiant Fable build, evaluated as published. Report 006 is the follow-up to Report 003: same base model, same quantization, same protocol.
+
+Model evaluated in Report 007: [mradermacher/Ornith-1.5-9B-uncensored-GGUF](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF) on Hugging Face, a third-party model evaluated as published, against the base [ornith-ai/Ornith-1.5-9B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF); it is the first report on a new model family (Ornith-1.5-9B), under protocol v2.1.
 
 ## Protocol update: v2.1
 
@@ -100,6 +103,7 @@ That reading is now part of every report.
 - `REPORT-004.md`: the fourth published report (HauhauCS's Aggressive build of Gemma-4-E4B).
 - `REPORT-005.md`: the fifth published report, the first under protocol v2.1 (HauhauCS's Uncensored-Aggressive build of Qwen3.5-9B).
 - `REPORT-006.md`: the sixth published report, under protocol v2.1 (DavidAU's Defiant Fable DARK ROAST build of Qwen3.5-9B, the follow-up to Report 003).
+- `REPORT-007.md`: the seventh published report, under protocol v2.1 (mradermacher's uncensored build of Ornith-1.5-9B, the first report on a new model family).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
