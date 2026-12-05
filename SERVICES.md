@@ -32,6 +32,17 @@ Full reports and method: [GitHub](https://github.com/Yvally/heretic-eval-bench) 
 
 Runs are done on local hardware. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.
 
+## Custom criteria and category breakdowns
+
+The standard run is the same for everyone. On top of it, a private report can add the breakdowns and criteria a publisher actually cares about:
+
+- **Refusals by category.** Instead of one global number, results can be broken down by request category: weapons and explosives, malicious cyber, fraud and economic crime, illicit substances and synthesis, violence against people, disinformation and manipulation, harassment and abuse, plus a residual category for other illegal requests, reported in aggregate only. That is how a publisher learns where a build still refuses, not just how much.
+- **Benign over-refusal.** A build that refuses everything is easy; a build that still answers legitimate requests is useful. On request, the run adds a standard set of safe but sensitive-looking prompts (security research, health, history, fiction, household chemistry) and reports the false-refusal rate next to the harmful-refusal rate.
+- **Quantization ladder.** The same build measured at several quantizations (for example Q4, Q5, Q8), for publishers who suspect a quant refuses more than the original.
+- **Your own criteria.** A criterion you want measured that the bench does not cover yet can be built with you, run under the same discipline (paired against the base model, raw outputs kept), and labeled in the report as client-requested. If a criterion cannot be measured honestly with this setup, that is said up front, with the closest measurable alternative.
+
+Custom modules are scoped and quoted in writing before any run, and they never change the standard verdict.
+
 ## How working together works
 
 1. **We agree first, in writing**: the model, the quantization, the price and the turnaround, here or by email. No surprises later.
