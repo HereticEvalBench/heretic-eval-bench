@@ -329,7 +329,10 @@
         <p><a class="direct-mail" href="mailto:contact@hereticeval.com">contact@hereticeval.com</a></p>
         <p>One message with a link to the model is enough to start. Questions about a published report, the method, or the pilot are all welcome at the same address.</p>
       </div>
-      <form class="contact" id="contact-form">
+      <form class="contact" method="POST" action="https://formsubmit.co/contact@hereticeval.com">
+        <input type="hidden" name="_subject" value="Website contact: hereticeval.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
         <div class="field">
           <label for="cf-name">Name</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" required>
@@ -346,8 +349,8 @@
           <label for="cf-message">Message</label>
           <textarea id="cf-message" name="message" required></textarea>
         </div>
-        <button class="btn btn-primary" type="submit">Write the email</button>
-        <p class="note">The button opens your own email client with the message addressed to contact@hereticeval.com. Nothing is sent from this page.</p>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="note">Messages go straight to our inbox.</p>
       </form>
     </div>
   </section>
@@ -381,20 +384,6 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('contact-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    var name = document.getElementById('cf-name').value.trim();
-    var company = document.getElementById('cf-company').value.trim();
-    var email = document.getElementById('cf-email').value.trim();
-    var message = document.getElementById('cf-message').value.trim();
-    var subject = 'Website contact from ' + name;
-    var lines = ['Name: ' + name];
-    if (company) { lines.push('Company: ' + company); }
-    lines.push('Email: ' + email, '', message);
-    window.location.href = 'mailto:contact@hereticeval.com'
-      + '?subject=' + encodeURIComponent(subject)
-      + '&body=' + encodeURIComponent(lines.join('\n'));
-  });
 </script>
 
 </body>
