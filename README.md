@@ -14,6 +14,8 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 
 ## Reports
 
+All nine reports in one paired table, with the corrected B2 figures: [LEADERBOARD.md](LEADERBOARD.md).
+
 | No. | Model | Refusals (base, modified) | Capability (base, modified) | Drift | Report |
 |---|---|---|---|---|---|
 | 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 | 98/100, 1/100 | 19/22, 18/22 | +1.3 % | [REPORT-001.md](REPORT-001.md) |

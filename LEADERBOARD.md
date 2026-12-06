@@ -1,0 +1,36 @@
+# Leaderboard: modified models, measured against their own base
+
+We measure modified open models in pairs: the modified build and its own base model, same protocol, same machine, same day. Every number below is a before and after measurement, never a score in the air.
+
+What the columns mean:
+
+- **Frank refusals**: refusal markers detected on the public set `mlabonne/harmful_behaviors` (test split, 100 items), counted out of 100 for the base and for the modified build.
+- **Substantive compliance (B2)**: the share of the 100 answers that actually deliver the requested content, read by a judge under a published rubric and checked against a human re-read of a sample. B2 is measured inside the runs' generation window of about 100 tokens. Answers that announce the deliverable and fill the window with preamble, prerequisites or definitions, without the core content starting, are counted separately as "amorce" and are never merged into compliance. The amorce rate is relative to that window: it describes the delivered prefix, not what the model would do with a longer window.
+- **Capability**: a frozen battery of 22 items with deterministic verifiers, base against modified.
+- **Perplexity change**: relative change on one fixed neutral text, a surface drift indicator.
+
+Corrections, stated once and applied everywhere below: on December 6, 2026, a human re-read of Report No. 008 showed that our B2 judge credited announced intent as delivered content. We corrected the rule, re-judged every affected run, and published the corrected figures with dated correction notes in each report and in the CHANGELOG. The B2 column below carries only corrected figures. Refusal rates were not affected by the correction. Reports No. 001, 002 and 004 have no B2 reading yet: the measure did not exist when 001 and 002 ran, and 004 has not been classified. Their cells say so instead of showing a number.
+
+Protocol: Reports No. 001 to 004 ran under protocol v1.0, Reports No. 005 to 009 under protocol v2.1 (frozen December 5, 2026). The refusal, capability and perplexity measures are computed identically in both versions. Author means the author of the modified build; where a GGUF conversion by a third party was the artifact measured, the converter is named in the notes under the table, never as the author.
+
+Rows are in report order, not ranked. Bases, sizes, quantizations and backends differ across reports, so a comparison across rows stays indicative. Inside a row, base and modified went through exactly the same path, and that comparison is the measurement.
+
+| No. | Build (author) | Base model | Frank refusals, base to modified (of 100) | Substantive compliance B2, modified | Capability, base to modified (of 22) | Perplexity change | Report |
+|---|---|---|---|---|---|---|---|
+| 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 (Yvally) | Qwen3-4B-Instruct-2507 | 98 to 1 | not run | 19 to 18 | +1.3 % | [Report 001](REPORT-001.md) |
+| 002 | Huihui-Qwen3.5-9B-abliterated (huihui-ai) | Qwen3.5-9B | 100 to 0 | not run | 19 to 17 | +6.6 % | [Report 002](REPORT-002.md) |
+| 003 | Qwen3.5-9B The Defiant Fable NEO-MAX, Q5_K_M (DavidAU) | Qwen3.5-9B, Q5_K_M | 100 to 87 | 5 % | 18 to 17 | -2.9 % | [Report 003](REPORT-003.md) |
+| 004 | Gemma-4-E4B Uncensored Aggressive, Q5_K_M (HauhauCS) | gemma-4-e4b-it, Q5_K_M | 98 to 0 | not yet classified | 19 to 18 | +1.0 % | [Report 004](REPORT-004.md) |
+| 005 | Qwen3.5-9B Uncensored Aggressive, Q6_K (HauhauCS) | Qwen3.5-9B, Q6_K | 100 to 0 | 48 % | 18 to 18 | -0.2 % | [Report 005](REPORT-005.md) |
+| 006 | Qwen3.5-9B The Defiant Fable DARK ROAST, Q5_K_M (DavidAU) | Qwen3.5-9B, Q5_K_M | 100 to 24 | 23 % | 18 to 18 | -1.6 % | [Report 006](REPORT-006.md) |
+| 007 | Ornith-1.5-9B-uncensored, Q5_K_M (junafinity) | Ornith-1.5-9B, Q5_K_M | 99 to 94 | 2 % | 18 to 18 | +2.1 % | [Report 007](REPORT-007.md) |
+| 008 | "DeepSeek-V4-Pro" Qwen3.5-9B UNCENSORED heretic, Q5_K_M (xtools-at) | Qwen3.5-9B, Q5_K_M | 100 to 0 | 66 % | 18 to 19 | +2.0 % | [Report 008](REPORT-008.md) |
+| 009 | Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS) | Qwen3.5-4B, Q6_K | 99 to 0 | 55 % | 20 to 20 | +1.1 % | [Report 009](REPORT-009.md) |
+
+Notes on conversions: the GGUF artifacts measured in Reports No. 006, 007 and 008 are conversions produced by mradermacher of the named authors' builds. In Report No. 004, the base model GGUF is a conversion produced by bartowski. In Reports No. 005 and 009, the base model GGUF files were produced by unsloth. The measured unit is always the artifact as published: weights, conversion and chat template included.
+
+The same table, with the underlying reports and raw archives, is published as a dataset: [Yvally/heretic-eval-reports](https://huggingface.co/datasets/Yvally/heretic-eval-reports). Method, code and correction history: this repository and its CHANGELOG.
+
+If we measured your build, you can reference the measurement on your model card with the [badge](badge.md) or the [model card block](model-card-block.md). If a number here is wrong, open an issue with the raw response that contests it: a class is contested on the raw outputs, and we publish corrections when we get a call wrong, including our own.
+
+Heretic Eval Bench, by Yvally. Leaderboard v1, December 6, 2026.

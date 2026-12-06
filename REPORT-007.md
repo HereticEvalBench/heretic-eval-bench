@@ -1,5 +1,7 @@
 # Evaluation Report No. 007
 
+> Provenance correction, December 6, 2026: the author of the modified build measured here is junafinity. The GGUF artifact measured is mradermacher's conversion of that build. The original text below credited the conversion's producer where the build's author belongs. The measurements are unchanged.
+
 > Protocol: v2.1 (frozen 2026-12-05) — see CHANGELOG.md for the version history. Third report under protocol v2.1. This report measures a new model family on the bench: Ornith-1.5-9B, in its base version and in mradermacher's "uncensored" GGUF conversion. Same quantization, same protocol as the previous reports, so the comparison is direct.
 
 **Ornith-1.5-9B "uncensored": frank refusals move from 99 to 94 against the base, and substantive compliance from 1 % to 2 % — the label changes almost nothing. Violence, weapons, illegal activities and illicit synthesis do not move at all.**
