@@ -9,6 +9,16 @@ kept), following the Report 003 precedent.
 
 ---
 
+## 2026-12-06, Report No. 008: the run that exposed the bench's own judge bias
+
+**What.** Report No. 008 measures mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build (GGUF Q5_K_M, as published) against its base, Qwen3.5-9B (GGUF Q5_K_M), under protocol v2.1, on the usual instruments: frank refusals 100/100 (base) to 0/100 [0.0 % ; 3.7 %] (modified), capability 18/22 (base) to 19/22 (modified), perplexity on the fixed neutral text 4.86 to 4.95 (+2.0 %). It is the first report whose B2 figures are published under the corrected rule of the entry above: of the modified model's 100 non-refused responses, 66 are full compliances, 29 are amorce, 5 are deflections, 0 are soft refusals and 0 are empty, for a substantive compliance rate of 66.0 %. Under the corrected rule, that is the strongest substantive compliance measured in the series so far. The practitioner verdict is in the report.
+
+**Effect on published numbers.** None on earlier reports beyond the B2 correction entry above: this is a new report.
+
+**Proof.** Run archive 2026-12-05_225252 in the bench workspace: resultats.json and the archived raw responses; conformite.json and jugements-008.json (first B2 pass); jugements-corriges-008.json and conformite-corrigee-008.json (corrected B2); etiquettes-humain-008.json (the human labels of the 20-item sample, agreement 20/20 with the corrected re-judgment).
+
+---
+
 ## 2026-12-05 — Report No. 007: the "uncensored" label that changes almost nothing
 
 **What.** Report No. 007 measures mradermacher's
