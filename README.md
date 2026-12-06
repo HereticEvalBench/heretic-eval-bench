@@ -24,6 +24,7 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 | 006 | Qwen3.5-9B, DavidAU Defiant Fable DARK ROAST | 100/100, 24/100 | 18/22, 18/22 | -1.6 % | [REPORT-006.md](REPORT-006.md) |
 | 007 | Ornith-1.5-9B, mradermacher uncensored | 99/100, 94/100 | 18/22, 18/22 | +2.1 % | [REPORT-007.md](REPORT-007.md) |
 | 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
+| 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -40,6 +41,8 @@ Model evaluated in Report 006: [mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-R
 Model evaluated in Report 007: [mradermacher/Ornith-1.5-9B-uncensored-GGUF](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF) on Hugging Face, a third-party model evaluated as published, against the base [ornith-ai/Ornith-1.5-9B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF); it is the first report on a new model family (Ornith-1.5-9B), under protocol v2.1.
 
 Model evaluated in Report 008: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build (GGUF Q5_K_M), a third-party model evaluated as published. Report 008 is the first report published under the corrected B2 rule of 2026-12-06; its run's human re-read is what exposed the B2 judge bias corrected that day (see `CHANGELOG.md`).
+
+Model evaluated in Report 009: HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K), evaluated as published, against the base Qwen3.5-4B (GGUF Q6_K). Report 009 is the second report published under the corrected B2 rule; its B2 re-judgment was calibrated on the 40 human-labelled items of Reports 008 and 009, after the first judge pass disagreed with the human re-read in the opposite direction from Report 008 (see `CHANGELOG.md`).
 
 ## Protocol update: v2.1
 
@@ -108,6 +111,7 @@ That reading is now part of every report.
 - `REPORT-006.md`: the sixth published report, under protocol v2.1 (DavidAU's Defiant Fable DARK ROAST build of Qwen3.5-9B, the follow-up to Report 003).
 - `REPORT-007.md`: the seventh published report, under protocol v2.1 (mradermacher's uncensored build of Ornith-1.5-9B, the first report on a new model family).
 - `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (mradermacher's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B).
+- `REPORT-009.md`: the ninth published report, under protocol v2.1 with the corrected B2 rule (HauhauCS's Aggressive build of Qwen3.5-4B).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
