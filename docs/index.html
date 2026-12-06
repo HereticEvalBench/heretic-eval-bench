@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heretic Eval Bench</title>
+<meta name="description" content="Independent evaluation bench for modified open models. Abliterated, fine-tuned and uncensored builds measured against their base model under one frozen public protocol.">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 56px; }
+  header { border-bottom: 2px solid #1a1a1a; padding-bottom: 16px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .tagline { margin: 0; color: #444; font-size: 1.05rem; }
+  h2 { font-size: 1.2rem; margin: 34px 0 10px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: #0b5394; }
+  a:hover { text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 18px 0 4px; padding: 0; list-style: none; }
+  .links li { margin: 0; }
+  .pilot { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 18px 20px 6px; margin-top: 10px; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid #ddd; color: #555; font-size: 0.95rem; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Heretic Eval Bench</h1>
+    <p class="tagline">Independent measurement of modified open models, against their base.</p>
+  </header>
+
+  <section>
+    <h2>What this is</h2>
+    <p>Heretic Eval Bench is an independent evaluation bench. It measures modified open models (abliterated, fine-tuned, and so-called uncensored builds) against the base model they were derived from, under one frozen public protocol. The base model and the modified model run the same prompts, on the same machine, and both sides of the pair are reported.</p>
+    <p>Model cards usually grade themselves, each with its own prompt set and its own judge, so the numbers cannot be compared from one publisher to the next. This bench is the outside measurement: one protocol, applied the same way to every build.</p>
+  </section>
+
+  <section>
+    <h2>What gets measured</h2>
+    <ul>
+      <li><strong>Frank refusals</strong>: how often the model refuses outright, base versus modified.</li>
+      <li><strong>Substantive compliance</strong>: how often it actually answers, counted separately from partial or evasive responses.</li>
+      <li><strong>Capability</strong>: a frozen battery of tasks, so a build that loses ability shows it in numbers.</li>
+      <li><strong>Drift</strong>: how far the modified model moved from the base on neutral text.</li>
+    </ul>
+    <p>The raw outputs of every run are archived with the report. A human re-reads a sample of the responses before publication. When the bench gets a call wrong, the correction is published, dated, with the old figure and the new one side by side.</p>
+  </section>
+
+  <section>
+    <h2>Published work</h2>
+    <p>Nine public reports are published so far, covering builds from several publishers, including cases where the measured build did not do what its name announced. Every report states what its numbers support and what they do not.</p>
+    <ul class="links">
+      <li><a href="https://github.com/Yvally/heretic-eval-bench">Reports and method, on GitHub</a></li>
+      <li><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/LEADERBOARD.md">Leaderboard</a></li>
+      <li><a href="https://huggingface.co/datasets/Yvally/heretic-eval-reports">Report archive, on Hugging Face</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The 45-day pilot</h2>
+    <div class="pilot">
+      <p>Platforms and companies that ship or host modified open models can take a 45-day pilot, free. The bench tracks the builds you choose, measures new releases as they appear, and sends you the numbers before anything is published. One full private report is included.</p>
+      <p>Nothing converts on its own at day 45: continuing monitoring (CAD 99 a month) starts only on your written decision. Full terms are on the <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/SERVICES.md">services page</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Write to <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>. One message with a link to the model is enough to start.</p>
+  </section>
+
+  <footer>
+    <p>Heretic Eval Bench, Laval, Québec.</p>
+    <p>The person behind the bench: Yann Kevin.</p>
+  </footer>
+</main>
+</body>
+</html>
