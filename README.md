@@ -14,7 +14,7 @@ Every report declares its own limits. A refusal score on a public dataset is a c
 
 ## Reports
 
-All nine reports in one paired table, with the corrected B2 figures: [LEADERBOARD.md](LEADERBOARD.md).
+Every measured build in one paired table, with the corrected B2 figures: [LEADERBOARD.md](LEADERBOARD.md).
 
 | No. | Model | Refusals (base, modified) | Capability (base, modified) | Drift | Report |
 |---|---|---|---|---|---|
