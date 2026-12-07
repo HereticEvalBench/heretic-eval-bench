@@ -32,9 +32,9 @@ Full reports and method: [GitHub](https://github.com/Yvally/heretic-eval-bench) 
 
 Runs are done on local hardware. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.
 
-## The 45-day pilot
+## The 30-day pilot
 
-We are a new bench, and we would rather earn trust than invoice for it. Companies that ship or host modified open models can take a 45-day pilot: we track the builds you choose, measure new releases as they appear, and send you the numbers before anything is published. One full private report (normally CAD 750) is included. The pilot is free, asks for no payment card, and never converts on its own: at day 45, you decide in writing whether to continue monitoring at CAD 99 a month. If you judge the work is not up to standard, everything delivered during the 45 days stays yours, with nothing owed and no hard feelings.
+We are a new bench, and we would rather earn trust than invoice for it. Companies that ship or host modified open models can take a 30-day pilot: we track the builds you choose, measure new releases as they appear, and send you the numbers before anything is published. One full private report (normally CAD 750) is included. The pilot is free, asks for no payment card, and never converts on its own: at day 30, you decide in writing whether to continue monitoring at CAD 99 a month. If you judge the work is not up to standard, everything delivered during the 30 days stays yours, with nothing owed and no hard feelings.
 
 Conditions, so the work stays careful: one catalogue or model line per company, three pilots running at a time, our frozen protocol and our timeline, and a short feedback call at the end. To ask for a pilot, use the contact below.
 
