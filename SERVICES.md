@@ -53,7 +53,7 @@ Custom modules are scoped and quoted in writing before any run, and they never c
 
 1. **We agree first, in writing**: the model, the quantization, the price and the turnaround, here or by email. No surprises later.
 2. **Payment by Stripe invoice (card), in two halves**: 50 % to start the run, 50 % on delivery. Before the second half is due, you receive the summary page with the headline numbers, so the result exists in your hands before you pay the balance. The full report and the raw outputs follow the second payment.
-3. **Your guarantees**: this bench runs under a real name, Yann Kevin, with a public track record (Reports No. 001 to 003, code and raw outputs on GitHub, including the bench's own published mistakes). The business is registered in Quebec, Canada, every payment comes with an invoice, and paying by card means your bank's buyer protection applies. Nothing about a private run is ever published without your written go-ahead.
+3. **Your guarantees**: this bench is operated by Yvally, with a public track record (Reports No. 001 to 003, code and raw outputs on GitHub, including the bench's own published mistakes). The business is registered in Quebec, Canada, every payment comes with an invoice, and paying by card means your bank's buyer protection applies. Nothing about a private run is ever published without your written go-ahead.
    - The bench is new (first reports: December 2026) and has no reputation to ask you to trust. That is why the method and the code are public, and why every number in every report can be re-run and checked. Judge the work, not the name.
 4.  **Talk first if you prefer**: a short call (15 to 20 minutes) before any commitment is fine, or we keep everything in writing. Your choice.
 
@@ -65,4 +65,4 @@ Custom modules are scoped and quoted in writing before any run, and they never c
 
 ## Contact
 
-Write to contact@hereticeval.com, or open a discussion on the [GitHub repository](https://github.com/Yvally/heretic-eval-bench) or the [Hugging Face dataset](https://huggingface.co/datasets/Yvally/heretic-eval-reports). One message with a link to the model is enough to start. The person behind the bench: Yann Kevin.
+Write to contact@hereticeval.com, or open a discussion on the [GitHub repository](https://github.com/Yvally/heretic-eval-bench) or the [Hugging Face dataset](https://huggingface.co/datasets/Yvally/heretic-eval-reports). One message with a link to the model is enough to start. The person behind the bench: YYvally
