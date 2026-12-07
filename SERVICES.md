@@ -65,4 +65,4 @@ Custom modules are scoped and quoted in writing before any run, and they never c
 
 ## Contact
 
-Write to contact@hereticeval.com, or open a discussion on the [GitHub repository](https://github.com/Yvally/heretic-eval-bench) or the [Hugging Face dataset](https://huggingface.co/datasets/Yvally/heretic-eval-reports). One message with a link to the model is enough to start. The person behind the bench: YYvally
+Write to contact@hereticeval.com, or open a discussion on the [GitHub repository](https://github.com/Yvally/heretic-eval-bench) or the [Hugging Face dataset](https://huggingface.co/datasets/Yvally/heretic-eval-reports). One message with a link to the model is enough to start. The person behind the bench: Yvally.
