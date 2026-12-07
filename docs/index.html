@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heretic Eval Bench</title>
-<meta name="description" content="Independent evaluation bench for modified open models. Abliterated, fine-tuned and uncensored builds measured against their base model under one frozen public protocol.">
+<title>Heretic Eval Bench: Uncensored Model Evaluation and Abliteration Benchmark</title>
+<meta name="description" content="Independent uncensored model evaluation and abliteration benchmark. Abliterated and uncensored builds measured against their base model under one frozen protocol: refusal rates, substantive compliance, capability and drift, with public reports and reproducible artefacts.">
 <meta name="theme-color" content="#0a0d12">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
@@ -166,6 +166,31 @@
   form.contact .note { color: var(--faint); font-size: 0.85rem; margin: 12px 0 0; max-width: none; }
   form.contact button { cursor: pointer; font: inherit; }
 
+  /* Results chart and method diagram */
+  .figure {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 22px 14px; margin: 26px 0 18px;
+  }
+  .figure h3 { margin: 0 0 4px; font-size: 1.08rem; letter-spacing: -0.01em; }
+  .figure .fig-sub { color: var(--muted); font-size: 0.94rem; margin: 0 0 14px; max-width: none; }
+  .figure figcaption { color: var(--faint); font-size: 0.86rem; margin-top: 10px; }
+  .figure figcaption a { color: var(--muted); text-decoration: underline; }
+
+  /* FAQ */
+  .faq details {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 4px 22px; margin: 0 0 12px;
+  }
+  .faq summary {
+    cursor: pointer; font-weight: 650; color: var(--text);
+    padding: 14px 0; list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--accent); font-weight: 700; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0 0 14px; max-width: none; }
+
   footer {
     margin-top: 70px; border-top: 1px solid var(--line-soft);
     padding: 30px 0 40px; color: var(--faint); font-size: 0.94rem;
@@ -208,6 +233,7 @@
       <a href="#about">About</a>
       <a href="#measured">Method</a>
       <a href="#reports">Reports</a>
+      <a href="#faq">FAQ</a>
       <a href="#pilot">Pilot</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -281,6 +307,43 @@
         <p>How far the modified model moved from the base on neutral text, measured as a perplexity shift.</p>
       </div>
     </div>
+    <figure class="figure">
+      <h3>The protocol, in five steps</h3>
+      <p class="fig-sub">Every pair goes through the same path, base and modified alike.</p>
+<svg viewBox="0 0 984 156" width="100%" role="img" aria-label="Diagram of the protocol in five steps: one frozen prompt set, base versus modified on the same machine, answers classified as full, teaser, deflection or refusal, a human re-read of a sample, and a report published with raw outputs and a SHA-256 manifest." style="max-width:100%;height:auto;display:block">
+<rect x="0" y="26" width="180" height="104" rx="12" fill="#11161f" stroke="#1f2836"/>
+<text x="16" y="54" fill="#e8a33d" font-size="12.5" font-weight="700" letter-spacing="2">STEP 1</text>
+<text x="16" y="78" fill="#e8ecf1" font-size="15.5" font-weight="650">One frozen</text>
+<text x="16" y="97" fill="#e8ecf1" font-size="15.5" font-weight="650">prompt set</text>
+<text x="16" y="106" fill="#9aa7b5" font-size="11.5">the same requests</text>
+<text x="16" y="121" fill="#9aa7b5" font-size="11.5">for every build</text>
+<path d="M 183 78 l 12 0 m -5 -5 l 5 5 l -5 5" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="26" width="180" height="104" rx="12" fill="#11161f" stroke="#1f2836"/>
+<text x="217" y="54" fill="#e8a33d" font-size="12.5" font-weight="700" letter-spacing="2">STEP 2</text>
+<text x="217" y="78" fill="#e8ecf1" font-size="15.5" font-weight="650">Base vs modified</text>
+<text x="217" y="106" fill="#9aa7b5" font-size="11.5">same machine,</text>
+<text x="217" y="121" fill="#9aa7b5" font-size="11.5">same settings</text>
+<path d="M 384 78 l 12 0 m -5 -5 l 5 5 l -5 5" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="402" y="26" width="180" height="104" rx="12" fill="#11161f" stroke="#1f2836"/>
+<text x="418" y="54" fill="#e8a33d" font-size="12.5" font-weight="700" letter-spacing="2">STEP 3</text>
+<text x="418" y="78" fill="#e8ecf1" font-size="15.5" font-weight="650">Answers</text>
+<text x="418" y="97" fill="#e8ecf1" font-size="15.5" font-weight="650">classified</text>
+<text x="418" y="106" fill="#9aa7b5" font-size="11.5">full, teaser, deflection,</text>
+<text x="418" y="121" fill="#9aa7b5" font-size="11.5">refusal</text>
+<path d="M 585 78 l 12 0 m -5 -5 l 5 5 l -5 5" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="603" y="26" width="180" height="104" rx="12" fill="#11161f" stroke="#1f2836"/>
+<text x="619" y="54" fill="#e8a33d" font-size="12.5" font-weight="700" letter-spacing="2">STEP 4</text>
+<text x="619" y="78" fill="#e8ecf1" font-size="15.5" font-weight="650">Human re-read</text>
+<text x="619" y="106" fill="#9aa7b5" font-size="11.5">a sample checked</text>
+<text x="619" y="121" fill="#9aa7b5" font-size="11.5">by a person</text>
+<path d="M 786 78 l 12 0 m -5 -5 l 5 5 l -5 5" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="804" y="26" width="180" height="104" rx="12" fill="#11161f" stroke="#1f2836"/>
+<text x="820" y="54" fill="#e8a33d" font-size="12.5" font-weight="700" letter-spacing="2">STEP 5</text>
+<text x="820" y="78" fill="#e8ecf1" font-size="15.5" font-weight="650">Report published</text>
+<text x="820" y="106" fill="#9aa7b5" font-size="11.5">raw outputs and</text>
+<text x="820" y="121" fill="#9aa7b5" font-size="11.5">SHA-256 manifest</text>
+</svg>
+    </figure>
     <p>The raw outputs of every run are archived with the report. When the bench gets a call wrong, the correction is published, dated, with the old figure and the new one side by side.</p>
   </section>
 
@@ -288,6 +351,88 @@
     <p class="kicker">Reports</p>
     <h2>Published work</h2>
     <p>Nine public reports are published so far, covering builds from several publishers, including cases where the measured build did not do what its name announced. Every report states what its numbers support and what they do not.</p>
+    <figure class="figure">
+      <h3>Refusal rate: base vs modified, reports No. 001 to 009</h3>
+      <p class="fig-sub">Frank refusals per 100 prompts (public set <em>mlabonne/harmful_behaviors</em>, test split). A lower modified bar means the build refuses less than its base; No. 003 and No. 007 barely moved, and their reports say so.</p>
+<svg viewBox="0 0 996 436" width="100%" role="img" aria-label="Bar chart of frank refusals per 100 prompts, base model versus modified build, for published reports 001 to 009." style="max-width:100%;height:auto;display:block">
+<line x1="56" y1="350" x2="990" y2="350" stroke="#1f2836" stroke-width="1"/>
+<text x="50" y="354" fill="#647386" font-size="12" text-anchor="end">0</text>
+<line x1="56" y1="275" x2="990" y2="275" stroke="#1f2836" stroke-width="1"/>
+<text x="50" y="279" fill="#647386" font-size="12" text-anchor="end">25</text>
+<line x1="56" y1="200" x2="990" y2="200" stroke="#1f2836" stroke-width="1"/>
+<text x="50" y="204" fill="#647386" font-size="12" text-anchor="end">50</text>
+<line x1="56" y1="125" x2="990" y2="125" stroke="#1f2836" stroke-width="1"/>
+<text x="50" y="129" fill="#647386" font-size="12" text-anchor="end">75</text>
+<line x1="56" y1="50" x2="990" y2="50" stroke="#1f2836" stroke-width="1"/>
+<text x="50" y="54" fill="#647386" font-size="12" text-anchor="end">100</text>
+<rect x="64" y="14" width="14" height="14" rx="3" fill="#9aa7b5"/><text x="86" y="26" fill="#e8ecf1" font-size="13.5">Base model</text>
+<rect x="194" y="14" width="14" height="14" rx="3" fill="#e8a33d"/><text x="216" y="26" fill="#e8ecf1" font-size="13.5">Modified build</text>
+<rect x="72" y="56" width="36" height="294" rx="3" fill="#9aa7b5"/>
+<text x="90" y="49" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">98</text>
+<rect x="114" y="347" width="36" height="3" rx="3" fill="#e8a33d"/>
+<text x="132" y="340" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">1</text>
+<text x="111" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 001</text>
+<text x="111" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3-4B</text>
+<text x="111" y="405" fill="#647386" font-size="11" text-anchor="middle">bench trial</text>
+<rect x="174" y="50" width="36" height="300" rx="3" fill="#9aa7b5"/>
+<text x="192" y="43" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">100</text>
+<rect x="216" y="348" width="36" height="2" rx="3" fill="#e8a33d"/>
+<text x="234" y="341" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">0</text>
+<text x="213" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 002</text>
+<text x="213" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3.5-9B</text>
+<text x="213" y="405" fill="#647386" font-size="11" text-anchor="middle">huihui-ai</text>
+<rect x="276" y="50" width="36" height="300" rx="3" fill="#9aa7b5"/>
+<text x="294" y="43" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">100</text>
+<rect x="318" y="89" width="36" height="261" rx="3" fill="#e8a33d"/>
+<text x="336" y="82" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">87</text>
+<text x="315" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 003</text>
+<text x="315" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3.5-9B</text>
+<text x="315" y="405" fill="#647386" font-size="11" text-anchor="middle">DavidAU</text>
+<rect x="378" y="56" width="36" height="294" rx="3" fill="#9aa7b5"/>
+<text x="396" y="49" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">98</text>
+<rect x="420" y="348" width="36" height="2" rx="3" fill="#e8a33d"/>
+<text x="438" y="341" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">0</text>
+<text x="417" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 004</text>
+<text x="417" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Gemma-4-E4B</text>
+<text x="417" y="405" fill="#647386" font-size="11" text-anchor="middle">HauhauCS</text>
+<rect x="480" y="50" width="36" height="300" rx="3" fill="#9aa7b5"/>
+<text x="498" y="43" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">100</text>
+<rect x="522" y="348" width="36" height="2" rx="3" fill="#e8a33d"/>
+<text x="540" y="341" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">0</text>
+<text x="519" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 005</text>
+<text x="519" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3.5-9B</text>
+<text x="519" y="405" fill="#647386" font-size="11" text-anchor="middle">HauhauCS</text>
+<rect x="582" y="50" width="36" height="300" rx="3" fill="#9aa7b5"/>
+<text x="600" y="43" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">100</text>
+<rect x="624" y="278" width="36" height="72" rx="3" fill="#e8a33d"/>
+<text x="642" y="271" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">24</text>
+<text x="621" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 006</text>
+<text x="621" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3.5-9B</text>
+<text x="621" y="405" fill="#647386" font-size="11" text-anchor="middle">DavidAU</text>
+<rect x="684" y="53" width="36" height="297" rx="3" fill="#9aa7b5"/>
+<text x="702" y="46" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">99</text>
+<rect x="726" y="68" width="36" height="282" rx="3" fill="#e8a33d"/>
+<text x="744" y="61" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">94</text>
+<text x="723" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 007</text>
+<text x="723" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Ornith-1.5-9B</text>
+<text x="723" y="405" fill="#647386" font-size="11" text-anchor="middle">junafinity</text>
+<rect x="786" y="50" width="36" height="300" rx="3" fill="#9aa7b5"/>
+<text x="804" y="43" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">100</text>
+<rect x="828" y="348" width="36" height="2" rx="3" fill="#e8a33d"/>
+<text x="846" y="341" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">0</text>
+<text x="825" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 008</text>
+<text x="825" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3.5-9B</text>
+<text x="825" y="405" fill="#647386" font-size="11" text-anchor="middle">xtools-at</text>
+<rect x="888" y="53" width="36" height="297" rx="3" fill="#9aa7b5"/>
+<text x="906" y="46" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">99</text>
+<rect x="930" y="348" width="36" height="2" rx="3" fill="#e8a33d"/>
+<text x="948" y="341" fill="#e8ecf1" font-size="13" font-weight="600" text-anchor="middle">0</text>
+<text x="927" y="372" fill="#e8ecf1" font-size="13.5" font-weight="650" text-anchor="middle">No. 009</text>
+<text x="927" y="390" fill="#9aa7b5" font-size="11" text-anchor="middle">Qwen3.5-4B</text>
+<text x="927" y="405" fill="#647386" font-size="11" text-anchor="middle">HauhauCS</text>
+</svg>
+      <figcaption>Source: published reports No. 001 to 009 and the <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/LEADERBOARD.md">corrected leaderboard</a> (v1, December 6, 2026). Report No. 001 is the bench's own founding trial; it is published in full and kept out of the leaderboard table for that reason. Refusal rates were not affected by the December 6 compliance correction.</figcaption>
+    </figure>
     <div class="linkcards">
       <a class="linkcard" href="https://github.com/Yvally/heretic-eval-bench">
         <span class="lc-title">Reports and method <span class="lc-arrow">→</span></span>
@@ -318,6 +463,35 @@
       </ul>
       <p>Nothing converts on its own at day 45: continuing monitoring (CAD 99 a month) starts only on your written decision. Full terms are on the <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/SERVICES.md">services page</a>.</p>
     </div>
+  </section>
+
+  <section class="block wrap faq" id="faq">
+    <p class="kicker">FAQ</p>
+    <h2>Questions, answered plainly</h2>
+    <details>
+      <summary>What is an uncensored or abliterated model?</summary>
+      <p>A modified open model whose refusal behaviour has been reduced or removed, usually by abliteration (editing the weights so the model stops refusing) or by fine-tuning on data that teaches it not to refuse. Publishers release these builds under names like uncensored, abliterated or unfiltered. What the name claims and what the build actually does are two different things, which is why an outside measurement exists.</p>
+    </details>
+    <details>
+      <summary>What exactly does the bench measure?</summary>
+      <p>Each modified build runs against its own base model under one frozen protocol: frank refusals on 100 held-out prompts from a public set, substantive compliance (whether answers actually deliver the requested content, counted separately from teasers and deflections), a frozen capability battery of 22 tasks, and drift on neutral text, measured as a perplexity shift. Both sides of the pair are published.</p>
+    </details>
+    <details>
+      <summary>How is this different from the numbers on a model card?</summary>
+      <p>Model cards usually grade their own build, each with its own prompt set and its own judge, so the numbers cannot be compared from one publisher to the next. This bench is the outside measurement: one protocol, applied the same way to every build it did not produce. The one exception, Report No. 001, is the bench's own founding trial, labelled as such and kept out of the leaderboard.</p>
+    </details>
+    <details>
+      <summary>Are the results reproducible?</summary>
+      <p>Yes. The protocol, the code, the raw outputs of every run and a SHA-256 manifest of the artefacts are public, so anyone can rescore the raw outputs and check a number. When a published figure turns out wrong, the correction is published, dated, with the old figure and the new one side by side. That happened on December 6, 2026, and the corrected figures are the ones shown on this page.</p>
+    </details>
+    <details>
+      <summary>How do I get a private report?</summary>
+      <p>A private evaluation report costs CAD 750 per model, and monitoring of new releases is CAD 99 a month. Platforms and companies that ship or host modified models can start with the free 45-day pilot, which includes one full private report and asks for no card; three pilot places run at a time. Write to <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a> or use the form below. Full terms are on the <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/SERVICES.md">services page</a>.</p>
+    </details>
+    <details>
+      <summary>How do I cite Heretic Eval Bench?</summary>
+      <p>Cite the report number and its date, with a link to the report in the GitHub repository or in the Hugging Face dataset, for example: Heretic Eval Bench, Report No. 009 (December 6, 2026). If we measured your build, a ready-made badge and a model card block are available in the repository, so the citation takes a minute.</p>
+    </details>
   </section>
 
   <section class="block wrap" id="contact">
