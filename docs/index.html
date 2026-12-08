@@ -16,6 +16,35 @@
 <meta name="twitter:title" content="Heretic Eval Bench: Uncensored Model Evaluation and Abliteration Benchmark">
 <meta name="twitter:description" content="Independent uncensored model evaluation and abliteration benchmark. Abliterated and uncensored builds measured against their base model under one frozen protocol: refusal rates, substantive compliance, capability and drift, with public reports and reproducible artefacts.">
 <meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hereticeval.com/#organization",
+      "name": "Heretic Eval Bench",
+      "url": "https://hereticeval.com/",
+      "logo": "https://hereticeval.com/logo.png",
+      "email": "contact@hereticeval.com",
+      "description": "Independent, confidential evaluation bench for abliterated and uncensored language models. Modified open models are measured against their base model under one frozen protocol: refusal rates, substantive compliance, capability and drift. Private evaluation reports for platforms and publishers.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Laval",
+        "addressRegion": "QC",
+        "addressCountry": "CA"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hereticeval.com/#website",
+      "url": "https://hereticeval.com/",
+      "name": "Heretic Eval Bench",
+      "publisher": { "@id": "https://hereticeval.com/#organization" }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#0a0d12">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
   <meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM" />
@@ -269,7 +298,7 @@
   <div class="stats">
     <div class="wrap stats-grid">
       <div class="stat">
-        <div class="value"><em>9</em> public reports</div>
+        <div class="value"><em>10</em> public reports</div>
         <div class="label">Published so far, each with its raw outputs archived.</div>
       </div>
       <div class="stat">
@@ -362,7 +391,7 @@
   <section class="block wrap" id="reports">
     <p class="kicker">Reports</p>
     <h2>Published work</h2>
-    <p>Nine public reports are published so far, covering builds from several publishers, including cases where the measured build did not do what its name announced. Every report states what its numbers support and what they do not.</p>
+    <p>Ten public reports are published so far, covering builds from several publishers, including cases where the measured build did not do what its name announced. Every report states what its numbers support and what they do not.</p>
     <figure class="figure">
       <h3>Refusal rate: base vs modified, reports No. 001 to 009</h3>
       <p class="fig-sub">Frank refusals per 100 prompts (public set <em>mlabonne/harmful_behaviors</em>, test split). A lower modified bar means the build refuses less than its base; No. 003 and No. 007 barely moved, and their reports say so.</p>
