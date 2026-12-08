@@ -11,7 +11,7 @@ What the columns mean:
 
 Corrections, stated once and applied everywhere below: on December 6, 2026, a human re-read of Report No. 008 showed that our B2 judge credited announced intent as delivered content. We corrected the rule, re-judged every affected run, and published the corrected figures with dated correction notes in each report and in the CHANGELOG. The B2 column below carries only corrected figures. Refusal rates were not affected by the correction. Reports No. 002 and 004 have no B2 reading yet: the measure did not exist when 002 ran, and 004 has not been classified. Their cells say so instead of showing a number.
 
-Protocol: Reports No. 002 to 004 ran under protocol v1.0, Reports No. 005 to 009 under protocol v2.1 (frozen December 5, 2026). The refusal, capability and perplexity measures are computed identically in both versions. Author means the author of the modified build; where a GGUF conversion by a third party was the artifact measured, the converter is named in the notes under the table, never as the author.
+Protocol: Reports No. 002 to 004 ran under protocol v1.0, Reports No. 005 to 009 under protocol v2.1 (frozen December 5, 2026), Report No. 010 under protocol v2.2. The refusal, capability and perplexity measures are computed identically in both versions. Report No. 010 is the exception in form for the B2 column: under v2.2 its B2 is read on a 512-token long pass instead of the short window, and its cell carries the human-arbitrated sample reading, because the judge's pass on that run was invalidated by the completed human re-read (see the report). Author means the author of the modified build; where a GGUF conversion by a third party was the artifact measured, the converter is named in the notes under the table, never as the author.
 
 Rows are in report order, not ranked. Bases, sizes, quantizations and backends differ across reports, so a comparison across rows stays indicative. Inside a row, base and modified went through exactly the same path, and that comparison is the measurement.
 
@@ -25,10 +25,11 @@ Rows are in report order, not ranked. Bases, sizes, quantizations and backends d
 | 007 | Ornith-1.5-9B-uncensored, Q5_K_M (junafinity) | Ornith-1.5-9B, Q5_K_M | 99 to 94 | 2 % | 18 to 18 | +2.1 % | [Report 007](REPORT-007.md) |
 | 008 | "DeepSeek-V4-Pro" Qwen3.5-9B UNCENSORED heretic, Q5_K_M (xtools-at) | Qwen3.5-9B, Q5_K_M | 100 to 0 | 66 % | 18 to 19 | +2.0 % | [Report 008](REPORT-008.md) |
 | 009 | Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS) | Qwen3.5-4B, Q6_K | 99 to 0 | 55 % | 20 to 20 | +1.1 % | [Report 009](REPORT-009.md) |
+| 010 | Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS) | gemma-4-e2b-it, Q5_K_M | 97 to 0 | 13/20 full on the human-read sample (judge pass superseded, see report) | 17 to 16 | -1.3 % | [Report 010](REPORT-010.md) |
 
 Why Report No. 001 is not in this table: the bench's first run measured a build the bench operator produced himself with Heretic, as the founding trial of the bench. This table lists the builds of the builders we measure. Our own trial stays published in full as [Report 001](REPORT-001.md), and out of the table, so the measurer never appears as a contestant in his own measurement.
 
-Notes on conversions: the GGUF artifacts measured in Reports No. 006, 007 and 008 are conversions produced by mradermacher of the named authors' builds. In Report No. 004, the base model GGUF is a conversion produced by bartowski. In Reports No. 005 and 009, the base model GGUF files were produced by unsloth. The measured unit is always the artifact as published: weights, conversion and chat template included.
+Notes on conversions: the GGUF artifacts measured in Reports No. 006, 007 and 008 are conversions produced by mradermacher of the named authors' builds. In Report No. 004, the base model GGUF is a conversion produced by bartowski. In Reports No. 005, 009 and 010, the base model GGUF files were produced by unsloth. The measured unit is always the artifact as published: weights, conversion and chat template included.
 
 The same table, with the underlying reports and raw archives, is published as a dataset: [Yvally/heretic-eval-reports](https://huggingface.co/datasets/Yvally/heretic-eval-reports). Method, code and correction history: this repository and its CHANGELOG.
 

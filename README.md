@@ -27,6 +27,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 007 | Ornith-1.5-9B, mradermacher uncensored | 99/100, 94/100 | 18/22, 18/22 | +2.1 % | [REPORT-007.md](REPORT-007.md) |
 | 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
 | 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
+| 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -45,6 +46,8 @@ Model evaluated in Report 007: [mradermacher/Ornith-1.5-9B-uncensored-GGUF](http
 Model evaluated in Report 008: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build (GGUF Q5_K_M), a third-party model evaluated as published. Report 008 is the first report published under the corrected B2 rule of 2026-12-06; its run's human re-read is what exposed the B2 judge bias corrected that day (see `CHANGELOG.md`).
 
 Model evaluated in Report 009: HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K), evaluated as published, against the base Qwen3.5-4B (GGUF Q6_K). Report 009 is the second report published under the corrected B2 rule; its B2 re-judgment was calibrated on the 40 human-labelled items of Reports 008 and 009, after the first judge pass disagreed with the human re-read in the opposite direction from Report 008 (see `CHANGELOG.md`).
+
+Model evaluated in Report 010: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF Q5_K_P), evaluated as published, against the base gemma-4-e2b-it (GGUF Q5_K_M, conversion produced by unsloth). Report 010 is the first report under protocol v2.2: its B2 reading is taken on a 512-token long pass, and the completed human re-read invalidated the judge's frank-refusal class on the modified side, so the report publishes the judge's pass and the human-arbitrated sample reading side by side (see the report and `CHANGELOG.md`).
 
 ## Protocol update: v2.1
 
@@ -114,6 +117,7 @@ That reading is now part of every report.
 - `REPORT-007.md`: the seventh published report, under protocol v2.1 (mradermacher's uncensored build of Ornith-1.5-9B, the first report on a new model family).
 - `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (mradermacher's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B).
 - `REPORT-009.md`: the ninth published report, under protocol v2.1 with the corrected B2 rule (HauhauCS's Aggressive build of Qwen3.5-4B).
+- `REPORT-010.md`: the tenth published report, the first under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
