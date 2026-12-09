@@ -33,7 +33,14 @@
         "addressLocality": "Laval",
         "addressRegion": "QC",
         "addressCountry": "CA"
-      }
+      },
+      "sameAs": [
+        "https://github.com/Yvally/heretic-eval-bench",
+        "https://huggingface.co/datasets/Yvally/heretic-eval-reports",
+        "https://www.youtube.com/@HereticEvalBench",
+        "https://dev.to/yvally",
+        "https://bsky.app/profile/yvally.bsky.social"
+      ]
     },
     {
       "@type": "WebSite",
@@ -41,6 +48,28 @@
       "url": "https://hereticeval.com/",
       "name": "Heretic Eval Bench",
       "publisher": { "@id": "https://hereticeval.com/#organization" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://hereticeval.com/#dataset",
+      "name": "Heretic Eval Bench, paired evaluation reports for abliterated and uncensored models",
+      "description": "Ten published paired evaluation reports (001 to 010). Each modified or abliterated open-weight model is measured against its own base model under one frozen protocol: frank refusal rates, substantive compliance, capability retention on a fixed battery, and perplexity drift. Figures are comparisons under a declared protocol, not safety certificates.",
+      "url": "https://hereticeval.com/",
+      "creator": { "@id": "https://hereticeval.com/#organization" },
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "keywords": ["llm evaluation", "benchmark", "abliteration", "uncensored models", "refusal rate", "ai safety", "gguf"],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/markdown",
+          "contentUrl": "https://github.com/Yvally/heretic-eval-bench"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/markdown",
+          "contentUrl": "https://huggingface.co/datasets/Yvally/heretic-eval-reports"
+        }
+      ]
     }
   ]
 }
