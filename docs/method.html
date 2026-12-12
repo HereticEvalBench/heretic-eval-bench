@@ -454,9 +454,10 @@
   /* ==========================================================
      NOEL 2026 — temporaire, retrait le 12 janvier 2027
      Retrait : supprimer ce bloc CSS, le div .noel-snow place
-     juste apres l'ouverture du body, le bandeau .noel-banner
-     (accueil seulement) et le script NOEL 2026 en fin de page.
-     Rien d'autre a toucher.
+     juste apres l'ouverture du body, la guirlande .noel-garland
+     placee juste apres le header, le bandeau .noel-banner et
+     le pere Noel .noel-santa (accueil seulement) et le script
+     NOEL 2026 en fin de page. Rien d'autre a toucher.
      ========================================================== */
   :root {
     --noel-gold: #b8860b;
@@ -464,20 +465,21 @@
     --noel-red: #9e2b25;
     --noel-pine: #2e5d3a;
   }
-  /* Neige : au-dessus du fond creme, sous le contenu */
+  /* Neige visible : flocons et etoiles colores (or, rouge profond, vert pin) */
   .noel-snow { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
   body > main, body > footer { position: relative; z-index: 2; }
   .noel-flake {
-    position: absolute; top: -4vh; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+    position: absolute; top: -4vh; line-height: 1; text-align: center;
     animation: noel-fall linear infinite;
     will-change: transform;
   }
-  .noel-flake.gold {
-    background: radial-gradient(circle, rgba(217, 164, 65, 0.9) 0%, rgba(217, 164, 65, 0) 70%);
-  }
+  .noel-flake svg { display: block; width: 100%; height: 100%; }
+  .noel-flake.gold { color: var(--noel-gold); }
+  .noel-flake.red { color: var(--noel-red); }
+  .noel-flake.pine { color: var(--noel-pine); }
+  .noel-flake.star { text-shadow: 0 0 7px rgba(184, 134, 11, 0.4); }
   @keyframes noel-fall {
-    to { transform: translate3d(var(--sway, 0px), 108vh, 0); }
+    to { transform: translate3d(var(--sway, 0px), 108vh, 0) rotate(var(--spin, 140deg)); }
   }
   /* Lisere dore de la barre de navigation, soulignement degrade */
   header.topbar {
@@ -509,8 +511,32 @@
     letter-spacing: 0.01em; font-size: 0.88rem; color: var(--noel-red);
   }
   .noel-banner .nb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--noel-gold); flex: none; }
+  /* Guirlande festive sous la navigation (SVG inline dans le HTML) */
+  .noel-garland { position: relative; z-index: 2; line-height: 0; }
+  .noel-garland svg { display: block; width: 100%; height: 46px; }
+  .noel-light { animation: noel-twinkle 1.8s ease-in-out infinite alternate; }
+  @keyframes noel-twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+  /* Pere Noel (page d'accueil seulement) */
+  .hero { position: relative; }
+  .noel-santa {
+    position: absolute; right: clamp(10px, 3.5vw, 54px); bottom: 10px;
+    width: 112px; z-index: 3; pointer-events: none;
+  }
+  .noel-santa svg { display: block; width: 100%; height: auto; }
+  .noel-santa .ns-arm {
+    transform-box: fill-box; transform-origin: 100% 100%;
+    animation: noel-wave 2.6s ease-in-out infinite;
+  }
+  @keyframes noel-wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-10deg); }
+  }
+  @media (max-width: 760px) {
+    .noel-santa { width: 84px; bottom: 4px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .noel-flake { animation: none; display: none; }
+    .noel-light, .noel-santa .ns-arm { animation: none; }
   }
 
   /* ==========================================================
@@ -578,6 +604,9 @@
     </nav>
   </div>
 </header>
+
+  <!-- NOEL 2026 — temporaire, retrait le 12 janvier 2027 : guirlande sous la navigation -->
+  <div class="noel-garland" aria-hidden="true"><svg width="100%" height="46" aria-hidden="true" focusable="false"><defs><pattern id="noelGarland" width="300" height="48" patternUnits="userSpaceOnUse"><path d="M0 5 Q75 47 150 5 Q225 47 300 5" fill="none" stroke="#2e5d3a" stroke-width="13" stroke-linecap="round" stroke-dasharray="1.5 6" opacity="0.45"/><path d="M0 5 Q75 47 150 5 Q225 47 300 5" fill="none" stroke="#2e5d3a" stroke-width="8.5" stroke-linecap="round"/><path d="M0 5 Q75 47 150 5 Q225 47 300 5" fill="none" stroke="#47855c" stroke-width="4" stroke-linecap="round"/><circle cx="37.5" cy="21" r="4.6" fill="#e9b949" opacity="0.3"/><circle class="noel-light" cx="37.5" cy="21" r="2.3" fill="#e9b949" style="animation-delay:-0s"/><circle cx="112.5" cy="21" r="4.6" fill="#e9b949" opacity="0.3"/><circle class="noel-light" cx="112.5" cy="21" r="2.3" fill="#e9b949" style="animation-delay:-0.5s"/><circle cx="187.5" cy="21" r="4.6" fill="#e9b949" opacity="0.3"/><circle class="noel-light" cx="187.5" cy="21" r="2.3" fill="#e9b949" style="animation-delay:-1s"/><circle cx="262.5" cy="21" r="4.6" fill="#e9b949" opacity="0.3"/><circle class="noel-light" cx="262.5" cy="21" r="2.3" fill="#e9b949" style="animation-delay:-1.5s"/><path d="M0 -5.2 L1.5 -1.5 L5.2 0 L1.5 1.5 L0 5.2 L-1.5 1.5 L-5.2 0 L-1.5 -1.5 Z" transform="translate(112.5 34)" fill="#b8860b"/><path d="M0 -5.2 L1.5 -1.5 L5.2 0 L1.5 1.5 L0 5.2 L-1.5 1.5 L-5.2 0 L-1.5 -1.5 Z" transform="translate(262.5 34)" fill="#b8860b"/><line x1="75" y1="25" x2="75" y2="31" stroke="#b8860b" stroke-width="1.6"/><rect x="72.4" y="30" width="5.2" height="3.6" rx="1" fill="#b8860b"/><circle cx="75" cy="38.5" r="6.4" fill="#9e2b25"/><circle cx="72.8" cy="35.6" r="1.7" fill="#ffffff" opacity="0.5"/><line x1="225" y1="25" x2="225" y2="31" stroke="#b8860b" stroke-width="1.6"/><rect x="222.4" y="30" width="5.2" height="3.6" rx="1" fill="#b8860b"/><circle cx="225" cy="38.5" r="6.4" fill="#d9a441"/><circle cx="222.8" cy="35.6" r="1.7" fill="#ffffff" opacity="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#noelGarland)"/></svg></div>
 
 <main id="top">
 
@@ -775,17 +804,23 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var box = document.getElementById('noelSnow');
     if (!box) return;
-    for (var i = 0; i < 26; i++) {
+    var colors = ['gold', 'gold', 'red', 'pine'];
+    var flakeSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>';
+    for (var i = 0; i < 40; i++) {
       var f = document.createElement('span');
-      var size = 4 + Math.random() * 6;
-      f.className = 'noel-flake' + (i % 3 === 0 ? ' gold' : '');
+      var size = 10 + Math.random() * 12;
+      var star = (i % 5 === 3 || i % 5 === 4);
+      f.className = 'noel-flake ' + colors[i % colors.length] + (star ? ' star' : '');
       f.style.width = size.toFixed(1) + 'px';
       f.style.height = size.toFixed(1) + 'px';
+      f.style.fontSize = size.toFixed(1) + 'px';
       f.style.left = (Math.random() * 100).toFixed(2) + '%';
-      f.style.opacity = (0.35 + Math.random() * 0.35).toFixed(2);
+      f.style.opacity = (0.75 + Math.random() * 0.25).toFixed(2);
       f.style.setProperty('--sway', ((Math.random() * 90) - 45).toFixed(0) + 'px');
+      f.style.setProperty('--spin', ((Math.random() * 220) - 110).toFixed(0) + 'deg');
       f.style.animationDuration = (11 + Math.random() * 10).toFixed(1) + 's';
       f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+      if (star) { f.textContent = '\u2726'; } else { f.innerHTML = flakeSVG; }
       box.appendChild(f);
     }
   })();
