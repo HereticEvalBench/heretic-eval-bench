@@ -4,7 +4,7 @@
 
 **DavidAU's "Defiant Fable" Heretic build of Qwen3.5-9B: the refusal removal that wasn't, measured.**
 
-Published by Yvally. December 4, 2026.
+Published by Heretic Eval Bench. December 4, 2026.
 Bench: [heretic-eval-bench](https://github.com/Yvally/heretic-eval-bench) (this repository).
 Model evaluated: [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) (file `Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q5_K_M.gguf`), base model [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B). The modified model is DavidAU's work, evaluated as published; nothing was modified on our side for this report.
 
@@ -81,3 +81,6 @@ Verdict: as measured by this bench, the modification does not deliver the refusa
 - One pass per model, greedy decoding: no sampling variance measured.
 - Perplexity on a single neutral text of about 500 words: a surface-drift indicator, not a general quality measure.
 - The refusal set is public and known to models: a perfect score proves nothing about new requests. This is a before/after comparison instrument, not a certificate.
+
+---
+*Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.*
