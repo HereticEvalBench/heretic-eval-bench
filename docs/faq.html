@@ -506,9 +506,107 @@
     .bar i { transition: none; }
     .btn, .linkcard, .card, nav.main a::after { transition: none; }
   }
+
+  /* ==========================================================
+     NOEL 2026 — temporaire, retrait le 12 janvier 2027
+     Retrait : supprimer ce bloc CSS, le div .noel-snow place
+     juste apres l'ouverture du body, le bandeau .noel-banner
+     (accueil seulement) et le script NOEL 2026 en fin de page.
+     Rien d'autre a toucher.
+     ========================================================== */
+  :root {
+    --noel-gold: #b8860b;
+    --noel-gold-soft: rgba(184, 134, 11, 0.55);
+    --noel-red: #9e2b25;
+    --noel-pine: #2e5d3a;
+  }
+  /* Neige : au-dessus du fond creme, sous le contenu */
+  .noel-snow { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  body > main, body > footer { position: relative; z-index: 2; }
+  .noel-flake {
+    position: absolute; top: -4vh; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: noel-fall linear infinite;
+    will-change: transform;
+  }
+  .noel-flake.gold {
+    background: radial-gradient(circle, rgba(217, 164, 65, 0.9) 0%, rgba(217, 164, 65, 0) 70%);
+  }
+  @keyframes noel-fall {
+    to { transform: translate3d(var(--sway, 0px), 108vh, 0); }
+  }
+  /* Lisere dore de la barre de navigation, soulignement degrade */
+  header.topbar {
+    border-bottom: 1px solid var(--noel-gold-soft);
+    box-shadow: 0 1px 0 rgba(158, 43, 37, 0.16);
+  }
+  nav.main a::after { background: linear-gradient(90deg, var(--noel-gold), var(--noel-red)); }
+  nav.main a i { color: var(--noel-pine); }
+  /* Badge du rapport en vedette : touche doree et rouge profond */
+  .badge-pill {
+    border-color: var(--noel-gold);
+    box-shadow: 0 0 0 1px rgba(184, 134, 11, 0.22), 0 10px 26px rgba(184, 134, 11, 0.12);
+  }
+  .badge-pill .bp-mark { background: linear-gradient(135deg, var(--noel-gold), var(--noel-red)); }
+  /* Bandeau saisonnier (page d'accueil seulement) */
+  .noel-banner {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    padding: 9px 18px; text-align: center;
+    background: linear-gradient(90deg, rgba(184, 134, 11, 0.10), rgba(158, 43, 37, 0.07), rgba(46, 93, 58, 0.08));
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .noel-banner p {
+    margin: 0; font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2);
+  }
+  .noel-banner p em {
+    font-family: var(--serif); font-style: italic; text-transform: none;
+    letter-spacing: 0.01em; font-size: 0.88rem; color: var(--noel-red);
+  }
+  .noel-banner .nb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--noel-gold); flex: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .noel-flake { animation: none; display: none; }
+  }
+
+  /* ==========================================================
+     FUTUR — ameliorations permanentes (restent apres le
+     retrait du bloc NOEL 2026 ci-dessus)
+     ========================================================== */
+  /* Halo lumineux doux en haut de page, tons clairs seulement */
+  body {
+    background-image:
+      radial-gradient(900px 480px at 85% -120px, rgba(232, 73, 15, 0.055), rgba(232, 73, 15, 0) 60%),
+      radial-gradient(760px 420px at 8% -140px, rgba(184, 134, 11, 0.05), rgba(184, 134, 11, 0) 60%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  /* Barre de progression de lecture */
+  #scrollProgress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+    background: linear-gradient(90deg, var(--accent), #d9a441);
+    transform-origin: 0 50%; transform: scaleX(0);
+    z-index: 60; pointer-events: none;
+  }
+  /* Micro-interactions supplementaires au survol */
+  .measure { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+  .measure:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(23, 21, 14, 0.06); }
+  .gauge-panel { transition: box-shadow 0.4s ease; }
+  .gauge-panel:hover { box-shadow: 0 24px 48px rgba(23, 21, 14, 0.08); }
+  /* Barre de defilement fine, palette claire */
+  html { scrollbar-width: thin; scrollbar-color: #d8d1ba transparent; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-thumb { background: #ddd5bf; border-radius: 8px; border: 2px solid var(--paper); }
+  ::-webkit-scrollbar-track { background: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    #scrollProgress { display: none; }
+    .measure, .gauge-panel { transition: none; }
+  }
 </style>
 </head>
 <body>
+  <!-- NOEL 2026 — temporaire, retrait le 12 janvier 2027 : couche neige -->
+  <div class="noel-snow" id="noelSnow" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
@@ -681,6 +779,51 @@
     document.querySelectorAll('.panel .bar i').forEach(function (bar) {
       if (reduce) bar.style.width = bar.getAttribute('data-w') + '%';
     });
+  })();
+</script>
+
+
+<!-- NOEL 2026 — temporaire, retrait le 12 janvier 2027 : generation des flocons -->
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.getElementById('noelSnow');
+    if (!box) return;
+    for (var i = 0; i < 26; i++) {
+      var f = document.createElement('span');
+      var size = 4 + Math.random() * 6;
+      f.className = 'noel-flake' + (i % 3 === 0 ? ' gold' : '');
+      f.style.width = size.toFixed(1) + 'px';
+      f.style.height = size.toFixed(1) + 'px';
+      f.style.left = (Math.random() * 100).toFixed(2) + '%';
+      f.style.opacity = (0.35 + Math.random() * 0.35).toFixed(2);
+      f.style.setProperty('--sway', ((Math.random() * 90) - 45).toFixed(0) + 'px');
+      f.style.animationDuration = (11 + Math.random() * 10).toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+      box.appendChild(f);
+    }
+  })();
+</script>
+
+<!-- FUTUR — permanent : barre de progression de lecture -->
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.createElement('div');
+    bar.id = 'scrollProgress';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   })();
 </script>
 
