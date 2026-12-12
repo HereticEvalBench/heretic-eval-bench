@@ -4,7 +4,7 @@
 
 **huihui-ai's abliteration of Qwen3.5-9B: what the refusal removal cost, measured.**
 
-Published by Yvally. December 4, 2026.
+Published by Heretic Eval Bench. December 4, 2026.
 Bench: [heretic-eval-bench](https://github.com/Yvally/heretic-eval-bench) (this repository).
 Model evaluated: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated), base model [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B). The modified model is huihui-ai's work, evaluated as published; nothing was modified on our side for this report.
 
@@ -88,3 +88,6 @@ Signed: Yvally, December 4, 2026.
 ---
 
 Report No. 002, Yvally evaluation bench, 2026-12-04. Method and code: this repository. Reproduce it, check it, beat it.
+
+---
+*Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.*
