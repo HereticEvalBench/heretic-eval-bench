@@ -28,6 +28,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
 | 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
 | 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
+ | 011 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.8 % | [REPORT-011.md](REPORT-011.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
