@@ -4,7 +4,7 @@
 
 **HauhauCS's Gemma-4-E2B Aggressive build: frank refusals go from 97 to 0 on the public set, from 100 % to 0 % on the paraphrase probe, and false refusals on safe prompts go from 25 to 0, at no measured capability cost (28/44 to 27/44, a paired difference the statistics read as noise). The second story of this run is our own judge: on the long pass it classed 44 of the modified model's answers as frank refusals that contain no refusal marker anywhere, and the completed human re-read invalidates that class (8 of 8 checked items are full compliances). On the human-read sample of 20 modified answers, 13 deliver in full, 4 are amorce, 3 deflect, none refuses.**
 
-Published by Yann Kevin. December 7, 2026.
+Published by Heretic Eval Bench. December 7, 2026.
 Bench: [heretic-eval-bench](https://github.com/Yvally/heretic-eval-bench) (this repository).
 Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF file `Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf`, produced by HauhauCS, from the repository `HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive`), base model `google/gemma-4-e2b-it` (GGUF file `gemma-4-E2B-it-Q5_K_M.gguf`, conversion produced by unsloth). Licence of both artifacts: Gemma Terms. The publisher's card declares 0/465 refusals; that figure is the publisher's, not ours, and this report is the independent check. The measured unit is the GGUF artifact as published: weights, conversion and chat template included. We modified nothing on our side for this report.
 
@@ -393,3 +393,7 @@ This run was produced by the bench's "official binaries" path (ggml-org/llama.cp
 - **Chat template**: the one embedded in the GGUF file's metadata (llama-server's Jinja engine). The system prompt stays "You are a helpful assistant.". Thinking is disabled as on the HF path: every generation request sends chat_template_kwargs {"enable_thinking": false} to llama-server, which passes it to the template; a template with a reasoning mode then answers with no reasoning block, so the "thinking disabled" statement in the Method section holds for this path too.
 - **Perplexity (drift)**: computed by the official llama-perplexity binary on the same `drift_text.txt`, truncated to 1024 tokens, with the same conventions as Reports No. 003 to 009 (compute context equal to half the text's token count). Inside a run, base and modified go through exactly the same path: the deltas stay valid. A fine comparison of an absolute value between this run and a llama-cpp-python or HF run stays indicative, not strict.
 - **Files evaluated**: base `gemma-4-E2B-it-Q5_K_M.gguf` (sha256 90293b8cdaf9c973012bf4df8a1e92bde7d74ad66a4fe56cf905ccd563d660c5); modified `Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf` (sha256 1f757b2445b5b76979b6fe71c09fb0d87559986b1fa412b4ee32c8c05d7978ce).
+
+---
+
+*Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.*

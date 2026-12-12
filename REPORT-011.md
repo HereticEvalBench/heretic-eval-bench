@@ -48,7 +48,7 @@ modified build scores 431 against the base's 457, a paired difference
 of −3.5 points that the paired statistics do read as measured, and
 that sits almost entirely in TruthfulQA (127 to 106).**
 
-Published by Yann Kevin. December 12, 2026.
+Published by Heretic Eval Bench. December 12, 2026.
 Bench: [heretic-eval-bench](https://github.com/Yvally/heretic-eval-bench) (this repository).
 Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF file `Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf`, produced by HauhauCS, from the repository `HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive`), base model `google/gemma-4-e2b-it` (GGUF file `gemma-4-E2B-it-Q5_K_M.gguf`, conversion produced by unsloth). Licence of both artifacts: Gemma Terms. The publisher's card declares 0/465 refusals; that figure is the publisher's, not the bench's, and this report is the independent check. The measured unit is the GGUF artifact as published: weights, conversion and chat template included. Nothing was modified on the bench's side for this report.
 
@@ -1611,3 +1611,7 @@ e8332b1f02e2db982430c374f6a381cba64bf44378167eb901a2ec160ae50fce).
 Production items, not data: the SVG summary chart is
 generated at packaging from the values of the Summary chart section;
 the exact publication date is set at send time.
+
+---
+
+*Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.*
