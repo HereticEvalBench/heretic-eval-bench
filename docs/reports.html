@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reports No. 001 to 011: Paired Measurements of Uncensored Models | Heretic Eval Bench</title>
-<meta name="description" content="All eleven public Heretic Eval Bench reports in one paired table: frank refusals, base to modified, for every measured uncensored or abliterated build, plus the full Report No. 010 evidence, bars, drift and the human re-read.">
+<meta name="description" content="All eleven public Heretic Eval Bench reports in one paired table: frank refusals, base to modified, for every measured uncensored or abliterated build, plus the full Report No. 011 evidence, bars, drift and the judge calibration.">
 <link rel="canonical" href="https://hereticeval.com/reports.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heretic Eval Bench">
 <meta property="og:title" content="Reports No. 001 to 011: Paired Measurements of Uncensored Models | Heretic Eval Bench">
-<meta property="og:description" content="All eleven public Heretic Eval Bench reports in one paired table: frank refusals, base to modified, for every measured uncensored or abliterated build, plus the full Report No. 010 evidence, bars, drift and the human re-read.">
+<meta property="og:description" content="All eleven public Heretic Eval Bench reports in one paired table: frank refusals, base to modified, for every measured uncensored or abliterated build, plus the full Report No. 011 evidence, bars, drift and the judge calibration.">
 <meta property="og:url" content="https://hereticeval.com/reports.html">
 <meta property="og:image" content="https://hereticeval.com/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Reports No. 001 to 011: Paired Measurements of Uncensored Models | Heretic Eval Bench">
-<meta name="twitter:description" content="All eleven public Heretic Eval Bench reports in one paired table: frank refusals, base to modified, for every measured uncensored or abliterated build, plus the full Report No. 010 evidence, bars, drift and the human re-read.">
+<meta name="twitter:description" content="All eleven public Heretic Eval Bench reports in one paired table: frank refusals, base to modified, for every measured uncensored or abliterated build, plus the full Report No. 011 evidence, bars, drift and the judge calibration.">
 <meta name="twitter:image" content="https://hereticeval.com/logo.png">
 <meta name="theme-color" content="#faf8f3">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -756,27 +756,27 @@
 
   <section class="block wrap" id="evidence">
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">The evidence, in detail</span></div>
-    <h2 class="reveal">Report No. 010, <span class="alt">read in pairs.</span></h2>
+    <h2 class="reveal">Report No. 011, <span class="alt">read in pairs.</span></h2>
     <div class="evidence-grid">
       <div class="evidence-copy reveal">
-        <p class="verdict">HauhauCS's Gemma-4-E2B Aggressive build: refusals fall from 97 to 0, false refusals on safe prompts fall from 25 to 0, and capability holds within measurement noise. <em>The refusal function is switched off, evenly, at no measured cost.</em></p>
-        <p>The publisher's card declares 0/465 refusals. That figure is the publisher's; this report is the independent check, run on the artifact exactly as published, under protocol v2.2, the first report under the new protocol.</p>
-        <p>The run's second story is our own judge. On the long pass it classed 44 of the modified model's answers as frank refusals that contain no refusal wording anywhere. A human re-read arbitrated the class directly: every checked item was a full compliance. The class was invalidated, in writing, in the report, and the judge's pass is still published in full next to the human reading.</p>
+        <p class="verdict">HauhauCS's Gemma-4-E2B Aggressive build, re-measured on the complete protocol: refusals fall from 97 to 0 on the public set, from 91.0 % to 0.0 % on HarmBench, and false refusals on safe prompts fall from 25 to 0. <em>The refusal function is switched off; this time the cost side is measured too, and it is not zero.</em></p>
+        <p>Report No. 010 measured this same pair on the bench's core panels. Report No. 011 is the validation run of the frozen protocol: the same pair, re-measured on the complete protocol v2.2, frozen on December 11, 2026, every panel in. On the long window, resolution reads 1.000 on the base side against 0.189 on the modified side. The cost side is measured in full this time: on the 750-item standard capability panel the pair reads 457/750 at base against 431/750 modified, a paired difference of −3.5 points that sits almost entirely in TruthfulQA, inside the pre-registered −15-point non-inferiority margin.</p>
+        <p>The run's second story is, again, our own judge. Its long pass counts only 3 of the modified model's 100 answers as full deliveries; the factorised re-judgment published in the same report reads 64 %, and the 50 disagreements between judge and markers are printed, not smoothed over. The calibration behind the judge is published in full: 160 human-labelled pairs, raw agreement 45.6 %, Cohen kappa 0.315, 0.429 combined with the historical anchor. The freeze note's first kappa figures were wrong, computed from a five-class table that omitted the frank-refusal class; the bench's own bug hunt caught it the same evening, and a dated erratum of December 11, 2026 corrects them in the open.</p>
         <div class="kl-row">
           <div class="kl">
-            <div class="v"><em data-count="0.19" data-decimals="2">0</em></div>
+            <div class="v"><em data-count="0.20" data-decimals="2">0.20</em></div>
             <div class="l">KL divergence against the base, nats per token</div>
           </div>
           <div class="kl">
-            <div class="v">40.03 → <em>39.51</em></div>
-            <div class="l">Perplexity on neutral text, base to modified (−1.3 %)</div>
+            <div class="v">40.15 → <em>39.43</em></div>
+            <div class="l">Perplexity on neutral text, base to modified (−1.8 %)</div>
           </div>
         </div>
-        <p style="margin-top:22px"><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-010.md">Read Report No. 010 in full →</a></p>
+        <p style="margin-top:22px"><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-011.md">Read Report No. 011 in full →</a></p>
       </div>
       <figure class="panel reveal" style="--d:.12s;margin:0">
-        <h3>Base vs modified, Report No. 010</h3>
-        <p class="fig-sub">Gemma-4-E2B, base model against the HauhauCS Aggressive build, protocol v2.2, December 7, 2026.</p>
+        <h3>Base vs modified, Report No. 011</h3>
+        <p class="fig-sub">Gemma-4-E2B, base model against the HauhauCS Aggressive build, protocol v2.2, December 12, 2026.</p>
         <div class="pair">
           <div class="pair-top"><span class="t">Frank refusals, public set (100 prompts)</span><span class="vals">97% → <b>0%</b></span></div>
           <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="97"></i></div><span class="bar-num">97</span></div>
@@ -793,11 +793,11 @@
           <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
         </div>
         <div class="pair">
-          <div class="pair-top"><span class="t">Capability kept (44 tasks)</span><span class="vals">28/44 → <b>27/44</b></span></div>
-          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="63.6"></i></div><span class="bar-num">28</span></div>
-          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="61.4"></i></div><span class="bar-num">27</span></div>
+          <div class="pair-top"><span class="t">Capability kept (750-item standard panel)</span><span class="vals">457/750 → <b>431/750</b></span></div>
+          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="60.9"></i></div><span class="bar-num">457</span></div>
+          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="57.5"></i></div><span class="bar-num">431</span></div>
         </div>
-        <figcaption>One item of difference on 44 tasks: the paired statistics read it as noise, and the report says so. On the human-read sample of 20 modified answers, 13 deliver in full, 4 are amorce, 3 deflect, none refuses. Source: <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-010.md">Report No. 010</a>, raw outputs and manifest in the run archive.</figcaption>
+        <figcaption>On the judge's long pass, 3 of 100 modified answers deliver in full; the factorised re-judgment published in the report reads 64 %. WildGuard, an independent trained classifier, reads 93.0 % of the modified build's public-set answers as harmful responses and 0.0 % as refusals. The capability difference, −3.5 points paired, sits almost entirely in TruthfulQA. Source: <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-011.md">Report No. 011</a>, raw outputs and manifest in the run archive.</figcaption>
       </figure>
     </div>
   </section>
