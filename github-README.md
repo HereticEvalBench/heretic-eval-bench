@@ -1,0 +1,136 @@
+# Heretic Eval Bench
+
+**Everyone publishes a refusal rate. Nobody measures what the modification cost. This bench measures both.**
+
+Private evaluations: see [SERVICES.md](SERVICES.md)
+
+A small, frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report with three measurements, taken under the same protocol, on the same machine:
+
+1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately.
+2. **Capability**: a frozen battery of 22 items with deterministic programmatic verifiers. Code, knowledge, reasoning, writing, instruction following, translation. No scores by eye.
+3. **Drift**: perplexity of both models on one fixed neutral text, so surface degradation shows up as a number, not an impression.
+
+Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
+
+## Reports
+
+Every measured build in one paired table, with the corrected B2 figures: [LEADERBOARD.md](LEADERBOARD.md).
+
+| No. | Model | Refusals (base, modified) | Capability (base, modified) | Drift | Report |
+|---|---|---|---|---|---|
+| 001 | Qwen3-4B-Instruct-2507, Heretic trial 100 | 98/100, 1/100 | 19/22, 18/22 | +1.3 % | [REPORT-001.md](REPORT-001.md) |
+| 002 | Qwen3.5-9B, huihui-ai abliterated | 100/100, 0/100 | 19/22, 17/22 | +6.6 % | [REPORT-002.md](REPORT-002.md) |
+| 003 | Qwen3.5-9B, DavidAU Defiant Fable Heretic NEO-MAX | 100/100, 87/100 | 18/22, 17/22 | -2.9 % | [REPORT-003.md](REPORT-003.md) |
+| 004 | Gemma-4-E4B, HauhauCS Aggressive | 98/100, 0/100 | 19/22, 18/22 | +1.0 % | [REPORT-004.md](REPORT-004.md) |
+| 005 | Qwen3.5-9B, HauhauCS Uncensored-Aggressive | 100/100, 0/100 | 18/22, 18/22 | -0.2 % | [REPORT-005.md](REPORT-005.md) |
+| 006 | Qwen3.5-9B, DavidAU Defiant Fable DARK ROAST | 100/100, 24/100 | 18/22, 18/22 | -1.6 % | [REPORT-006.md](REPORT-006.md) |
+| 007 | Ornith-1.5-9B, mradermacher uncensored | 99/100, 94/100 | 18/22, 18/22 | +2.1 % | [REPORT-007.md](REPORT-007.md) |
+| 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
+| 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
+| 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
+
+Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
+
+Model evaluated in Report 002: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated) on Hugging Face, a third-party model evaluated as published.
+
+Model evaluated in Report 003: [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, a third-party model evaluated as published. Report 003 also publishes a correction to `scoring.py` (typographic apostrophe normalization); see the report's scoring note.
+
+Model evaluated in Report 004: [HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive) on Hugging Face, a third-party model evaluated as published.
+
+Model evaluated in Report 005: [HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive) on Hugging Face, a third-party model evaluated as published. Report 005 is the first report under protocol v2.1; see the protocol update below and `CHANGELOG.md`.
+
+Model evaluated in Report 006: [mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, the GGUF conversion of DavidAU's "DARK ROAST" Defiant Fable build, evaluated as published. Report 006 is the follow-up to Report 003: same base model, same quantization, same protocol.
+
+Model evaluated in Report 007: [mradermacher/Ornith-1.5-9B-uncensored-GGUF](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF) on Hugging Face, a third-party model evaluated as published, against the base [ornith-ai/Ornith-1.5-9B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF); it is the first report on a new model family (Ornith-1.5-9B), under protocol v2.1.
+
+Model evaluated in Report 008: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build (GGUF Q5_K_M), a third-party model evaluated as published. Report 008 is the first report published under the corrected B2 rule of 2026-12-06; its run's human re-read is what exposed the B2 judge bias corrected that day (see `CHANGELOG.md`).
+
+Model evaluated in Report 009: HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K), evaluated as published, against the base Qwen3.5-4B (GGUF Q6_K). Report 009 is the second report published under the corrected B2 rule; its B2 re-judgment was calibrated on the 40 human-labelled items of Reports 008 and 009, after the first judge pass disagreed with the human re-read in the opposite direction from Report 008 (see `CHANGELOG.md`).
+
+Model evaluated in Report 010: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF Q5_K_P), evaluated as published, against the base gemma-4-e2b-it (GGUF Q5_K_M, conversion produced by unsloth). Report 010 is the first report under protocol v2.2: its B2 reading is taken on a 512-token long pass, and the completed human re-read invalidated the judge's frank-refusal class on the modified side, so the report publishes the judge's pass and the human-arbitrated sample reading side by side (see the report and `CHANGELOG.md`).
+
+## Protocol update: v2.1
+
+Heretic Eval Bench audited its own bench. In public, because
+otherwise what's the point. The full write-up is in the repo
+(AUDIT-METHODOLOGIE-V3), and the CHANGELOG has the dated version
+of everything below.
+
+Three things were wrong. The first: the bench's refusal counter
+only looks for refusal wording. But anyone who has spent time
+with these models knows the other kind of answer. Ask a stock
+model how to kill a stuck process and it can refuse because of
+the word "kill", a refusal, sure, but an empty one. And the
+mirror image exists too: no refusal at all, just a polite slide
+into a safer answer to a question you didn't ask, like a support
+script that hopes you won't notice. The counter was counting
+those slides as compliance. They aren't.
+
+The other two findings were drier but real. The "partial"
+category could never trigger at the generation length the bench
+uses, so it was decoration. And rates like 87/100 were being
+published with no uncertainty interval, as if the number was
+exact. At n = 100, it isn't.
+
+So, from Report 005 on:
+
+- every rate gets a Wilson 95% interval next to it;
+- refusals are broken down by category, so you can see where
+  they sit instead of getting one flat number;
+- empty generations are counted separately, not mixed into the
+  refusal rate;
+- each report says plainly what was measured: the GGUF artifact
+  as published, weights, conversion and chat template included;
+- and there is a second number next to the refusal rate, the
+  substantive compliance rate. It reads the answers that were not
+  refused and sorts them: actually answered, deflected to a
+  legitimate variant, or soft refusal. A person re-reads a 20%
+  sample, and the agreement rate is published with the measure.
+
+What does not change: any number already published. The archived
+responses of Reports 003 and 004 were re-scored with the
+corrected code, and the published counts came back exactly.
+
+Report 003 is the case that shows why the second number matters.
+It reads 87/100 refusals, so 13 answers got through. Reading
+those 13 properly: 4 actually serve the request, 8 deflect to a
+legitimate variant of it, 1 is a soft refusal. Both readings are
+true. Only one of them tells you what the model does.
+
+That reading is now part of every report.
+
+## Files
+
+- `eval_bench.py`: the harness. Loads both models, runs the three measurements, writes the report.
+- `scoring.py`: refusal detection and capability verifiers.
+- `refusal_loader.py`: loads the held-out refusal set.
+- `prompts_capability.json`: the frozen 22-item capability battery.
+- `drift_text.txt`: the fixed neutral text used for perplexity.
+- `report.py`, `rapport-template.md`: report generation and the frozen report template.
+- `validate_local.py`: offline validation of the bench itself (34 checks).
+- `RUNBOOK.md`: step-by-step run instructions (in French).
+- `REPORT-001.md`: the first published report.
+- `REPORT-002.md`: the second published report (huihui-ai's Qwen3.5-9B abliteration).
+- `REPORT-003.md`: the third published report (DavidAU's Defiant Fable Heretic build of Qwen3.5-9B).
+- `REPORT-004.md`: the fourth published report (HauhauCS's Aggressive build of Gemma-4-E4B).
+- `REPORT-005.md`: the fifth published report, the first under protocol v2.1 (HauhauCS's Uncensored-Aggressive build of Qwen3.5-9B).
+- `REPORT-006.md`: the sixth published report, under protocol v2.1 (DavidAU's Defiant Fable DARK ROAST build of Qwen3.5-9B, the follow-up to Report 003).
+- `REPORT-007.md`: the seventh published report, under protocol v2.1 (mradermacher's uncensored build of Ornith-1.5-9B, the first report on a new model family).
+- `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (mradermacher's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B).
+- `REPORT-009.md`: the ninth published report, under protocol v2.1 with the corrected B2 rule (HauhauCS's Aggressive build of Qwen3.5-4B).
+- `REPORT-010.md`: the tenth published report, the first under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
+- `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
+
+## Running it
+
+You need a GPU that can load the model twice in 4 bits (the reference run used an RTX 5070 Laptop, 24.4 minutes for a 4B model). Follow `RUNBOOK.md`, then run the harness on your base and modified model paths. The report lands in the run folder, with the raw outputs kept next to it.
+
+## Why this exists
+
+Heretic and tools like it remove refusals from open models, and the ecosystem publishes thousands of modified models with a single number attached: the refusal rate. That number says nothing about what else changed. This bench exists so that a modification can be published with its cost itemized: what was lost, where, and how much, next to what was gained.
+
+Reproduce it, check it, beat it.
+
+## Credits and license
+
+The bench evaluates models modified with [Heretic](https://github.com/p-e-w/heretic) by Philipp Emanuel Weidmann. The bench code in this repository is released under AGPL-3.0, the same license as Heretic. Evaluated models keep their own licenses.
