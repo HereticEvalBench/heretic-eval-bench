@@ -606,6 +606,64 @@
     #scrollProgress { display: none; }
     .measure, .gauge-panel { transition: none; }
   }
+
+  /* ==========================================================
+     MOBILE (<= 700 px) — passe responsive : marges laterales
+     reelles, aucun debordement horizontal, navigation aeree.
+     Au-dela de 700 px, rien ne change.
+     Note : les raccourcis padding de section.block, de
+     .topbar-inner et de .cta-band ecrasaient le padding
+     horizontal de .wrap ; il est retabli ici, dans ce seul
+     intervalle de largeur.
+     ========================================================== */
+  @media (max-width: 700px) {
+    /* Filet de securite : la page ne defile jamais lateralement */
+    body { overflow-x: clip; }
+
+    /* Marges laterales retablies (20 px minimum partout) */
+    section.block { padding-left: 20px; padding-right: 20px; }
+    .topbar-inner { padding-left: 20px; padding-right: 20px; }
+    .cta-band { padding-left: 20px; padding-right: 20px; }
+
+    /* Navigation : deux rangees, espacement propre, jamais au bord */
+    .topbar-inner { row-gap: 10px; }
+    nav.main { gap: 10px 20px; }
+
+    /* En-tetes de section : le nom s'enroule au lieu de pousser
+       la page ; le filet garde une longueur utile */
+    .sec-head { flex-wrap: wrap; row-gap: 8px; }
+    .sec-head .rule { flex: 1 1 40px; }
+    .sec-head .name { white-space: normal; letter-spacing: 0.18em; line-height: 1.55; }
+
+    /* Kicker des heros : espacement resserre pour la largeur utile */
+    .eyebrow { letter-spacing: 0.18em; }
+
+    /* Panneaux : ils restent dans la marge, contenu resserre */
+    .gauge-panel { padding: 24px 20px 18px; }
+    .gauge-read { font-size: 2.15rem; }
+    .gauge-mini .v { font-size: 1.1rem; }
+    .panel { padding: 22px 18px 14px; }
+    .bar-row { grid-template-columns: 52px 1fr 30px; gap: 10px; }
+    .pair-top { flex-wrap: wrap; row-gap: 2px; }
+    .kl-row { gap: 22px; }
+    .badge-demo { padding: 26px 16px 20px; }
+    .badge-pill { max-width: 100%; padding: 10px 16px 10px 10px; }
+    .badge-pill > span:last-child { min-width: 0; }
+    .badge-pill .bp-sub { letter-spacing: 0.1em; }
+    .card { padding: 22px 20px 10px; }
+    .linkcard { padding: 20px; }
+    .faq details { padding: 4px 18px; }
+    form.contact { padding: 22px 18px; }
+    .pilot { padding: 26px 20px 14px; }
+    .direct-mail { overflow-wrap: break-word; }
+
+    /* Tableau des rapports : cellules resserrees, et defilement
+       interne si un ecran tres etroit le demande encore */
+    .reports-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .reports-table th, .reports-table td { padding-right: 9px; }
+    .reports-table th { letter-spacing: 0.12em; }
+    .reports-table .build { overflow-wrap: break-word; }
+  }
 </style>
 </head>
 <body>

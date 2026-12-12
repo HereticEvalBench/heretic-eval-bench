@@ -292,6 +292,36 @@
     #scrollProgress { display: none; }
     .measure, .gauge-panel { transition: none; }
   }
+
+  /* ==========================================================
+     MOBILE (<= 700 px) — passe responsive : marges laterales
+     reelles, aucun debordement horizontal, navigation aeree.
+     Au-dela de 700 px, rien ne change.
+     Note : le raccourci padding de .topbar-inner ecrasait le
+     padding horizontal de .wrap ; il est retabli ici, dans ce
+     seul intervalle de largeur.
+     ========================================================== */
+  @media (max-width: 700px) {
+    /* Filet de securite : la page ne defile jamais lateralement */
+    body { overflow-x: clip; }
+
+    /* Marges laterales retablies (20 px minimum partout) */
+    section.block { padding-left: 20px; padding-right: 20px; }
+    .topbar-inner { padding-left: 20px; padding-right: 20px; }
+
+    /* Navigation : deux rangees, espacement propre, jamais au bord */
+    .topbar-inner { row-gap: 10px; }
+    nav.main { gap: 10px 20px; }
+
+    /* En-tetes de section : le nom s'enroule au lieu de pousser
+       la page ; le filet garde une longueur utile */
+    .sec-head { flex-wrap: wrap; row-gap: 8px; }
+    .sec-head .rule { flex: 1 1 40px; }
+    .sec-head .name { white-space: normal; letter-spacing: 0.18em; line-height: 1.55; }
+
+    /* Kicker des heros : espacement resserre pour la largeur utile */
+    .eyebrow { letter-spacing: 0.18em; }
+  }
 </style>
 </head>
 <body>
