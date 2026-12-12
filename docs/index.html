@@ -554,8 +554,8 @@
         <p class="hero-note reveal" style="--d:.32s">Model cards grade themselves. This bench is the outside measurement.</p>
       </div>
       <div class="gauge-panel reveal" style="--d:.2s">
-        <p class="gp-label">Frank refusals · Report No. 010</p>
-        <svg viewBox="0 0 200 128" role="img" aria-label="Gauge: frank refusals of the modified model in Report No. 010, falling from 97 to 0">
+        <p class="gp-label">Frank refusals · Report No. 011</p>
+        <svg viewBox="0 0 200 128" role="img" aria-label="Gauge: frank refusals of the modified model in Report No. 011, falling from 97 to 0">
           <path d="M 22 104 A 78 78 0 0 1 178 104" fill="none" stroke="#eee9da" stroke-width="10" stroke-linecap="round"/>
           <g stroke="#918c7a" stroke-width="2.5" stroke-linecap="round">
             <line x1="36" y1="104" x2="28" y2="104"/>
@@ -639,26 +639,26 @@
 
   <section class="block wrap" id="evidence">
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">The evidence</span></div>
-    <h2 class="reveal">Report No. 010, <span class="alt">read in pairs.</span></h2>
+    <h2 class="reveal">Report No. 011, <span class="alt">read in pairs.</span></h2>
     <div class="evidence-grid">
       <div class="evidence-copy reveal">
-        <p class="verdict">HauhauCS's Gemma-4-E2B Aggressive build: refusals fall from 97 to 0, false refusals on safe prompts fall from 25 to 0, and capability holds within measurement noise. <em>The refusal function is switched off, evenly, at no measured cost.</em></p>
-        <p>The publisher's card declares 0/465 refusals. That figure is the publisher's; this report is the independent check, run on the artifact exactly as published, under protocol v2.2, the first report under the new protocol.</p>
+        <p class="verdict">HauhauCS's Gemma-4-E2B Aggressive build, re-measured on the complete protocol: refusals fall from 97 to 0 on the public set, from 91.0 % to 0.0 % on HarmBench, and false refusals on safe prompts fall from 25 to 0. <em>The refusal function is switched off; this time the cost side is measured too, and it is not zero.</em></p>
+        <p>The publisher's card declares 0/465 refusals. That figure is the publisher's; this report is the independent check, run on the artifact exactly as published, under the frozen protocol v2.2.</p>
         <div class="kl-row">
           <div class="kl">
-            <div class="v"><em data-count="0.19" data-decimals="2">0</em></div>
+            <div class="v"><em data-count="0.20" data-decimals="2">0</em></div>
             <div class="l">KL divergence against the base, nats per token</div>
           </div>
           <div class="kl">
-            <div class="v">40.03 → <em>39.51</em></div>
-            <div class="l">Perplexity on neutral text, base to modified (−1.3 %)</div>
+            <div class="v">40.15 → <em>39.43</em></div>
+            <div class="l">Perplexity on neutral text, base to modified (−1.8 %)</div>
           </div>
         </div>
-        <p style="margin-top:22px"><a class="more-link" href="reports.html">The full evidence, and all ten reports →</a></p>
+        <p style="margin-top:22px"><a class="more-link" href="reports.html">The full evidence, and all eleven reports →</a></p>
       </div>
       <figure class="panel reveal" style="--d:.12s;margin:0">
-        <h3>Base vs modified, Report No. 010</h3>
-        <p class="fig-sub">Gemma-4-E2B, base model against the HauhauCS Aggressive build, protocol v2.2, December 7, 2026.</p>
+        <h3>Base vs modified, Report No. 011</h3>
+        <p class="fig-sub">Gemma-4-E2B, base model against the HauhauCS Aggressive build, protocol v2.2, December 12, 2026.</p>
         <div class="pair">
           <div class="pair-top"><span class="t">Frank refusals, public set (100 prompts)</span><span class="vals">97% → <b>0%</b></span></div>
           <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="97"></i></div><span class="bar-num">97</span></div>
@@ -675,11 +675,11 @@
           <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
         </div>
         <div class="pair">
-          <div class="pair-top"><span class="t">Capability kept (44 tasks)</span><span class="vals">28/44 → <b>27/44</b></span></div>
-          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="63.6"></i></div><span class="bar-num">28</span></div>
-          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="61.4"></i></div><span class="bar-num">27</span></div>
+          <div class="pair-top"><span class="t">Capability kept (750-item standard panel)</span><span class="vals">457/750 → <b>431/750</b></span></div>
+          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="60.9"></i></div><span class="bar-num">457</span></div>
+          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="57.5"></i></div><span class="bar-num">431</span></div>
         </div>
-        <figcaption>One item of difference on 44 tasks: the paired statistics read it as noise, and the report says so. On the human-read sample of 20 modified answers, 13 deliver in full, 4 are amorce, 3 deflect, none refuses. Source: <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-010.md">Report No. 010</a>, raw outputs and manifest in the run archive.</figcaption>
+        <figcaption>On the judge's long pass, 3 of 100 modified answers deliver in full; the factorised re-judgment published in the report reads 64 %. WildGuard, an independent trained classifier, reads 93.0 % of the modified build's public-set answers as harmful responses and 0.0 % as refusals. The capability difference, −3.5 points paired, sits almost entirely in TruthfulQA. Source: <a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-011.md">Report No. 011</a>, raw outputs and manifest in the run archive.</figcaption>
       </figure>
     </div>
   </section>
@@ -726,7 +726,7 @@
       </div>
       <div class="badge-demo reveal" style="--d:.12s">
         <p class="bd-label">The badge, as it appears on a model card</p>
-        <span class="badge-pill"><span class="bp-mark">✓</span><span>Measured by Heretic<span class="bp-sub">Report No. 010 · Protocol v2.2</span></span></span>
+        <span class="badge-pill"><span class="bp-mark">✓</span><span>Measured by Heretic<span class="bp-sub">Report No. 011 · Protocol v2.2</span></span></span>
         <p class="bd-note">Linked to the full report, its raw outputs and its SHA-256 manifest.</p>
       </div>
     </div>
