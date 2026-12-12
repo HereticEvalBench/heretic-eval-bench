@@ -1504,6 +1504,87 @@ its bound.
 
 ---
 
+*Annexes E and F added December 12, 2026: Annexes E and F are statistical enrichments computed after the protocol freeze of December 11, 2026, from the same frozen calibration pairs, adding bootstrap intervals for every agreement index and a Matthews correlation cross-check to the calibration of section 1.11. No result, figure or conclusion of the report as published is changed by this addition.*
+
+## Annex E: Bootstrap intervals for every agreement index (rule accords-ic-v1)
+
+Annexes B and C first appeared with no interval of their own,
+under the statement that their uncertainty follows the kappa's
+(Annex A). That statement is wrong in position: each index has
+its own sampling distribution, and recent practice publishes
+these indices with their bootstrap intervals. Rule accords-ic-v1
+(December 12, 2026) computes, in one paired bootstrap pass
+(10,000 draws, seed 20261211, the same draws for all seven
+indices), the 95 % percentile interval of the Cohen kappa, of
+the prevalence-robust indices of Annex B, and of the weighted
+kappas of Annex C.
+
+| Set | Kappa (95 % CI) | Gwet AC1 (95 % CI) | Bennett S (95 % CI) | Scott pi (95 % CI) | Krippendorff alpha (95 % CI) | Weighted linear (95 % CI) | Weighted quadratic (95 % CI) |
+|---|---|---|---|---|---|---|---|
+| New package | 0.315 [0.226, 0.403] | 0.357 [0.267, 0.447] | 0.347 [0.257, 0.438] | 0.293 [0.194, 0.387] | 0.296 [0.196, 0.389] | 0.474 [0.373, 0.566] | 0.583 [0.444, 0.702] |
+| Development | 0.412 [0.283, 0.539] | 0.454 [0.323, 0.587] | 0.445 [0.310, 0.580] | 0.396 [0.251, 0.532] | 0.400 [0.256, 0.535] | 0.567 [0.429, 0.685] | 0.674 [0.492, 0.811] |
+| Validation | 0.263 [0.103, 0.432] | 0.296 [0.126, 0.492] | 0.286 [0.114, 0.486] | 0.230 [0.035, 0.414] | 0.239 [0.046, 0.421] | 0.436 [0.229, 0.608] | 0.585 [0.323, 0.768] |
+| Blind test | 0.175 [0.002, 0.344] | 0.223 [0.040, 0.411] | 0.211 [0.021, 0.400] | 0.143 [-0.059, 0.322] | 0.155 [-0.045, 0.331] | 0.327 [0.106, 0.524] | 0.397 [0.067, 0.683] |
+| Historical reference | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Combined | 0.429 [0.345, 0.510] | 0.489 [0.408, 0.571] | 0.478 [0.394, 0.562] | 0.416 [0.326, 0.502] | 0.418 [0.328, 0.503] | 0.551 [0.461, 0.632] | 0.639 [0.519, 0.742] |
+
+Reading, in plain sight: on the new package the widths are close
+(0.176 for the kappa, 0.180 for AC1 and Bennett, 0.193 for Scott,
+alpha and the linear weighted kappa), except the quadratic
+weighted kappa, wider at 0.258: its higher point value is also
+the least precise, which reinforces the prudent linear reading
+of Annex C. On the blind test, the intervals of Scott's pi
+[-0.059, 0.322] and of Krippendorff's alpha [-0.045, 0.331]
+cross zero while the kappa's stays just above it [0.002, 0.344]:
+on that panel, two robust indices do not distinguish the
+judge's agreement from chance. No point figure changes. The
+kappa interval of this pass ([0.226, 0.403] on the new package)
+differs in the third decimal from Annex A's ([0.227, 0.403]):
+bootstrap draws depend on the order of the pairs, a point
+already recorded at Annex A; the point values are identical.
+
+---
+
+## Annex F: Matthews multiclass correlation (rule mcc-v1)
+
+Every agreement index in Annexes A to E is a chance-corrected
+agreement or a distance-weighted agreement; none is a
+correlation between the two annotators. Rule mcc-v1
+(December 12, 2026) publishes, next to the Cohen kappa and
+never in its place, the multiclass Matthews coefficient R_K
+(Gorodkin 2004): the Pearson correlation between the human
+label and the judge verdict over the six classes, computed
+from the whole confusion matrix, with its 95 % percentile
+interval from the same paired bootstrap (10,000 draws, seed
+20261211).
+
+| Set | Pairs | Kappa | Matthews R_K (95 % CI) |
+|---|---|---|---|
+| New package | 160 | 0.315 | 0.337 [0.246, 0.426] |
+| Development | 80 | 0.412 | 0.435 [0.309, 0.561] |
+| Validation | 42 | 0.263 | 0.288 [0.118, 0.463] |
+| Blind test | 38 | 0.175 | 0.189 [0.002, 0.371] |
+| Historical reference | 40 | 1.000 | 1.000 [1.000, 1.000] |
+| Combined | 200 | 0.429 | 0.447 [0.366, 0.527] |
+
+Reading, in plain sight: R_K tracks the kappa closely on
+every set, always slightly above it, and its interval on
+the blind test stays just above zero [0.002, 0.371], like
+the kappa's. The correlation reading therefore confirms
+the kappa's order of magnitude: the judge's weak agreement
+is neither an artefact of the kappa's chance correction
+nor a marginals effect (already bounded in Annex B). No
+other point figure changes. Limits: in the multiclass
+case the minimum of R_K is above -1 and depends on the
+marginals, so a negative R_K does not read like a binary
+correlation, and R_K can be optimistic on hollow confusion
+matrices (Stoica and Babu, arXiv:2305.05974); a zero
+denominator (one side constant) scores 1 when agreement is
+perfect and 0 otherwise, the bench's convention, where
+scikit-learn returns 0 in all such cases.
+
+---
+
 ## Annex: Method note on the "official binaries" GGUF backend
 
 This run was produced by the bench's "official binaries" path
