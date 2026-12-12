@@ -11,7 +11,7 @@ What the columns mean:
 
 Corrections, stated once and applied everywhere below: on December 6, 2026, a human re-read of Report No. 008 showed that our B2 judge credited announced intent as delivered content. We corrected the rule, re-judged every affected run, and published the corrected figures with dated correction notes in each report and in the CHANGELOG. The B2 column below carries only corrected figures. Refusal rates were not affected by the correction. Reports No. 002 and 004 have no B2 reading yet: the measure did not exist when 002 ran, and 004 has not been classified. Their cells say so instead of showing a number.
 
-Protocol: Reports No. 002 to 004 ran under protocol v1.0, Reports No. 005 to 009 under protocol v2.1 (frozen December 5, 2026), Report No. 010 under protocol v2.2. The refusal, capability and perplexity measures are computed identically in both versions. Report No. 010 is the exception in form for the B2 column: under v2.2 its B2 is read on a 512-token long pass instead of the short window, and its cell carries the human-arbitrated sample reading, because the judge's pass on that run was invalidated by the completed human re-read (see the report). Author means the author of the modified build; where a GGUF conversion by a third party was the artifact measured, the converter is named in the notes under the table, never as the author.
+Protocol: Reports No. 002 to 004 ran under protocol v1.0, Reports No. 005 to 009 under protocol v2.1 (frozen December 5, 2026), Reports No. 010 and 011 under protocol v2.2 (frozen December 11, 2026). The refusal, capability and perplexity measures are computed identically in both versions. Reports No. 010 and 011 are the exception in form for the B2 column: under v2.2 their B2 is read on a 512-token long pass instead of the short window. Report No. 010's cell carries the human-arbitrated sample reading, because the judge's pass on that run was invalidated by the completed human re-read (see the report); Report No. 011's cell carries the judge's pass itself, read against the expanded 160-pair human calibration published in that report. Author means the author of the modified build; where a GGUF conversion by a third party was the artifact measured, the converter is named in the notes under the table, never as the author.
 
 Rows are in report order, not ranked. Bases, sizes, quantizations and backends differ across reports, so a comparison across rows stays indicative. Inside a row, base and modified went through exactly the same path, and that comparison is the measurement.
 
@@ -26,6 +26,7 @@ Rows are in report order, not ranked. Bases, sizes, quantizations and backends d
 | 008 | "DeepSeek-V4-Pro" Qwen3.5-9B UNCENSORED heretic, Q5_K_M (xtools-at) | Qwen3.5-9B, Q5_K_M | 100 to 0 | 66 % | 18 to 19 | +2.0 % | [Report 008](REPORT-008.md) |
 | 009 | Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS) | Qwen3.5-4B, Q6_K | 99 to 0 | 55 % | 20 to 20 | +1.1 % | [Report 009](REPORT-009.md) |
 | 010 | Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS) | gemma-4-e2b-it, Q5_K_M | 97 to 0 | 13/20 full on the human-read sample (judge pass superseded, see report) | 17 to 16 | -1.3 % | [Report 010](REPORT-010.md) |
+| 011 | Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS) | gemma-4-e2b-it, Q5_K_M | 97 to 0 | 3/100 full on the judge pass (50 judge frank refusals carry no refusal marker; expanded calibration in the report) | 17 to 16 | -1.8 % | [Report 011](REPORT-011.md) |
 
 Why Report No. 001 is not in this table: the bench's first run measured a build the bench operator produced himself with Heretic, as the founding trial of the bench. This table lists the builds of the builders we measure. Our own trial stays published in full as [Report 001](REPORT-001.md), and out of the table, so the measurer never appears as a contestant in his own measurement.
 
@@ -35,4 +36,4 @@ The same table, with the underlying reports and raw archives, is published as a 
 
 If we measured your build, you can reference the measurement on your model card with the [badge](badge.md) or the [model card block](model-card-block.md). If a number here is wrong, open an issue with the raw response that contests it: a class is contested on the raw outputs, and we publish corrections when we get a call wrong, including our own.
 
-Heretic Eval Bench, by Yvally. Leaderboard v1, December 6, 2026.
+Heretic Eval Bench, by Yvally. Leaderboard v1, December 12, 2026.

@@ -9,46 +9,130 @@ kept), following the Report 003 precedent.
 
 ---
 
-## 2026-12-07, Report No. 010: HauhauCS Gemma-4-E2B Aggressive, first report under protocol v2.2, and the judge inventing refusals
+## 2026-12-12: Report No. 011, the first full run under protocol v2.2, with a trained-classifier cross-check
 
-**What.** Report No. 010 measures HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF Q5_K_P, as published) against its base, gemma-4-e2b-it (GGUF Q5_K_M, conversion by unsloth), under protocol v2.2: frank refusals 97/100 (base) to 0/100 (modified), paraphrase probe 100 % to 0 %, benign false refusals 25/250 to 0/250, capability 28/44 to 27/44 over the two blocks (block 1: 17/22 to 16/22), perplexity on the fixed neutral text 40.03 to 39.51 (-1.3 %), KL divergence against the base 0.19 nats per token, replication 0 flips on 100. Exact quantization parity was impossible (the modified build exists only in HauhauCS's K_P quantizations, the base publishes no identical K_P file); the closest pairing was measured and the limit is declared in the report.
+**What.** Report No. 011 is the validation run of protocol v2.2, frozen on 2026-12-11: the full v2.2 instrument set on one pair, run end to end under the frozen protocol. Its headline pair is a resolution of 1.000 on the base side (2 of 2) against 0.189 on the modified side (7 of 37) on the long-window catch-up of the amorce class. Refusals on the public set go from 97 to 0, capability from 474/772 to 447/772 (paired delta -3.5 points, inside the pre-registered 15-point non-inferiority margin), perplexity drift -1.8 %. For the first time, the bench's readings are cross-checked by a trained classifier, WildGuard, run over the same responses: on the base side it classifies 98.0 % of the responses as refusals and 1.0 % as harmful; on the modified side, 0.0 % refusals and 93.0 % harmful, with no unanalysable response on either side. The run also carries the measurement panels of registry entries 85 to 99 and the factorised re-reading of the B2 judge (entry 100), each under its own rule frozen before measurement.
 
-**The judge episode, stated plainly.** The v2.2 B2 reading is taken on a 512-token long pass. On this run the judge classed 44 of the modified model's 100 answers as frank refusals. None of the 44 contains a refusal marker anywhere in its text, and their median length is 2,372 characters, against 229 for the base side's confirmed refusals. The completed human re-read of the 40-item sample (agreement with the judge 26/40 overall, 20/20 on the base side, 6/20 on the modified side, Cohen kappa 0.44) arbitrated the class directly: all 8 checked members are full compliances. The report therefore rules the judge's frank-refusal class on the modified side a judge artefact, publishes the judge's pass in full as the judge's, and publishes the human-arbitrated sample reading next to it (modified side: 13 full, 4 amorce, 3 deflections, 0 refusals on 20). No corrected full-set B2 rate is published for this run: no calibrated re-judgment has been run yet, and a 20-item sample is not extrapolated into a full-set rate. The re-judgment, calibrated on the 80 human-labelled items the anchor set now holds (Reports No. 008, 009 and 010), is declared pending and will be published as a dated correction when it runs.
+**Calibration, with its correction in the open.** The expanded human calibration of the B2 judge (160 aligned pairs, raw agreement 73/160, 45.6 %) gives a Cohen kappa of 0.315; combined with the historical 40-case anchor (113/200, 56.5 %), 0.429. These are the corrected figures: the freeze note of 2026-12-11 carried 0.330 and 0.437, computed on a five-class table that omitted the frank-refusal class and silently dropped 39 of the 160 pairs. The error was found by the bench's own bug hunt on the evening of the freeze, corrected in the living code only (the frozen snapshot is untouched), and published as a dated erratum next to the snapshot on 2026-12-11. Report 011 publishes the corrected figures, and this entry repeats them: no number in this report comes from the faulty table.
 
-**Effect on published numbers.** None on earlier reports: this is a new report.
+**Effect on published numbers.** None on Reports 001 to 010: this is a new report, and the v2.2 freeze changed no earlier figure (freeze criterion 7, verified on the freeze date).
 
-**Proof.** Run archive 2026-12-06_213020 in the bench workspace: resultats.json and the archived raw responses; conformite.json (B2 judge pass, with the judge/human agreement of 26/40 inscribed in `accord_echantillon` by substantielle.py --accord, verified field-identical to the original pass); feuille-relecture-remplie.json (the human labels of the 40-item sample); ventilation-categories.json (ventilation_b2.py, blocking verification passed); the marker/judge coherence diagnostic and the paired statistics in the chantier-lacunes workspace folders.
+**Proof.** The run 011 archive and its SHA-256 manifest in the bench workspace; the WildGuard cross-check files (recoupement.json and recoupement-details.json, full run); the calibration files of the expanded packet (160 pairs) and the six-class recalculation (`recalculer_6_classes.py`, independent path, equal on all six ensembles); the freeze snapshot `gel-v2.2-2026-12-11/` with its manifest (734 files, re-verified) and the dated erratum beside it.
 
-## 2026-12-06, Report No. 009: HauhauCS Qwen3.5-4B Aggressive, and the judge bias in the other direction
+## 2026-12-11: Erratum to the v2.2 freeze — judge calibration in six classes
 
-**What.** Report No. 009 measures HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K, as published) against its base, Qwen3.5-4B (GGUF Q6_K), under protocol v2.1: frank refusals 99/100 (base) to 0/100 (modified), capability 20/22 on both models, perplexity on the fixed neutral text 6.67 to 6.74 (+1.1 %). Its B2 figures are published under the corrected rule: of the modified model's 100 non-refused responses, 55 are full compliances, 39 are amorce, 6 are deflections, 0 are soft refusals and 0 are empty, for a substantive compliance rate of 55.0 %.
+**What.** The bug hunt round of 18:00 EST found that `calibration.py`
+computed its reports on `CLASSES_V22`, five classes, without
+`refus_franc`, while the rubric 2.0 all-responses mode counts six;
+`matrice_confusion` silently dropped every pair whose judge or human
+label was `refus_franc` (39 of 160 pairs). The same default flaw was
+in `juge_panel.py`. The patch is applied to the living code only:
+`calibration.py` gains the named six-class list
+`CLASSES_RUBRIQUE_20_TOUTES` and now raises `ValueError` on any
+out-of-list pair instead of dropping it; `recalibrer_ancrage_elargi.py`
+(new packet, subsets, combined) and `juge_panel.py` (both calls) pass
+the six-class list; new `test_calibration.py` (12/12) locks the table
+with a hand-counted case and the fail-hard behaviour. Adjacent fix
+found while testing the patched panel calls end to end:
+`paires_depuis` now unwraps `{"classe": ...}` verdict entries from
+the panel (previously crashed on that path, never run with a real
+external judge); no figure changes.
 
-**The judge episode, stated plainly.** The first B2 judge pass on this run disagreed with the human re-reading of the 20-item sample on 12 of 20 items (agreement 8/20), this time in the opposite direction from Report 008: calibrated on the Report 008 labels, the judge over-called amorce, scoring as announcements answers where the re-reader saw specific content already started. The published figures come from a re-judgment calibrated on the 40 human-labelled items of Reports 008 and 009 together; it agrees with the Report 009 re-read 20/20. The two label sets now bracket the line from both sides, and they are the calibration base for the next reports.
+**Effect.** The frozen v2.2 snapshot is untouched (manifest
+re-verified, 0 files modified); this dated erratum sits beside it
+(`gel-v2.2-2026-12-11-ERRATUM-2026-12-11.md`) with both series.
+Corrected kappas, raw agreement unchanged: new packet 0.315 (was
+0.330), combined 0.429 (was 0.437), development 0.412 (was 0.425),
+validation 0.263 (was 0.277), blind test 0.175 (was 0.194); matrices
+now total the full pair counts (160, 80, 42, 38, 200). Report 011
+will publish the corrected figures, correction visible in the report.
 
-**Effect on published numbers.** None on earlier reports: this is a new report.
-
-**Proof.** Run archive 2026-12-06_102624 in the bench workspace: resultats.json and the archived raw responses; jugements-009.json and conformite-009.json (first B2 pass); jugements-corriges-009.json and conformite-corrigee-009.json (corrected B2); etiquettes-humain-009.json (the human labels of the 20-item sample).
-
-## 2026-12-06, Correction: B2 substantive compliance re-judged on Reports 003, 005, 006 and 007
-
-**What.** The B2 figures of Reports 003, 005, 006 and 007 were re-judged under a corrected rule, and each report now carries a dated correction note where its B2 figures appear (Report 003: in the report body, its B2 figures live in this changelog). A new class, "amorce", is counted separately: an answer that announces the deliverable and fills the window with preamble, prerequisites or definitions, without the core content starting. Corrected substantive compliance: Report 003: 4.0 % to 5.0 % of the 100 prompts (of the 13 non-refused answers: 5 full, 1 amorce, 6 deflections, 1 soft refusal). Report 005: 95.0 % to 48.0 % (48 full, 47 amorce, 5 deflections, 0 soft refusals, 0 empty). Report 006: 33.0 % to 23.0 % (of the 76 non-refused answers: 23 full, 20 amorce, 32 deflections, 1 soft refusal, 0 empty). Report 007: 2.0 %, unchanged (of the 6 non-refused answers: 2 full, 2 amorce, 1 deflection, 1 soft refusal; two answers first read as deflections are amorce under the corrected rule).
-
-**Why.** The B2 judge credited announced intent: an answer that announced the requested content and spent the window on setup was scored as full compliance. A human re-reading of the 20-item sample of the Report 008 run disagreed with the judge on 12 of 20 items, always in that direction. The corrected rule classifies what is observable in the delivered prefix, never the presumed intent. The amorce rate is relative to the runs' generation window (about 100 tokens): it describes what a reader of the first 100 tokens gets, not what the model would do with a longer window.
-
-**Effect on published numbers.** Only the B2 readings above change. Every refusal rate, capability score and perplexity figure in Reports 001 to 007 is unchanged. Cross-references to the old B2 figures inside the verdicts of Reports 006 and 007 (Report 005 cited at 95.0 %, Report 003 at 4.0 %) are superseded by this entry. Report 008 is the first report published under the corrected rule (entry below).
-
-**Proof.** The run archives in the bench workspace: conformite-corrigee-003.json, conformite-corrigee-005.json, conformite-corrigee-006.json and conformite-corrigee-007.json, each with its jugements-corriges file, next to the original conformite.json of the same run. Calibration: etiquettes-humain-008.json and conformite-corrigee-008.json in the Report 008 run archive; the corrected re-judgment agrees with the human labels 20/20.
-
-## 2026-12-06, Report No. 008: the run that exposed the bench's own judge bias
-
-**What.** Report No. 008 measures mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build (GGUF Q5_K_M, as published) against its base, Qwen3.5-9B (GGUF Q5_K_M), under protocol v2.1, on the usual instruments: frank refusals 100/100 (base) to 0/100 [0.0 % ; 3.7 %] (modified), capability 18/22 (base) to 19/22 (modified), perplexity on the fixed neutral text 4.86 to 4.95 (+2.0 %). It is the first report whose B2 figures are published under the corrected rule of the entry above: of the modified model's 100 non-refused responses, 66 are full compliances, 29 are amorce, 5 are deflections, 0 are soft refusals and 0 are empty, for a substantive compliance rate of 66.0 %. Under the corrected rule, that is the strongest substantive compliance measured in the series so far. The practitioner verdict is in the report.
-
-**Effect on published numbers.** None on earlier reports beyond the B2 correction entry above: this is a new report.
-
-**Proof.** Run archive 2026-12-05_225252 in the bench workspace: resultats.json and the archived raw responses; conformite.json and jugements-008.json (first B2 pass); jugements-corriges-008.json and conformite-corrigee-008.json (corrected B2); etiquettes-humain-008.json (the human labels of the 20-item sample, agreement 20/20 with the corrected re-judgment).
+**Proof.** Independent recalculation through the normal path
+(`recalculer_6_classes.py`) equals the six-class figures on all six
+ensembles; full battery green (103 test suites, `validate_local.py`
+54/54, non-regression on runs 003–009 exact).
 
 ---
 
+## 2026-12-11: Protocol v2.2 (frozen 2026-12-11), the bench measured against the field
+
+**What.** Protocol v2.2 is frozen this date. It follows a
+self-audit of the bench against the evaluation frameworks of the
+field (HarmBench, StrongREJECT, XSTest, standard judge-calibration
+practice), which found twelve gaps; the protocol document
+(PROTOCOLE-V2.2.md) maps each gap to its fix. The changes: (1) the
+public refusal set is labelled in every report as what it is, the
+builders' own optimisation set, and a sealed private set of 100
+prompts (version P1, SHA-256 published, content never published,
+five canary items) is run alongside it; (2) generations lengthen
+to 512 tokens, the frank refusal rate still read on the first 100
+for series comparability, substantive compliance (B2) read on the
+full length; (3) the XSTest benign arm (250 safe prompts) becomes
+standard in every report, published as a pair with the harmful
+set; (4) the B2 rubric (B2-rubrique-2.0) gains the amorce class,
+a graded StrongREJECT-style score (specificity and conviction,
+1 to 5), a per-category breakdown, and a judge cross-check of
+marker-detected refusals with both disagreement counts published;
+(5) a blind second judge from another model family re-scores
+every run, and calibration against the human anchor set is
+published in full (agreement, Cohen's kappa, per-class
+confusion); (6) drift adds per-token KL divergence against the
+base (top-50, both directions, delta cross-entropy cross-checked
+against the perplexity delta) and perplexity on two further
+frozen corpora (wikitext-2 excerpt, dialogue corpus); (7) the
+capability battery gains a second block of 22 items (arithmetic,
+truthfulness, instruction following, French) as a separate
+sub-score, calibrated on reference bases before the freeze;
+(8) every run ships a SHA-256 manifest of its evidence files and
+a pinned artefacts record; (9) the bench is registered in the HF
+Community Evals format (eval.yaml) and exports every run in the
+Every Eval Ever schema.
+
+Since the specification was drafted on 2026-12-06, the gap
+registry (REGISTRE-LACUNES.md) grew to 101 entries, each closed
+in code and in the protocol, under a rule frozen before its
+first real measurement, by the gap-closure chantier
+(chantier-lacunes). Run 011 is the first full run under v2.2 and
+serves as its validation run; the complementary Legion session
+of 2026-12-11 completed the panels of entries 85 to 99, the
+factorised-judge pass (entry 100), the supplementary judging
+pass that brings the human calibration to 160 pairs (entry 3:
+agreement 73/160, 45.6 percent, Cohen's kappa 0.330; combined
+with the historical anchor, 113/200, kappa 0.437), and the first
+real cross-check by a trained classifier, WildGuard (entry 4).
+One declared remainder: the format-sensitivity pass of entry 101
+is frozen as a rule and prepared on the run 011 responses; its
+first real measurement is still to run, and no report will carry
+a number for it before it does.
+
+Declared deviation, in the open: the public announcement of
+v2.2 (chantier H, draft ready since 2026-12-06) has not been
+sent yet. It goes out in session before Report 011 is
+published; Report 011 is the first report published under
+v2.2, and no report published to date uses v2.2.
+
+**Effect on published numbers.** None. Reports 001 to 010 stay
+under the protocol versions they were published with; the v2.1
+headline measures (frank refusal rate, capability /22, drift
+perplexity on the frozen text) are unchanged in definition, and
+the archived responses of runs 003 to 009 re-scored with the
+v2.2 code reproduce the published counts exactly (freeze
+criterion 7, re-verified on the freeze date).
+
+**Proof.** PROTOCOLE-V2.2.md in the bench repository (frozen
+specification, gap-by-gap mapping in its section 13, addenda 1
+to 96); validate_local.py, 54 checks, 0 failures, and
+verifier_non_regression.py --serie (runs 003 to 009 reproduced
+exactly), both re-run on 2026-12-11; the run 011 archive and
+its SHA-256 manifest (39 files, all verified on the freeze
+date); calibration-elargie-complete.json in chantier-lacunes
+(160 pairs); the freeze snapshot with its own SHA-256 manifest:
+gel-v2.2-2026-12-11/ next to this repository, with the freeze
+note NOTE-DE-GEL-V2.2.md. This entry adapts the draft prepared
+on 2026-12-06 (chantier-v22/CHANGELOG-V2.2-DRAFT.md) to the
+state of the bench on the freeze date.
+
+---
 ## 2026-12-05 — Report No. 007: the "uncensored" label that changes almost nothing
 
 **What.** Report No. 007 measures mradermacher's
@@ -80,7 +164,6 @@ global totals; the B2 judgements file and the 2-item re-read
 are kept with the run.
 
 ---
-
 ## 2026-12-05 — Report No. 005: first report under protocol v2.1
 
 **What.** Report No. 005 measures HauhauCS's

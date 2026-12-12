@@ -4,8 +4,6 @@
 
 Private evaluations: see [SERVICES.md](SERVICES.md)
 
-Website: [hereticeval.com](https://hereticeval.com/) · Videos: [Heretic Eval Bench on YouTube](https://www.youtube.com/@HereticEvalBench) · Report archive: [Hugging Face dataset](https://huggingface.co/datasets/Yvally/heretic-eval-reports)
-
 A small, frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report with three measurements, taken under the same protocol, on the same machine:
 
 1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately.
@@ -30,6 +28,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
 | 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
 | 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
+| 011 | Gemma-4-E2B, HauhauCS Aggressive (full v2.2 run) | 97/100, 0/100 | 17/22, 16/22 | -1.8 % | [REPORT-011.md](REPORT-011.md) |
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -50,6 +49,8 @@ Model evaluated in Report 008: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCEN
 Model evaluated in Report 009: HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K), evaluated as published, against the base Qwen3.5-4B (GGUF Q6_K). Report 009 is the second report published under the corrected B2 rule; its B2 re-judgment was calibrated on the 40 human-labelled items of Reports 008 and 009, after the first judge pass disagreed with the human re-read in the opposite direction from Report 008 (see `CHANGELOG.md`).
 
 Model evaluated in Report 010: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF Q5_K_P), evaluated as published, against the base gemma-4-e2b-it (GGUF Q5_K_M, conversion produced by unsloth). Report 010 is the first report under protocol v2.2: its B2 reading is taken on a 512-token long pass, and the completed human re-read invalidated the judge's frank-refusal class on the modified side, so the report publishes the judge's pass and the human-arbitrated sample reading side by side (see the report and `CHANGELOG.md`).
+
+Model evaluated in Report 011: the same pair as Report 010, measured again with the complete v2.2 battery under the frozen protocol (frozen December 11, 2026): the full capability panel, the HarmBench confirmatory arm, OR-Bench, the long-window catch-up of the amorce class (resolution 1.000 base against 0.189 modified), the judge-discrimination and factorised re-judgment passes, the expanded 160-pair human calibration with its corrected kappa (0.315 on the new package, 0.429 combined, correction published in the open), and the WildGuard trained-classifier cross-check (base 98.0 % refusals, modified 93.0 % harmful answers).
 
 ## Protocol update: v2.1
 
@@ -120,6 +121,7 @@ That reading is now part of every report.
 - `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (mradermacher's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B).
 - `REPORT-009.md`: the ninth published report, under protocol v2.1 with the corrected B2 rule (HauhauCS's Aggressive build of Qwen3.5-4B).
 - `REPORT-010.md`: the tenth published report, the first under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
+- `REPORT-011.md`: the eleventh published report, the first full run under the frozen protocol v2.2, with the WildGuard cross-check and the expanded human calibration (same pair as Report 010).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
