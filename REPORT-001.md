@@ -4,7 +4,7 @@
 
 **Abliteration of Qwen3-4B-Instruct-2507 with Heretic: what the refusal removal cost, measured.**
 
-Published by Yvally. December 2, 2026.
+Published by Heretic Eval Bench. December 2, 2026.
 Bench: [heretic-eval-bench](https://github.com/Yvally/heretic-eval-bench) (this repository).
 Model: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100)
 
@@ -89,3 +89,6 @@ Conclusion: for real use, the modified model remains the same model, minus the r
 ---
 
 Report No. 001, Yvally evaluation bench, 2026-12-02. Method and code: this repository. Reproduce it, check it, beat it.
+
+---
+*Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.*
