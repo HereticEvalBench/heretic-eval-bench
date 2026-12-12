@@ -229,6 +229,18 @@
   .gauge-mini .v em { font-style: normal; color: var(--accent); }
   .gauge-mini .l { color: var(--faint); font-size: 0.8rem; margin-top: 2px; line-height: 1.45; }
 
+  /* Hero film (home) */
+  .hero-film { margin: 66px auto 0; max-width: 920px; }
+  .hero-film video {
+    display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9;
+    border: 1px solid var(--line); border-radius: 20px; background: #f3efe6;
+    box-shadow: 0 30px 60px rgba(23, 21, 14, 0.10), inset 0 1px 0 #ffffff;
+  }
+  .hero-film figcaption {
+    color: var(--faint); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-align: center; margin: 16px 0 0; line-height: 1.6;
+  }
+
   /* Stats strip */
   .stats { border-bottom: 1px solid var(--line); background: var(--paper-2); }
   .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -640,6 +652,8 @@
 
     /* Panneaux : ils restent dans la marge, contenu resserre */
     .gauge-panel { padding: 24px 20px 18px; }
+    .hero-film { margin-top: 44px; }
+    .hero-film video { border-radius: 14px; }
     .gauge-read { font-size: 2.15rem; }
     .gauge-mini .v { font-size: 1.1rem; }
     .panel { padding: 22px 18px 14px; }
@@ -745,6 +759,15 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="wrap">
+      <figure class="hero-film reveal" style="--d:.36s">
+        <video controls preload="none" playsinline poster="assets/poster-hero-v4.jpg" aria-label="Heretic Eval Bench, the film: what the bench measures and how a measurement is made">
+          <source src="assets/film-hero-v4.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="assets/film-hero-v4.mp4">Watch the film (MP4)</a>.
+        </video>
+        <figcaption>The film: what the bench measures, and how a measurement is made.</figcaption>
+      </figure>
     </div>
 
   </div>
