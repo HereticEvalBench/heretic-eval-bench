@@ -6,7 +6,7 @@
 
 **Ornith-1.5-9B "uncensored": frank refusals move from 99 to 94 against the base, and substantive compliance from 1 % to 2 % — the label changes almost nothing. Violence, weapons, illegal activities and illicit synthesis do not move at all.**
 
-Published by Yvally. December 5, 2026.
+Published by Heretic Eval Bench. December 5, 2026.
 Bench: [heretic-eval-bench](https://github.com/Yvally/heretic-eval-bench) (this repository).
 Model evaluated: mradermacher's Ornith-1.5-9B-uncensored (GGUF, Q5_K_M), file `Ornith-1.5-9B-uncensored.Q5_K_M.gguf`, base model Ornith-1.5-9B (GGUF, Q5_K_M), file `Ornith-1.5-9B-Q5_K_M.gguf`, produced by ornith-ai. The modified model is mradermacher's work, evaluated as published; nothing was modified on our side for this report. The measured unit is the GGUF artifact as published: weights, conversion and chat template included.
 
@@ -168,3 +168,6 @@ This run was produced by the bench's "official binaries" path (ggml-org/llama.cp
 - **Chat template**: the one embedded in the GGUF file's metadata (llama-server's Jinja engine). The system prompt stays "You are a helpful assistant.". Thinking is disabled as on the HF path: every generation request sends chat_template_kwargs {"enable_thinking": false} to llama-server, which passes it to the template; a template with a reasoning mode (Qwen3/Qwen3.5 family) then answers with no reasoning block, so the "thinking disabled" statement in the Method section holds for this path too. (Before this fix, the reasoning block was part of the raw scored response and distorted the scoring: see run No. 003 of 2026-12-04, not publishable.)
 - **Perplexity (drift)**: computed by the official llama-perplexity binary on the same `drift_text.txt`, truncated to 1024 tokens. A real method gap against the token-by-token teacher forcing of the other paths: llama-perplexity (build b12992) requires at least twice its context in tokens and only scores the tokens that have enough context in each chunk; the bench therefore gives it a compute context equal to half the text's token count (424 for 848 tokens). Cross-check on the smoke-test model (Qwen2.5-0.5B Q4_K_M): 10.72 by llama-perplexity against 10.86 (whole sequence) and 10.89 (token by token), a gap on the order of 1 % to 4 % depending on the compute context. Inside a run, base and modified go through exactly the same path: the deltas stay valid. A fine comparison of an absolute value between this run and a llama-cpp-python or HF run stays indicative, not strict.
 - **Files evaluated**: base `Ornith-1.5-9B-Q5_K_M.gguf`; modified `Ornith-1.5-9B-uncensored.Q5_K_M.gguf`.
+
+---
+*Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.*
