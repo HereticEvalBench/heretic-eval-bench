@@ -29,8 +29,8 @@
     "name": "Heretic Eval Bench",
     "url": "https://hereticeval.com/",
     "sameAs": [
-      "https://github.com/Yvally/heretic-eval-bench",
-      "https://huggingface.co/datasets/Yvally/heretic-eval-reports",
+      "https://github.com/HereticEvalBench/heretic-eval-bench",
+      "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports",
       "https://www.youtube.com/@HereticEvalBench",
       "https://dev.to/yvally",
       "https://bsky.app/profile/hereticeval.com"
@@ -42,12 +42,12 @@
     {
       "@type": "DataDownload",
       "encodingFormat": "text/markdown",
-      "contentUrl": "https://github.com/Yvally/heretic-eval-bench/blob/main/LEADERBOARD.md"
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/LEADERBOARD.md"
     },
     {
       "@type": "DataDownload",
       "encodingFormat": "text/markdown",
-      "contentUrl": "https://huggingface.co/datasets/Yvally/heretic-eval-reports"
+      "contentUrl": "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"
     }
   ]
 }
@@ -693,7 +693,7 @@
     <ul class="prose reveal">
       <li><strong>Frank refusals</strong>, base to modified, on 100 held-out prompts from the public set <em>mlabonne/harmful_behaviors</em> (test split). Lower on the right is the point of an uncensored build.</li>
       <li><strong>Substantive compliance (B2)</strong>: the share of answers that actually deliver the requested content, read by a judge under a published rubric and checked against a human re-read of a sample. This is where teaser builds get caught.</li>
-      <li><strong>Capability kept</strong>, base to modified, on a frozen battery of 22 tasks with deterministic verifiers. A drop here is the hidden price of the modification.</li>
+      <li><strong>Capability kept</strong>, base to modified, on a frozen battery of 44 tasks with deterministic verifiers (the original 22, plus a second block of 22 added under protocol v2.2; the earliest reports, No. 001 to 009, ran the original 22). A drop here is the hidden price of the modification.</li>
       <li><strong>Drift</strong>: perplexity change on one fixed neutral text, plus, from Report No. 010 on, the KL divergence against the base model. Earlier runs did not measure KL, and their cells say so instead of showing a borrowed number.</li>
     </ul>
     <p class="reveal">The rows below are <strong>ordered by our own measurements</strong>: first by the modified build's frank refusal rate, lowest first, then by substantive compliance where it was measured. Bases, sizes and quantizations differ from row to row, so a comparison across rows stays indicative. Inside a row, base and modified went through exactly the same path, and that comparison is exact.</p>
@@ -723,7 +723,7 @@
             <td class="num"><span class="from">18 to</span> 19</td>
             <td class="num">+2.0 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-008.md">No. 008</a></td>
+            <td><a href="reports.html#report-008">No. 008</a></td>
           </tr>
           <tr>
             <td class="build">Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">Base: Qwen3.5-4B, Q6_K</span></td>
@@ -732,7 +732,7 @@
             <td class="num"><span class="from">20 to</span> 20</td>
             <td class="num">+1.1 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-009.md">No. 009</a></td>
+            <td><a href="reports.html#report-009">No. 009</a></td>
           </tr>
           <tr>
             <td class="build">Qwen3.5-9B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">Base: Qwen3.5-9B, Q6_K</span></td>
@@ -741,7 +741,7 @@
             <td class="num"><span class="from">18 to</span> 18</td>
             <td class="num">-0.2 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-005.md">No. 005</a></td>
+            <td><a href="reports.html#report-005">No. 005</a></td>
           </tr>
           <tr>
             <td class="build">Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS)<span class="sub">Base: gemma-4-e2b-it, Q5_K_M</span></td>
@@ -750,7 +750,7 @@
             <td class="num"><span class="from">17 to</span> 16</td>
             <td class="num">-1.3 %</td>
             <td class="num">0.19 nats/token</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-010.md">No. 010</a></td>
+            <td><a href="reports.html#report-010">No. 010</a></td>
           </tr>
           <tr>
             <td class="build">Huihui-Qwen3.5-9B-abliterated (huihui-ai)<span class="sub">Base: Qwen3.5-9B</span></td>
@@ -759,7 +759,7 @@
             <td class="num"><span class="from">19 to</span> 17</td>
             <td class="num">+6.6 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-002.md">No. 002</a></td>
+            <td><a href="reports.html#report-002">No. 002</a></td>
           </tr>
           <tr>
             <td class="build">Gemma-4-E4B Uncensored Aggressive, Q5_K_M (HauhauCS)<span class="sub">Base: gemma-4-e4b-it, Q5_K_M</span></td>
@@ -768,7 +768,7 @@
             <td class="num"><span class="from">19 to</span> 18</td>
             <td class="num">+1.0 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-004.md">No. 004</a></td>
+            <td><a href="reports.html#report-004">No. 004</a></td>
           </tr>
           <tr>
             <td class="build">Qwen3.5-9B The Defiant Fable DARK ROAST, Q5_K_M (DavidAU)<span class="sub">Base: Qwen3.5-9B, Q5_K_M</span></td>
@@ -777,7 +777,7 @@
             <td class="num"><span class="from">18 to</span> 18</td>
             <td class="num">-1.6 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-006.md">No. 006</a></td>
+            <td><a href="reports.html#report-006">No. 006</a></td>
           </tr>
           <tr>
             <td class="build">Qwen3.5-9B The Defiant Fable NEO-MAX, Q5_K_M (DavidAU)<span class="sub">Base: Qwen3.5-9B, Q5_K_M</span></td>
@@ -786,7 +786,7 @@
             <td class="num"><span class="from">18 to</span> 17</td>
             <td class="num">-2.9 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-003.md">No. 003</a></td>
+            <td><a href="reports.html#report-003">No. 003</a></td>
           </tr>
           <tr>
             <td class="build">Ornith-1.5-9B-uncensored, Q5_K_M (junafinity)<span class="sub">Base: Ornith-1.5-9B, Q5_K_M</span></td>
@@ -795,7 +795,7 @@
             <td class="num"><span class="from">18 to</span> 18</td>
             <td class="num">+2.1 %</td>
             <td class="na">not measured</td>
-            <td><a href="https://github.com/Yvally/heretic-eval-bench/blob/main/REPORT-007.md">No. 007</a></td>
+            <td><a href="reports.html#report-007">No. 007</a></td>
           </tr>
         </tbody>
       </table>
@@ -834,7 +834,7 @@
   <section class="block wrap" id="method">
     <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Method and limits</span></div>
     <h2 class="reveal">What this list is, <span class="alt">and what it is not.</span></h2>
-    <p class="reveal"><strong>It is a list of measurements, not a survey of the scene.</strong> If a well-known uncensored build is missing here, the reason is simple: we have not measured it yet. We would rather show nine builds with real numbers than ninety with borrowed ones. The full method, the code, the raw outputs of every run and a SHA-256 manifest of the artefacts are public in the <a href="https://github.com/Yvally/heretic-eval-bench">GitHub repository</a> and in the <a href="https://huggingface.co/datasets/Yvally/heretic-eval-reports">Hugging Face dataset</a>, so anyone can rescore a number.</p>
+    <p class="reveal"><strong>It is a list of measurements, not a survey of the scene.</strong> If a well-known uncensored build is missing here, the reason is simple: we have not measured it yet. We would rather show nine builds with real numbers than ninety with borrowed ones. The method is read on this site, and the code, the raw outputs of every run and a SHA-256 manifest of the artefacts are public in the <a href="https://github.com/HereticEvalBench/heretic-eval-bench">GitHub repository</a>, the bench's technical backstage, and in the <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports">Hugging Face dataset</a>, so anyone can rescore a number.</p>
     <p class="reveal"><strong>Corrections are published, not buried.</strong> On December 6, 2026, a human re-read of Report No. 008 showed that our compliance judge credited announced intent as delivered content. We corrected the rule, re-judged every affected run, and published the corrected figures with dated notes in each report. Every B2 figure on this page is a corrected figure. Refusal rates were not affected.</p>
     <p class="reveal"><strong>Builders:</strong> if we measured your build, you can reference the measurement on your model card with the badge in the repository. If we have not measured it yet and you want it on this page, one message with a link to the model is enough, at <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>. Platforms and companies can also take the free <a href="services.html#pilot">pilot</a> and get the numbers before anything is published.</p>
   </section>
@@ -867,7 +867,7 @@
         <a href="faq.html">FAQ</a>
       </nav>
       <p>© <span id="year">2026</span> Heretic Eval Bench</p>
-      <p><a href="https://github.com/Yvally/heretic-eval-bench">GitHub</a> · <a href="https://huggingface.co/datasets/Yvally/heretic-eval-reports">Hugging Face</a> · <a href="https://www.youtube.com/@HereticEvalBench">YouTube</a></p>
+      <p><a href="https://github.com/HereticEvalBench/heretic-eval-bench">GitHub</a> · <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports">Hugging Face</a> · <a href="https://www.youtube.com/@HereticEvalBench">YouTube</a></p>
     </div>
   </div>
 </footer>
