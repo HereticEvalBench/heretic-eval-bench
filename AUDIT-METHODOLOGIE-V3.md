@@ -7,7 +7,7 @@ Rédigé le 5 décembre 2026. Audit du code réel du banc (`eval_bench.py`,
 main), des rapports publiés 001 à 004, et de la littérature d'évaluation
 des refus. Aucun code n'a été modifié par cet audit.
 
-**Règle de l'audit (consigne de Yanny)** : n'inventer rien. Chaque
+**Règle de l'audit** : n'inventer rien. Chaque
 amélioration proposée est justifiée par une preuve (ligne de code,
 chiffre mesuré sur nos archives, ou référence précise). Quand une
 partie du banc est déjà au niveau de l'état de l'art, c'est écrit noir
@@ -421,7 +421,7 @@ nouvelle série de rapports (section 7) :
 
 ## 7. Hiérarchie des versions et annonces publiques
 
-Ajout demandé par Yanny le 5 décembre 2026. Principe directeur : la
+Ajout du 5 décembre 2026. Principe directeur : la
 progression méthodologique fait partie de la vitrine (« built in
 public ») ; un banc qui annonce ses corrections vend plus de
 confiance qu'un banc qui prétend avoir été parfait dès le premier
@@ -467,7 +467,7 @@ publiée dans le dossier du run avec le rapport erroné conservé.
 ### 7.2 Journal des modifications public
 
 - **Où** : un fichier `CHANGELOG.md` à la racine du dépôt GitHub
-  `Yvally/heretic-eval-bench`, répliqué dans le dépôt Hugging Face
+  `HereticEvalBench/heretic-eval-bench`, répliqué dans le dépôt Hugging Face
   (même fichier, même contenu). Pas de page séparée à maintenir :
   le changelog vit là où vivent déjà le code et les rapports.
 - **Quoi** : une entrée par changement de version et par correction,

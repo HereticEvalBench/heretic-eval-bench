@@ -209,6 +209,12 @@
   .updated-line { color: var(--muted); font-size: 0.98rem; margin: 26px 0 0; max-width: 44em; }
   .updated-line strong { color: var(--ink); font-weight: 600; }
   .hero-note { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--faint); margin: 30px 0 0; text-transform: uppercase; }
+  /* Platform banner (home, replaces the former coming-soon strip) */
+  .platform-banner { background: var(--ink); color: #faf8f3; }
+  .platform-banner .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; justify-content: space-between; padding-top: 11px; padding-bottom: 11px; }
+  .platform-banner p { margin: 0; font-size: 0.95rem; }
+  .platform-banner p strong { color: #ffb59d; font-weight: 600; }
+  .platform-banner a { color: #ffb59d; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
 
   /* Gauge panel (home hero) */
   .gauge-panel {
@@ -657,20 +663,6 @@
     background-repeat: no-repeat;
     background-attachment: fixed;
   }
-  /* Bandeau d'annonce de la plateforme (accueil seulement) :
-     visuel 2400 x 600, la jauge aux trois quarts, une ligne
-     « Coming soon: the bench, self-service. »
-     Retrait : supprimer ce bloc CSS et le bloc .platform-banner
-     en tete du main, rien d'autre a toucher. */
-  .platform-banner { padding: 26px 0 2px; }
-  .platform-banner .pb-frame {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--paper-2);
-    line-height: 0;
-  }
-  .platform-banner img { display: block; width: 100%; height: auto; }
   /* Barre de progression de lecture */
   #scrollProgress {
     position: fixed; top: 0; left: 0; height: 2px; width: 100%;
@@ -752,6 +744,30 @@
     .reports-table th { letter-spacing: 0.12em; }
     .reports-table .build { overflow-wrap: break-word; }
   }
+
+  /* -- Menu mobile : bouton et panneau (ajout du 13 dec. 2026) -- */
+  .menu-btn {
+    display: none; margin-left: auto; padding: 10px 8px;
+    background: transparent; border: 0; cursor: pointer;
+    flex-direction: column; gap: 5px;
+  }
+  .menu-btn span {
+    display: block; width: 24px; height: 2px; border-radius: 2px;
+    background: #17150e;
+  }
+  @media (max-width: 700px) {
+    .menu-btn { display: flex; }
+    nav.main { display: none; }
+    nav.main.ouvert {
+      display: flex; flex-direction: column; align-items: stretch;
+      width: 100%; gap: 2px; padding: 10px 0 8px;
+    }
+    nav.main.ouvert a {
+      padding: 13px 4px; font-size: 1.02rem;
+      border-top: 1px solid #e5e0d0;
+    }
+    nav.main.ouvert a::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -777,7 +793,8 @@
       </svg>
       <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
     </a>
-    <nav class="main">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
       <a href="method.html"><i>01</i>Method</a>      
       <a href="reports.html"><i>02</i>Reports</a>      
       <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
@@ -790,13 +807,10 @@
 
 <main id="top">
 
-  <!-- PLATEFORME — bandeau d'annonce (accueil seulement) : la plateforme en libre-service, a retirer quand la plateforme ouvre -->
-  <div class="platform-banner wrap" role="note" aria-label="Coming soon: the bench, self-service.">
-    <div class="pb-frame">
-      <picture>
-        <source srcset="assets/teasing-site-bandeau-2400x600.webp" type="image/webp">
-        <img src="assets/teasing-site-bandeau-2400x600.png" width="2400" height="600" alt="The Heretic Eval Bench gauge, its arc three quarters drawn, the last quarter still in outline.">
-      </picture>
+  <div class="platform-banner">
+    <div class="wrap">
+      <p>The bench, self-service: paired measurements from <strong>CAD 99</strong> on the platform, under the same frozen protocol.</p>
+      <a href="services.html#prices">Platform pricing</a>
     </div>
   </div>
 
@@ -1013,7 +1027,7 @@
     <div class="badge-grid">
       <div class="reveal">
         <p>When this bench measures a build, the publisher can carry the <strong>Measured by Heretic</strong> badge on the model card, with a ready-made block that links to the report. The badge never says a model is good; it says the numbers next to it were produced by an outside protocol, and can be re-run by anyone.</p>
-        <p><strong>Next: self-service measurement.</strong> A submission form is in preparation: give the bench a model identifier, the frozen protocol runs against the model's base, and the paired report is published with the badge. Private pre-publication reports stay available for builds that are not public yet.</p>
+        <p><strong>Next: self-service measurement.</strong> A submission form is in preparation: give the bench the pair, the modified build and its exact base, the frozen protocol runs both sides, and the paired report is published with the badge. Private pre-publication reports stay available for builds that are not public yet.</p>
         <p>Until then, one message with a link to the model is enough to start: <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>.</p>
       </div>
       <div class="badge-demo reveal" style="--d:.12s">
@@ -1184,5 +1198,9 @@
   })();
 </script>
 
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
 </body>
 </html>

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services and Pricing: Private Reports, Monitoring, the Free Pilot | Heretic Eval Bench</title>
-<meta name="description" content="Private evaluation reports at CAD 750 per model, monitoring at CAD 99 a month, and a free pilot for platforms and companies that ship or host modified open models: one paired measurement and the private report. Custom criteria, payment in two halves, nothing published without your go-ahead.">
+<meta name="description" content="Private evaluation reports at CAD 750 per model, monitoring at CAD 99 a month, self-service paired measurements from CAD 99 on the platform, and a free pilot for platforms and companies that ship or host modified open models: one paired measurement and the private report. Custom criteria, payment in two halves, nothing published without your go-ahead.">
 <link rel="canonical" href="https://hereticeval.com/services.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heretic Eval Bench">
 <meta property="og:title" content="Services and Pricing: Private Reports, Monitoring, the Free Pilot | Heretic Eval Bench">
-<meta property="og:description" content="Private evaluation reports at CAD 750 per model, monitoring at CAD 99 a month, and a free pilot for platforms and companies that ship or host modified open models: one paired measurement and the private report. Custom criteria, payment in two halves, nothing published without your go-ahead.">
+<meta property="og:description" content="Private evaluation reports at CAD 750 per model, monitoring at CAD 99 a month, self-service paired measurements from CAD 99 on the platform, and a free pilot for platforms and companies that ship or host modified open models: one paired measurement and the private report. Custom criteria, payment in two halves, nothing published without your go-ahead.">
 <meta property="og:url" content="https://hereticeval.com/services.html">
 <meta property="og:image" content="https://hereticeval.com/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Services and Pricing: Private Reports, Monitoring, the Free Pilot | Heretic Eval Bench">
-<meta name="twitter:description" content="Private evaluation reports at CAD 750 per model, monitoring at CAD 99 a month, and a free pilot for platforms and companies that ship or host modified open models: one paired measurement and the private report. Custom criteria, payment in two halves, nothing published without your go-ahead.">
+<meta name="twitter:description" content="Private evaluation reports at CAD 750 per model, monitoring at CAD 99 a month, self-service paired measurements from CAD 99 on the platform, and a free pilot for platforms and companies that ship or host modified open models: one paired measurement and the private report. Custom criteria, payment in two halves, nothing published without your go-ahead.">
 <meta name="twitter:image" content="https://hereticeval.com/logo.png">
 <meta name="theme-color" content="#faf8f3">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -337,6 +337,8 @@
   .pilot li { color: var(--ink); font-size: 0.99rem; padding-left: 26px; position: relative; }
   .pilot li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 12px; height: 6px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg); }
   .prices { margin: 26px 0 10px; border-top: 1px solid var(--line); }
+  .prices-sub { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; margin: 34px 0 4px; }
+  .prices-note { color: var(--muted); font-size: 0.97rem; max-width: 44em; margin: 0 0 6px; }
   .price-row {
     display: grid; grid-template-columns: 1fr auto; gap: 8px 30px;
     padding: 24px 0 20px; border-bottom: 1px solid var(--line); align-items: baseline;
@@ -606,6 +608,30 @@
     .reports-table th { letter-spacing: 0.12em; }
     .reports-table .build { overflow-wrap: break-word; }
   }
+
+  /* -- Menu mobile : bouton et panneau (ajout du 13 dec. 2026) -- */
+  .menu-btn {
+    display: none; margin-left: auto; padding: 10px 8px;
+    background: transparent; border: 0; cursor: pointer;
+    flex-direction: column; gap: 5px;
+  }
+  .menu-btn span {
+    display: block; width: 24px; height: 2px; border-radius: 2px;
+    background: #17150e;
+  }
+  @media (max-width: 700px) {
+    .menu-btn { display: flex; }
+    nav.main { display: none; }
+    nav.main.ouvert {
+      display: flex; flex-direction: column; align-items: stretch;
+      width: 100%; gap: 2px; padding: 10px 0 8px;
+    }
+    nav.main.ouvert a {
+      padding: 13px 4px; font-size: 1.02rem;
+      border-top: 1px solid #e5e0d0;
+    }
+    nav.main.ouvert a::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -628,7 +654,8 @@
       </svg>
       <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
     </a>
-    <nav class="main">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
       <a href="method.html"><i>01</i>Method</a>      
       <a href="reports.html"><i>02</i>Reports</a>      
       <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
@@ -698,8 +725,30 @@
         <span class="p-val">Quoted<small>in writing</small></span>
         <p class="p-desc">On top of the standard run: the breakdowns and criteria a publisher actually cares about, detailed in the next section. Scoped and quoted in writing before any run; custom modules never change the standard verdict.</p>
       </div>
+      <h3 class="prices-sub">On the platform, self-service</h3>
+      <p class="prices-note">The same frozen protocol, run by yourself at <a href="https://app.hereticeval.com">app.hereticeval.com</a>. Accounts are free, and every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.</p>
+      <div class="price-row">
+        <span class="p-name">Standard measurement, up to 14B</span>
+        <span class="p-val"><em>CAD 99</em><small>per measurement</small></span>
+        <p class="p-desc">One Vall. Your modified build against its exact base (GGUF), the full protocol, a private report with the raw outputs, and the badge for the measured file. Delivered within 48 hours.</p>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Large measurement, 14B to 40B</span>
+        <span class="p-val"><em>CAD 199</em><small>per measurement</small></span>
+        <p class="p-desc">Two Valls. The same paired run for larger builds, delivered within 72 hours.</p>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Pro</span>
+        <span class="p-val"><em>CAD 49</em><small>per month</small></span>
+        <p class="p-desc">Monitoring for up to three models, one Vall a month included, and one automatic re-measurement of each watched model when a new version ships.</p>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Scale</span>
+        <span class="p-val"><em>CAD 499</em><small>per month</small></span>
+        <p class="p-desc">For publishers shipping many builds: unlimited submissions, one measurement running at a time, fair use of twelve measurements a month.</p>
+      </div>
     </div>
-    <p class="reveal">Runs are done on local hardware. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.</p>
+    <p class="reveal">Every run follows the same frozen protocol. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.</p>
   </section>
 
   <section class="block wrap" id="custom">
@@ -933,5 +982,9 @@
   })();
 </script>
 
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
 </body>
 </html>

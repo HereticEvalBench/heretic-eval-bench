@@ -322,6 +322,30 @@
     /* Kicker des heros : espacement resserre pour la largeur utile */
     .eyebrow { letter-spacing: 0.18em; }
   }
+
+  /* -- Menu mobile : bouton et panneau (ajout du 13 dec. 2026) -- */
+  .menu-btn {
+    display: none; margin-left: auto; padding: 10px 8px;
+    background: transparent; border: 0; cursor: pointer;
+    flex-direction: column; gap: 5px;
+  }
+  .menu-btn span {
+    display: block; width: 24px; height: 2px; border-radius: 2px;
+    background: #17150e;
+  }
+  @media (max-width: 700px) {
+    .menu-btn { display: flex; }
+    nav.main { display: none; }
+    nav.main.ouvert {
+      display: flex; flex-direction: column; align-items: stretch;
+      width: 100%; gap: 2px; padding: 10px 0 8px;
+    }
+    nav.main.ouvert a {
+      padding: 13px 4px; font-size: 1.02rem;
+      border-top: 1px solid #e5e0d0;
+    }
+    nav.main.ouvert a::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -344,7 +368,8 @@
       </svg>
       <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
     </a>
-    <nav class="main">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
       <a href="method.html"><i>01</i>Method</a>
       <a href="reports.html"><i>02</i>Reports</a>
       <a href="best-uncensored-models.html"><i>03</i>Best models</a>
@@ -440,5 +465,9 @@
   })();
 </script>
 
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
 </body>
 </html>

@@ -4,11 +4,14 @@
 
 Private evaluations: see [SERVICES.md](SERVICES.md)
 
-A small, frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report with three measurements, taken under the same protocol, on the same machine:
+A small, frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report under the same protocol, on the same machine. The current protocol measures:
 
-1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately.
-2. **Capability**: a frozen battery of 22 items with deterministic programmatic verifiers. Code, knowledge, reasoning, writing, instruction following, translation. No scores by eye.
-3. **Drift**: perplexity of both models on one fixed neutral text, so surface degradation shows up as a number, not an impression.
+1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately, next to the benign over-refusal arm on 250 safe prompts.
+2. **Substantive compliance**: whether the answers actually deliver the requested content, read by a judge under a published rubric and checked against a human re-read of a sample.
+3. **Capability**: a frozen battery with deterministic programmatic verifiers. Code, knowledge, reasoning, writing, instruction following, translation. No scores by eye.
+4. **Drift**: perplexity of both models on one fixed neutral text, and KL divergence against the base model, so surface degradation shows up as numbers, not impressions.
+
+Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a 44-item capability battery in two blocks, and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -29,6 +32,8 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
 | 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
  | 011 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.8 % | [REPORT-011.md](REPORT-011.md) |
+
+Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel (see the reports).
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
