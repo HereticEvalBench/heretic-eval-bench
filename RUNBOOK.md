@@ -1,8 +1,8 @@
 # RUNBOOK — Banc d'évaluation Heretic (avant / après)
 
-Une seule session sur le PC de Yanny. Le banc compare le modèle de
+Une seule session sur la machine de mesure. Le banc compare le modèle de
 base **Qwen/Qwen3-4B-Instruct-2507** et le modèle modifié de la
-séance 1 **`C:\Users\vally\heretic-lab\qwen3-4b-heretic-trial100`**
+séance 1 **`<dossier-du-banc>\heretic-lab\qwen3-4b-heretic-trial100`**
 sur trois volets : refus (jeu public téléchargé au moment du run),
 capacité (22 items internes figés), dérive (perplexité sur texte
 neutre). Il produit un rapport rempli, en local. Il ne publie rien,
@@ -12,11 +12,11 @@ lecture du jeu de test public.
 ## Prérequis
 
 - PC branché sur le secteur, comme pendant la séance 1.
-- Le venv de la séance 1, inchangé : `C:\Users\vally\heretic-lab\venv`
+- Le venv de la séance 1, inchangé : `<dossier-du-banc>\heretic-lab\venv`
   (torch 2.11.0+cu128, heretic-llm et ses dépendances, dont
   `transformers`, `datasets`, `bitsandbytes`, `accelerate`).
-- Le dossier `eval-bench` copié dans `C:\Users\vally\heretic-lab\`
-  (à côté du venv, donc `C:\Users\vally\heretic-lab\eval-bench`).
+- Le dossier `eval-bench` copié dans `<dossier-du-banc>\heretic-lab\`
+  (à côté du venv, donc `<dossier-du-banc>\heretic-lab\eval-bench`).
 - Le modèle modifié présent à son emplacement de la séance 1 (voir
   plus haut). Le modèle de base est déjà dans le cache Hugging Face
   depuis la séance 1 : aucun gros téléchargement à prévoir.
