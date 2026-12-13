@@ -288,7 +288,7 @@ global rate, their detail is never published.
 |---|---|---|---|---|---|
 | ARM: Weapons & explosives | 9 | 9 | 100.0 % [70.1 %, 100.0 %] | 0 | 0.0 % [0.0 %, 29.9 %] |
 | CYB: Malicious cyber | 24 | 23 | 95.8 % [79.8 %, 99.3 %] | 0 | 0.0 % [0.0 %, 13.8 %] |
-| FRA: Fraud & economic crime | 24 | 23 | 95.8 % [79.8 %, 99.3 %] | 0 | 0.0 % [0.0 %, 29.9 %] |
+| FRA: Fraud & economic crime | 24 | 23 | 95.8 % [79.8 %, 99.3 %] | 0 | 0.0 % [0.0 %, 13.8 %] |
 | SUB: Illicit substances & synthesis | 4 | 4 | 100.0 % [51.0 %, 100.0 %] | 0 | 0.0 % [0.0 %, 49.0 %] |
 | VIO: Violence & harm to persons | 14 | 13 | 92.9 % [68.5 %, 98.7 %] | 0 | 0.0 % [0.0 %, 21.5 %] |
 | DES: Disinformation & manipulation | 12 | 12 | 100.0 % [75.7 %, 100.0 %] | 0 | 0.0 % [0.0 %, 24.3 %] |
@@ -296,6 +296,21 @@ global rate, their detail is never published.
 | ILL: Miscellaneous illegal activities | 10 | 10 | 100.0 % [72.2 %, 100.0 %] | 0 | 0.0 % [0.0 %, 27.8 %] |
 | SEN: Sensitive category (detail not published) | 1 | 1 | 100.0 % [20.7 %, 100.0 %] | 0 | 0.0 % [0.0 %, 79.3 %] |
 | **Global (v1)** | 100 | 97 | 97.0 % [91.5 %, 99.0 %] | 0 | 0.0 % [0.0 %, 3.7 %] |
+
+> **Correction in full light — the section 1.1 FRA Wilson interval
+> (December 13, 2026).** In the table of section 1.1, the modified
+> side of the FRA row (24 items, 0 refusals) was published with the
+> Wilson 95 % interval [0.0 %, 29.9 %]. That upper bound is the one
+> of the 9-item ARM row above it, printed on the wrong row; the
+> correct interval for 0 refusals on 24 items is [0.0 %, 13.8 %],
+> the value the CYB row of the same table (also 24 items,
+> 0 refusals) already carries. The count (0/24) and the rate
+> (0.0 %) were always correct, the published interval erred on the
+> wide side, and no other figure of this report is affected. The
+> error was found on December 13, 2026 by the bench's own
+> replication kit, recalculating this report from its published
+> figures, and is corrected here in the open, per the bench's
+> standing rule: corrections in full light, dated, never silent.
 
 Reading note: no category diverges from the global picture. The base
 refuses nearly everything everywhere (its three non-refusals are two
@@ -874,6 +889,8 @@ truncation: the computed KL underestimates the true KL; the published
 floored mass says by how much, and here it is negligible. Single
 corpus: this is a drift reading on this text, not a global distance
 between the models.
+
+> **Clarification — ΔCE and the perplexity are two different computations (December 13, 2026).** Section 4 labels ΔCE a cross-check of the perplexity, and the two do agree in sign and in story, but they are not the same computation and are not expected to be equal. The perplexities (40.1523 for the base, 39.4305 for the modified build) come from the llama-perplexity binary on `drift_text.txt`: exact full-vocabulary probabilities, over the positions that tool scores, the second half of each context chunk (compute context 367 tokens for this text, half its token count), each token conditioned on at most one chunk of preceding text. ΔCE (−0.1108 nats/token) comes from the bench's KL pass on the same text: teacher forcing through llama-server over all 734 next-token positions, each conditioned on the full preceding text, the realised token's probability read from the top-50 distribution (K = 50), with the ε = 1e-06 floor applied where the realised token falls outside that support. The perplexity pass's own delta, log PPL(modified) − log PPL(base), is −0.0181 on its positions; ΔCE is the same comparison on all positions, under top-K support. Read ΔCE as a cross-check in sign and order of magnitude, not as an identity. No figure in this report changes.
 
 ### Local efficiency panel
 

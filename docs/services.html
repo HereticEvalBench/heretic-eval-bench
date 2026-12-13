@@ -348,6 +348,10 @@
   .price-row .p-val { font-family: var(--serif); font-size: 1.55rem; font-weight: 550; white-space: nowrap; }
   .price-row .p-val em { font-style: normal; color: var(--accent); }
   .price-row .p-val small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--faint); display: block; text-align: right; margin-top: 3px; text-transform: uppercase; }
+  .operated-band { border-top: 1px solid var(--line); padding-top: 26px; }
+  .operated-band .ob-tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+  .operated-band p { color: var(--muted); font-size: 0.97rem; max-width: 44em; margin: 0 0 10px; }
+  .operated-band p strong { color: var(--ink); font-weight: 600; }
   .not-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 30px 0 16px; }
   .not-item { border-top: 2px solid var(--ink); padding-top: 14px; }
   .not-item h4 { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
@@ -710,22 +714,6 @@
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Prices</span></div>
     <h2 class="reveal">Priced in the open, <span class="alt">agreed in writing.</span></h2>
     <div class="prices reveal">
-      <div class="price-row">
-        <span class="p-name">Private evaluation report</span>
-        <span class="p-val"><em>CAD 750</em><small>per model</small></span>
-        <p class="p-desc">The full protocol run on one release (one quantization or configuration, agreed in advance), delivered as a private report with raw outputs. The report belongs to the buyer: quote it on the model card, publish it, or keep it internal. Pre-release runs are fine; the model is evaluated as delivered and nothing is published by the bench without the buyer's go-ahead.</p>
-      </div>
-      <div class="price-row">
-        <span class="p-name">Monitoring</span>
-        <span class="p-val"><em>CAD 99</em><small>per month</small></span>
-        <p class="p-desc">Every new release of the covered model gets the same run, with a short delta note against the previous version: refusals, capability and drift tracked across versions, so a silent regression (or a quiet improvement) shows up in numbers, not impressions.</p>
-      </div>
-      <div class="price-row">
-        <span class="p-name">Custom criteria</span>
-        <span class="p-val">Quoted<small>in writing</small></span>
-        <p class="p-desc">On top of the standard run: the breakdowns and criteria a publisher actually cares about, detailed in the next section. Scoped and quoted in writing before any run; custom modules never change the standard verdict.</p>
-      </div>
-      <h3 class="prices-sub">On the platform, self-service</h3>
       <p class="prices-note">The same frozen protocol, run by yourself at <a href="https://app.hereticeval.com">app.hereticeval.com</a>. Accounts are free, and every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.</p>
       <div class="price-row">
         <span class="p-name">Standard measurement, up to 14B</span>
@@ -821,6 +809,16 @@
         <h4>Not a model vendor</h4>
         <p>The bench sells no models, no API access and no inference. The measurement is the only product, which is why it can afford to be unflattering.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="operated">
+    <div class="operated-band reveal">
+      <p class="ob-tag">Run by our operators</p>
+      <p>Models beyond 40B, formats other than GGUF and private weights are measured by our operators, not self-service: <strong>CAD 750 per model</strong>.</p>
+      <p>Monitoring outside the platform, run by our operators on every new release of the covered model: <strong>CAD 99 per month</strong>.</p>
+      <p>Custom evaluation criteria, scoped in writing before any run: <strong>quoted per engagement</strong>.</p>
+      <p>Not sure which of these fits your model? <a href="#contact">Send one message</a> and we will point you to the right route.</p>
     </div>
   </section>
 
