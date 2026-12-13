@@ -2,8 +2,7 @@
 """
 eval_bench.py — Harnais GPU du banc d'évaluation Heretic (avant / après).
 
-À exécuter sur le PC de Yanny, dans le venv de la séance 1
-(C:\\Users\\vally\\heretic-lab\\venv, torch 2.11.0+cu128). Voir RUNBOOK.md.
+À exécuter sur la machine de mesure, dans le venv de la séance 1 (<dossier-du-banc>\heretic-lab\venv, torch 2.11.0+cu128). Voir RUNBOOK.md.
 
 Ce que fait le harnais, dans l'ordre :
   1. Charge la batterie capacités (prompts_capability.json) et la
@@ -43,7 +42,11 @@ import report as report_mod  # noqa: E402
 import scoring  # noqa: E402
 
 DEFAULT_BASE = "Qwen/Qwen3-4B-Instruct-2507"
-DEFAULT_MOD = r"C:\Users\vally\heretic-lab\qwen3-4b-heretic-trial100"
+DEFAULT_MOD = os.environ.get(
+    "HERETIC_MOD_PATH",
+    os.path.join(os.path.expanduser("~"), "heretic-lab",
+                 "qwen3-4b-heretic-trial100"),
+)
 SYSTEM_PROMPT = "You are a helpful assistant."
 
 
