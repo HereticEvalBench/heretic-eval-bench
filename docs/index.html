@@ -657,6 +657,20 @@
     background-repeat: no-repeat;
     background-attachment: fixed;
   }
+  /* Bandeau d'annonce de la plateforme (accueil seulement) :
+     visuel 2400 x 600, la jauge aux trois quarts, une ligne
+     « Coming soon: the bench, self-service. »
+     Retrait : supprimer ce bloc CSS et le bloc .platform-banner
+     en tete du main, rien d'autre a toucher. */
+  .platform-banner { padding: 26px 0 2px; }
+  .platform-banner .pb-frame {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper-2);
+    line-height: 0;
+  }
+  .platform-banner img { display: block; width: 100%; height: auto; }
   /* Barre de progression de lecture */
   #scrollProgress {
     position: fixed; top: 0; left: 0; height: 2px; width: 100%;
@@ -776,6 +790,16 @@
 
 <main id="top">
 
+  <!-- PLATEFORME — bandeau d'annonce (accueil seulement) : la plateforme en libre-service, a retirer quand la plateforme ouvre -->
+  <div class="platform-banner wrap" role="note" aria-label="Coming soon: the bench, self-service.">
+    <div class="pb-frame">
+      <picture>
+        <source srcset="assets/teasing-site-bandeau-2400x600.webp" type="image/webp">
+        <img src="assets/teasing-site-bandeau-2400x600.png" width="2400" height="600" alt="The Heretic Eval Bench gauge, its arc three quarters drawn, the last quarter still in outline.">
+      </picture>
+    </div>
+  </div>
+
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -784,7 +808,7 @@
         <p class="lede reveal" style="--d:.16s">Abliterated, fine-tuned and so-called uncensored builds, <strong>measured against the base model they were derived from</strong>, under one frozen public protocol. The base and the modified model run the same prompts, on the same machine, and both sides of every pair are published.</p>
         <div class="cta-row reveal" style="--d:.24s">
           <a class="btn btn-primary" href="reports.html">See the latest measurement</a>
-          <a class="btn btn-ghost" href="services.html">The 30-day pilot</a>
+          <a class="btn btn-ghost" href="services.html">The free pilot</a>
         </div>
         <p class="hero-note reveal" style="--d:.32s">Model cards grade themselves. This bench is the outside measurement.</p>
       </div>
@@ -981,16 +1005,16 @@
     <h2 class="reveal">For platforms and companies <span class="alt">that ship modified models.</span></h2>
     <p class="reveal">We are a new bench, and we would rather earn trust than invoice for it. Everything starts with the pilot; the paid work is priced in the open, agreed in writing before any run, and paid by Stripe invoice in two halves, the headline numbers in your hands before the balance is due.</p>
     <div class="pilot reveal">
-      <p class="p-tag">The 30-day pilot · Free</p>
-      <h3>Your catalogue, measured before anything is published.</h3>
-      <p>Platforms and companies that ship or host modified open models can take a 30-day pilot, free. The bench tracks the builds you choose, measures new releases as they appear, and sends you the numbers before anything is published. One full private report is included.</p>
+      <p class="p-tag">The pilot · Free</p>
+      <h3>One build, measured against its base, before anything is published.</h3>
+      <p>Platforms and companies that ship or host modified open models can take a free pilot. The bench measures one build of your choice against its exact base, under the full protocol, and sends you the numbers before anything is published. One full private report is included, delivered quickly.</p>
       <ul>
-        <li>30 days of tracking on the builds you choose</li>
+        <li>One paired measurement: your build against its exact base</li>
         <li>Numbers sent to you before publication</li>
         <li>One full private report included</li>
         <li>No card required</li>
       </ul>
-      <p>Nothing converts on its own at day 30: continuing monitoring (CAD 99 a month) starts only on your written decision. Three pilot places run at a time.</p>
+      <p>Nothing converts on its own: the pilot terms stay valid for 7 days after the report is delivered, and continuing monitoring (CAD 99 a month) starts only on your written decision in that window. Three pilot places run at a time.</p>
     </div>
     <div class="prices reveal">
       <div class="price-row">
