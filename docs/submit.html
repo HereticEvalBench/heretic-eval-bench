@@ -669,7 +669,7 @@
   <section class="block wrap" id="status">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">Platform status</span></div>
     <h2 class="reveal">Operator mode, <span class="alt">until the public launch.</span></h2>
-    <p class="prose reveal">The bench currently runs in operator mode: measurements are queued and executed by the bench itself, the way the eleven published reports were produced. Self-service submissions open with the public launch in January 2027. The form below is the launch form: it posts to the platform service, and until the endpoint opens, a submission attempt simply reports that the queue is not open yet. Pilot measurements before the launch are arranged through <a href="services.html">Services</a>.</p>
+    <p class="prose reveal">The bench currently runs in operator mode: measurements are queued and executed by the bench itself, the way the eleven published reports were produced. Self-service submissions open with the public launch in January 2027. The form below is the launch form: it posts to the platform service, and until the endpoint opens, a submission attempt simply reports that the queue is not open yet. Measurements before the launch are arranged through <a href="services.html">Services</a>.</p>
   </section>
 
   <section class="block wrap" id="how">
@@ -846,7 +846,7 @@
   (function () {
     var SERVICE = 'https://app.hereticeval.com';
     function notOpen(el) {
-      el.textContent = 'The submission queue is not open yet: the platform launches in January 2027. Until then, pilot measurements are arranged through Services.';
+      el.textContent = 'The submission queue is not open yet: the platform launches in January 2027. Until then, measurements are arranged through Services.';
     }
     var form = document.getElementById('submit-form');
     form.addEventListener('submit', function (ev) {
