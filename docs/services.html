@@ -77,7 +77,7 @@
     position: sticky; top: 0; z-index: 20;
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; flex-wrap: wrap; }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 24px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
   .brand:hover { text-decoration: none; }
   .brand svg { display: block; }
@@ -181,7 +181,7 @@
   .stat .label { color: var(--muted); font-size: 0.93rem; margin-top: 7px; line-height: 1.55; }
 
   /* Sections */
-  section.block { padding: 96px 0 10px; }
+  section.block { padding: 96px 24px 10px; }
   .sec-head { display: flex; align-items: baseline; gap: 18px; margin: 0 0 20px; }
   .sec-head .no { font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; color: var(--accent); white-space: nowrap; }
   .sec-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
@@ -391,7 +391,7 @@
   form.contact button { cursor: pointer; font: inherit; }
 
   /* CTA band */
-  .cta-band { margin: 90px 0 0; border-top: 1px solid var(--line); padding: 54px 0 6px; }
+  .cta-band { margin: 90px auto 0; border-top: 1px solid var(--line); padding: 54px 24px 6px; }
   .cta-band h2 { margin-bottom: 12px; }
   .cta-band p { color: var(--muted); max-width: 40em; margin: 0 0 24px; }
 
@@ -425,7 +425,7 @@
     .linkcards, .not-list, .contact-grid { grid-template-columns: 1fr; }
     .hero { padding: 64px 0 54px; }
     .page-hero { padding: 56px 0 44px; }
-    section.block { padding: 68px 0 6px; }
+    section.block { padding: 68px 24px 6px; }
     nav.main { gap: 18px; }
     .reports-table .pub-col, .reports-table td.pub { display: none; }
     .panel { padding: 24px 22px 16px; }
@@ -540,9 +540,9 @@
      reelles, aucun debordement horizontal, navigation aeree.
      Au-dela de 700 px, rien ne change.
      Note : les raccourcis padding de section.block, de
-     .topbar-inner et de .cta-band ecrasaient le padding
-     horizontal de .wrap ; il est retabli ici, dans ce seul
-     intervalle de largeur.
+     .topbar-inner et de .cta-band portent desormais le
+     padding horizontal de .wrap (24 px) dans leurs propres
+     valeurs ; l'intervalle ci-dessous le ramene a 20 px.
      ========================================================== */
   @media (max-width: 700px) {
     /* Filet de securite : la page ne defile jamais lateralement */
