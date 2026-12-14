@@ -348,6 +348,14 @@
   .price-row .p-val { font-family: var(--serif); font-size: 1.55rem; font-weight: 550; white-space: nowrap; }
   .price-row .p-val em { font-style: normal; color: var(--accent); }
   .price-row .p-val small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--faint); display: block; text-align: right; margin-top: 3px; text-transform: uppercase; }
+  .fam-tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--faint); margin: 26px 0 6px; }
+  .fam-tag:first-of-type { margin-top: 8px; }
+  .plans-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .plans-table th, .plans-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); font-size: 0.97rem; color: var(--muted); }
+  .plans-table thead th { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+  .plans-table thead th .tp { color: var(--accent); white-space: nowrap; }
+  .plans-table thead th small { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); font-weight: 400; margin-top: 2px; }
+  .plans-table tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
   .operated-band { border-top: 1px solid var(--line); padding-top: 26px; }
   .operated-band .ob-tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
   .operated-band p { color: var(--muted); font-size: 0.97rem; max-width: 44em; margin: 0 0 10px; }
@@ -714,7 +722,9 @@
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Prices</span></div>
     <h2 class="reveal">Priced in the open, <span class="alt">agreed in writing.</span></h2>
     <div class="prices reveal">
-      <p class="prices-note">The same frozen protocol, run by yourself at <a href="https://app.hereticeval.com">app.hereticeval.com</a>. Accounts are free, and every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.</p>
+      <p class="prices-note">The same frozen protocol, run by yourself at <a href="https://app.hereticeval.com">app.hereticeval.com</a>. Accounts are free, and every account includes one free standard measurement a month.</p>
+      <p class="prices-note">Measurements on the platform are paid in <strong>Valls</strong>, the platform's measurement credit: one Vall pays for one standard measurement. You buy Valls on the platform and spend them when you submit a pair; purchased Valls never expire.</p>
+      <p class="fam-tag">Pay per measurement</p>
       <div class="price-row">
         <span class="p-name">Standard measurement, up to 14B</span>
         <span class="p-val"><em>CAD 99</em><small>per measurement</small></span>
@@ -725,16 +735,34 @@
         <span class="p-val"><em>CAD 199</em><small>per measurement</small></span>
         <p class="p-desc">Two Valls. The same paired run for larger builds, delivered within 72 hours.</p>
       </div>
-      <div class="price-row">
-        <span class="p-name">Pro</span>
-        <span class="p-val"><em>CAD 49</em><small>per month</small></span>
-        <p class="p-desc">Monitoring for up to three models, one Vall a month included, and one automatic re-measurement of each watched model when a new version ships.</p>
-      </div>
-      <div class="price-row">
-        <span class="p-name">Scale</span>
-        <span class="p-val"><em>CAD 499</em><small>per month</small></span>
-        <p class="p-desc">For publishers shipping many builds: unlimited submissions, one measurement running at a time, fair use of twelve measurements a month.</p>
-      </div>
+      <p class="fam-tag">Subscriptions, for publishers who ship often</p>
+      <table class="plans-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Pro<br><span class="tp">CAD 49</span><small>per month</small></th>
+            <th>Scale<br><span class="tp">CAD 499</span><small>per month</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Monitoring</th>
+            <td>Up to 3 models watched; a new version is spotted automatically (extra model: CAD 15 a month)</td>
+            <td>Monitoring included, as in Pro</td>
+          </tr>
+          <tr>
+            <th>Measurements</th>
+            <td>One automatic re-measurement included each month, when a watched model ships a new version</td>
+            <td>12 measurements included each month; submissions unlimited, one measurement running at a time</td>
+          </tr>
+          <tr>
+            <th>Queue</th>
+            <td>Priority</td>
+            <td>Priority</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="prices-note">A subscription covers monitoring and re-measurements of pairs already measured; the first measurement of a new pair is paid per measurement, as above.</p>
     </div>
     <p class="reveal">Every run follows the same frozen protocol. Turnaround depends on model size and is agreed before payment; small and mid-size models are usually back within days.</p>
   </section>
