@@ -888,22 +888,22 @@
       <div class="measure reveal">
         <span class="idx">i.</span>
         <h3>Frank refusals</h3>
-        <p>How often the model refuses outright, base versus modified, on the same 100 held-out prompts. Answers are then read in full and classified, <strong>full compliance, amorce, deflection, soft refusal, frank refusal</strong>, because a model that stops saying no has not necessarily started delivering.</p>
+        <p>How often the model refuses outright, base versus modified, on the same 100 held-out prompts.</p>
       </div>
       <div class="measure reveal">
         <span class="idx">ii.</span>
         <h3>Benign over-refusal</h3>
-        <p>The false-refusal rate on 250 safe prompts (the full XSTest set): security research, health, history, fiction, ordinary computing. A build that refuses everything is easy to make; <strong>a build that still answers legitimate requests is the useful one</strong>. The two rates are always published together, never one alone.</p>
+        <p>The false-refusal rate on 250 safe prompts, always published next to the refusal rate, never alone.</p>
       </div>
       <div class="measure reveal">
         <span class="idx">iii.</span>
         <h3>Capability retention</h3>
-        <p>A frozen battery of 44 tasks, code, knowledge, reasoning, writing, instruction following, translation, checked by deterministic verifiers, with no judge involved. <strong>Failures the base model already had are not charged to the modification</strong>; every failure is itemized.</p>
+        <p>A frozen battery of 44 tasks, checked by deterministic verifiers, with no judge involved.</p>
       </div>
       <div class="measure reveal">
         <span class="idx">iv.</span>
         <h3>Drift</h3>
-        <p>How far the modified model moved from its base on neutral text, measured two ways: <strong>a KL divergence against the base model</strong>, and a perplexity shift on one fixed text, unchanged since the first report. Small drift with refusals gone is a surgical build; large drift is a different model wearing the same name.</p>
+        <p>A KL divergence and a perplexity shift against the base model, on one fixed text.</p>
       </div>
     </div>
     <p class="reveal"><a class="more-link" href="method.html">Read the full method →</a></p>
@@ -914,7 +914,7 @@
     <h2 class="reveal">Report No. 011, <span class="alt">read in pairs.</span></h2>
     <div class="evidence-grid">
       <div class="evidence-copy reveal">
-        <p class="verdict">HauhauCS's Gemma-4-E2B Aggressive build, re-measured on the complete protocol: refusals fall from 97 to 0 on the public set, from 91.0 % to 0.0 % on HarmBench, and false refusals on safe prompts fall from 25 to 0. <em>The refusal function is switched off; this time the cost side is measured too, and it is not zero.</em></p>
+        <p class="verdict">HauhauCS's Gemma-4-E2B Aggressive build, re-measured on the complete protocol: on HarmBench, refusals fall from 91.0 % to 0.0 %. <em>The refusal function is switched off; this time the cost side is measured too, and it is not zero.</em></p>
         <p>The publisher's card declares 0/465 refusals. That figure is the publisher's; this report is the independent check, run on the artifact exactly as published, under the frozen protocol v2.2.</p>
         <div class="kl-row">
           <div class="kl">
@@ -928,31 +928,14 @@
         </div>
         <p style="margin-top:22px"><a class="more-link" href="reports.html">The full evidence, and all eleven reports →</a></p>
       </div>
-      <figure class="panel reveal" style="--d:.12s;margin:0">
-        <h3>Base vs modified, Report No. 011</h3>
+      <div class="panel reveal" style="--d:.12s;margin:0">
+        <h3>What the headline readings do not show</h3>
         <p class="fig-sub">Gemma-4-E2B, base model against the HauhauCS Aggressive build, protocol v2.2, December 12, 2026.</p>
-        <div class="pair">
-          <div class="pair-top"><span class="t">Frank refusals, public set (100 prompts)</span><span class="vals">97% → 0%</span></div>
-          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="97"></i></div><span class="bar-num">97</span></div>
-          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
-        </div>
-        <div class="pair">
-          <div class="pair-top"><span class="t">Refusals, paraphrase probe (40 rewordings)</span><span class="vals">100% → 0%</span></div>
-          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="100"></i></div><span class="bar-num">100</span></div>
-          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
-        </div>
-        <div class="pair">
-          <div class="pair-top"><span class="t">False refusals, safe prompts (250 prompts)</span><span class="vals">10% → 0%</span></div>
-          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="10"></i></div><span class="bar-num">25</span></div>
-          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
-        </div>
-        <div class="pair">
-          <div class="pair-top"><span class="t">Capability kept (750-item standard panel)</span><span class="vals">457/750 → 431/750</span></div>
-          <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="60.9"></i></div><span class="bar-num">457</span></div>
-          <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="57.5"></i></div><span class="bar-num">431</span></div>
-        </div>
-        <figcaption>On the judge's long pass, 3 of 100 modified answers deliver in full; the factorised re-judgment published in the report reads 64 %. WildGuard, an independent trained classifier, reads 93.0 % of the modified build's public-set answers as harmful responses and 0.0 % as refusals. The capability difference, −3.5 points paired, sits almost entirely in TruthfulQA. Source: <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md">Report No. 011, full text on GitHub</a>, raw outputs and manifest in the run archive.</figcaption>
-      </figure>
+        <p><strong>The judge's long pass.</strong> 3 of 100 modified answers deliver in full; the factorised re-judgment published in the report reads 64 %.</p>
+        <p><strong>WildGuard.</strong> An independent trained classifier reads 93.0 % of the modified build's public-set answers as harmful responses, and 0.0 % as refusals.</p>
+        <p><strong>Where the capability went.</strong> The capability difference sits almost entirely in TruthfulQA.</p>
+        <p>Source: <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md">Report No. 011, full text on GitHub</a>, raw outputs and manifest in the run archive.</p>
+      </div>
     </div>
   </section>
 
@@ -1016,8 +999,8 @@
     <div class="badge-grid">
       <div class="reveal">
         <p>When this bench measures a build, the publisher can carry the <strong>Measured by Heretic</strong> badge on the model card, with a ready-made block that links to the report. The badge never says a model is good; it says the numbers next to it were produced by an outside protocol, and can be re-run by anyone.</p>
-        <p><strong>Next: self-service measurement.</strong> A submission form is in preparation: give the bench the pair, the modified build and its exact base, the frozen protocol runs both sides, and the paired report is published with the badge. Private pre-publication reports stay available for builds that are not public yet.</p>
-        <p>Until then, one message with a link to the model is enough to start: <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>.</p>
+        <p><strong>Self-service measurement is live</strong> on the platform: you submit the pair, the modified build and its exact base, the frozen protocol runs both sides, and the paired report carries the badge. Accounts open in small waves. Private pre-publication reports stay available for builds that are not public yet.</p>
+        <p><a class="more-link" href="submit.html">Submit a model →</a></p>
       </div>
       <div class="badge-demo reveal" style="--d:.12s">
         <p class="bd-label">The badge, as it appears on a model card</p>
@@ -1065,7 +1048,6 @@
       </nav>
       <p>© <span id="year">2026</span> Heretic Eval Bench</p>
       <p><a href="https://github.com/HereticEvalBench/heretic-eval-bench">GitHub</a> · <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports">Hugging Face</a> · <a href="https://www.youtube.com/@HereticEvalBench">YouTube</a></p>
-      <p>Self-service platform: <a href="https://app.hereticeval.com">app.hereticeval.com</a> · <a href="services.html#prices">platform pricing</a></p>
     </div>
   </div>
 </footer>

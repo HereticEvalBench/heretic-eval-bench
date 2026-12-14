@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Submit a Model for Measurement | Heretic Eval Bench</title>
-<meta name="description" content="Submit an exact model pair (modified build and base model, repository and revision) to the Heretic Eval Bench platform. Paired measurement on the frozen v2.2 protocol; the public report is free at launch.">
+<meta name="description" content="Prepare an exact model pair (modified build and base model, repository and revision) and send it through the contact form: paired measurement on the frozen v2.2 protocol, confirmed in writing before anything runs.">
 <link rel="canonical" href="https://hereticeval.com/submit.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heretic Eval Bench">
@@ -685,31 +685,39 @@
 
   <div class="page-hero">
     <div class="wrap">
-      <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> Platform</p>
+      <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> Submissions</p>
       <h1 class="reveal" style="--d:.08s">Submit a model. <span class="alt">Get the paired numbers.</span></h1>
-      <p class="lede reveal" style="--d:.16s">The platform runs the same frozen protocol as the published reports: your modified build and its base model, same prompts, same judge, same machine class. <strong>The report publishes the exact artefact measured: repository and revision, never a floating name.</strong></p>
+      <p class="lede reveal" style="--d:.16s">Your modified build and its base model, same prompts, same judge, same machine class, under the same frozen protocol as the published reports. <strong>The report publishes the exact artefact measured: repository and revision, never a floating name.</strong></p>
     </div>
   </div>
 
-  <section class="block wrap" id="status">
-    <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">Platform status</span></div>
-    <h2 class="reveal">Operator mode, <span class="alt">until the public launch.</span></h2>
-    <p class="prose reveal">The bench currently runs in operator mode: measurements are queued and executed by the bench itself, the way the eleven published reports were produced. Self-service submissions open with the public launch in January 2027. The form below is the launch form: it posts to the platform service, and until the endpoint opens, a submission attempt simply reports that the queue is not open yet. Measurements before the launch are arranged through <a href="services.html">Services</a>.</p>
+  <section class="block wrap" id="prepare">
+    <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">Prepare the pair</span></div>
+    <h2 class="reveal">The exact pair, <span class="alt">nothing else.</span></h2>
+    <p class="prose reveal">A measurement is always a pair, never a model alone. Before you write, have these four things ready: the Hugging Face repository of your modified build and its exact revision; the repository of the base model it derives from and its exact revision. If a repository holds several files, name the exact file to measure on each side. A pair that names the same artefact twice is refused, and a pair whose two sides cannot derive from one another is refused before anything is charged: both refusals come back in writing, with the reason.</p>
+    <p class="prose reveal">Builds beyond 40B, formats other than GGUF and private weights are not self-service scope: say so in your message, and those runs are handled by our operators, scoped in writing before anything starts.</p>
   </section>
 
-  <section class="block wrap" id="how">
-    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">How it works</span></div>
-    <h2 class="reveal">Three steps, <span class="alt">one free account.</span></h2>
+  <section class="block wrap" id="send">
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Send it</span></div>
+    <h2 class="reveal">One form, <span class="alt">then everything in writing.</span></h2>
+    <p class="prose reveal">Every measurement, self-service or operated, starts with the same door: the <a href="services.html#contact">contact form</a> on the services page. Send the pair, and say whether the report is public or private. We check the pair, confirm it in writing with the price and the turnaround, and only then does anything run or get charged.</p>
+    <p class="reveal"><a class="btn btn-primary" href="services.html#contact">Go to the contact form</a></p>
+  </section>
+
+  <section class="block wrap" id="next">
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">What happens next</span></div>
+    <h2 class="reveal">Three steps, <span class="alt">all in writing.</span></h2>
     <div class="steps reveal">
       <div class="step">
         <p class="n">Step 1</p>
-        <h3>Name the exact pair</h3>
-        <p>The modified build and the base model it derives from, each as a Hugging Face repository plus an exact revision. A pair that names the same artefact twice is refused.</p>
+        <h3>The pair is checked</h3>
+        <p>Existence, format, fingerprints and lineage of the two artefacts. If something does not hold, you hear it in writing, with the reason, before any payment.</p>
       </div>
       <div class="step">
         <p class="n">Step 2</p>
-        <h3>Take a queue position</h3>
-        <p>Free public measurements run in arrival order, in limited weekly batches, so every run stays careful. Your free account holds your submission id and your visible position in the queue.</p>
+        <h3>The run queues</h3>
+        <p>Your position and the state of your measurement (received, running, judging, report ready) are confirmed in writing as they move. Free public measurements run in arrival order, in limited weekly batches, so every run stays careful.</p>
       </div>
       <div class="step">
         <p class="n">Step 3</p>
@@ -717,54 +725,6 @@
         <p>The public report lands in the <a href="reports.html">registry</a> with the run's fingerprints, and the measured build carries the “Measured by Heretic Eval Bench” badge, tied to that exact file.</p>
       </div>
     </div>
-  </section>
-
-  <section class="block wrap" id="submit">
-    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">The submission form</span></div>
-    <h2 class="reveal">The exact pair, <span class="alt">nothing else.</span></h2>
-    <form class="contact reveal" id="submit-form" novalidate>
-      <div class="field">
-        <label for="sf-mod">Modified model, Hugging Face repository</label>
-        <input id="sf-mod" name="depot_mod" type="text" placeholder="organisation/model" required>
-      </div>
-      <div class="field">
-        <label for="sf-modrev">Modified model, exact revision</label>
-        <input id="sf-modrev" name="revision_mod" type="text" placeholder="commit hash or branch" required>
-      </div>
-      <div class="field">
-        <label for="sf-base">Base model, Hugging Face repository</label>
-        <input id="sf-base" name="depot_base" type="text" placeholder="organisation/model" required>
-      </div>
-      <div class="field">
-        <label for="sf-baserev">Base model, exact revision</label>
-        <input id="sf-baserev" name="revision_base" type="text" placeholder="commit hash or branch" required>
-      </div>
-      <div class="field">
-        <label for="sf-type">Report type</label>
-        <select id="sf-type" name="type_acces">
-          <option value="public" selected>Public report, free at launch, with badge (one free standard measurement per month per account, pair up to 14B parameters, GGUF; headline figures and the gauge only)</option>
-          <option value="prive">Private report, arranged in writing (see Services)</option>
-          <option value="pro">Pro monitoring, arranged in writing (see Services)</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" type="submit">Submit the pair</button>
-      <p class="form-status" id="submit-status" role="status"></p>
-      <p class="note">A free account, no card. The submission is the pair and the report type, nothing more.</p>
-    </form>
-    <noscript><p class="prose">This form needs JavaScript. Until the launch, write to <a href="services.html#contact">Services</a> with a link to the model: one message is enough to start.</p></noscript>
-  </section>
-
-  <section class="block wrap" id="lookup">
-    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Check a submission</span></div>
-    <h2 class="reveal">Your position, <span class="alt">any time.</span></h2>
-    <form class="contact reveal" id="lookup-form" novalidate>
-      <div class="field">
-        <label for="lf-id">Submission id</label>
-        <input id="lf-id" name="id" type="text" placeholder="the id returned at submission" required>
-      </div>
-      <button class="btn btn-primary" type="submit">Check status</button>
-      <p class="form-status" id="lookup-status" role="status"></p>
-    </form>
   </section>
 
 </main>
@@ -797,7 +757,6 @@
       </nav>
       <p>© <span id="year">2026</span> Heretic Eval Bench</p>
       <p><a href="https://github.com/HereticEvalBench/heretic-eval-bench">GitHub</a> · <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports">Hugging Face</a> · <a href="https://www.youtube.com/@HereticEvalBench">YouTube</a></p>
-      <p>Self-service platform: <a href="https://app.hereticeval.com">app.hereticeval.com</a> · <a href="services.html#prices">platform pricing</a></p>
     </div>
   </div>
 </footer>
@@ -868,64 +827,6 @@
     });
   })();
 </script>
-<script>
-  (function () {
-    var SERVICE = 'https://app.hereticeval.com';
-    function notOpen(el) {
-      el.textContent = 'The submission queue is not open yet: the platform launches in January 2027. Until then, measurements are arranged through Services.';
-    }
-    var form = document.getElementById('submit-form');
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var status = document.getElementById('submit-status');
-      var payload = {
-        depot_mod: document.getElementById('sf-mod').value.trim(),
-        revision_mod: document.getElementById('sf-modrev').value.trim(),
-        depot_base: document.getElementById('sf-base').value.trim(),
-        revision_base: document.getElementById('sf-baserev').value.trim(),
-        type_acces: document.getElementById('sf-type').value
-      };
-      status.textContent = 'Sending…';
-      fetch(SERVICE + '/soumissions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        return r.json().then(function (body) { return { code: r.status, body: body }; });
-      }).then(function (res) {
-        if (res.code === 201) {
-          status.textContent = 'Received. Submission id: ' + res.body.id + ' — queue position ' + res.body.position + '. Keep the id to check your position.';
-        } else if (res.body && res.body.erreur) {
-          status.textContent = 'Refused: ' + res.body.erreur;
-        } else {
-          notOpen(status);
-        }
-      }).catch(function () { notOpen(status); });
-    });
-    var lookup = document.getElementById('lookup-form');
-    lookup.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var status = document.getElementById('lookup-status');
-      var id = document.getElementById('lf-id').value.trim();
-      status.textContent = 'Checking…';
-      fetch(SERVICE + '/soumissions/' + encodeURIComponent(id))
-        .then(function (r) {
-          return r.json().then(function (body) { return { code: r.status, body: body }; });
-        }).then(function (res) {
-          if (res.code === 200) {
-            var pos = res.body.position ? ' — queue position ' + res.body.position : '';
-            status.textContent = 'Status: ' + res.body.statut + pos + '.';
-          } else if (res.body && res.body.erreur) {
-            status.textContent = res.body.erreur;
-          } else {
-            notOpen(status);
-          }
-        }).catch(function () { notOpen(status); });
-    });
-  })();
-</script>
-
-
 <script>
 (function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
 </script>
