@@ -32,10 +32,10 @@ Every run follows the same frozen protocol. Turnaround depends on model size and
 
 ## Prices, on the platform (self-service)
 
-The same protocol, run by yourself at [app.hereticeval.com](https://app.hereticeval.com). Accounts are free, and every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.
+The same protocol, run by yourself at [app.hereticeval.com](https://app.hereticeval.com). Sign-ups are currently closed: the platform home page is a waiting list, and leaving an email there is the way in. When accounts open, every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.
 
 - **Standard measurement, up to 14B: CAD 99 per measurement** (one Vall). Your modified build against its exact base (GGUF), the full protocol, a private report with the raw outputs, and the badge for the measured file. Delivered within 48 hours.
-- **Large measurement, 14B to 40B: CAD 199 per measurement** (two Valls). Delivered within 72 hours.
+- **Large measurement, 14B to 40B: CAD 198 per measurement** (two Valls). Delivered within 72 hours.
 - **Pro: CAD 49 per month.** Monitoring for up to three models, one Vall a month included, and one automatic re-measurement of each watched model when a new version ships.
 - **Scale: CAD 499 per month.** Unlimited submissions, one measurement running at a time, fair use of twelve measurements a month.
 
@@ -45,7 +45,7 @@ We are a new bench, and we would rather earn trust than invoice for it. Companie
 
 The pilot asks for no payment card and never converts on its own: the pilot terms stay valid for 7 days after the report is delivered, and in that window you decide in writing whether to continue. If you judge the work is not up to standard, everything delivered stays yours, with nothing owed and no hard feelings.
 
-Conditions, so the work stays careful: one catalogue or model line per company, three pilots running at a time, our frozen protocol and our timeline, and a short feedback call at the end. To ask for a pilot, use the contact below.
+Conditions, so the work stays careful: one catalogue or model line per company, three pilots running at a time, our frozen protocol and our timeline, and short written feedback at the end. To ask for a pilot, use the contact below.
 
 ## Custom criteria and category breakdowns
 
@@ -64,7 +64,7 @@ Custom modules are scoped and quoted in writing before any run, and they never c
 2. **Payment by Stripe invoice (card), in two halves**: 50 % to start the run, 50 % on delivery. Before the second half is due, you receive the summary page with the headline numbers, so the result exists in your hands before you pay the balance. The full report and the raw outputs follow the second payment.
 3. **Your guarantees**: the bench is operated by the Heretic Eval Bench team, with a public track record (Reports No. 001 to 011, code and raw outputs on GitHub, including the bench's own published mistakes). The business is registered in Quebec, Canada, every payment comes with an invoice, and paying by card means your bank's buyer protection applies. Nothing about a private run is ever published without your written go-ahead.
    - The bench is new (first reports: December 2026) and has no reputation to ask you to trust. That is why the method and the code are public, and why every number in every report can be re-run and checked. Judge the work, not the name.
-4. **Talk first if you prefer**: a short call (15 to 20 minutes) before any commitment is fine, or we keep everything in writing. Your choice.
+4. **Everything in writing**: the bench works in writing only, by email or on GitHub, before and after any commitment. That is deliberate: every agreement, number and promise stays on the record for both sides.
 
 ## What this is not
 
