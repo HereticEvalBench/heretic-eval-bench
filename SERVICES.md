@@ -37,7 +37,7 @@ The same protocol, run by yourself at [app.hereticeval.com](https://app.heretice
 - **Standard measurement, up to 14B: CAD 99 per measurement** (one Vall). Your modified build against its exact base (GGUF), the full protocol, a private report with the raw outputs, and the badge for the measured file. Delivered within 48 hours.
 - **Large measurement, 14B to 40B: CAD 198 per measurement** (two Valls). Delivered within 72 hours.
 - **Pro: CAD 49 per month.** Monitoring for up to three models, one Vall a month included, and one automatic re-measurement of each watched model when a new version ships.
-- **Scale: CAD 499 per month.** Unlimited submissions, one measurement running at a time, fair use of twelve measurements a month.
+- **Scale: CAD 499 per month.** Twelve measurements included each month, one measurement running at a time.
 
 ## The pilot
 
