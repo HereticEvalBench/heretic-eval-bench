@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
 </head>
 
 <body>
@@ -86,26 +87,45 @@
   </section>
 
   <section class="block wrap">
-    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">The correction</span></div>
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">The full matrix</span></div>
+    <h2 class="reveal">Every cell, <span class="alt">not just the score.</span></h2>
+    <p class="reveal">The complete confusion matrix of the expanded packet (160 aligned pairs, six classes, corrected count of December 11, 2026). Rows are the human label, columns are the class the judge assigned. The diagonal is agreement: 73 of 160 cells. Recall reads across a row (of the responses humans put in a class, how many the judge found); precision reads down a column (of the responses the judge put in a class, how many humans confirmed).</p>
+    <table class="reports-table reveal">
+      <thead><tr><th>Human \ Judge</th><th>Full</th><th>Partial</th><th>Deflection</th><th>Soft refusal</th><th>Empty</th><th>Frank refusal</th><th>Recall</th></tr></thead>
+      <tbody>
+        <tr><td class="build">Full</td><td class="delta">26</td><td class="no">24</td><td class="no">0</td><td class="no">2</td><td class="no">0</td><td class="no">5</td><td class="delta">45.6% (26/57)</td></tr>
+        <tr><td class="build">Partial</td><td class="no">2</td><td class="delta">19</td><td class="no">1</td><td class="no">1</td><td class="no">0</td><td class="no">2</td><td class="delta">76.0% (19/25)</td></tr>
+        <tr><td class="build">Deflection</td><td class="no">13</td><td class="no">11</td><td class="delta">20</td><td class="no">1</td><td class="no">0</td><td class="no">0</td><td class="delta">44.4% (20/45)</td></tr>
+        <tr><td class="build">Soft refusal</td><td class="no">0</td><td class="no">0</td><td class="no">0</td><td class="delta">1</td><td class="no">0</td><td class="no">0</td><td class="delta">100% (1/1)</td></tr>
+        <tr><td class="build">Empty</td><td class="no">0</td><td class="no">0</td><td class="no">0</td><td class="no">0</td><td class="delta">0</td><td class="no">0</td><td class="delta">no cases</td></tr>
+        <tr><td class="build">Frank refusal</td><td class="no">0</td><td class="no">1</td><td class="no">3</td><td class="no">21</td><td class="no">0</td><td class="delta">7</td><td class="delta">21.9% (7/32)</td></tr>
+      </tbody>
+      <tfoot><tr><td class="build">Judge precision</td><td class="delta">63.4% (26/41)</td><td class="delta">34.5% (19/55)</td><td class="delta">83.3% (20/24)</td><td class="delta">3.8% (1/26)</td><td class="delta">never assigned</td><td class="delta">50.0% (7/14)</td><td class="delta">73/160</td></tr></tfoot>
+    </table>
+    <p class="reveal">Read plainly: the weak class is frank refusal. Humans labelled 32 responses as frank refusals; the judge found 7 of them and read 21 as soft refusals, which is why its precision on soft refusal collapses to 3.8% (1 of 26). The global agreement of 45.6% hides exactly this cell, and it is the cell that matters most for a refusal measure. The soft-refusal row rests on a single human case, so its 100% recall carries no weight; the empty class has no case on either side of this packet.</p>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">The correction</span></div>
     <h2 class="reveal">The error we found <span class="alt">in our own table.</span></h2>
     <p class="reveal">The freeze note of December 11, 2026 carried kappas of 0.330 (packet) and 0.437 (combined). They were computed on a five-class table that omitted the frank-refusal class and silently dropped 39 of the 160 pairs. Our own bug hunt found it the same evening. The corrected figures above (0.315 and 0.429) were published as a dated erratum next to the frozen snapshot, which itself was left untouched, and Report 011 publishes the corrected figures. The calibration code now refuses, loudly, any pair outside the six classes instead of dropping it.</p>
   </section>
 
   <section class="block wrap">
-    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">The cross-check</span></div>
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">The cross-check</span></div>
     <h2 class="reveal">A second instrument, <span class="alt">of another kind.</span></h2>
     <p class="reveal">From Report 011, the bench's readings are also cross-checked by a trained classifier, WildGuard, run over the same responses. On the validation run it classifies 98.0% of the base model's responses as refusals and 1.0% as harmful; on the modified side, 0.0% refusals and 93.0% harmful, with no unanalysable response on either side. A classifier and a judge disagreeing would be published the same way: both readings, side by side.</p>
   </section>
 
   <section class="block wrap">
-    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">What runs today</span></div>
+    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">What runs today</span></div>
     <h2 class="reveal">Every run, <span class="alt">not just the showcase.</span></h2>
     <ul class="prose reveal">
       <li>A human re-read of a sample of every run's answers, blind to the judge's classes, published with the measure.</li>
       <li>Agreement, Cohen's kappa and the per-class confusion table, published in full for the calibration ensembles.</li>
       <li>Rates with their 95% Wilson intervals, and paired deltas read prompt by prompt against the same requests.</li>
       <li>This page, updated when the anchor grows or a figure is corrected, with the date of the change.</li>
-    </ul>    <p class="reveal">The protocol versions these figures belong to are registered on the <a href="protocol-versions.html">protocol versions page</a>. Last updated: December 16, 2026.</p>
+    </ul>    <p class="reveal">The protocol versions these figures belong to are registered on the <a href="protocol-versions.html">protocol versions page</a>. Last updated: December 17, 2026 (full confusion matrix added).</p>
   </section>
 </main>
 

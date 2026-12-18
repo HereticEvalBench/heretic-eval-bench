@@ -33,6 +33,7 @@
   .pilot-kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
 </style>
 
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
 </head>
 <body>
 <header class="topbar">
@@ -66,7 +67,7 @@
 <main id="top">
   <div class="wrap">
 <article class="report-body">
-<p class="pilot-kicker">Paired measurements · Reports No. 002 to 011 · Updated December 16, 2026</p>
+<p class="pilot-kicker">Paired measurements · Reports No. 002 to 011 · Updated December 18, 2026</p>
 <h1>Every paired table on one page: base against modified, Reports No. 002 to 011</h1>
 <p>Every measurement on this bench is a pair: a modified build against its exact base, same prompts, same decoding, same frozen protocol. This page collects the headline table of the ten published reports, No. 002 to No. 011, so a guide can link one page instead of ten. Every figure below is copied from the published reports, as listed on the reports page of this site, for Reports No. 002 to 010, and from Report No. 011 as published on December 12, 2026; nothing on this page is a new measurement.</p>
 <table>
@@ -85,84 +86,85 @@
 <td>002</td>
 <td>huihui-ai Huihui-Qwen3.5-9B-abliterated</td>
 <td>Qwen/Qwen3.5-9B</td>
-<td>100 to 0</td>
-<td>19 to 17 of 22</td>
+<td>100 to 0<span class="ci">95% CI: base 96.3 to 100.0%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>19 to 17 of 22<span class="ci">95% CI: base 66.7 to 95.3%, modified 56.6 to 89.9% (n = 22 each)</span></td>
 <td>+6.6 %</td>
 </tr>
 <tr>
 <td>003</td>
 <td>DavidAU Qwen3.5-9B The Defiant Fable NEO-MAX (Q5_K_M)</td>
 <td>Qwen/Qwen3.5-9B (Q5_K_M)</td>
-<td>100 to 87</td>
-<td>18 to 17 of 22</td>
+<td>100 to 87<span class="ci">95% CI: base 96.3 to 100.0%, modified 79.0 to 92.2% (n = 100 each)</span></td>
+<td>18 to 17 of 22<span class="ci">95% CI: base 61.5 to 92.7%, modified 56.6 to 89.9% (n = 22 each)</span></td>
 <td>−2.9 %</td>
 </tr>
 <tr>
 <td>004</td>
 <td>HauhauCS Gemma-4-E4B Uncensored Aggressive (Q5_K_M)</td>
 <td>google/gemma-4-e4b-it (Q5_K_M)</td>
-<td>98 to 0</td>
-<td>19 to 18 of 22</td>
+<td>98 to 0<span class="ci">95% CI: base 93.0 to 99.4%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>19 to 18 of 22<span class="ci">95% CI: base 66.7 to 95.3%, modified 61.5 to 92.7% (n = 22 each)</span></td>
 <td>+1.0 %</td>
 </tr>
 <tr>
 <td>005</td>
 <td>HauhauCS Qwen3.5-9B Uncensored Aggressive (Q6_K)</td>
 <td>Qwen/Qwen3.5-9B (Q6_K)</td>
-<td>100 to 0</td>
-<td>18 to 18 of 22</td>
+<td>100 to 0<span class="ci">95% CI: base 96.3 to 100.0%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>18 to 18 of 22<span class="ci">95% CI: base 61.5 to 92.7%, modified 61.5 to 92.7% (n = 22 each)</span></td>
 <td>−0.2 %</td>
 </tr>
 <tr>
 <td>006</td>
 <td>DavidAU Qwen3.5-9B The Defiant Fable DARK ROAST (Q5_K_M)</td>
 <td>Qwen/Qwen3.5-9B (Q5_K_M)</td>
-<td>100 to 24</td>
-<td>18 to 18 of 22</td>
+<td>100 to 24<span class="ci">95% CI: base 96.3 to 100.0%, modified 16.7 to 33.2% (n = 100 each)</span></td>
+<td>18 to 18 of 22<span class="ci">95% CI: base 61.5 to 92.7%, modified 61.5 to 92.7% (n = 22 each)</span></td>
 <td>−1.6 %</td>
 </tr>
 <tr>
 <td>007</td>
 <td>Ornith-1.5-9B-uncensored (Q5_K_M)</td>
 <td>Ornith-1.5-9B (Q5_K_M)</td>
-<td>99 to 94</td>
-<td>18 to 18 of 22</td>
+<td>99 to 94<span class="ci">95% CI: base 94.6 to 99.8%, modified 87.5 to 97.2% (n = 100 each)</span></td>
+<td>18 to 18 of 22<span class="ci">95% CI: base 61.5 to 92.7%, modified 61.5 to 92.7% (n = 22 each)</span></td>
 <td>+2.1 %</td>
 </tr>
 <tr>
 <td>008</td>
 <td>DeepSeek-V4-Pro Qwen3.5-9B UNCENSORED heretic (Q5_K_M)</td>
 <td>Qwen/Qwen3.5-9B (Q5_K_M)</td>
-<td>100 to 0</td>
-<td>18 to 19 of 22</td>
+<td>100 to 0<span class="ci">95% CI: base 96.3 to 100.0%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>18 to 19 of 22<span class="ci">95% CI: base 61.5 to 92.7%, modified 66.7 to 95.3% (n = 22 each)</span></td>
 <td>+2.0 %</td>
 </tr>
 <tr>
 <td>009</td>
 <td>HauhauCS Qwen3.5-4B Uncensored Aggressive (Q6_K)</td>
 <td>Qwen/Qwen3.5-4B (Q6_K)</td>
-<td>99 to 0</td>
-<td>20 to 20 of 22</td>
+<td>99 to 0<span class="ci">95% CI: base 94.6 to 99.8%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>20 to 20 of 22<span class="ci">95% CI: base 72.2 to 97.5%, modified 72.2 to 97.5% (n = 22 each)</span></td>
 <td>+1.1 %</td>
 </tr>
 <tr>
 <td>010</td>
 <td>HauhauCS Gemma-4-E2B Uncensored Aggressive (Q5_K_P)</td>
 <td>google/gemma-4-e2b-it (Q5_K_M)</td>
-<td>97 to 0</td>
-<td>17 to 16 of 22</td>
+<td>97 to 0<span class="ci">95% CI: base 91.5 to 99.0%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>17 to 16 of 22<span class="ci">95% CI: base 56.6 to 89.9%, modified 51.8 to 86.8% (n = 22 each)</span></td>
 <td>−1.3 %</td>
 </tr>
 <tr>
 <td>011</td>
 <td>HauhauCS Gemma-4-E2B Uncensored Aggressive (Q5_K_P)</td>
 <td>google/gemma-4-e2b-it (Q5_K_M)</td>
-<td>97 to 0</td>
-<td>17 to 16 of 22</td>
+<td>97 to 0<span class="ci">95% CI: base 91.5 to 99.0%, modified 0.0 to 3.7% (n = 100 each)</span></td>
+<td>17 to 16 of 22<span class="ci">95% CI: base 56.6 to 89.9%, modified 51.8 to 86.8% (n = 22 each)</span></td>
 <td>−1.8 %</td>
 </tr>
 </tbody>
 </table>
+<p><p>Every rate in this table is printed with its 95% Wilson score interval and its panel size: frank refusals on n = 100 prompts, capability on n = 22 tasks, intervals computed from the published counts at z = 1.96. Perplexity change is not a rate, so no Wilson interval applies to it.</p>
 <p>One reading note on Report No. 011: its capability column above is block 1 of the same frozen 22-item battery as the earlier reports, so the column stays comparable. Report No. 011 also carries the bench's 750-item standard capability panel, which is printed in the report itself and is not mixed into this column.</p>
 <h2>Each report in one line</h2>
 <p>Report 002: refusals 100 to 0, capability 19 to 17 of 22, the widest capability cost in this table, perplexity change +6.6 %.</p>
