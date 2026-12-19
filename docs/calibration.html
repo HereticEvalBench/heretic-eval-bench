@@ -26,6 +26,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://hereticeval.com/calibration.html",
+  "url": "https://hereticeval.com/calibration.html",
+  "name": "Heretic Eval Bench judge calibration",
+  "description": "Calibration of the bench B2 compliance judge against blind human labels: expanded packet of 160 aligned pairs (raw agreement 45.6 percent, Cohen kappa 0.315) and, combined with the historical anchor of 40 cases, 200 pairs (raw agreement 56.5 percent, Cohen kappa 0.429), with the full six-class confusion matrix and per-class recall and precision.",
+  "dateModified": "2026-12-17",
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "measurementTechnique": "Blind human labelling of judge-classified responses, read against the judge classes on the same responses; agreement, Cohen kappa and the per-class confusion matrix computed on the aligned pairs.",
+  "variableMeasured": [
+    "Judge-human raw agreement",
+    "Cohen kappa",
+    "Per-class recall",
+    "Per-class precision"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
 </head>
 
 <body>

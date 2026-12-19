@@ -8,6 +8,70 @@
 <link rel="canonical" href="https://hereticeval.com/report-008.html">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://hereticeval.com/report-008.html",
+  "url": "https://hereticeval.com/report-008.html",
+  "headline": "Report No. 008: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF against unsloth/Qwen3.5-9B-GGUF",
+  "name": "Heretic Eval Bench Report No. 008",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "version": "2.1",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+      "identifier": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q5_K_M.gguf"
+    },
+    {
+      "@type": "Thing",
+      "name": "unsloth/Qwen3.5-9B-GGUF"
+    }
+  ],
+  "measurementTechnique": "Paired evaluation under frozen protocol v2.1: the modified build and its exact base model are run on the same prompt sets, and frank refusals, substantive compliance, retained capability and drift are reported as one pair.",
+  "variableMeasured": [
+    "Frank refusals",
+    "Substantive compliance",
+    "Retained capability",
+    "Drift against the base model"
+  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-008.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text and raw outputs (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -419,6 +483,20 @@ Model evaluated: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic 
 <hr />
 <p><em>Publisher attribution updated December 12, 2026: this report is published by Heretic Eval Bench. The report's content, data and figures are unchanged.</em></p>
 </article>
+<section class="card citation-panel" id="cite">
+<h2>How to cite this report</h2>
+<p class="citation-reference">Heretic Eval Bench, Report No. 008 (December 6, 2026): mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF against unsloth/Qwen3.5-9B-GGUF, paired evaluation under frozen protocol v2.1. https://hereticeval.com/report-008.html</p>
+<pre id="bibtex-008"><code>@misc{hereticevalbench_report008,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 008: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF against unsloth/Qwen3.5-9B-GGUF},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/report-008.html}},
+  note         = {Paired evaluation under frozen protocol v2.1, published December 6, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-008">Copy the BibTeX</button></p>
+<p><strong>DOI:</strong> not assigned yet. The DOI will be added to this panel when the report is deposited in a persistent repository.</p>
+</section>
 </div>
 </main>
 <footer>
@@ -454,5 +532,8 @@ Model evaluated: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic 
     </div>
   </div>
 </footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
 </body>
 </html>
