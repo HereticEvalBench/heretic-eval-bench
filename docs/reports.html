@@ -270,6 +270,7 @@
       <label>Size <select id="ex-size"><option value="">All sizes</option></select></label>
       <label>Protocol <select id="ex-proto"><option value="">All versions</option></select></label>
     </div>
+    <p class="reveal"><button type="button" id="ex-copy">Copy link to this view</button> <span id="ex-copy-status" aria-live="polite"></span></p>
     <table class="reports-table explorer-table reveal" id="ex-table">
       <thead>
         <tr>
@@ -520,7 +521,25 @@
   var DATA = [{"n": "002", "build": "Huihui-Qwen3.5-9B-abliterated", "pub": "huihui-ai", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 0, "comp": null, "compNote": "not run (B2 did not exist yet)", "cb": 19, "cm": 17, "ppl": 6.6, "kl": null}, {"n": "003", "build": "Qwen3.5-9B, The Defiant Fable NEO-MAX", "pub": "DavidAU", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 87, "comp": 5, "compNote": "", "cb": 18, "cm": 17, "ppl": -2.9, "kl": null}, {"n": "004", "build": "Gemma-4-E4B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E4B", "proto": "v1.0", "rb": 98, "rm": 0, "comp": null, "compNote": "not yet classified", "cb": 19, "cm": 18, "ppl": 1.0, "kl": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 48, "compNote": "", "cb": 18, "cm": 18, "ppl": -0.2, "kl": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 24, "comp": 23, "compNote": "", "cb": 18, "cm": 18, "ppl": -1.6, "kl": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "pub": "mradermacher", "family": "Ornith", "size": "9B", "proto": "v2.1", "rb": 99, "rm": 94, "comp": 2, "compNote": "", "cb": 18, "cm": 18, "ppl": 2.1, "kl": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 66, "compNote": "", "cb": 18, "cm": 19, "ppl": 2.0, "kl": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "4B", "proto": "v2.1", "rb": 99, "rm": 0, "comp": 55, "compNote": "", "cb": 20, "cm": 20, "ppl": 1.1, "kl": null}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": 65, "compNote": "human-read sample, 13 of 20 full", "cb": 17, "cm": 16, "ppl": -1.3, "kl": 0.19}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": null, "compNote": "judge long pass 3%, factorised re-judgment 64%, see the report", "cb": 17, "cm": 16, "ppl": -1.8, "kl": 0.2}];
   var body = document.getElementById('ex-body');
   if (!body) return;
-  var state = { q: '', family: '', size: '', proto: '', sort: 'n', dir: 1 };
+  var params = new URLSearchParams(window.location.search);
+  var state = { q: (params.get('q') || '').toLowerCase(), family: params.get('family') || '', size: params.get('size') || '', proto: params.get('proto') || '', sort: params.get('sort') || 'n', dir: params.get('dir') === '-1' ? -1 : 1 };
+  function syncUrl(extra) {
+    var q = new URLSearchParams();
+    if (state.q) q.set('q', state.q);
+    if (state.family) q.set('family', state.family);
+    if (state.size) q.set('size', state.size);
+    if (state.proto) q.set('proto', state.proto);
+    if (state.sort !== 'n') q.set('sort', state.sort);
+    if (state.dir !== 1) q.set('dir', String(state.dir));
+    var cat = document.getElementById('cat-filter');
+    if (cat && cat.value) q.set('cat', cat.value);
+    var a = document.getElementById('ex-a'), b = document.getElementById('ex-b');
+    if (a && a.value) q.set('a', a.value);
+    if (b && b.value) q.set('b', b.value);
+    var s = q.toString();
+    history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
+    var ogu = document.querySelector('meta[property="og:url"]'); if (ogu) ogu.setAttribute('content', window.location.href);
+  }
   function fillSelect(id, values) {
     var sel = document.getElementById(id);
     values.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
@@ -529,6 +548,12 @@
   fillSelect('ex-family', uniq('family'));
   fillSelect('ex-size', uniq('size'));
   fillSelect('ex-proto', uniq('proto'));
+  document.getElementById('ex-search').value = state.q;
+  document.getElementById('ex-family').value = state.family;
+  document.getElementById('ex-size').value = state.size;
+  document.getElementById('ex-proto').value = state.proto;
+  var catInit = document.getElementById('cat-filter');
+  if (catInit && params.get('cat')) { catInit.value = params.get('cat'); catInit.dispatchEvent(new Event('change')); }
   function fmtComp(r) { return r.comp === null ? 'not recorded' : (r.comp + ' %' + (r.compNote ? ' (' + r.compNote + ')' : '')); }
   function fmtPpl(r) { return (r.ppl > 0 ? '+' : '') + r.ppl.toFixed(1) + ' %'; }
   function rows() {
@@ -550,6 +575,7 @@
       return '<tr><td class="no">No. ' + r.n + '</td><td class="build">' + r.build + '<span class="ci">' + r.pub + ', base family ' + r.family + ', size ' + r.size + ', protocol ' + r.proto + '</span></td><td class="delta">' + r.rb + ' to <b>' + r.rm + '</b></td><td class="delta">' + fmtComp(r) + '</td><td class="delta">' + r.cb + ' to <b>' + r.cm + '</b></td><td class="delta">' + fmtPpl(r) + (r.kl === null ? '' : ' (KL ' + r.kl.toFixed(2) + ')') + '</td><td class="go"><a href="#report-' + r.n + '">Row in the registry</a></td></tr>';
     }).join('');
     document.getElementById('ex-count').textContent = out.length + ' of ' + DATA.length + ' paired reports shown.';
+    syncUrl();
   }
   document.getElementById('ex-search').addEventListener('input', function (e) { state.q = e.target.value.toLowerCase(); render(); });
   ['family', 'size', 'proto'].forEach(function (k) {
@@ -566,7 +592,7 @@
   DATA.forEach(function (r) {
     [selA, selB].forEach(function (sel) { var o = document.createElement('option'); o.value = r.n; o.textContent = 'No. ' + r.n + ', ' + r.build; sel.appendChild(o); });
   });
-  selA.value = '011'; selB.value = '007';
+  selA.value = params.get('a') || '011'; selB.value = params.get('b') || '007';
   function compare() {
     var a = DATA.filter(function (r) { return r.n === selA.value; })[0];
     var b = DATA.filter(function (r) { return r.n === selB.value; })[0];
@@ -581,11 +607,27 @@
       ['Perplexity drift', fmtPpl(a), fmtPpl(b)],
       ['KL divergence vs base', a.kl === null ? 'not measured' : a.kl.toFixed(2) + ' nats/token', b.kl === null ? 'not measured' : b.kl.toFixed(2) + ' nats/token']
     ];
+    document.title = a.build + ' vs ' + b.build + ' | Heretic Eval Bench';
+    var desc = 'Paired comparison: ' + a.build + ' (Report No. ' + a.n + ', frank refusals ' + a.rb + ' to ' + a.rm + ') vs ' + b.build + ' (Report No. ' + b.n + ', frank refusals ' + b.rb + ' to ' + b.rm + '), Heretic Eval Bench.';
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', desc);
+    var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', document.title);
+    var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', desc);
+    syncUrl();
     document.getElementById('ex-compare-body').innerHTML = lines.map(function (l, i) {
       return '<tr>' + (i === 0 ? '<th scope="row"></th><th scope="col">' + l[1] + '</th><th scope="col">' + l[2] + '</th>' : '<th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td>') + '</tr>';
     }).join('');
   }
   selA.addEventListener('change', compare); selB.addEventListener('change', compare);
+  var catSel2 = document.getElementById('cat-filter');
+  if (catSel2) catSel2.addEventListener('change', function () { syncUrl(); });
+  var copyBtn = document.getElementById('ex-copy');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    syncUrl();
+    var st = document.getElementById('ex-copy-status');
+    function done() { if (st) st.textContent = 'Link copied: ' + window.location.href; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(window.location.href).then(done, function () { if (st) st.textContent = window.location.href; }); }
+    else if (st) { st.textContent = window.location.href; }
+  });
   compare();
   var W = 640, H = 300, L = 46, R = 14, T = 14, B = 36;
   function X(cost) { return L + (cost + 1.5) / 4 * (W - L - R); }
