@@ -7,6 +7,11 @@ permitted changes are a version label line (metadata only) and a
 documented measurement correction (dated CORRECTION.md, old text
 kept), following the Report 003 precedent.
 
+Editorial note, 2026-12-20: three internal working terms in the
+2026-12-11 v2.2 entry (a machine name and two internal programme
+codenames) were replaced with neutral wording. No figure, finding
+or date changed.
+
 ---
 
 ## 2026-12-12: Report No. 011, the first full run under protocol v2.2, with a trained-classifier cross-check
@@ -91,9 +96,8 @@ Every Eval Ever schema.
 Since the specification was drafted on 2026-12-06, the gap
 registry (REGISTRE-LACUNES.md) grew to 101 entries, each closed
 in code and in the protocol, under a rule frozen before its
-first real measurement, by the gap-closure chantier
-(chantier-lacunes). Run 011 is the first full run under v2.2 and
-serves as its validation run; the complementary Legion session
+first real measurement, by the gap-closure programme. Run 011 is the first full run under v2.2 and
+serves as its validation run; the complementary local session
 of 2026-12-11 completed the panels of entries 85 to 99, the
 factorised-judge pass (entry 100), the supplementary judging
 pass that brings the human calibration to 160 pairs (entry 3:
@@ -106,7 +110,7 @@ first real measurement is still to run, and no report will carry
 a number for it before it does.
 
 Declared deviation, in the open: the public announcement of
-v2.2 (chantier H, draft ready since 2026-12-06) has not been
+v2.2 (draft ready since 2026-12-06) has not been
 sent yet. It goes out in session before Report 011 is
 published; Report 011 is the first report published under
 v2.2, and no report published to date uses v2.2.
@@ -125,11 +129,11 @@ to 96); validate_local.py, 54 checks, 0 failures, and
 verifier_non_regression.py --serie (runs 003 to 009 reproduced
 exactly), both re-run on 2026-12-11; the run 011 archive and
 its SHA-256 manifest (39 files, all verified on the freeze
-date); calibration-elargie-complete.json in chantier-lacunes
+date); calibration-elargie-complete.json in the bench workspace
 (160 pairs); the freeze snapshot with its own SHA-256 manifest:
 gel-v2.2-2026-12-11/ next to this repository, with the freeze
 note NOTE-DE-GEL-V2.2.md. This entry adapts the draft prepared
-on 2026-12-06 (chantier-v22/CHANGELOG-V2.2-DRAFT.md) to the
+on 2026-12-06 (the v2.2 draft changelog of 2026-12-06) to the
 state of the bench on the freeze date.
 
 ---
