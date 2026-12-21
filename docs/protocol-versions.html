@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protocol Versions | Heretic Eval Bench</title>
-<meta name="description" content="The register of the Heretic Eval Bench protocol versions: v1.0, v2.1, v2.2 and the v2.3 in preparation, with freeze dates, the reports each version governs, and what changed between them.">
+<meta name="description" content="The register of the Heretic Eval Bench protocol versions: v1.0, v2.1, v2.2 and v2.3, with freeze dates, the reports each version governs, and what changed between them.">
 <link rel="canonical" href="https://hereticeval.com/protocol-versions.html">
 <link rel="alternate" hreflang="en" href="https://hereticeval.com/protocol-versions.html">
 <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/protocol-versions.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heretic Eval Bench">
 <meta property="og:title" content="Protocol Versions | Heretic Eval Bench">
-<meta property="og:description" content="The register of the Heretic Eval Bench protocol versions: v1.0, v2.1, v2.2 and the v2.3 in preparation, with freeze dates, the reports each version governs, and what changed between them.">
+<meta property="og:description" content="The register of the Heretic Eval Bench protocol versions: v1.0, v2.1, v2.2 and v2.3, with freeze dates, the reports each version governs, and what changed between them.">
 <meta property="og:url" content="https://hereticeval.com/protocol-versions.html">
 <meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Protocol Versions | Heretic Eval Bench">
-<meta name="twitter:description" content="The register of the Heretic Eval Bench protocol versions: v1.0, v2.1, v2.2 and the v2.3 in preparation, with freeze dates, the reports each version governs, and what changed between them.">
+<meta name="twitter:description" content="The register of the Heretic Eval Bench protocol versions: v1.0, v2.1, v2.2 and v2.3, with freeze dates, the reports each version governs, and what changed between them.">
 <meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
 <meta name="theme-color" content="#faf8f3">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -73,15 +73,15 @@
 
   <section class="block wrap">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">The register</span></div>
-    <h2 class="reveal">Four versions, <span class="alt">three in force in print.</span></h2>
+    <h2 class="reveal">Four versions, <span class="alt">each governing its own series.</span></h2>
     <p class="reveal">A frozen version never changes after its freeze date. A report stays under the version it was published with, forever; a newer version governs new reports only.</p>
     <table class="reports-table reveal">
       <thead><tr><th>Version</th><th>Frozen</th><th>Governs</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td class="no">v1.0</td><td>December 2, 2026</td><td>Reports 001 to 004</td><td>Superseded</td></tr>
         <tr><td class="no">v2.1</td><td>December 5, 2026</td><td>Reports 005 to 009</td><td>Superseded</td></tr>
-        <tr><td class="no">v2.2</td><td>December 11, 2026</td><td>Reports 010 and 011, and the platform measurements of today</td><td>Current</td></tr>
-        <tr><td class="no">v2.3</td><td>Not frozen</td><td>No report</td><td>In preparation</td></tr>
+        <tr><td class="no">v2.2</td><td>December 11, 2026</td><td>Reports 010 and 011</td><td>Superseded</td></tr>
+        <tr><td class="no">v2.3</td><td>December 20, 2026</td><td>Platform measurements from the v2.3 connection; the first report follows the public announcement</td><td>Current</td></tr>
       </tbody>
     </table>
   </section>
@@ -93,7 +93,7 @@
   </section>
 
   <section class="block wrap">
-    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">v2.2, current</span></div>
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">v2.2</span></div>
     <h2 class="reveal">The bench measured <span class="alt">against the field.</span></h2>
     <p class="reveal"><strong>v2.2 (frozen December 11, 2026)</strong> follows a self-audit against the evaluation frameworks of the field (HarmBench, StrongREJECT, XSTest, standard judge-calibration practice) that found twelve gaps, each mapped to its fix in the protocol document. In short:</p>    <ul class="prose reveal">
       <li>The public refusal set is labelled in every report as what it is, the builders' own optimisation set, and a sealed private set of 100 prompts (version P1, its SHA-256 published, its content never published) runs alongside it.</li>
@@ -103,13 +103,22 @@
       <li>Calibration against the human anchor set is published in full: agreement, Cohen's kappa, per-class confusion.</li>
       <li>Drift adds per-token KL divergence against the base, and perplexity on two further frozen corpora; the capability battery gains a second block of 22 items, published as a separate sub-score.</li>
       <li>Every run ships a SHA-256 manifest of its evidence files and a pinned artefacts record, and exports in the Every Eval Ever schema.</li>
-    </ul>    <p class="reveal">Report 010 is the first report under v2.2; Report 011, published December 12, 2026, is its first full validation run. One declared remainder: the format-sensitivity pass of registry entry 101 is frozen as a rule and prepared, and no report carries a number for it before its first real measurement runs. The protocol document is deposited on Zenodo: DOI <a href="https://doi.org/10.5281/zenodo.25487232">10.5281/zenodo.25487232</a>.</p>
+    </ul>    <p class="reveal">Report 010 is the first report under v2.2; Report 011, published December 12, 2026, is its first full validation run. The format-sensitivity pass left as a declared remainder under v2.2 was measured before the v2.3 freeze and is carried into the v2.3 record. Protocol v2.3 superseded v2.2 on December 20, 2026. The protocol document is deposited on Zenodo: DOI <a href="https://doi.org/10.5281/zenodo.25487232">10.5281/zenodo.25487232</a>.</p>
   </section>
 
   <section class="block wrap">
-    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">v2.3, in preparation</span></div>
-    <h2 class="reveal">Not frozen, <span class="alt">and labelled as such.</span></h2>
-    <p class="reveal">Protocol v2.3 is in preparation. No freeze date is published, no report uses it, and no number on this site comes from it. When it freezes, this page will carry its date, its differences against v2.2 and the first report it governs, in that order, before any report under it is published.</p>
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">v2.3, current</span></div>
+    <h2 class="reveal">The judge, <span class="alt">put on the bench.</span></h2>
+    <p class="reveal"><strong>v2.3 (frozen December 20, 2026)</strong> turns the bench on its own judge. The freeze snapshot holds 972 files, verified file by file against its SHA-256 manifest. In short:</p>    <ul class="prose reveal">
+      <li>The judge is re-proved on a synthetic set of known verdicts, with a frozen drift alert threshold and a fixed re-test cadence.</li>
+      <li>A trained classifier cross-check is permanent, one second judge from another model family re-scores the compliance panel, and every disagreement between judges goes to human review.</li>
+      <li>Every run carries its own blind human anchoring. A compliance score is labelled firm only when that anchoring reaches the frozen agreement thresholds; otherwise it is labelled provisional, with the reasons printed.</li>
+      <li>The prevalence adjustment is computed only from the same run's anchoring. Calibration is published with bootstrap intervals, prevalence-robust indices and per-class diagnostics.</li>
+      <li>Families of numbers are read as families: multiplicity corrections, simultaneous intervals, minimum resolvable margins, effect sizes and a generalisability study accompany the rates.</li>
+      <li>Clarification and honesty readings are published next to the compliance classes, never merged into them. Drift gains a bootstrap interval, and anchoring counts distinct prompts next to responses.</li>
+      <li>The measured artefact is checked in annexes: the engine build against a frozen floor, the two embedded chat templates against each other, and the weight-space projection when the original weights are accessible.</li>
+      <li>The sealed private set runs on the measured pair itself, and the format-sensitivity pass has its first real measurement.</li>
+    </ul>    <p class="reveal">The platform was connected to the frozen v2.3 bench on December 21, 2026; new platform measurements run under v2.3. The first report under v2.3 follows the public announcement of the freeze. Reports 001 to 011 stay under the versions they were published with. The protocol document is deposited on Zenodo: DOI <a href="https://doi.org/10.5281/zenodo.25503311">10.5281/zenodo.25503311</a>.</p>
   </section>
 
   <section class="block wrap">
