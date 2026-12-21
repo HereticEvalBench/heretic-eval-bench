@@ -32,7 +32,7 @@ Every run follows the same frozen protocol. Turnaround depends on model size and
 
 ## Prices, on the platform (self-service)
 
-The same protocol, run by yourself at [app.hereticeval.com](https://app.hereticeval.com). Sign-ups are currently closed: the platform home page is a waiting list, and leaving an email there is the way in. When accounts open, every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.
+The same protocol, run by yourself at [app.hereticeval.com](https://app.hereticeval.com). Sign-ups are open: create an account, submit your pair, and every account includes one free standard measurement a month. On the platform, measurements are paid in Valls: one Vall is one standard measurement.
 
 - **Standard measurement, up to 14B: CAD 99 per measurement** (one Vall). Your modified build against its exact base (GGUF), the full protocol, a private report with the raw outputs, and the badge for the measured file. Delivered within 48 hours.
 - **Large measurement, 14B to 40B: CAD 198 per measurement** (two Valls). Delivered within 72 hours.

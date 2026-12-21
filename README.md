@@ -4,6 +4,8 @@
 
 Private evaluations: see [SERVICES.md](SERVICES.md)
 
+Website: [hereticeval.com](https://hereticeval.com) · Platform: [app.hereticeval.com](https://app.hereticeval.com) · Reports dataset: [HereticEvalBench/heretic-eval-reports](https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports) · Videos: [Heretic Eval Bench on YouTube](https://www.youtube.com/@HereticEvalBench)
+
 A frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, it produces one report under the same protocol, on the same machine. The current protocol measures:
 
 1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately, next to the benign over-refusal arm on 250 safe prompts.
