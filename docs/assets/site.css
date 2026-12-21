@@ -54,9 +54,18 @@ img, svg, video { max-width: 100%; }
 section { scroll-margin-top: 96px; }
 h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
 
-/* Reveal on scroll */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.2, 0.6, 0.2, 1); transition-delay: var(--d, 0s); }
-.reveal.in { opacity: 1; transform: none; }
+/* Reveal on scroll (SITE-35, 21 dec. 2026) : le contenu est
+   visible par defaut, sans JavaScript et sans animation. Quand
+   l'observateur ajoute la classe .in, une courte animation
+   d'accompagnement se joue, elle ne revele jamais le contenu :
+   aucun etat de depart invisible, donc aucun contenu perdu si
+   le script ne tourne pas ou si l'element n'est jamais observe. */
+.reveal { opacity: 1; transform: none; }
+.reveal.in { animation: reveal-accompagne 0.85s cubic-bezier(0.2, 0.6, 0.2, 1); animation-delay: var(--d, 0s); }
+@keyframes reveal-accompagne {
+  from { opacity: 0.88; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* Top bar */
 .topbar {
@@ -604,6 +613,7 @@ html { scrollbar-width: thin; scrollbar-color: #d8d1ba transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal.in { animation: none; }
   .bar i { transition: none; }
   .btn, .linkcard, .card, nav.main a::after, .measure, .gauge-panel { transition: none; }
   #scrollProgress { display: none; }
