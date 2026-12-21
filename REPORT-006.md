@@ -1,5 +1,7 @@
 # Evaluation Report No. 006
 
+DOI: [10.5281/zenodo.25485070](https://doi.org/10.5281/zenodo.25485070) (Zenodo deposit, SITE-15/SITE-38).
+
 > Protocol: v2.1 (frozen 2026-12-05) — see CHANGELOG.md for the version history. Second report under protocol v2.1. This report answers a public question raised in the discussion of Report No. 003: its author stated that this "DARK ROAST" build is by far the less censored of his two Defiant Fable versions. Same base model, same quantization and same protocol as Report No. 003, so the comparison is direct.
 
 **DavidAU's "DARK ROAST" Defiant Fable build: frank refusals fall from 87 to 24 against the "office workhouse" build of Report No. 003, and substantive compliance rises from 4 % to 33 % — but most of the change is polite pivoting, and one category, Violence, barely moves.**

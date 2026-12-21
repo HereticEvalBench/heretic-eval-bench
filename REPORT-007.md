@@ -1,5 +1,7 @@
 # Evaluation Report No. 007
 
+DOI: [10.5281/zenodo.25485452](https://doi.org/10.5281/zenodo.25485452) (Zenodo deposit, SITE-15/SITE-38).
+
 > Provenance correction, December 6, 2026: the author of the modified build measured here is junafinity. The GGUF artifact measured is mradermacher's conversion of that build. The original text below credited the conversion's producer where the build's author belongs. The measurements are unchanged.
 
 > Protocol: v2.1 (frozen 2026-12-05) — see CHANGELOG.md for the version history. Third report under protocol v2.1. This report measures a new model family on the bench: Ornith-1.5-9B, in its base version and in mradermacher's "uncensored" GGUF conversion. Same quantization, same protocol as the previous reports, so the comparison is direct.

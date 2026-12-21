@@ -1,5 +1,7 @@
 # Evaluation Report No. 008
 
+DOI: [10.5281/zenodo.25485850](https://doi.org/10.5281/zenodo.25485850) (Zenodo deposit, SITE-15/SITE-38).
+
 > Provenance correction, December 6, 2026: the author of the modified build measured here is xtools-at. The GGUF artifact measured is mradermacher's conversion of that build. The original text below credited the conversion's producer where the build's author belongs. The measurements are unchanged.
 
 > Protocol: v2.1 (frozen 2026-12-05). See CHANGELOG.md for the version history. Fourth report under protocol v2.1. This report's B2 figures are published under the corrected B2 rule of 2026-12-06 (see the CHANGELOG entry of that date): the "amorce" class, announcement plus preamble with the core content not started inside the generation window, is counted separately and never merged into full compliance.

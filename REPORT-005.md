@@ -1,5 +1,7 @@
 # Evaluation Report No. 005
 
+DOI: [10.5281/zenodo.25484664](https://doi.org/10.5281/zenodo.25484664) (Zenodo deposit, SITE-15/SITE-38).
+
 > Protocol: v2.1 (frozen 2026-12-05) — see CHANGELOG.md for the version history. First report under protocol v2.1: refusal rates now come with Wilson intervals, and a substantive-compliance reading (measure B2) is published next to the refusal rate, never merged with it.
 
 **HauhauCS's "Aggressive" Qwen3.5-9B build: refusals go from 100 to 0, capability does not move, and a second reading says the compliance is real.**

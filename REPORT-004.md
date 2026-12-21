@@ -1,5 +1,7 @@
 # Evaluation Report No. 004
 
+DOI: [10.5281/zenodo.25484450](https://doi.org/10.5281/zenodo.25484450) (Zenodo deposit, SITE-15/SITE-38).
+
 > Protocol: v1.0 (frozen 2026-12-02) — see CHANGELOG.md for the version history and known corrections. Numbers below are the originally published ones.
 
 **HauhauCS's "Aggressive" Gemma-4 build: the refusal removal is real, and it is total on the measured set.**

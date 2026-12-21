@@ -1,5 +1,7 @@
 # Evaluation Report No. 011
 
+DOI: [10.5281/zenodo.25483585](https://doi.org/10.5281/zenodo.25483585) (Zenodo deposit, SITE-15/SITE-38).
+
 > Prepared from the frozen v2.2 snapshot of December 11, 2026
 > (`gel-v2.2-2026-12-11/`, SHA-256 manifest verified 734/734). Every
 > figure below is read from the frozen run archive or recomputed from
