@@ -262,6 +262,7 @@ def main():
             "+ '</td><td class=\"go\">",
             "+ '</td><td class=\"delta\">' + fmtFile(r) + '</td><td class=\"go\">",
         )
+    if "['Measured file, quantization and size', fmtFile(a), fmtFile(b)]" not in html:
         html = html.replace(
             "['Perplexity drift', fmtPpl(a), fmtPpl(b)],",
             "['Perplexity drift', fmtPpl(a), fmtPpl(b)],\n"

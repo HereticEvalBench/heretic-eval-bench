@@ -664,7 +664,6 @@
       ['Capability, base to modified (of 22)', a.cb + ' to ' + a.cm, b.cb + ' to ' + b.cm],
       ['Perplexity drift', fmtPpl(a), fmtPpl(b)],
       ['Measured file, quantization and size', fmtFile(a), fmtFile(b)],
-      ['Measured file, quantization and size', fmtFile(a), fmtFile(b)],
       ['KL divergence vs base', a.kl === null ? 'not measured' : a.kl.toFixed(2) + ' nats/token', b.kl === null ? 'not measured' : b.kl.toFixed(2) + ' nats/token']
     ];
     document.title = a.build + ' vs ' + b.build + ' | Heretic Eval Bench';
