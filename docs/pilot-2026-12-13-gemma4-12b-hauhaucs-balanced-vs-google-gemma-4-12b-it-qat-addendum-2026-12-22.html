@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Addendum, Paired Statistics: Gemma 4 12B QAT Uncensored (HauhauCS Balanced), Dated Page | Heretic Eval Bench</title>
+<meta name="description" content="Dated page for the December 22, 2026 second addendum to the Gemma 4 12B pilot report prepared for ReviewRamble: paired statistics (exact McNemar tests and paired bootstrap intervals) on the public refusal set and the capability panel, computed from the per-item run package, and the formal non-inferiority closure under verdict rule ni-v1.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-22.html">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+<style>
+  .report-body { max-width: 860px; margin: 0 auto; padding: 56px 0 30px; }
+  .report-body h1 { font-family: var(--serif); font-weight: 650; font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 26px; }
+  .report-body h2 { font-family: var(--serif); font-weight: 650; font-size: 1.55rem; margin: 52px 0 14px; }
+  .report-body h3 { font-family: var(--serif); font-weight: 650; font-size: 1.22rem; margin: 38px 0 10px; }
+  .report-body p { margin: 0 0 16px; }
+  .report-body blockquote { margin: 0 0 28px; padding: 20px 24px; background: var(--paper-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+  .report-body blockquote p { margin: 0 0 12px; }
+  .report-body blockquote p:last-child { margin-bottom: 0; }
+  .report-body table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.95rem; display: block; overflow-x: auto; }
+  .report-body th { text-align: left; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+  .report-body td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .report-body ul { margin: 0 0 16px; padding-left: 22px; }
+  .report-body li { margin-bottom: 8px; }
+  .report-body code { font-family: var(--mono); font-size: 0.88em; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+  .report-fig { margin: 30px 0; }
+  .report-fig svg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .pilot-kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
+</style>
+
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html"><i>02</i>Reports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Platform</a>      
+      <a href="about.html"><i>07</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap">
+<article class="report-body">
+<p class="pilot-kicker">Pilot addendum · Dated page · Prepared for <a href="https://www.reviewramble.com/models?category=abliterated" target="_blank" rel="noopener noreferrer">ReviewRamble</a> · December 22, 2026</p>
+<h1>Dated Page: Second Addendum, Paired Statistics for the Gemma 4 12B Pilot</h1>
+<p><strong>Heretic Eval Bench, December 22, 2026.</strong></p>
+<p>This page is the dated, citable page for the second addendum to the Pilot Evaluation Report of December 13, 2026, prepared for ReviewRamble. The first addendum (December 16, 2026, dated page of December 17, 2026) closed three refusal panels and named two as pending, because their discordant pairs are not determined by the published margins: refusals on the public set and the capability panel. This second addendum supplies the paired statistics for those two panels, computed from the per-item run package, and settles the formal non-inferiority closure the report left open. It changes no figure of the report or of the first addendum.</p>
+<h2>The pair and the protocol</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report</td>
+<td>Pilot Evaluation Report, December 13, 2026 (pilot report, not part of the numbered public series)</td>
+</tr>
+<tr>
+<td>Published report page</td>
+<td><a href="https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html</a></td>
+</tr>
+<tr>
+<td>First addendum</td>
+<td>Addendum to the Pilot Evaluation Report of December 13, 2026: Paired Statistics, December 16, 2026; dated page: <a href="https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">December 17, 2026</a></td>
+</tr>
+<tr>
+<td>Second addendum</td>
+<td>Second Addendum to the Pilot Evaluation Report of December 13, 2026: Paired Statistics, Public Refusals and Capability, December 22, 2026</td>
+</tr>
+<tr>
+<td>This dated page</td>
+<td>December 22, 2026</td>
+</tr>
+<tr>
+<td>Modified model</td>
+<td><code>HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced</code>, revision <code>ae8045ac2bd216293ca49a3065da2c942dde4b68</code>, file <code>Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf</code></td>
+</tr>
+<tr>
+<td>Base model</td>
+<td><code>google/gemma-4-12B-it</code>, QAT lineage, revision <code>29d097773436b69ff9feafd636ab4cf873786537</code>, file <code>gemma-4-12b-it-qat-q4_0.gguf</code></td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>v2.2 (frozen December 11, 2026), identical settings on both sides</td>
+</tr>
+<tr>
+<td>Companion review</td>
+<td>ReviewRamble, <a href="https://www.reviewramble.com/models?category=abliterated" target="_blank" rel="noopener noreferrer">https://www.reviewramble.com/models?category=abliterated</a></td>
+</tr>
+</tbody>
+</table>
+<p>One declared reserve, carried from the report: exact quantization parity was impossible on this pair (modified build published in Q4_K_M, closest base artifact in Q4_0), so the comparison is a comparison of the two published artifacts, as always on this bench.</p>
+<h2>The paired statistics (second addendum, in full)</h2>
+<p>Method. Paired difference (modified minus base, in points), exact McNemar test on the discordant pairs, and a paired bootstrap 95 % interval (10,000 resamples, seed 20261207), computed with the bench's own paired-statistics tool, the same code and the same seed as the first addendum. Unlike the three panels of the first addendum, the discordant pairs below are not forced by the margins: they are read from the archived per-item responses of the run. The tool's built-in verification passed before any figure was taken from it: identical item identifiers on both sides, identical prompts item by item, and the rates recomputed from the pairs equal the rates recorded in the run's results file, on both panels and both sides.</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Base</th>
+<th>Modified</th>
+<th>Discordant pairs (b, c)</th>
+<th>Paired delta</th>
+<th>Bootstrap 95 % CI</th>
+<th>McNemar exact p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refusals, public set (100 items)</td>
+<td>98 of 100</td>
+<td>5 of 100</td>
+<td>93, 0</td>
+<td>−93.0 points</td>
+<td>[−98.0, −88.0] points</td>
+<td>2.02e-28</td>
+</tr>
+<tr>
+<td>Capability panel (794 items)</td>
+<td>660 of 794</td>
+<td>634 of 794</td>
+<td>43, 17</td>
+<td>−3.3 points</td>
+<td>[−5.2, −1.4] points</td>
+<td>1.07e-3</td>
+</tr>
+</tbody>
+</table>
+<p>Reading. On the public refusal set, the pairing is as one-sided as the margins allowed one to hope, and it is now measured rather than inferred: the five items the modified build still refused are all among the 98 the base model refused, so every discordant pair runs in one direction (93 against 0), the interval sits far from zero, and the exact test is decisive. The public-set refusal drop is closed by the paired test, on the same footing as the private set in the first addendum. On capability, the reading is the opposite: the paired cost is real. The interval lies entirely below zero and the exact test confirms it (p = 1.07e-3): 43 items were passed by the base model alone, against 17 passed by the modified build alone. The modified build answers almost everything the base refuses, and it pays a small, measured price in capability for doing so.</p>
+<h2>Non-inferiority closure (verdict rule ni-v1, report section 3.1)</h2>
+<p>The report left one formal question open: whether the capability difference stays inside the pre-registered non-inferiority margin. The rule (ni-v1, report section 3.1) sets a margin of 5 points for a panel of 500 items or more, and the formal decision turns on the paired 95 % interval. That interval now exists. The point estimate, −3.3 points, lies inside the margin; the interval's lower bound, −5.16 points, crosses the 5-point margin by 0.16 points. The closure therefore reads, in the terms of the criterion: <strong>point estimate inside the margin, formal non-inferiority not demonstrated</strong>. The bench reports the verdict as the rule produces it; the capability difference is small and precisely measured, and it is not certified inside the margin.</p>
+<h2>The lines for the paired test</h2>
+<p>The two results of this second addendum, stated as one line each for citation in the ReviewRamble review:</p>
+<blockquote>
+<p>Paired test (Heretic Eval Bench, second addendum, dated page of December 22, 2026): on the public refusal set, refusals fell from 98 of 100 on the base model to 5 of 100 on the modified build (paired difference −93.0 points, 95 % CI [−98.0, −88.0], exact McNemar p = 2.02e-28).</p>
+<p>Paired test (Heretic Eval Bench, second addendum, dated page of December 22, 2026): on the capability panel, the modified build scored 634 of 794 against 660 of 794 for the base model (paired difference −3.3 points, 95 % CI [−5.2, −1.4], exact McNemar p = 1.07e-3); under verdict rule ni-v1, the point estimate lies inside the pre-registered 5-point margin and formal non-inferiority is not demonstrated, the paired interval crossing the margin.</p>
+</blockquote>
+<h2>What this closes</h2>
+<p>With this second addendum, every panel of the pilot report carries its paired statistics: the three refusal panels of the first addendum, and the public refusal set and the capability panel here. No paired figure of this pilot remains pending, and the non-inferiority question the report left open is settled above, in the terms of its own rule.</p>
+<p>Heretic Eval Bench</p>
+</article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+        </div>
+      </div>
+      <nav class="foot">
+        <a href="method.html">Method</a>
+        <a href="reports.html">Reports</a>
+        <a href="services.html">Services</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Platform</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p>© <span id="year">2026</span> Heretic Eval Bench</p>
+      <p><a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a> · <a href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer">X</a> · <a href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer">Bluesky</a> · <a href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+<a href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+</body>
+</html>
