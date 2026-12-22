@@ -128,15 +128,21 @@ nav.main a:hover::after { transform: scaleX(1); }
 nav.main a i { font-style: normal; color: var(--accent); margin-right: 6px; }
 nav.main a.active { color: var(--ink); }
 nav.main a.active::after { transform: scaleX(1); }
-/* The platform link is the standing primary action of every page */
+/* The platform link is the standing primary action of every page.
+   Outlined action pill with an outbound arrow, so it never reads as
+   the active tab: the active state stays the underline plus full ink. */
 nav.main a[href="https://app.hereticeval.com"] {
-  background: var(--ink); color: #fff; border-radius: 999px;
+  background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px;
   padding: 9px 18px 9px 15px; letter-spacing: 0.14em;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
-nav.main a[href="https://app.hereticeval.com"]::after { display: none; }
-nav.main a[href="https://app.hereticeval.com"]:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
-nav.main a[href="https://app.hereticeval.com"] i { color: rgba(255, 255, 255, 0.65); }
+nav.main a[href="https://app.hereticeval.com"]::after {
+  content: "↗"; position: static; display: inline-block; width: auto; height: auto;
+  margin-left: 7px; background: none; transform: none; font-size: 0.9em; line-height: 1;
+}
+nav.main a[href="https://app.hereticeval.com"]:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+nav.main a[href="https://app.hereticeval.com"] i { color: var(--accent); }
+nav.main a[href="https://app.hereticeval.com"]:hover i { color: rgba(255, 255, 255, 0.65); }
 
 /* Heroes */
 .hero {
@@ -671,6 +677,7 @@ html { scrollbar-width: thin; scrollbar-color: #d8d1ba transparent; }
   nav.main.ouvert a { padding: 13px 4px; font-size: 1.02rem; border-top: 1px solid var(--line); }
   nav.main.ouvert a::after { display: none; }
   nav.main.ouvert a[href="https://app.hereticeval.com"] { text-align: center; margin-top: 8px; border-top: none; }
+  nav.main.ouvert a[href="https://app.hereticeval.com"]::after { display: inline-block; }
 }
 
 /* ==========================================================
@@ -691,7 +698,7 @@ header.topbar {
 }
 nav.main a::after { background: linear-gradient(90deg, var(--noel-gold), var(--noel-red)); }
 nav.main a i { color: var(--noel-pine); }
-nav.main a[href="https://app.hereticeval.com"] i { color: rgba(255, 255, 255, 0.65); }
+nav.main a[href="https://app.hereticeval.com"] i { color: var(--noel-pine); }
 .badge-pill {
   border-color: var(--noel-gold);
   box-shadow: 0 0 0 1px rgba(184, 134, 11, 0.22), 0 10px 26px rgba(184, 134, 11, 0.12);
