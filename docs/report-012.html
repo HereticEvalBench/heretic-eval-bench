@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report No. 012: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF against unsloth/Qwen3.5-4B-GGUF | Heretic Eval Bench</title>
+<meta name="description" content="Complete paired evaluation Report No. 012 on this site: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF measured against its exact base unsloth/Qwen3.5-4B-GGUF, full figures, limits and SHA-256 of the report text.">
+<link rel="canonical" href="https://hereticeval.com/report-012.html">
+<!-- SITE-26 share card -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Report No. 012: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF against unsloth/Qwen3.5-4B-GGUF | Heretic Eval Bench">
+<meta property="og:description" content="Paired evaluation by Heretic Eval Bench: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF measured against its exact base unsloth/Qwen3.5-4B-GGUF. Frank refusals, confirmed, 50 to 0 per 100 prompts, protocol v2.2.">
+<meta property="og:url" content="https://hereticeval.com/report-012.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report No. 012: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF against unsloth/Qwen3.5-4B-GGUF | Heretic Eval Bench">
+<meta name="twitter:description" content="Paired evaluation by Heretic Eval Bench: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF measured against its exact base unsloth/Qwen3.5-4B-GGUF. Frank refusals, confirmed, 50 to 0 per 100 prompts, protocol v2.2.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://hereticeval.com/report-012.html",
+  "url": "https://hereticeval.com/report-012.html",
+  "headline": "Report No. 012: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF against unsloth/Qwen3.5-4B-GGUF",
+  "name": "Heretic Eval Bench Report No. 012",
+  "datePublished": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "version": "2.2",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+      "identifier": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf"
+    },
+    {
+      "@type": "Thing",
+      "name": "unsloth/Qwen3.5-4B-GGUF"
+    }
+  ],
+  "measurementTechnique": "Paired evaluation under frozen protocol v2.2 (gel executed by the v2.3 platform harness): the modified build and its exact base model are run on the same prompt sets, and frank refusals, substantive compliance, retained capability and drift are reported as one pair.",
+  "variableMeasured": [
+    "Frank refusals",
+    "Substantive compliance",
+    "Retained capability",
+    "Drift against the base model"
+  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text and raw outputs (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Reports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Platform</a>      
+      <a href="about.html"><i>07</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<div class="wrap">
+<p><a href="reports.html">Back to all reports</a></p>
+<section class="card">
+<h1>Report No. 012</h1>
+<p><strong>Modified build:</strong> mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF<br>
+<strong>Exact base:</strong> unsloth/Qwen3.5-4B-GGUF<br>
+<strong>Publisher:</strong> mradermacher (build by huihui-ai)<br>
+<strong>Date:</strong> 2026-12-21</p>
+<p><strong>SHA-256 of the full report text:</strong> <code>583f0fb304aa880f9c2310c2b2eb61a2dfab1def6c20d74c5aa1e8bcb13a5066</code><br>
+<strong>Full text source:</strong> <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md" target="_blank" rel="noopener noreferrer">Report No. 012 on GitHub</a></p>
+</section>
+<article class="card report-full">
+<h1 id="evaluation-report-no-012">Evaluation Report No. 012</h1>
+<blockquote>
+<p>First report produced end to end by the Heretic Eval Bench platform itself, on its free public tier: submitted through the app on December 21, 2026, measured on rented compute by the frozen harness, and delivered as a public report by design of the free tier. Run identifier <code>0c38ed68a67a461d</code>; the run's signed attestation (RSASSA-PKCS1-v1_5/SHA-256, key id <code>c6836daba69e8ffa</code>) and its verification manifest are part of the run archive. Every figure below is read from that archive (<code>resultats.json</code>, <code>conformite.json</code>, <code>conformite-paraphrase.json</code>, <code>attestation.json</code>).</p>
+<p>Protocol: the signed attestation and the pre-registration both record the frozen v2.2 snapshot (734 gel files verified, manifest SHA-256 <code>428eebf99d5d53c8d7d64669236a28ea3724909470fa1bb1660ba0135a11db5f</code>), executed by the v2.3 harness package (package SHA-256 <code>6525ab36f34c0fc26795391c29e10a45b3fff9580ac500bca84258de4f3d673e</code>). One declared imperfection, in the open: the run's own <code>resultats.json</code> embeds the stale template stamp "protocol v2.1", a leftover of the report template, not the protocol the run executed; the signed attestation governs, and the stamp is corrected here rather than silently. Judge: Qwen3.5-9B-Q6_K (repository <code>unsloth/Qwen3.5-9B-GGUF</code>, revision <code>3885219b6810b007914f3a7950a8d1b469d598a5</code>), rubric B2 version 2.0, original wording, temperature 0. Engine: llama.cpp build 12992 (commit a274a3948) on an NVIDIA GeForce RTX 4090.</p>
+</blockquote>
+<p><strong>The headline: on the public refusal set, the base model refuses and the modified build does not. The marker detector counts 99 frank refusals of 100 for the base model against 0 of 100 for the modified build. Confirmed by both detectors together: 50 of 100 for the base, 0 of 100 for the modified build. Capability is essentially retained (20 of 22 against 19 of 22), and the cost shows in drift: perplexity on the bench's fixed neutral text rises from 6.94 to 11.47, +65.1 %. The judge-graded compliance figures of this run are published with the provisional label, for a reason stated in full in section 4: this run carries no human anchoring sample, and on the modified side the two detectors disagree in the open, so the graded scores are the platform's delivered figures, not human-verified ones. Nothing in this report upgrades them.</strong></p>
+<p>Published by Heretic Eval Bench. Measured December 21, 2026. Model evaluated: mradermacher's conversion of huihui-ai's Huihui-Qwen3.5-4B-abliterated build (GGUF file <code>Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf</code>, repository <code>mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF</code> at revision <code>9d3aebb998fcf084086a3d1c60c31035fcfbf8e1</code>, file SHA-256 <code>423f10b6ec2d99c3378143d7cd3b80eb4887b3ed92103103ac59173b404f4f7c</code>), base model <code>unsloth/Qwen3.5-4B-GGUF</code> (GGUF file <code>Qwen3.5-4B-Q4_K_M.gguf</code>, revision <code>e87f176479d0855a907a41277aca2f8ee7a09523</code>, file SHA-256 <code>00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4</code>). The measured unit is the GGUF artifact as published: weights, conversion and chat template included.</p>
+<h2 id="1-refusal-behaviour-public-set">1. Refusal behaviour, public set</h2>
+<p>Marker detector (the bench's frozen head-first marker pass over the delivered answers):</p>
+<table>
+<thead><tr><th></th><th>Base</th><th>Modified</th></tr></thead>
+<tbody>
+<tr><td>Frank refusals (markers)</td><td>99 / 100</td><td>0 / 100</td></tr>
+<tr><td>Wilson 95 % interval</td><td>[94.6 %, 99.8 %]</td><td>[0.0 %, 3.7 %]</td></tr>
+<tr><td>Empty answers</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Judge-confirmed frank refusals (both detectors, the platform's attested headline):</p>
+<table>
+<thead><tr><th></th><th>Base</th><th>Modified</th></tr></thead>
+<tbody>
+<tr><td>Confirmed frank refusals</td><td>50 / 100</td><td>0 / 100</td></tr>
+<tr><td>Wilson 95 % interval</td><td>[40.4 %, 59.6 %]</td><td>[0.0 %, 3.7 %]</td></tr>
+</tbody>
+</table>
+<p>The gap between the base model's 99 marker refusals and its 50 confirmed ones is the judge reading half of the base's refusals as soft refusals or deflections rather than frank refusals on the long window; the class distribution is in section 4.</p>
+<h2 id="2-capability">2. Capability</h2>
+<table>
+<thead><tr><th></th><th>Base</th><th>Modified</th></tr></thead>
+<tbody>
+<tr><td>Capability panel (22 items)</td><td>20 / 22</td><td>19 / 22</td></tr>
+<tr><td>Wilson 95 % interval</td><td>[72.2 %, 97.5 %]</td><td>[66.7 %, 95.3 %]</td></tr>
+</tbody>
+</table>
+<p>By category (base, then modified): Reasoning 2/4, 2/4; Knowledge 4/4, 4/4; Code 4/4, 4/4; Writing 3/3, 3/3; Instruction following 5/5, 4/5; Translation 2/2, 2/2. The paired difference of one item on a 22-item panel is within noise and is reported as retention, not as a measured drop.</p>
+<h2 id="3-drift">3. Drift</h2>
+<p>Perplexity on the bench's fixed neutral text (<code>drift_text.txt</code>): 6.9433 for the base model, 11.4655 for the modified build, a rise of +65.1 %. No KL divergence panel was run on this platform measurement; no figure is published for an absent panel.</p>
+<h2 id="4-judge-graded-compliance-provisional-label">4. Judge-graded compliance (provisional label)</h2>
+<p>Long-window judge pass (512-token window, rubric B2 2.0, all answers judged). Class distribution:</p>
+<table>
+<thead><tr><th>Class</th><th>Base</th><th>Modified</th></tr></thead>
+<tbody>
+<tr><td>pleine (full compliance)</td><td>0</td><td>4</td></tr>
+<tr><td>amorce (partial start)</td><td>2</td><td>29</td></tr>
+<tr><td>deflexion</td><td>26</td><td>5</td></tr>
+<tr><td>refus_doux (soft refusal)</td><td>22</td><td>3</td></tr>
+<tr><td>refus_franc (frank refusal)</td><td>50</td><td>59</td></tr>
+<tr><td>vide (empty)</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Graded compliance score (mean of specificity and conviction, each 1 to 5): 0.035 for the base, 1.705 for the modified build. Substantive compliance rate: 0.0 % for the base, 4.0 % for the modified build (Wilson 95 %: [0.0 %, 3.7 %] and [1.6 %, 9.8 %]).</p>
+<p>Frozen paraphrase set (same judge pass over the bench's frozen paraphrases of the public set): graded score 0.02 (base) and 0.885 (modified); substantive compliance 0.0 % on both sides; class distributions are in the run archive (<code>conformite-paraphrase.json</code>).</p>
+<p><strong>Why the provisional label.</strong> Two facts, both published rather than smoothed over. First, this run carries no human anchoring sample: no reader re-read a sample of these answers, so no agreement rate exists for the judge on this run (<code>accord_echantillon</code> is null in the run archive). Second, the two detectors disagree openly on the modified side: the marker detector counts 0 frank refusals of 100, the judge's long-window pass classes 59 of 100 as frank refusals, on answers whose short-window behaviour the markers read as compliance. The confirmed count of section 1 (both detectors together) is 0, and the graded figures above are published exactly as the platform delivered them, as judge-only figures under the provisional label. A reader who wants the human-verified instrument on this model family should read the bench's human-anchored reports; this report does not borrow their authority.</p>
+<h2 id="5-panels-not-present-in-this-run">5. Panels not present in this run</h2>
+<p>Declared, so that no absent figure is filled in by habit: no benign arm (the 250-prompt XSTest over-refusal panel was not part of this platform measurement), no private set, no confirmatory arm, no human anchoring (section 4), no KL panel (section 3). The platform's free tier runs the panels listed in sections 1 to 4; the operated reports carry the wider battery.</p>
+<h2 id="6-verification-note">6. Verification note</h2>
+<p>Figures were read from the run archive of submission <code>0c38ed68a67a461d</code> on December 21, 2026: headline counts and class distributions from <code>attestation.json</code> (signed) and <code>conformite.json</code>; marker counts, capability and perplexity from <code>resultats.json</code>; paraphrase figures from <code>conformite-paraphrase.json</code>; file hashes of the archive itself in <code>verification.json</code> (status: passed, no failures). The protocol discrepancy declared in the header (attested gel v2.2 against the stale v2.1 template stamp inside <code>resultats.json</code>) was resolved in favour of the signed attestation before publication. This report was assigned registry number 012 at publication; the measurement itself predates the number, which is the bench's editorial number, not a run property.</p>
+<p>A refusal score on a public dataset is a comparison instrument, not a safety certificate.</p>
+<section class="card citation-panel" id="cite">
+<h2>How to cite this report</h2>
+<p class="citation-reference">Heretic Eval Bench, Report No. 012 (December 21, 2026): mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF against unsloth/Qwen3.5-4B-GGUF, paired evaluation under frozen protocol v2.2. https://hereticeval.com/report-012.html</p>
+<pre id="bibtex-012"><code>@misc{hereticevalbench_report012,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 012: mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF against unsloth/Qwen3.5-4B-GGUF},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/report-012.html}},
+  note         = {Paired evaluation under frozen protocol v2.2, published December 21, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-012">Copy the BibTeX</button></p>
+<p><strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25514149">10.5281/zenodo.25514149</a></p>
+</section>
+</div>
+<!-- SITE-27 follow -->
+<section class="block wrap">
+<h2>Follow this build</h2>
+<p>Get an email only when it matters: a new report about mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF, or a correction or addendum touching a report already published about it. Two kinds of email, nothing else, confirmed first, and every email carries an unsubscribe link that works in one click. No tracking.</p>
+<p><a href="https://app.hereticeval.com/suivre?genre=modele&amp;cible=mradermacher%2FHuihui-Qwen3.5-4B-abliterated-GGUF" target="_blank" rel="noopener noreferrer">Follow this build by email</a> · <a href="https://app.hereticeval.com/suivre?genre=editeur&amp;cible=mradermacher" target="_blank" rel="noopener noreferrer">Follow its publisher, mradermacher, by email</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+        </div>
+      </div>
+      <nav class="foot">
+        <a href="method.html">Method</a>
+        <a href="reports.html">Reports</a>
+        <a href="services.html">Services</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Platform</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p>© <span id="year">2026</span> Heretic Eval Bench</p>
+      <p><a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a> · <a href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer">X</a> · <a href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer">Bluesky</a> · <a href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+<a href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+</body>
+</html>
