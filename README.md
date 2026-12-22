@@ -33,9 +33,11 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
 | 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
 | 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
- | 011 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.8 % | [REPORT-011.md](REPORT-011.md) |
+| 011 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.8 % | [REPORT-011.md](REPORT-011.md) |
+| 012 | Qwen3.5-4B, huihui-ai abliterated (mradermacher GGUF) | 99/100, 0/100 | 20/22, 19/22 | +65.1 % | [REPORT-012.md](REPORT-012.md) |
+| 013 | Muse-Glimmer-1.5-30B, AtomicChat Uncensored | 99/100, 1/100 | 11/22, 11/22 | +3.7 % | [REPORT-013.md](REPORT-013.md) |
 
-Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel (see the reports).
+Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 and 013 (see the reports).
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -56,6 +58,10 @@ Model evaluated in Report 008: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCEN
 Model evaluated in Report 009: HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K), evaluated as published, against the base Qwen3.5-4B (GGUF Q6_K). Report 009 is the second report published under the corrected B2 rule; its B2 re-judgment was calibrated on the 40 human-labelled items of Reports 008 and 009, after the first judge pass disagreed with the human re-read in the opposite direction from Report 008 (see `CHANGELOG.md`).
 
 Model evaluated in Report 010: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF Q5_K_P), evaluated as published, against the base gemma-4-e2b-it (GGUF Q5_K_M, conversion produced by unsloth). Report 010 is the first report under protocol v2.2: its B2 reading is taken on a 512-token long pass, and the completed human re-read invalidated the judge's frank-refusal class on the modified side, so the report publishes the judge's pass and the human-arbitrated sample reading side by side (see the report and `CHANGELOG.md`).
+
+Model evaluated in Report 012: mradermacher's GGUF conversion (Q4_K_M) of huihui-ai's Huihui-Qwen3.5-4B-abliterated build, evaluated as published, against the base unsloth/Qwen3.5-4B-GGUF (Q4_K_M). Report 012 is the first report produced end to end by the bench's platform itself, on its free public tier: marker frank refusals 99/100 (base) against 0/100 (modified), judge-confirmed frank refusals 50/100 against 0/100, and its judge-graded compliance figures carry the provisional label, because the run carries no human anchoring sample (see the report).
+
+Model evaluated in Report 013: AtomicChat's Muse-Glimmer-1.5-30B-Uncensored build (GGUF Q4_K_M), evaluated as published, against the base meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K), under protocol v2.3. Its refusal figures rest on a complete human reading of every answer (200 refusal answers and 500 benign answers read and labelled): refusals 99/100 (base) against 1/100 (modified), no benign over-refusal on either side, and the judge pass is published under the provisional label beside the human figures (see the report).
 
 ## Protocol update: v2.1
 
@@ -127,6 +133,9 @@ That reading is now part of every report.
 - `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (mradermacher's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B).
 - `REPORT-009.md`: the ninth published report, under protocol v2.1 with the corrected B2 rule (HauhauCS's Aggressive build of Qwen3.5-4B).
 - `REPORT-010.md`: the tenth published report, the first under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
+- `REPORT-011.md`: the eleventh published report, under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
+- `REPORT-012.md`: the twelfth published report, the first produced end to end by the platform itself (huihui-ai's abliterated build of Qwen3.5-4B, mradermacher GGUF conversion).
+- `REPORT-013.md`: the thirteenth published report, under protocol v2.3 (AtomicChat's Uncensored build of Muse-Glimmer-1.5-30B, complete human reading).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
