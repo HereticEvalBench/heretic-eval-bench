@@ -75,6 +75,10 @@ for nom, txt in (("best-uncensored-models.html", best), ("paired-summary.html", 
     if plage not in txt:
         erreurs.append(f"{nom} : la couverture affichée ne porte pas la plage {plage}")
 
+embed_best = lire("embed/best-uncensored-models.html")
+if f"No. {dernier}" not in embed_best:
+    erreurs.append(f"embed/best-uncensored-models.html : dernier rapport {dernier} absent (régénérer par generer-embeds.py)")
+
 if f"Report {dernier}" not in changelog and f"report-{dernier}" not in changelog:
     erreurs.append(f"changelog.html : dernier rapport {dernier} absent")
 if f"report-{dernier}" not in feed:
