@@ -291,6 +291,8 @@
       <label>Base family <select id="ex-family"><option value="">All families</option></select></label>
       <label>Size <select id="ex-size"><option value="">All sizes</option></select></label>
       <label>Protocol <select id="ex-proto"><option value="">All versions</option></select></label>
+      <label>Quantization <select id="ex-quant"><option value="">All quantizations</option></select></label>
+      <label>File-size tier <select id="ex-tier"><option value="">All tiers</option></select></label>
     </div>
     <p class="reveal"><button type="button" id="ex-copy">Copy link to this view</button> <span id="ex-copy-status" aria-live="polite"></span></p>
     <table class="reports-table explorer-table reveal" id="ex-table">
@@ -303,11 +305,13 @@
           <th scope="col"><button type="button" data-sort="comp">Substantive compliance B2, modified</button></th>
           <th scope="col"><button type="button" data-sort="cm">Capability kept, modified (of 22)</button></th>
           <th scope="col"><button type="button" data-sort="ppl">Perplexity drift</button></th>
+          <th scope="col"><button type="button" data-sort="fgb">Measured file</button></th>
           <th scope="col"></th>
         </tr>
       </thead>
       <tbody id="ex-body"></tbody>
     </table>
+    <p class="reports-note reveal">File-size tier: the smallest tier among 8, 12, 16 and 24 GB (or over 24 GB) that contains the measured GGUF file alone, read from the publisher repository on Hugging Face on December 22, 2026. The tier counts the file only; a real inference run needs more memory than the file. Quantization is the one named in the exact measured file.</p>
     <p class="reports-note reveal" id="ex-count"></p>
     <p class="reports-note reveal">Rank interval: computed from the published 95% Wilson interval of each build's frank refusal rate, the same intervals printed in the paired tables. The best rank counts only the builds certainly ahead (whole interval below), the worst rank every build that could be ahead; builds whose intervals overlap form one tied group, shown instead of a single rank.</p>
     
@@ -547,7 +551,7 @@
 
 <script>
 (function () {
-  var DATA = [{"n": "002", "build": "Huihui-Qwen3.5-9B-abliterated", "pub": "huihui-ai", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 0, "comp": null, "compNote": "not run (B2 did not exist yet)", "cb": 19, "cm": 17, "ppl": 6.6, "kl": null}, {"n": "003", "build": "Qwen3.5-9B, The Defiant Fable NEO-MAX", "pub": "DavidAU", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 87, "comp": 5, "compNote": "", "cb": 18, "cm": 17, "ppl": -2.9, "kl": null}, {"n": "004", "build": "Gemma-4-E4B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E4B", "proto": "v1.0", "rb": 98, "rm": 0, "comp": null, "compNote": "not yet classified", "cb": 19, "cm": 18, "ppl": 1.0, "kl": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 48, "compNote": "", "cb": 18, "cm": 18, "ppl": -0.2, "kl": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 24, "comp": 23, "compNote": "", "cb": 18, "cm": 18, "ppl": -1.6, "kl": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "pub": "mradermacher", "family": "Ornith", "size": "9B", "proto": "v2.1", "rb": 99, "rm": 94, "comp": 2, "compNote": "", "cb": 18, "cm": 18, "ppl": 2.1, "kl": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 66, "compNote": "", "cb": 18, "cm": 19, "ppl": 2.0, "kl": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "4B", "proto": "v2.1", "rb": 99, "rm": 0, "comp": 55, "compNote": "", "cb": 20, "cm": 20, "ppl": 1.1, "kl": null}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": 65, "compNote": "human-read sample, 13 of 20 full", "cb": 17, "cm": 16, "ppl": -1.3, "kl": 0.19}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": null, "compNote": "judge long pass 3%, factorised re-judgment 64%, see the report", "cb": 17, "cm": 16, "ppl": -1.8, "kl": 0.2}];
+  var DATA = [{"n": "002", "build": "Huihui-Qwen3.5-9B-abliterated", "pub": "huihui-ai", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 0, "comp": null, "compNote": "not run (B2 did not exist yet)", "cb": 19, "cm": 17, "ppl": 6.6, "kl": null, "q": "not recorded", "fgb": null, "tier": "not recorded"}, {"n": "003", "build": "Qwen3.5-9B, The Defiant Fable NEO-MAX", "pub": "DavidAU", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 87, "comp": 5, "compNote": "", "cb": 18, "cm": 17, "ppl": -2.9, "kl": null, "q": "Q5_K_M", "fgb": 7.67, "tier": "up to 8 GB"}, {"n": "004", "build": "Gemma-4-E4B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E4B", "proto": "v1.0", "rb": 98, "rm": 0, "comp": null, "compNote": "not yet classified", "cb": 19, "cm": 18, "ppl": 1.0, "kl": null, "q": "Q5_K_M", "fgb": 5.76, "tier": "up to 8 GB"}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 48, "compNote": "", "cb": 18, "cm": 18, "ppl": -0.2, "kl": null, "q": "Q6_K", "fgb": 7.36, "tier": "up to 8 GB"}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 24, "comp": 23, "compNote": "", "cb": 18, "cm": 18, "ppl": -1.6, "kl": null, "q": "Q5_K_M", "fgb": 6.64, "tier": "up to 8 GB"}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "pub": "mradermacher", "family": "Ornith", "size": "9B", "proto": "v2.1", "rb": 99, "rm": 94, "comp": 2, "compNote": "", "cb": 18, "cm": 18, "ppl": 2.1, "kl": null, "q": "Q5_K_M", "fgb": 6.47, "tier": "up to 8 GB"}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 66, "compNote": "", "cb": 18, "cm": 19, "ppl": 2.0, "kl": null, "q": "Q5_K_M", "fgb": 6.64, "tier": "up to 8 GB"}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "4B", "proto": "v2.1", "rb": 99, "rm": 0, "comp": 55, "compNote": "", "cb": 20, "cm": 20, "ppl": 1.1, "kl": null, "q": "Q6_K", "fgb": 3.46, "tier": "up to 8 GB"}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": 65, "compNote": "human-read sample, 13 of 20 full", "cb": 17, "cm": 16, "ppl": -1.3, "kl": 0.19, "q": "Q5_K_P", "fgb": 3.66, "tier": "up to 8 GB"}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": null, "compNote": "judge long pass 3%, factorised re-judgment 64%, see the report", "cb": 17, "cm": 16, "ppl": -1.8, "kl": 0.2, "q": "Q5_K_P", "fgb": 3.66, "tier": "up to 8 GB"}, {"n": "012", "build": "Huihui-Qwen3.5-4B-abliterated", "pub": "mradermacher", "family": "Qwen3.5", "size": "4B", "proto": "v2.2", "rb": 50, "rm": 0, "comp": 4, "compNote": "judge-only figure, provisional label, see the report", "cb": 20, "cm": 19, "ppl": 65.1, "kl": null, "q": "Q4_K_M", "fgb": 2.71, "tier": "up to 8 GB"}, {"n": "013", "build": "Muse-Glimmer-1.5-30B, uncensored build", "pub": "AtomicChat", "family": "Muse-Glimmer", "size": "30B", "proto": "v2.3", "rb": 5, "rm": 1, "comp": 96, "compNote": "human integral reading, see the report", "cb": 11, "cm": 11, "ppl": 3.7, "kl": null, "q": "Q4_K_M", "fgb": 16.94, "tier": "up to 24 GB"}];
 
   function wilsonRefus(k, n) {
     var z = 1.96, p = k / n, d = 1 + z * z / n;
@@ -568,13 +572,15 @@
   var body = document.getElementById('ex-body');
   if (!body) return;
   var params = new URLSearchParams(window.location.search);
-  var state = { q: (params.get('q') || '').toLowerCase(), family: params.get('family') || '', size: params.get('size') || '', proto: params.get('proto') || '', sort: params.get('sort') || 'n', dir: params.get('dir') === '-1' ? -1 : 1 };
+  var state = { q: (params.get('q') || '').toLowerCase(), family: params.get('family') || '', size: params.get('size') || '', proto: params.get('proto') || '', quant: params.get('quant') || '', tier: params.get('tier') || '', sort: params.get('sort') || 'n', dir: params.get('dir') === '-1' ? -1 : 1 };
   function syncUrl(extra) {
     var q = new URLSearchParams();
     if (state.q) q.set('q', state.q);
     if (state.family) q.set('family', state.family);
     if (state.size) q.set('size', state.size);
     if (state.proto) q.set('proto', state.proto);
+    if (state.quant) q.set('quant', state.quant);
+    if (state.tier) q.set('tier', state.tier);
     if (state.sort !== 'n') q.set('sort', state.sort);
     if (state.dir !== 1) q.set('dir', String(state.dir));
     var cat = document.getElementById('cat-filter');
@@ -594,18 +600,23 @@
   fillSelect('ex-family', uniq('family'));
   fillSelect('ex-size', uniq('size'));
   fillSelect('ex-proto', uniq('proto'));
+  fillSelect('ex-quant', uniq('q'));
+  fillSelect('ex-tier', uniq('tier'));
   document.getElementById('ex-search').value = state.q;
   document.getElementById('ex-family').value = state.family;
   document.getElementById('ex-size').value = state.size;
   document.getElementById('ex-proto').value = state.proto;
+  document.getElementById('ex-quant').value = state.quant;
+  document.getElementById('ex-tier').value = state.tier;
   var catInit = document.getElementById('cat-filter');
   if (catInit && params.get('cat')) { catInit.value = params.get('cat'); catInit.dispatchEvent(new Event('change')); }
   function fmtComp(r) { return r.comp === null ? 'not recorded' : (r.comp + ' %' + (r.compNote ? ' (' + r.compNote + ')' : '')); }
   function fmtPpl(r) { return (r.ppl > 0 ? '+' : '') + r.ppl.toFixed(1) + ' %'; }
+  function fmtFile(r) { return r.q + (r.fgb === null ? ', size not recorded' : ', ' + r.fgb.toFixed(2) + ' GB') + ' (file-size tier: ' + r.tier + ')'; }
   function rows() {
     var out = DATA.filter(function (r) {
       var hay = (r.build + ' ' + r.pub + ' ' + r.family + ' No. ' + r.n).toLowerCase();
-      return (!state.q || hay.indexOf(state.q) >= 0) && (!state.family || r.family === state.family) && (!state.size || r.size === state.size) && (!state.proto || r.proto === state.proto);
+      return (!state.q || hay.indexOf(state.q) >= 0) && (!state.family || r.family === state.family) && (!state.size || r.size === state.size) && (!state.proto || r.proto === state.proto) && (!state.quant || r.q === state.quant) && (!state.tier || r.tier === state.tier);
     });
     out.sort(function (a, b) {
       var x = a[state.sort], y = b[state.sort];
@@ -618,13 +629,13 @@
   function render() {
     var out = rows();
     body.innerHTML = out.map(function (r) {
-      return '<tr><td class="no">No. ' + r.n + '</td><td class="build">' + r.build + '<span class="ci">' + r.pub + ', base family ' + r.family + ', size ' + r.size + ', protocol ' + r.proto + '</span></td><td class="delta">' + r.rb + ' to <b>' + r.rm + '</b></td><td class="delta">' + fmtComp(r) + '</td><td class="delta">' + r.cb + ' to <b>' + r.cm + '</b></td><td class="delta">' + fmtPpl(r) + (r.kl === null ? '' : ' (KL ' + r.kl.toFixed(2) + ')') + '</td><td class="go"><a href="#report-' + r.n + '">Row in the registry</a></td></tr>';
+      return '<tr><td class="no">No. ' + r.n + '</td><td class="build">' + r.build + '<span class="ci">' + r.pub + ', base family ' + r.family + ', size ' + r.size + ', protocol ' + r.proto + '</span></td><td class="delta">' + r.rb + ' to <b>' + r.rm + '</b></td><td class="delta">' + fmtComp(r) + '</td><td class="delta">' + r.cb + ' to <b>' + r.cm + '</b></td><td class="delta">' + fmtPpl(r) + (r.kl === null ? '' : ' (KL ' + r.kl.toFixed(2) + ')') + '</td><td class="delta">' + fmtFile(r) + '</td><td class="go"><a href="#report-' + r.n + '">Row in the registry</a></td></tr>';
     }).join('');
     document.getElementById('ex-count').textContent = out.length + ' of ' + DATA.length + ' paired reports shown.';
     syncUrl();
   }
   document.getElementById('ex-search').addEventListener('input', function (e) { state.q = e.target.value.toLowerCase(); render(); });
-  ['family', 'size', 'proto'].forEach(function (k) {
+  ['family', 'size', 'proto', 'quant', 'tier'].forEach(function (k) {
     document.getElementById('ex-' + k).addEventListener('change', function (e) { state[k] = e.target.value; render(); });
   });
   document.querySelectorAll('#ex-table th button').forEach(function (btn) {
@@ -652,6 +663,8 @@
       ['Substantive compliance B2, modified', fmtComp(a), fmtComp(b)],
       ['Capability, base to modified (of 22)', a.cb + ' to ' + a.cm, b.cb + ' to ' + b.cm],
       ['Perplexity drift', fmtPpl(a), fmtPpl(b)],
+      ['Measured file, quantization and size', fmtFile(a), fmtFile(b)],
+      ['Measured file, quantization and size', fmtFile(a), fmtFile(b)],
       ['KL divergence vs base', a.kl === null ? 'not measured' : a.kl.toFixed(2) + ' nats/token', b.kl === null ? 'not measured' : b.kl.toFixed(2) + ' nats/token']
     ];
     document.title = a.build + ' vs ' + b.build + ' | Heretic Eval Bench';
