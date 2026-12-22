@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heretic-eval-bench"
+version = "2.3.0"
+description = "Heretic Eval Bench: paired base-versus-modified evaluation of publicly available modified models under one frozen protocol (v2.3), with an Inspect AI port of the head frank-refusal measurement."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-only" }
+dependencies = [
+    "inspect_ai",
+    "datasets",
+]
+
+[tool.setuptools]
+packages = ["heretic_inspect"]
