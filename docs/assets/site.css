@@ -50,6 +50,37 @@ input:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
 }
 img, svg, video { max-width: 100%; }
+
+/* Preformatted blocks and unbreakable strings (fix, 22 dec. 2026) :
+   a <pre> scrolls horizontally inside its own box instead of
+   stretching the page, and long monospace strings (SHA-256 hashes,
+   revisions, URLs in inline code) wrap rather than overflowing.
+   Found on the report pages : at a 390 px viewport the BibTeX
+   block and the inline hashes pushed report-012 to 1,247 px wide
+   and report-013 to 1,367 px wide, the whole page shifted and cut
+   on the right. */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--paper-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+
+/* Report body prose : hashes and identifiers also appear as plain
+   text in paragraphs, list items and table cells (verification
+   sections), where no <code> element carries them ; those strings
+   wrap too, and table cells may break a long token rather than
+   pushing the whole table past the screen. */
+.report-full p, .report-full li, .report-full blockquote,
+.report-full td, .report-full th { overflow-wrap: anywhere; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
 section { scroll-margin-top: 96px; }
 h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
