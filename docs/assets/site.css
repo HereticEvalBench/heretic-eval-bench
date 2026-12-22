@@ -738,3 +738,31 @@ nav.main a[href="https://app.hereticeval.com"] i { color: rgba(255, 255, 255, 0.
 .explorer-table th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .explorer-table th button:hover { color: var(--accent-deep); }
 .explorer-compare { margin-top: 40px; }
+
+/* Refonte visuelle des pages rapport (22 dec. 2026) : bloc de synthese
+   en tete de chaque rapport (cartes de chiffres cles, graphique en
+   barres CSS, schema de methode), et habillage des tableaux du texte
+   integral. Chaque chiffre affiche dans le bloc est repris du texte
+   du rapport de la meme page, verifie a sa source avant deploiement. */
+.report-visual { margin: 26px 0 30px; }
+.rv-title { font-family: var(--serif); font-size: 1.65rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6px; line-height: 1.25; }
+.rv-sub { color: var(--muted); font-size: 0.97rem; margin: 0 0 20px; max-width: 62ch; }
+.rv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 0 0 8px; }
+.rv-kpi { background: var(--paper-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 16px 12px; }
+.rv-kpi .k-label { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+.rv-kpi .k-value { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 550; line-height: 1.15; color: var(--ink); }
+.rv-kpi .k-value em { font-style: normal; color: var(--accent); }
+.rv-kpi .k-value.sm { font-size: 1.08rem; }
+.rv-kpi .k-sub { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 6px; line-height: 1.45; }
+.rv-chart { margin: 22px 0 4px; border-top: 1px solid var(--line-soft); padding-top: 18px; }
+.rv-chart .rv-chart-title { font-weight: 600; font-size: 0.97rem; margin-bottom: 12px; }
+.rv-note { color: var(--faint); font-size: 0.85rem; margin-top: 14px; line-height: 1.6; }
+.rv-steps { margin: 26px 0 6px; }
+.rv-steps .step { padding: 20px 0 16px; }
+.rv-steps .step .s-no b { font-size: 1.5rem; }
+.report-full table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.93rem; }
+.report-full th, .report-full td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
+.report-full thead th { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); }
+.report-full tbody tr:hover { background: var(--accent-soft); }
+@media (max-width: 640px) { .rv-kpis { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .rv-kpis { grid-template-columns: 1fr; } }

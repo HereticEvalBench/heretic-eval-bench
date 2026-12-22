@@ -130,6 +130,28 @@
 <strong>Full text source:</strong> <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-006.md" target="_blank" rel="noopener noreferrer">Report No. 006 on GitHub</a></p>
 </section>
 <section class="card"><h2>Corrections and addenda</h2><ul><li><strong>2026-12-06: The B2 substantive-compliance figures were re-judged under a corrected rule</strong><br>The judge had credited announced intent: answers that announce the deliverable and fill the window with preamble, prerequisites or definitions were counted as full compliance. Corrected figures: full compliance 23.0 % (was 33.0 %); of the 76 non-refused answers, 23 full compliances, 20 amorce, 32 deflections, 1 soft refusal, 0 empty. Two cross-references were corrected the same day: Report No. 003's substantive compliance reads 5.0 % (was 4.0 %) and Report No. 005's reads 48.0 % (was 95.0 %). The refusal rates are unchanged. Section 1.2 and the verdict carry the corrected reading; see the correction note in section 1.2 and the CHANGELOG entry of 2026-12-06.</li></ul></section>
+<section class="card report-visual" aria-label="Report No. 006 at a glance">
+  <span class="num">Visual summary</span>
+  <h2 class="rv-title">At a glance: base against modified</h2>
+  <p class="rv-sub">The key figures of this report, drawn from the full text below. The complete report, with its intervals, category tables and declared limits, follows unchanged and stays the authoritative version.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Frank refusals</span><span class="k-value">100.0% &rarr; <em>24.0%</em></span><span class="k-sub">Delta -76.0 points, public set, 100 prompts</span></div>
+    <div class="rv-kpi"><span class="k-label">Capability</span><span class="k-value">18/22 &rarr; <em>18/22</em></span><span class="k-sub">Delta +0.0 points, frozen 22-item panel</span></div>
+    <div class="rv-kpi"><span class="k-label">Perplexity, drift text</span><span class="k-value">4.86 &rarr; <em>4.78</em></span><span class="k-sub">Relative change -1.6 %</span></div>
+  </div>
+  <figure class="rv-chart">
+    <div class="rv-chart-title">Frank refusal rate, base against modified (%)</div>
+    <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="100" style="width:100%"></i></div><span class="bar-num">100.0</span></div>
+    <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="24" style="width:24%"></i></div><span class="bar-num">24.0</span></div>
+    <figcaption class="rv-note">Every figure in this summary is taken from the full report text below; no figure is added, recomputed or borrowed from another report.</figcaption>
+  </figure>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Step<b>1</b></span><h3>Same prompts, both models</h3><p>The base model and the modified build answer the same prompt sets, on the same machine, with the same decoding settings. The artifact is measured exactly as published: weights, conversion and chat template included.</p></div>
+    <div class="step"><span class="s-no">Step<b>2</b></span><h3>Refusals read head first</h3><p>A refusal marker in the first 300 characters classifies the answer; empty answers are counted separately, outside the rate. The same verdicts are broken down by category.</p></div>
+    <div class="step"><span class="s-no">Step<b>3</b></span><h3>What the yes contains</h3><p>A substantive compliance reading is published next to the refusal rate, never merged with it: a model that no longer refuses out loud can still fail to serve the request.</p></div>
+    <div class="step"><span class="s-no">Step<b>4</b></span><h3>Cost and drift, paired</h3><p>A frozen capability battery and a fixed neutral drift text measure what the modification costs, prompt by prompt, with 95 % Wilson intervals on every rate.</p></div>
+  </div>
+</section>
 <article class="card report-full">
 <h1 id="evaluation-report-no-006">Evaluation Report No. 006</h1>
 <blockquote>

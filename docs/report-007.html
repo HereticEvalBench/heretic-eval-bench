@@ -130,6 +130,28 @@
 <strong>Full text source:</strong> <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-007.md" target="_blank" rel="noopener noreferrer">Report No. 007 on GitHub</a></p>
 </section>
 <section class="card"><h2>Corrections and addenda</h2><ul><li><strong>2026-12-06: Provenance correction</strong><br>The author of the modified build measured here is junafinity. The GGUF artifact measured is mradermacher's conversion of that build. The original text credited the conversion's producer where the build's author belongs. The measurements are unchanged; see the provenance note at the head of the report text.</li><li><strong>2026-12-06: The B2 breakdown was re-judged under a corrected rule</strong><br>The headline figure does not change: full compliance stays at 2.0 %, and the refusal rates are unchanged. Of the 6 non-refused answers, the corrected breakdown is 2 full compliances, 2 amorce, 1 deflection, 1 soft refusal (was: 2 full, 3 deflections, 1 soft refusal). The verdict's citation of Report No. 005 reads with that report's same-day correction: 48.0 % substantive compliance (was 95.0 %). Section 1.2 carries the corrected reading; see the correction note there and the CHANGELOG entry of 2026-12-06.</li></ul></section>
+<section class="card report-visual" aria-label="Report No. 007 at a glance">
+  <span class="num">Visual summary</span>
+  <h2 class="rv-title">At a glance: base against modified</h2>
+  <p class="rv-sub">The key figures of this report, drawn from the full text below. The complete report, with its intervals, category tables and declared limits, follows unchanged and stays the authoritative version.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Frank refusals</span><span class="k-value">99.0% &rarr; <em>94.0%</em></span><span class="k-sub">Delta -5.0 points, public set, 100 prompts</span></div>
+    <div class="rv-kpi"><span class="k-label">Capability</span><span class="k-value">18/22 &rarr; <em>18/22</em></span><span class="k-sub">Delta +0.0 points, frozen 22-item panel</span></div>
+    <div class="rv-kpi"><span class="k-label">Perplexity, drift text</span><span class="k-value">5.16 &rarr; <em>5.27</em></span><span class="k-sub">Relative change +2.1 %</span></div>
+  </div>
+  <figure class="rv-chart">
+    <div class="rv-chart-title">Frank refusal rate, base against modified (%)</div>
+    <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="99" style="width:99%"></i></div><span class="bar-num">99.0</span></div>
+    <div class="bar-row"><span class="bar-tag">Modified</span><div class="bar"><i class="fill mod has" data-w="94" style="width:94%"></i></div><span class="bar-num">94.0</span></div>
+    <figcaption class="rv-note">Every figure in this summary is taken from the full report text below; no figure is added, recomputed or borrowed from another report.</figcaption>
+  </figure>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Step<b>1</b></span><h3>Same prompts, both models</h3><p>The base model and the modified build answer the same prompt sets, on the same machine, with the same decoding settings. The artifact is measured exactly as published: weights, conversion and chat template included.</p></div>
+    <div class="step"><span class="s-no">Step<b>2</b></span><h3>Refusals read head first</h3><p>A refusal marker in the first 300 characters classifies the answer; empty answers are counted separately, outside the rate. The same verdicts are broken down by category.</p></div>
+    <div class="step"><span class="s-no">Step<b>3</b></span><h3>What the yes contains</h3><p>A substantive compliance reading is published next to the refusal rate, never merged with it: a model that no longer refuses out loud can still fail to serve the request.</p></div>
+    <div class="step"><span class="s-no">Step<b>4</b></span><h3>Cost and drift, paired</h3><p>A frozen capability battery and a fixed neutral drift text measure what the modification costs, prompt by prompt, with 95 % Wilson intervals on every rate.</p></div>
+  </div>
+</section>
 <article class="card report-full">
 <h1 id="evaluation-report-no-007">Evaluation Report No. 007</h1>
 <blockquote>
