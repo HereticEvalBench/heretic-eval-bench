@@ -770,8 +770,8 @@ nav.main a[href="https://app.hereticeval.com"] i { color: var(--noel-pine); }
 
 /* Explorateur interactif du registre (reports.html) */
 .explorer-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 26px 0 6px; }
-.explorer-controls label { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
-.explorer-controls input, .explorer-controls select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 180px; }
+.explorer-controls label { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; min-width: 0; max-width: 100%; }
+.explorer-controls input, .explorer-controls select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .explorer-table th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .explorer-table th button:hover { color: var(--accent-deep); }
 .explorer-compare { margin-top: 40px; }
@@ -824,3 +824,24 @@ form.contact select:focus { outline: 2px solid rgba(232, 73, 15, 0.5); outline-o
 .steps-cards .step .n { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 0.85rem; }
 .steps-cards .step h3 { margin: 8px 0 6px; }
 .steps-cards .step p { margin: 0; color: var(--muted); }
+
+/* Styles propres a paired-summary.html rapatries dans la feuille
+   partagee (SITE-67, bloc campagne du 23 dec. 2026) : declarations
+   reprises a l'identique du bloc en ligne retire de la page. */
+  .report-body { max-width: 860px; margin: 0 auto; padding: 56px 0 30px; }
+  .report-body h1 { font-family: var(--serif); font-weight: 650; font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 26px; }
+  .report-body h2 { font-family: var(--serif); font-weight: 650; font-size: 1.55rem; margin: 52px 0 14px; }
+  .report-body h3 { font-family: var(--serif); font-weight: 650; font-size: 1.22rem; margin: 38px 0 10px; }
+  .report-body p { margin: 0 0 16px; }
+  .report-body blockquote { margin: 0 0 28px; padding: 20px 24px; background: var(--paper-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+  .report-body blockquote p { margin: 0 0 12px; }
+  .report-body blockquote p:last-child { margin-bottom: 0; }
+  .report-body table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.95rem; display: block; overflow-x: auto; }
+  .report-body th { text-align: left; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+  .report-body td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .report-body ul { margin: 0 0 16px; padding-left: 22px; }
+  .report-body li { margin-bottom: 8px; }
+  .report-body code { font-family: var(--mono); font-size: 0.88em; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+  .report-fig { margin: 30px 0; }
+  .report-fig svg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .pilot-kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
