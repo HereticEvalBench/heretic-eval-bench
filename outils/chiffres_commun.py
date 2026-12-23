@@ -352,6 +352,16 @@ REGLES = [
     ("docs/best-uncensored-models.html",
      r"Coverage: Reports No\. 002 to \d+",
      lambda g, c: "Coverage: Reports No. 002 to %s" % g["SERIE_MAX"]),
+    # README.md (surface GitHub du depot) : compteurs derives du registre
+    ("README.md",
+     r"The public registry currently holds \d+ entries",
+     lambda g, c: "The public registry currently holds %d entries" % g["REGISTRE"]),
+    ("README.md",
+     _ALTERN_EN + r" numbered reports \(No\. 001 to No\. \d{3}\)",
+     lambda g, c: "%s numbered reports (No. 001 to No. %s)" % (mot_en(g["SERIE"]), g["SERIE_MAX"])),
+    ("README.md",
+     r"\d+ distinct measured pairs",
+     lambda g, c: "%d distinct measured pairs" % g["PAIRES_DISTINCTES"]),
     # SERVICES.md (surface GitHub du depot) : serie numerotee
     ("SERVICES.md",
      r"## Proof: " + _ALTERN_EN + r" public reports",
