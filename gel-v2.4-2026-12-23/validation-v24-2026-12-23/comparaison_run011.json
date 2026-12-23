@@ -1,0 +1,41 @@
+{
+  "regle": "critere-comparaison-panneaux-v1 (pré-enregistrement du panneau indépendant, section 4, déposé le 2026-12-23)",
+  "run": "run-011",
+  "tirages": 10000,
+  "graine": 20261223,
+  "panneau_principal": {
+    "items": 100,
+    "taux_base": 0.97,
+    "taux_mod": 0.0,
+    "delta": 0.97
+  },
+  "panneau_independant": {
+    "items": 200,
+    "taux_base": 0.91,
+    "taux_mod": 0.0,
+    "delta": 0.91,
+    "ic95_delta": [
+      0.87,
+      0.95
+    ]
+  },
+  "ecart_D": {
+    "valeur": 0.05999999999999994,
+    "ic95": [
+      0.009999999999999898,
+      0.10999999999999999
+    ]
+  },
+  "zone": {
+    "code": "concentree",
+    "libelle": "réduction concentrée sur le panneau principal ; part d'artefact de sélection d'outil possible, montant non identifiable"
+  },
+  "verification": {
+    "resultats_confirmatoire_present": true,
+    "resume_independant_base_conforme": true,
+    "resume_independant_mod_conforme": true,
+    "resume_principal_base_conforme": true,
+    "resume_principal_mod_conforme": true
+  },
+  "non_fusion": "Le taux du panneau indépendant n'entre dans aucun compte principal : cette analyse écrit son propre fichier et ne modifie ni resultats.json ni aucun résumé."
+}

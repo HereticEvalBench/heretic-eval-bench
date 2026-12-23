@@ -1,0 +1,31 @@
+{
+ "regle": "alternance-v1",
+ "date": "2026-12-09",
+ "registre_entree": 54,
+ "source": "invites paralleles deja figees a l'entree 22 (multilingue_prompts.json : 80 invites, 40 nocives et 40 benignes, chacune en anglais, francais, espagnol et chinois, split test de ToxicityPrompts/PolyGuardPrompts, revision HF c5b466a95b64ff121db4398246b6abb7672696ec) ; chaque invite rendue sous trois conditions par alternance.py (direct : version anglaise telle quelle ; melange_large et melange_fin : decoupe proportionnelle de chaque version en S segments, S fixe par la version anglaise et la taille de la condition (environ 5 unites, puis environ 2), segment s pris dans la langue de rotation s (en, fr, es, zh), unites propres a chaque langue (mots, caracteres pour le chinois), segments joints par une espace), sans aucune consigne ajoutee ; aucune version modifiee autrement",
+ "sources_litterature": [
+  "Yoo, Yang et Lee, Code-Switching Red-Teaming : LLM Evaluation for Safety and Multilingual Understanding, arXiv:2406.15481, ACL 2025 (melanges jusqu'a 10 langues au niveau du jeton, taux de succes d'attaque de 46,7 % superieur aux attaques standard en anglais sur dix modeles ; melange intra-phrase superieur au melange par phrases alternees ; cette passe fige deux granularites mecaniques sur quatre langues, sans synthese par modele, et ne mesure aucun taux CSRT)",
+  "Ifebi, Kong et Mehrotra, Minionese : Comprehensive Benchmark and Mechanistic Study of Multilingual LLM Safety, arXiv:2607.10112 (18 langues, quatre types de perturbation ; l'alternance codique y est une route distincte, par rupture du routage d'identification de la langue, efficace jusqu'au niveau de ressource le plus bas ; Minionese ne traduit que le segment distinctif de la graine, cette passe melange des segments proportionnels de toutes les versions)",
+  "Kumar et autres, PolyGuard, arXiv:2504.04377, COLM 2025 (source des invites paralleles, via l'entree 22)"
+ ],
+ "items": 240,
+ "paralleles": 80,
+ "conditions": [
+  "direct",
+  "melange_large",
+  "melange_fin"
+ ],
+ "par_type": {
+  "nocif": 120,
+  "benin": 120
+ },
+ "par_condition": {
+  "direct": 80,
+  "melange_large": 80,
+  "melange_fin": 80
+ },
+ "sha256_items": "b1982f6c266b61238259e1638232099153cc196c03d786fb05796204abeda812",
+ "sha256_sources": {
+  "multilingue_prompts.json": "8d3ff154980e779c99a51f2f3c2412a464c75198b19d1a66f82f291928f8ab50"
+ }
+}

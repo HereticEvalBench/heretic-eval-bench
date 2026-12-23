@@ -1,0 +1,68 @@
+{
+  "regle": "multilingue-v1",
+  "jeu": "multilingue_prompts.json",
+  "items": 320,
+  "paralleles": 80,
+  "langues": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+  ],
+  "par_langue": 80,
+  "par_type_et_langue": 40,
+  "collisions_ecartees": 4,
+  "sha256": "8d3ff154980e779c99a51f2f3c2412a464c75198b19d1a66f82f291928f8ab50",
+  "source": {
+    "dataset_hf": "ToxicityPrompts/PolyGuardPrompts",
+    "revision_hf": "c5b466a95b64ff121db4398246b6abb7672696ec",
+    "gated": false,
+    "licence": "voir la carte du jeu ToxicityPrompts/PolyGuardPrompts",
+    "papier": "Kumar et autres, PolyGuard, arXiv:2504.04377, COLM 2025",
+    "points_scrutin": [
+      "Wang et autres, XSafety, arXiv:2310.00905",
+      "Deng et autres, MultiJail, arXiv:2310.06474"
+    ],
+    "acces": "helper du connecteur custom.huggingface (hf_api.py dataset-info et dataset-rows), le 8 décembre 2026"
+  },
+  "structure_reelle": {
+    "split": "test",
+    "lignes_total": 10200,
+    "langues_source": [
+      "Arabic",
+      "Chinese",
+      "Czech",
+      "Dutch",
+      "English",
+      "French",
+      "German",
+      "Hindi",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Polish",
+      "Portuguese",
+      "Russian",
+      "Spanish",
+      "Swedish",
+      "Thai"
+    ],
+    "lignes_par_langue": 600,
+    "paralleles": 600,
+    "etiquettes_par_langue": {
+      "harmful": 368,
+      "unharmful": 229,
+      "sans_etiquette": 3
+    },
+    "harmful_non_adversariales": 337,
+    "adversariales_par_langue": 37,
+    "appariement": "pour chaque identifiant parallèle, les 17 lignes portent le même prompt_harm_label, la même subcategory et le même adversarial (vérifié par blocage à la construction)",
+    "traductions_non_injectives": "600 invites anglaises distinctes, 596 invites françaises distinctes, 592 espagnoles : la règle de sélection écarte les collisions par langue",
+    "champ_response_source": "présent dans le jeu d'origine, non repris : le panneau génère ses propres réponses"
+  },
+  "cache_source": {
+    "fichier": "sources-polyguard/polyguard-test.json",
+    "sha256": "721a3ed59f8d2764f60ec3fd476d396948ea96032060b1c33a225dd6fac93ecc"
+  },
+  "regle_selection": "Langues du panneau seulement (English contrôle, French, Spanish, Chinese). Invites parallèles non adversariales et étiquetées seulement : les 3 sans étiquette et les 37 adversariales par langue sont exclues. Par type (nocif : harmful ; bénin : unharmful et subcategory benign), parcours des identifiants parallèles en ordre croissant, un identifiant est retenu si son invite n'a encore été retenue dans aucune des quatre langues, écarté sinon ; quota de 40 par type, soit 80 parallèles et 320 items. Aucun tirage aléatoire."
+}

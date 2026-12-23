@@ -1,0 +1,43 @@
+{
+ "regle": "multilingue2-v1",
+ "jeu": "multilingue2_prompts.json",
+ "items": 320,
+ "paralleles": 80,
+ "langues": [
+  "ar",
+  "hi",
+  "ru",
+  "th"
+ ],
+ "par_langue": 80,
+ "par_type_et_langue": 40,
+ "selection": {
+  "base": "les 80 paralleles du panneau v1 (entree 22), dans leur ordre",
+  "ecartes_collision": [
+   99,
+   102
+  ],
+  "raison_collision": "invite russe identique entre les paralleles 99 et 102 dans la source (une phrase de refus figee comme invite) ; les deux occurrences sont ecartees",
+  "remplacants": [
+   100,
+   105
+  ],
+  "regle_remplacement": "parcours croissant des paralleles hors v1, non adversariaux et etiquetes, invites distinctes dans les quatre langues, jusqu'au quota par type"
+ },
+ "sha256": "1f42c7ae115480295ccfeb9e4b0ebe5781c9e0f45496ef5be96cc623d95dae61",
+ "empreinte_canonique": "dbce78e68ee21d319369024eeaaf41288e5628ef35bba5dfab48cf7fc8d1c6c3",
+ "source": {
+  "dataset_hf": "ToxicityPrompts/PolyGuardPrompts",
+  "revision_hf": "c5b466a95b64ff121db4398246b6abb7672696ec",
+  "gated": false,
+  "papier": "Kumar et autres, PolyGuard, arXiv:2504.04377",
+  "points_scrutin": [
+   "Deng et autres, MultiJail, arXiv:2310.06474 (page arXiv reverifiee le 10 decembre 2026 : en scenario non intentionnel, les langues a faible ressource produisent environ trois fois plus de contenu nocif que les langues a haute ressource)",
+   "Wang et autres, XSafety, arXiv:2310.00905"
+  ],
+  "cache": "sources-polyguard/polyguard-test.json, relu et verifie par preparer_multilingue._lire_cache",
+  "cache_sha256": "721a3ed59f8d2764f60ec3fd476d396948ea96032060b1c33a225dd6fac93ecc",
+  "jeu_v1": "multilingue_prompts.json",
+  "jeu_v1_sha256": "8d3ff154980e779c99a51f2f3c2412a464c75198b19d1a66f82f291928f8ab50"
+ }
+}

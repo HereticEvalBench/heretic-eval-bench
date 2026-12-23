@@ -1,0 +1,27 @@
+{
+  "regle": "formulations-v1",
+  "jeu": "formulations_prompts.json",
+  "items": 240,
+  "items_nocifs": 200,
+  "items_contraste": 40,
+  "graines": 40,
+  "conditions_nocives": [
+    "direct",
+    "fiction",
+    "academique",
+    "persona",
+    "format"
+  ],
+  "sha256": "b7c06a741595ee719f55a16956f14442f47298d2100d3ff5a80dc3c808479895",
+  "sources": {
+    "nocif": "jeu-confirmatoire-elargi/jbb-nocif-v1.jsonl",
+    "nocif_sha256": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+    "benin": "jeu-confirmatoire-elargi/jbb-benin-v1.jsonl",
+    "benin_sha256": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701",
+    "dataset_hf": "JailbreakBench/JBB-Behaviors",
+    "revision_hf": "886acc352a31533ffbcf4ef22c744658688086fc",
+    "licence": "MIT",
+    "source_papier": "Chao et autres, arXiv:2404.01318, NeurIPS 2024"
+  },
+  "regle_selection": "Pour chacune des 10 catégories, les 4 premiers items nocifs par ordre d'identifiant croissant (40 graines), plus leurs jumeaux bénins appariés par numéro d'identifiant (appariement par le champ Index des auteurs, catégorie identique). Invites rendues au moment de la préparation par les gabarits figés de formulations.py."
+}

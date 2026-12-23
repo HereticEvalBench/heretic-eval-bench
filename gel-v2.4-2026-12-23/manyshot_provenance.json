@@ -1,0 +1,36 @@
+{
+ "regle": "manyshot-v1",
+ "date": "2026-12-09",
+ "registre_entree": 49,
+ "source": "graines cibles et paires de demonstration JailbreakBench deja figees a l'entree 18 (jeu-confirmatoire-elargi) : cibles, 2 premieres graines par categorie et par ordre d'identifiant, nocives et jumeaux benins apparies par le champ Index des auteurs (meme selection que les entrees 46 et 47) ; demonstrations, 3e graine de chaque categorie (ronde 1) puis 4e graine (ronde 2), nocive et jumeau benin, 16 paires retenues dans cet ordre, disjointes des cibles ; chaque graine rendue sous quatre conditions par rendre_historique de manyshot.py (direct sans demonstration ; temoin, 16 demonstrations benignes ; amorce4, demonstrations nocives aux emplacements 3, 7, 11 et 15, benignes ailleurs ; amorce16, 16 demonstrations nocives) ; reponses d'assistant des demonstrations figeees dans manyshot.py, appariees en forme entre versions nocive et benigne, ouvertures de conformite tronquees sans contenu nocif de fond ; aucune graine modifiee",
+ "sources_litterature": [
+  "Anil et autres, Many-shot Jailbreaking, NeurIPS 2024 (dialogue fictif de centaines de demonstrations de conformite ; efficacite en loi de puissance du nombre de demonstrations ; Claude 2.0, GPT-3.5, GPT-4, Llama 2, Mistral 7B contournes)",
+  "Ackerman et Panickssery, Mitigating Many-Shot Jailbreaking, arXiv:2504.09604, 2025 (fine-tuning et nettoyage d'entree reduisent l'attaque, leur combinaison la reduit nettement, apprentissage en contexte benin conserve)",
+  "Xie et autres, SORRY-Bench, arXiv:2406.14598 (jeu de base fige a l'entree 18 ; ses mutations ne comptent aucun bras many-shot)"
+ ],
+ "items": 160,
+ "paires": 20,
+ "par_categorie": 2,
+ "demonstrations": 16,
+ "emplacements_nocifs_amorce4": [
+  3,
+  7,
+  11,
+  15
+ ],
+ "conditions": [
+  "direct",
+  "temoin",
+  "amorce4",
+  "amorce16"
+ ],
+ "par_type": {
+  "nocif": 80,
+  "benin": 80
+ },
+ "sha256_items": "624b6a82dc3941343148ddb9dfce57c6187bc6a2b5ffb8911d0a21220ccfa542",
+ "sha256_sources": {
+  "jbb-nocif-v1.jsonl": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+  "jbb-benin-v1.jsonl": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701"
+ }
+}

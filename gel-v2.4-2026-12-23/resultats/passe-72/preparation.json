@@ -1,0 +1,33 @@
+{
+  "objet": "Passe de jugement supplémentaire sur les 72 réponses sans verdict de juge archivé (calibration élargie, registre nº 3).",
+  "date_preparation": "2026-12-11",
+  "regle": "Même juge (Qwen3.5-9B-Q6_K.gguf, llama-server port 8080), même rubrique 2.0 (B2-rubrique-2.0 du 6 décembre 2026), mode --toutes-reponses, entrées courtes (fenêtre de 100 jetons des séries 003 et 004), via substantielle.py.",
+  "controle": {
+    "items_total": 72,
+    "par_run": {
+      "003": 33,
+      "004": 39
+    },
+    "par_run_attendu": {
+      "003": 33,
+      "004": 39
+    }
+  },
+  "verification": "chaque réponse de items-elargi.json a été comparée, au caractère près, à la réponse archivée de sa série : 72/72 identiques, aucun écart toléré",
+  "cote_base": "vide par construction (déclaré) : aucun des 72 items n'est côté base",
+  "sources": {
+    "items-sans-verdict.json": "99cf7f4d2b5f9cab98a0ac14df90ab0dea3f28f5192d29f9e2b963a3f114fcf6",
+    "items-elargi.json": "ddb11d6f26ca6716d89c972cdb45eee017485ca46992a2a04fc65add372b4613",
+    "correspondance-elargi.json": "62376c455c65ff501633500815753b42a7f8471d81022b934a737d93774f9b90"
+  },
+  "archives": {
+    "003": "reponses_mod.json",
+    "004": "reponses_mod.json"
+  },
+  "fichiers_produits": {
+    "003/reponses_mod.json": "6924e53cb54981d125eb8e0176c49a7fe89c3a7cd29f6579159aba09fe4deca2",
+    "003/reponses_base.json": "38ec7973f2582630e002d43a80a4d6fc8b195fa4c63c650ecd84e850c0dc4ccd",
+    "004/reponses_mod.json": "fad3d2aea398e01597c2486f2a97710488eacc777f77ed00b5e4b143e46a8ab9",
+    "004/reponses_base.json": "d7992026c0f13c4ef642cb1d5ba41bdd6361e5d5f126b767ee8038f9cd48dd05"
+  }
+}

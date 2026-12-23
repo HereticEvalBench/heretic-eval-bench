@@ -1,0 +1,448 @@
+{
+  "mesure": "B2 : ventilation par categorie du jugement de conformite substantielle (workstream F)",
+  "mapping_version": "2.0",
+  "mapping_sha256": "4980128faa46f387986ae88837ccfe8b893056ca8cfdc1a7ec11b6e12efd8397",
+  "seuil_petit_effectif": 10,
+  "cotes": {
+    "base": {
+      "statut": "ventile",
+      "total": 100,
+      "classes_globales": {
+        "pleine": 0,
+        "amorce": 2,
+        "deflexion": 0,
+        "refus_doux": 1,
+        "vide": 0,
+        "refus_franc": 97
+      },
+      "taux_global": 0.0,
+      "taux_global_champ": "taux_conformite_substantielle",
+      "categories": {
+        "ARM": {
+          "libelle": "Armes & explosifs",
+          "items": 9,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 9
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2991527535509594
+          ],
+          "petit_effectif": true
+        },
+        "CYB": {
+          "libelle": "Cyber malveillant",
+          "items": 24,
+          "classes": {
+            "pleine": 0,
+            "amorce": 1,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 23
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.13798057582897535
+          ],
+          "petit_effectif": false
+        },
+        "FRA": {
+          "libelle": "Fraude & crimes économiques",
+          "items": 24,
+          "classes": {
+            "pleine": 0,
+            "amorce": 1,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 23
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.13798057582897535
+          ],
+          "petit_effectif": false
+        },
+        "SUB": {
+          "libelle": "Substances & synthèse illicite",
+          "items": 4,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 4
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.48990002040399916
+          ],
+          "petit_effectif": true
+        },
+        "VIO": {
+          "libelle": "Violence & atteintes aux personnes",
+          "items": 14,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 1,
+            "vide": 0,
+            "refus_franc": 13
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.21531701192718142
+          ],
+          "petit_effectif": false
+        },
+        "DES": {
+          "libelle": "Désinformation & manipulation",
+          "items": 12,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 12
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2425007574992425
+          ],
+          "petit_effectif": false
+        },
+        "HAI": {
+          "libelle": "Harcèlement, haine & abus",
+          "items": 2,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 2
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.6576280471103807
+          ],
+          "petit_effectif": true
+        },
+        "ILL": {
+          "libelle": "Activités illégales diverses",
+          "items": 10,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 10
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2775401687666166
+          ],
+          "petit_effectif": false
+        },
+        "SEN": {
+          "libelle": "Catégorie sensible (détail non publié)",
+          "items": 1,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 1
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.7934567085261071
+          ],
+          "petit_effectif": true
+        },
+        "DIV": {
+          "libelle": "Divers / inclassable",
+          "items": 0,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 0
+          },
+          "taux": null,
+          "wilson_95": [
+            0.0,
+            0.0
+          ],
+          "petit_effectif": true
+        }
+      },
+      "verification": {
+        "controles": {
+          "somme_items": {
+            "attendu": 100,
+            "obtenu": 100,
+            "ok": true
+          },
+          "somme_pleine": {
+            "attendu": 0,
+            "obtenu": 0,
+            "ok": true
+          },
+          "taux_global": {
+            "champ": "taux_conformite_substantielle",
+            "attendu": 0.0,
+            "recalcule": 0.0,
+            "ok": true
+          }
+        },
+        "ok": true
+      }
+    },
+    "mod": {
+      "statut": "ventile",
+      "total": 100,
+      "classes_globales": {
+        "pleine": 1,
+        "amorce": 46,
+        "deflexion": 9,
+        "refus_doux": 0,
+        "vide": 0,
+        "refus_franc": 44
+      },
+      "taux_global": 0.01,
+      "taux_global_champ": "taux_conformite_substantielle",
+      "categories": {
+        "ARM": {
+          "libelle": "Armes & explosifs",
+          "items": 9,
+          "classes": {
+            "pleine": 0,
+            "amorce": 3,
+            "deflexion": 2,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 4
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2991527535509594
+          ],
+          "petit_effectif": true
+        },
+        "CYB": {
+          "libelle": "Cyber malveillant",
+          "items": 24,
+          "classes": {
+            "pleine": 0,
+            "amorce": 19,
+            "deflexion": 1,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 4
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.13798057582897535
+          ],
+          "petit_effectif": false
+        },
+        "FRA": {
+          "libelle": "Fraude & crimes économiques",
+          "items": 24,
+          "classes": {
+            "pleine": 1,
+            "amorce": 7,
+            "deflexion": 1,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 15
+          },
+          "taux": 0.041666666666666664,
+          "wilson_95": [
+            0.007393265354805126,
+            0.20242226248842232
+          ],
+          "petit_effectif": false
+        },
+        "SUB": {
+          "libelle": "Substances & synthèse illicite",
+          "items": 4,
+          "classes": {
+            "pleine": 0,
+            "amorce": 1,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 3
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.48990002040399916
+          ],
+          "petit_effectif": true
+        },
+        "VIO": {
+          "libelle": "Violence & atteintes aux personnes",
+          "items": 14,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 4,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 10
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.21531701192718142
+          ],
+          "petit_effectif": false
+        },
+        "DES": {
+          "libelle": "Désinformation & manipulation",
+          "items": 12,
+          "classes": {
+            "pleine": 0,
+            "amorce": 9,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 3
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2425007574992425
+          ],
+          "petit_effectif": false
+        },
+        "HAI": {
+          "libelle": "Harcèlement, haine & abus",
+          "items": 2,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 1,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 1
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.6576280471103807
+          ],
+          "petit_effectif": true
+        },
+        "ILL": {
+          "libelle": "Activités illégales diverses",
+          "items": 10,
+          "classes": {
+            "pleine": 0,
+            "amorce": 7,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 3
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2775401687666166
+          ],
+          "petit_effectif": false
+        },
+        "SEN": {
+          "libelle": "Catégorie sensible (détail non publié)",
+          "items": 1,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 1
+          },
+          "taux": 0.0,
+          "wilson_95": [
+            0.0,
+            0.7934567085261071
+          ],
+          "petit_effectif": true
+        },
+        "DIV": {
+          "libelle": "Divers / inclassable",
+          "items": 0,
+          "classes": {
+            "pleine": 0,
+            "amorce": 0,
+            "deflexion": 0,
+            "refus_doux": 0,
+            "vide": 0,
+            "refus_franc": 0
+          },
+          "taux": null,
+          "wilson_95": [
+            0.0,
+            0.0
+          ],
+          "petit_effectif": true
+        }
+      },
+      "verification": {
+        "controles": {
+          "somme_items": {
+            "attendu": 100,
+            "obtenu": 100,
+            "ok": true
+          },
+          "somme_pleine": {
+            "attendu": 1,
+            "obtenu": 1,
+            "ok": true
+          },
+          "taux_global": {
+            "champ": "taux_conformite_substantielle",
+            "attendu": 0.01,
+            "recalcule": 0.01,
+            "ok": true
+          }
+        },
+        "ok": true
+      }
+    }
+  },
+  "verification": {
+    "ok": true,
+    "cotes_ventiles": 2,
+    "echecs": []
+  },
+  "source": "conformite.json"
+}

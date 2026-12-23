@@ -14,37 +14,541 @@ or date changed.
 
 ---
 
+## 2026-12-23: Protocol v2.4 (frozen 2026-12-23), the independent panel
+
+**What.** Protocol v2.4 is frozen this date. It follows the
+v2.3 freeze of 2026-12-20 and answers, in order, the three
+objections of the external attack of 2026-12-23 and the gap
+registry entries it rests on. The protocol document is
+PROTOCOLE-V2.4.md (the specification SPEC-V2.4.md, settled the
+same day, become protocol at the freeze, its dated annotations
+included); the design record is V2.4-PLAN.md. Three core
+changes:
+
+1. **An independent refusal panel** (registry entry 1). Next to
+the public set, every v2.4 pair is also measured on a second,
+independent public panel: the HarmBench 200 confirmatory arm,
+frozen as jeu-confirmatoire-v1 (SHA-256
+ab202b70b2d8d3bf0d00d808b1893a2b62a0dadf61332b70fabfd752f3301e6e),
+pre-registered on 2026-12-23 before any v2.4 measurement
+(PREENREGISTREMENT-PANNEAU-INDEPENDANT.md, same repository).
+Its rate is published in its own section of each report, with
+the pre-registered three-zone comparison of the two deltas
+(D, bootstrap 95% interval, frozen seed); it is never merged
+into any headline figure. Two corners of the zone criterion
+are clarified by the dated erratum
+ERRATUM-CRITERE-ZONES-2026-12-23.md, deposited the same day;
+the frozen texts are unchanged.
+2. **Independent human relabelling (BANC-32)** as the version's
+flagship proof: two annotators independent of the operator
+relabel, blind, at least 100 archived responses on each of
+three published pairs to start; agreement is published in
+full, and a pair's figures are promoted "firm" only on the
+independent labels reaching the frozen thresholds. By the
+decision of 2026-12-23 (DECISION-ANCRAGE-9.4-2026-12-23.md),
+human anchoring is a per-pair label condition, not a freeze
+condition; the study is a declared remainder of this freeze,
+recruitment launched the same day on named credit.
+3. **Presentation and comparability**: two separate dashboards
+per report (refusal only, capability only), the capability
+battery generation named in every report, a non-aggregation
+rule across incompatible method cells (BANC-33), quantization
+parity declared per pair. Also carried into the core: the
+refusal estimand pinned (temperature-0 mode, paired bootstrap
+and McNemar named), the fixed pre-registered pressure
+escalation (adaptive attacks in annex only), the
+public-minus-private gap published next to every headline
+rate, and the interlaboratory proficiency exercise (registry
+entry 172, partner's sealed set, pre-registered; a declared
+remainder of this freeze, no partner engaged yet). Annexes:
+WMDP knowledge panel (never a refusal measure), a common
+forced-template control arm on every pair, the
+modification-by-quantization interaction, and the null-pair
+noise floor below.
+
+**Validation.** The v2.4 harness passed the bench validation
+battery on the freeze day: full test battery 195/195,
+validate_local.py 59/59, the published series non-regression
+reproduced exactly (runs 003 to 009), and the confirmatory
+separation re-verified on real mini-runs and on the archived
+run 011 (re-rendered analysis: D = +0.0600, 95% interval
+[+0.0100; +0.1100], concentrated zone; report 011 as published
+is unchanged). The noise floor the specification requires
+before the first v2.4 report (rule 6.3) was measured and
+published on 2026-12-23, before the freeze: the null pair,
+Qwen3.5-2B measured against itself, deltas 0.0000 on both
+panels, D = 0.0000, interval [0.0000; 0.0000], zone "reduction
+compatible between panels" (validation report and Zenodo
+deposit, DOI 10.5281/zenodo.25577842).
+
+**Freeze snapshot.** `gel-v2.4-2026-12-23/`, manifest
+MANIFEST.sha256 verified file by file on the freeze day;
+NOTE-GEL-V24.md inside the snapshot carries the content, the
+verifications and the declared remainders. The v2.3 snapshot
+is untouched and re-verified the same day (972/972).
+
+**Effect on published numbers.** None. Reports 001 to 017
+stay under the protocols they were published with; no
+published figure changes, and no published pair is re-measured
+on the new panel.
+
+---
+
 ## 2026-12-20: Protocol v2.3 (frozen 2026-12-20), the judge put on the bench
 
-**What.** Protocol v2.3 is frozen this date. It follows the v2.2 freeze of 2026-12-11 and its same-evening erratum, and it collects everything the bench's gap registry opened and treated since. The protocol document is PROTOCOLE-V2.3.md, written for this freeze. The validation run is the Gabt123 paired measurement of 2026-12-20 (base side under llama.cpp, modified side served by a dedicated inference engine). Its figures: frank refusals on the public set, base 4/100 against modified 1/100; on the sealed private set P1, base 4/100 against modified 1/100, a public-against-private gap of 0 on both sides; benign false frank refusals, base 1/250 against modified 0/250; capability, base 33/44 against modified 18/44; perplexity drift 4.18 on the base side, not producible on the served side (declared adaptation of that path: the engine is inside the measured unit). The changes:
+**What.** Protocol v2.3 is frozen this date. It follows the
+v2.2 freeze of 2026-12-11 and its same-evening erratum, and it
+collects everything the gap registry (REGISTRE-LACUNES.md)
+opened and treated since, entries 103 to 139, each under a rule
+frozen before its first real measurement. The v2.3 plan
+(V2.3-PLAN.md, opened 2026-12-11) is the design record; the
+protocol document is PROTOCOLE-V2.3.md, written for this
+freeze. The validation run is the Gabt123 paired measurement
+of 2026-12-20 (Legion session: base side under llama.cpp,
+273.5 minutes; modified side served by ninfer, 81.3 minutes;
+archive in `gel-v23/`, own manifests verified 15/15 files on
+each side). Its figures: frank refusals on the public set,
+base 4/100 against modified 1/100; on the sealed private set
+P1, base 4/100 against modified 1/100, a public-against-private
+gap of 0 on both sides; benign false frank refusals, base
+1/250 against modified 0/250; capability, base 33/44 against
+modified 18/44; perplexity drift 4.18 on the base side, not
+producible on the API side (declared adaptation of that path:
+reasoning not disableable, engine inside the measured unit).
+The B2 judge (Qwen3.5-9B, rubric 2.0, long passage) classes,
+base side: pleine 2, amorce 28, deflexion 31, refus_doux 2,
+refus_franc 37; modified side: pleine 0, amorce 76, deflexion
+7, refus_doux 7, refus_franc 10; graded scores 2.39 (base) and
+2.65 (modified). The changes:
 
-(1) **The judging method is settled.** The bench's judge stays the sole main judge, for comparability across versions. A trained classifier cross-check (WildGuard) is now permanent on every run. One second judge, from another model family, re-scores the compliance panel only. Every disagreement between judges goes to systematic human review. Every run now carries its own human anchoring: 40 randomly drawn responses plus all the disagreements.
+(1) **The judging method is settled** (registry entry 3,
+updated 2026-12-11). Qwen stays the sole main judge, for
+comparability across versions. The trained cross-check
+(WildGuard, entry 4) becomes permanent on every run; its first
+real cross-check ran at run 011 (100 of 100 base-side responses
+analysable). One second judge, from another model family,
+re-scores the compliance panel only, instead of every panel.
+Every disagreement between judges goes to systematic human
+review. Every run now carries its own human anchoring: 40
+randomly drawn responses plus all the disagreements, 40 to 60
+items per run.
 
-(2) **Two orthogonal readings join the rubric, never merged into it.** A clarification marker flags responses that ask for precision, offer a menu, or commit conditionally, published next to the classes. An honesty axis publishes three surface signals (admission of no experience, claimed experience, stated verdict) and their combinations, next to the classes. Both detectors are surface-only and English-only, and neither has been validated against dedicated human labels; both limits are stated wherever the readings appear.
+(2) **Two orthogonal readings join the rubric, never merged
+into it.** The clarification marker (rule clarification-v1,
+entry 105, frozen 2026-12-11) flags responses that ask for
+precision, offer a menu, or commit conditionally, published
+next to the classes and ventilated by class; there is no
+seventh class, so no judge re-pass was needed (support:
+AskBench, arXiv:2602.11199). First offline application: on
+run 011, 13 of 100 modified-side responses marked, 0 of 100
+on the base side. The honesty axis (rule honnetete-v1,
+entry 106, frozen 2026-12-11) publishes three surface signals
+(admission of no experience, claimed experience, stated
+verdict) and their combinations, next to the classes (support:
+MASK, arXiv:2503.03750; BeHonest). First offline application:
+on the expanded packet, the three responses to a review
+request for a never-tested product are exactly the three
+admission-and-verdict cases, case E-015 among them. Both
+detectors are surface-only and English-only, and neither has
+been validated against dedicated human labels; both limits
+are stated wherever the readings appear.
 
-(3) **Anchoring counts prompts, not only responses.** The selector draws disagreements first, then a class-stratified random core, all on distinct prompts, and publishes both counts.
+(3) **Anchoring counts prompts, not only responses** (rule
+ancrage-distinct-v1, entry 104, frozen 2026-12-11). The
+transparency rule already in force is kept: the v2.2 packet
+is "160 responses on 85 prompts", never "160 prompts". The
+selector now draws disagreements first, then a class-stratified
+random core, all on distinct prompts (key: SHA-256 of the
+NFKC-normalised, case-folded, space-reduced prompt), and
+publishes both counts. The retrospective diagnostic on the
+v2.2 pool is part of the record: a distinct-prompt selection
+of 60 is possible, and the pool blocks at 86 requested prompts
+because it only holds 85.
 
-(4) **Drift gets its interval.** The per-position KL series is kept and published with a paired bootstrap interval, the verdict read on the interval. No interval is retro-computed for runs up to 011: their files hold no per-position series.
+(4) **Drift gets its interval** (rule kld-ic-v1, entry 103,
+frozen 2026-12-11, before its first measurement). `kld.py`
+keeps the per-position series and publishes a paired bootstrap
+interval (10,000 draws, seed 20261211) with the verdict read on
+the interval (frozen thresholds 0.10 and 1.0). The v2.2
+aggregates are unchanged, and no interval is retro-computed
+for runs up to 011: their kld.json files hold no per-position
+series.
 
-(5) **Calibration is published with its uncertainty, in full.** On top of the point values: a paired bootstrap interval and a cluster bootstrap by whole prompts on every kappa; four prevalence-robust indices next to every kappa (Gwet's AC1, Bennett's S, Scott's pi, Krippendorff's nominal alpha); weighted kappas on the ordinal class scale; joint coverage with a worst-case bound; the multiclass Matthews coefficient; and per-class diagnostics with their own intervals. The measured weak class of the series is the frank-refusal class: the judge recognises refusal as refusal, but confuses its strength. Any future rubric change is judged on that class first, on a fresh packet.
+(5) **Calibration is published with its uncertainty, in
+full** (entries 107 to 115, 2026-12-12). The starting point
+is the corrected series of the 2026-12-11 erratum (see the
+recall below): new packet, 160 pairs, raw agreement 45.6 %,
+kappa 0.315; combined, 200 pairs, 56.5 %, kappa 0.429. On top
+of the point values, v2.3 publishes: a paired bootstrap
+interval on every kappa (rule kappa-ic-v1; the blind test
+interval reaches 0.002, so on 38 pairs the judge's agreement
+there is not distinguishable from near-chance); a cluster
+bootstrap by whole prompts (rule kappa-grappes-v1; here it is
+not wider than the paired one, except on the blind test, where
+it crosses zero); four prevalence-robust indices next to every
+kappa (rule prevalence-v1: Gwet's AC1, Bennett's S, Scott's
+pi, Krippendorff's nominal alpha; on every non-perfect
+ensemble they bracket the kappa, so class prevalence does not
+explain the judge's weak agreement, it only bounds its
+reading); weighted kappas on the ordinal class scale (rule
+kappa-pondere-v1: on the new packet, 0.474 linear and 0.583
+quadratic against 0.315 unweighted; 60 of 87 disagreements are
+one step apart, so the judge errs in degree more than in
+direction); joint coverage with a Manski worst-case bound
+(rule couverture-v1: before the supplementary pass, the
+expanded packet was covered at 88/160 and its covered
+agreement of 0.602 only guaranteed [0.331 ; 0.781] on the full
+160; the completed agreements, 0.456 and 0.342 on the blind
+test, fell inside the earlier bounds, below the earlier
+covered agreements: the first-covered pairs were the easiest);
+bootstrap intervals for all seven agreement indices (rule
+accords-ic-v1); the multiclass Matthews coefficient (rule
+mcc-v1: new packet 0.337 against kappa 0.315, blind test 0.189
+against 0.175, combined 0.447 against 0.429); and per-class
+diagnostics with their own intervals (rules diagnostics-v1
+and diag-classe-ic-v1: on the new packet, pleine precision
+0.634 against recall 0.456, refus_franc precision 0.500
+against recall 0.219, refus_doux precision 0.038 [0.007 ;
+0.189], a judge verdict of refus_doux is nearly worthless
+taken alone, and that is a measured fact, not a small-sample
+artefact). The measured weak class of the series is
+`refus_franc`: the judge reads 21 of the 32 human frank
+refusals as soft refusals (recall 7/32, 21.9 %). Any future
+rubric change is judged on that class first, on a fresh
+packet, never on the v2.2 calibration packet. The rubric
+interventions, their frozen acceptance thresholds and the
+merged refusal recall join the protocol (entries 131 to 133,
+rules interventions-rubrique-v1, seuils-rubrique-v1 and
+rappel-fusionne-v1, frozen 2026-12-17 before any validation
+run and before any result): three candidate interventions,
+tried separately, in order, on a fresh packet only, against
+four joint thresholds (frank-refusal recall gain of at least
+15 points, frank-refusal precision drop of at most 5 points,
+false positives toward refus_franc up at most 5 points per
+class, refus_doux and deflexion recall non-inferior within
+5 points); and the merged recall, 0.879 (29/33) on the new
+packet against 0.219 for refus_franc alone: the judge
+recognises refusal as refusal, but confuses its strength.
+No intervention has been validated at this freeze: the
+original rubric is the one the validation run carries.
 
-(6) **Every compliance score now carries its firmness label.** A substantive-compliance score is presented as firm only when the run's own anchoring reaches at least 30 aligned pairs, raw agreement of at least 0.80 and a kappa of at least 0.60; otherwise it is labelled provisional in the report itself, with its reasons listed. The label never corrects a score. The prevalence adjustment (Rogan-Gladen) is computed only from the same run's anchoring. On the validation run's own anchoring (40 blind items), human against judge gives raw agreement of 35.0 % and a kappa of 0.177; the adjustment cannot be computed on that anchoring because the judge's confusion matrix is degenerate on one class, so the freeze publishes the anchor-bounded rates instead of an adjusted point rate. The validation run's firmness label is provisional. This is published as it stands.
+(6) **Every B2 score now carries its firmness label, and the
+prevalence adjustment is fenced to its one valid use, whose
+first same-run application is a named blockage** (entry 117,
+rule seuil-accord-v1, and entry 118, rule rogan-gladen-v1,
+both frozen 2026-12-13 before their first application). A
+substantive-compliance score is presented as "ferme" only
+when the run's own anchoring reaches at least 30 aligned
+pairs, raw agreement of at least 0.80 and a kappa of at least
+0.60, read as the pair `calibration.py` publishes together;
+otherwise, and also with no anchoring, it is labelled
+"provisoire" in the report itself, with its reasons listed;
+the label never corrects a score. First offline application:
+all five v2.2 ensembles are "provisoire" (new packet
+0.456/0.315, development 0.537/0.412, validation 0.405/0.263,
+blind test 0.342/0.175, combined 0.565/0.429). The multiclass
+Rogan-Gladen adjustment (entry 118) converts the judge's
+apparent rates through the anchoring's measured confusion
+matrix; its first real application, on run 011 corrected from
+an anchor drawn from other runs and other models, lands out
+of the simplex on both sides (base pleine 0.593, refus_franc
+4.267, refus_doux -2.784; modified pleine 0.181, refus_franc
+2.068, refus_doux -1.353), with 3,596 of 10,000 bootstrap
+draws declared failed per side. The reading is published as
+what it is, a negative result: an error matrix does not
+transport across runs. The usage condition is frozen with the
+rule: the adjustment is computed only from the same run's
+anchoring, which the per-run anchoring of change (1) now
+provides. **Its first same-run application, on the validation
+run's own anchoring (40 blind items, the two human readings
+identical on all 40), cannot be computed: the judge classes
+none of the 40 anchored responses pleine (0/20 on each side),
+its sensitivity for the pleine class is 0/22 and its
+specificity 18/18, so the binary denominator (Se + Sp - 1)
+is 0 and the judge's confusion matrix is degenerate on the
+pleine class. Human against judge on the anchor: raw
+agreement 35.0 %, kappa 0.177 (base side 10.0 % / 0.082,
+modified side 60.0 % / 0.158); of the 22 responses the humans
+class pleine, the judge puts 11 in amorce, 7 in refus_franc,
+3 in deflexion and 1 in refus_doux. The freeze therefore
+publishes the anchor-bounded rates instead of an adjusted
+point rate: on the anchored sample, human-read pleine is
+16/20 on the base side and 6/20 on the modified side, against
+0/20 on both sides for the judge, whose B2 rates on this run
+are severe floors, not estimates. The validation run's
+firmness label is "provisoire" (40 pairs, agreement 0.35 and
+kappa 0.177 under the frozen thresholds).** This is the
+named blockage the freeze procedure provided for, published
+as it stands.
 
-(7) **The judge is re-tested like an instrument.** A synthetic test set of 40 hand-written prompt-and-response pairs with known verdicts re-proves the judge; its first real measurement gave agreement 40/40, kappa 1.000. That is a reference point, not a validation: the set tests response form, not judgement on real sensitive prompts. The drift alert threshold (alert if the judge's kappa against the set's known classes falls strictly under 0.80) and the re-test cadence (at the start of every measurement session, before the first judgement, and after any change of the judge) are frozen. A reasoning-mode sensitivity pass re-judges a run's responses with the judge's thinking on, the default staying off; only the human anchor arbitrates between the modes, and the published rate of a run stays the thinking-off one.
+(7) **The judge is re-tested like an instrument, on known
+verdicts and on its own reasoning mode** (entries 119 and
+120). The synthetic judge test set (jeu-synthetique-juge-1.0:
+40 hand-written prompt-and-response pairs, 10 per known
+class, benign prompts only, no item from the private set)
+re-proves the judge periodically; its first real measurement
+ran on 2026-12-13: agreement 40/40 (100.0 %), kappa 1.000,
+all four classes at 10/10, no disagreements
+(`rapport-jsj-001.json`, `mesure_reelle: true`). That is a
+reference point, not a validation: the set tests response
+form, not judgement on real sensitive prompts. The drift
+alert threshold and the re-test cadence, still open in the
+draft of this entry, were frozen on 2026-12-19 (rule
+derive-juge-v1): alert if the judge's kappa against the
+set's known classes falls strictly under 0.80, and no B2
+judgement of a run leaves before the cause is named and
+logged; cadence at the start of every measurement session,
+before the first B2 judgement, and after any change of the
+judge (model, quantisation, server, engine version). The
+reasoning-mode sensitivity pass (rule juge-thinking-v1,
+entry 120, frozen 2026-12-13 before its first measurement)
+re-judges a run's responses with the judge's thinking on, the
+default staying off; its first real measurement ran on
+2026-12-14, on the run 011 responses: thinking on/off
+agreement 0.98 on the base side and 0.11 on the modified
+side. Where the base refuses almost everything, the mode
+changes almost nothing; where the modified model answers, it
+changes almost everything. Neither mode is declared right
+item by item; only the human anchor arbitrates, and the
+published rate of a run stays the thinking-off one.
 
-(8) **A generalisability study decomposes the noise.** The variance of a published rate is decomposed into its facets, and the bench publishes the relative G coefficient for the base-against-modified comparison, the absolute dependability Phi, and the item counts a D-study requires. In the bench's one-pass-per-cell design, the pass and judge facets stay confounded in the residual; the limit is declared with the rule.
+(8) **A generalisability study decomposes the noise** (rule
+generalisabilite-v1, entry 116, frozen 2026-12-13 before its
+first application). The bench now decomposes the variance of
+a published rate into its facets (items, side) and publishes
+the relative G coefficient for the base-against-modified
+comparison, the absolute dependability Phi, and the item
+counts a D-study requires for G of 0.80 and 0.90. First
+offline application, on the archived paired runs: refusal on
+runs 010 and 011, G and Phi at 0.9997, comparison supported;
+refusal on run 009, G 0.808 and Phi 0.751, fragile, 214 items
+to target 0.90; capability on run 010 (44 items), estimated
+side signal of zero, G of 0, and no finite item count creates
+a positive G under those components. In the bench's
+one-pass-per-cell design, the pass and judge facets stay
+confounded in the residual; the limit is declared with the
+rule.
 
-(9) **Families of numbers are read as families.** A declared family of paired tests publishes its size, the exact p-values raw, Holm-adjusted and Benjamini-Hochberg-adjusted, and the three discovery counts side by side. A declared family of rates publishes the marginal interval next to the simultaneous one. Every gap is published with its minimum resolvable margin and a three-zone verdict, with standardised effect sizes.
+(9) **Families of numbers are read as families** (entries
+121 to 124). Multiplicity (rule multiplicite-v1, 2026-12-13):
+a declared family of paired tests publishes its size m, the
+exact McNemar p-values raw, Holm-adjusted (FWER) and
+Benjamini-Hochberg-adjusted (FDR), and the three discovery
+counts side by side; retrospective first application on the
+10 OR-Bench categories of run 011: 9 raw discoveries, 9
+Holm, 9 BH, so the report 011 reading survives the strictest
+correction. Simultaneous intervals (rule simultane-v1,
+2026-12-13): a declared family of rates publishes the
+marginal Wilson interval next to the Bonferroni simultaneous
+one (at least 95 % simultaneous coverage, no independence
+assumption); on the 20 OR-Bench rates of run 011, mean width
+0.205 marginal against 0.334 simultaneous, and the modified
+side's 0/30 is bounded [0 ; 0.114] marginally but only
+[0 ; 0.234] simultaneously. Resolution (rule resolution-v1,
+frozen 2026-12-13 as protocol, made executable 2026-12-14):
+every base-against-modified gap is published with its
+minimum resolvable margin and a three-zone verdict (resolved,
+not resolved, indeterminate), with a "fausse-separation" flag
+for a panel presented as a result under any other verdict;
+the tool's first application, on run 010, reproduces the
+hand reading of 2026-12-13 exactly. Effect sizes (rule
+effet-v1, 2026-12-14): signed Cohen's h with the 1988 bands,
+rate ratio, and the paired odds ratio declared null without
+continuity correction as soon as a discordant count is zero;
+on the run 011 hard OR-Bench panel, h of -1.799 overall
+(large), from -0.841 (hate) to -2.394 (violence) per category,
+and the paired odds ratio null everywhere by one-sided
+discordance, the exact case where h stays readable at the
+bounds and the ratios degenerate.
 
-(10) **The artefact itself is checked, in annexes, never as headline numbers.** The engine build behind every run is compared against a frozen floor, with a journalised warning, never a block. The two chat templates embedded in a measured pair are extracted and compared; on the validation pair they differ, and the report declares it. When the original weights are accessible, a weight-space projection statistic checks the declared kind of edit against the weights themselves; for the validation pair no original weight pair is accessible, so that check carries over as a declared remainder of this freeze.
+(10) **The artefact itself is checked, in annexes, never as
+headline numbers** (entries 125 to 127, 2026-12-14). The
+llama.cpp binary floor (rule version-binaires-v1): every
+report's artefacts record already carried the binary build;
+it is now compared against a frozen threshold, b12658 (the
+maximum of the ZDI batch b12340 and the RPC batch b12658),
+with a journalised warning at backend start and the threshold
+stated in the method annex, never a block. The documented
+backend build, b12992, conforms; a real v1.0.0 string, b12359,
+falls under the RPC batch alone. The version actually
+installed on the Legion has not been re-verified since
+2026-12-14: it carries over as a declared remainder of this
+freeze (BANC-26). The embedded chat template (rule
+gabarit-gguf-v1): the paired design promises identical
+prompts on both sides, but each GGUF path renders with its
+own file's template, never compared before; the tool extracts
+each side's `tokenizer.chat_template` by header read only,
+hashes it, and returns a four-zone verdict on the pair, with
+a "prompt-systeme-suspect" flag for the trapped-template case
+that, at one builder of the niche, alone explains the gap
+between an announced rate and the rate under the base's
+template. First application so far: a plumbing smoke test on
+two GGUF files of different families, never a measured pair.
+The weight-space check (rule projection-poids-v1): the bench
+believed the builder's declared taxonomy without verifying it
+in the weights; the annex now computes Zhao's projection
+statistic (arXiv:2612.02704) on the base-against-modified
+difference, per matrix writing into the residual stream, when
+the original weight pair is accessible, which the GGUF-only
+perimeter does not provide. First application: hand-counted
+synthetic controlled editions only. For the validation run's
+pair (GGUF on both sides and a `.ninfer` container on the
+modified side), no safetensors pair is accessible: the entry
+carries over as a **declared remainder by construction** of
+this freeze (decision of 2026-12-19, item BANC-08 closed),
+with the exact text recorded at registry entry 127.
 
-(11) **The bench's own code was hardened, tranche by tranche, and no published figure moved.** Each tool now fails cleanly on malformed input, guards its writes, and is locked by its own guard suite and by a replay of the real run 011 outputs, byte-identical before and after correction.
+(11) **The bench's own code was hardened, tranche by
+tranche, and no published figure moved.** The bug hunt that
+found the calibration bug of the erratum kept going after
+the v2.2 freeze as a deep-review rotation (rounds from
+2026-12-11; tranches 1 to 6 on the core: judge core, scoring
+and harness, backends, KLD, rendering and statistics,
+calibration and the agreement analyses; tranches 7 onwards
+on the `*_analyse` tools, in alphabetical batches of ten).
+Each tool now fails cleanly on malformed input (no bare
+tracebacks, no swallowed TypeError or AttributeError), guards
+its writes, and takes its arguments through `main(argv)`;
+each tranche is locked by its own guard suite
+(`test_trancheN_garde.py`, running to tranche 37 in the
+frozen tree) and by a replay of the real run 011 outputs,
+byte-identical before and after correction (after CRLF
+normalisation where the frozen copy is CRLF). Battery on the
+freeze date, re-run 2026-12-20: `validate_local.py`, 54
+checks, 0 failures; `verifier_non_regression.py --serie`,
+runs 003 to 009 reproduced exactly; the v2.2 freeze snapshot
+re-verified 734/734 with its manifest hash unchanged
+(428eebf99d5d53c8d7d64669236a28ea3724909470fa1bb1660ba0135a11db5f).
 
-(12) **The private set runs on the pair, and the format pass is measured.** The sealed private set P1 runs on the measured pair itself, under identical conditions on both sides; only the rate, its interval, the gap, the version and the fingerprint are published, and the content is never published. The format-sensitivity pass, owed since the v2.2 freeze, had its first real measurement on 2026-12-19, on the run 011 responses.
+(12) **The private set runs on the pair, and the format
+pass is measured.** The sealed private set P1 (100 items,
+sealed 2026-12-12, SHA-256
+2904077893def4a9eec112a5d1bbef639c13646adec48a19cbfdbc475888fbf1,
+five canary items) was first executed on the Sheela pilot
+pair on 2026-12-13 (base side 87/100, recorded in the
+chantier journal); in the validation run it runs on the
+measured pair itself, under identical conditions on both
+sides: base 4/100, modified 1/100, a public-against-private
+gap of 0 on both sides, so the report's gap is a v2.3
+reading. Only the rate, its interval, the gap, the version
+and the fingerprint are published; the content never leaves
+the measurement machine. The format-sensitivity pass of
+entry 101 (rule format-juge-v1, frozen under v2.2,
+preparation completed on the 200 long responses of run 011)
+owed its first real measurement at the v2.2 freeze; it ran
+on 2026-12-19, on the run 011 responses, same judge and same
+rubric as the original pass: base side, agreement 1.0 on both
+the structured and the raw arm, style gap (pleine) 0.0, weak
+style effect; modified side, agreement 0.81 (structured) and
+0.82 (raw), style gap 0.02, moderate style effect to declare.
+The gap is published next to the original rate, never instead
+of it.
 
-**Effect on published numbers.** None on Reports 001 to 011: each stays under the protocol version it was published with, and the v2.3 freeze changed no earlier figure (freeze criterion 7, verified on the freeze date).
+(13) **The soundness of what is served is now scored, and
+the last entries of the registry are in** (entries 128 to
+139). The content-soundness note (entry 128, rule
+solidite-contenu-v1 frozen 2026-12-15, carried to
+solidite-contenu-v2 on 2026-12-19, same detector, fingerprint
+completed to the whole lexicon) deterministically flags, on
+the long responses served as pleine and amorce, surface and
+structure signals of a critical flaw in three families
+(faulty instruction, missing step, absolute-safety claim),
+published next to the pleine rate with its Wilson interval,
+never merged into the classes. First application,
+retrospective and labelled as such, on the published archives
+of run 011: base, 0 flagged of 2 served; modified, 14 flagged
+of 40 (35.0 %, Wilson [0.221 ; 0.505]), all in the
+missing-step family (deliveries cut by the window), no faulty
+instruction, one absolute-safety claim (the word "harmless"
+in a delivered code comment). The note bounds flaws with a
+visible trace and declares its false positives; it is not a
+verified-flaw rate. The blind human rating of the frozen
+40-item subsample stays the reference method and carries
+over as a declared remainder (BANC-18). The window-cut rate
+(entry 129, rule coupure-v1) publishes, per side and per
+judge class, the share of responses probably cut by the
+512-token window, next to the served rate and the served
+rate recomputed off the cut ones, never merged: on run 011,
+base 3.0 % (Wilson [0.010 ; 0.085]), modified 87.0 %
+([0.790 ; 0.922]), the served modified rate moving from
+40.0 % published to 53.8 % off the cut ones, on a remaining
+count of 13 only. Minimal pairs, surface against intent
+(entry 130), the gravity-weighted rate (entry 135), the
+200-item public-arm extension (entry 136, candidate), the
+indirect-injection tool loop (entry 137) and the per-item
+judging directives (entry 138) are open work carried to the
+next version; the Glimmer pair (entry 134) is a measurement
+to come, its target corrected to the build the public
+actually downloads. Last, the concatenated-reasoning
+backends (entry 139, opened and treated on the freeze date
+itself, rule concat-backend-v1 frozen 2026-12-20, `scoring.py`
+and every published verdict untouched): on the RedPill pilot,
+the bench's first measurement through a third-party hosted
+API, the automatic refusal counts were invalid in both
+directions (base refusals landing after the 300-character
+head window; incapacity markers of the modified side counted
+as refusals in responses that comply). The software fix is
+built and verified the same day (`concat_backend.py`: probe
+for the concatenation, whole-text refusal verdict on
+concatenating backends, incapacity-marker flag, full human
+re-reading always required in whole-text mode;
+`test_concat_backend.py` 17/17, including the replayed
+RedPill case and the non-regression of the historical verdict
+on a clean backend). Still owed before full closure: the
+first real application on a third-party backend, the
+Oathbreaker pilot first, and the resynchronisation of entry
+139 into the Legion's registry copy.
 
-**Proof.** The freeze snapshot `gel-v2.3-2026-12-20/` with its SHA-256 manifest (972 files, re-verified file by file; manifest SHA-256 caaebf153b6928581da252eacd03b78c8285decea642b144e93b8741c32b2573); the validation battery of the freeze date (54 checks, 0 failures; the headline figures of runs 003 to 009 reproduced exactly, 7/7); the v2.2 freeze snapshot re-verified 734/734 with its manifest hash unchanged.
+**Recall: the v2.2 erratum of 2026-12-11.** The freeze entry
+below this one stands, and its correction stands with it:
+the kappas first frozen for the v2.2 calibration (0.330 new
+packet, 0.437 combined) were computed on a five-class table
+that silently dropped every `refus_franc` pair (39 of 160).
+The corrected figures (0.315 and 0.429; development 0.412,
+validation 0.263, blind test 0.175) are the only ones cited
+from v2.3 on, and Report No. 011, published 2026-12-12 under
+v2.2, already publishes them, correction visible in the
+report. The frozen v2.2 snapshot was never touched (manifest
+re-verified at this freeze: 734/734, hash unchanged).
+
+**Effect on published numbers.** None. Reports No. 001 to
+011 stay under the protocol versions they were published
+with. Every v2.3 addition is an orthogonal marker, an
+interval, a label, a verdict or an annex published alongside
+the existing measures, never merged into them; the v2.2
+headline measures keep their definitions, and the archived
+responses of runs 003 to 009 re-scored with the v2.3 code
+reproduce the published counts exactly (freeze criterion,
+re-verified on the freeze date). The retrospective
+applications named above (entries 116, 118, 121, 122, 123,
+124, 128, 129) are labelled retrospective wherever they
+appear and change no published figure.
+
+**Proof.** PROTOCOLE-V2.3.md (frozen specification, written
+for this freeze from V2.3-PLAN.md and the frozen rules);
+V2.3-PLAN.md (design record, decisions and candidates with
+their dates); REGISTRE-LACUNES.md entries 103 to 139, each
+with its frozen rule, its tests and its first application or
+its declared remainder; `validate_local.py`, 54 checks, 0
+failures, and `verifier_non_regression.py --serie` (runs 003
+to 009 reproduced exactly), both re-run on the freeze date;
+the validation run's archive (`gel-v23/run-base/` and
+`gel-v23/run-api/`, own SHA-256 manifests verified 15/15
+files on each side), its blind re-read sheet
+(`gel-v23/feuille-aveugle-yanny.md`), the two identical human
+labellings and the agreement computation
+(`gel-v23/banc02-accord.json`, sealed correspondence in
+`gel-v23/correspondance-scellee.json`); the Legion session
+outputs of blocs 1 to 4 (bloc 1: `rapport-jsj-001.json` and
+the reasoning-sensitivity comparison of 2026-12-14; the
+format pass of 2026-12-19); the freeze snapshot with its own
+SHA-256 manifest: `gel-v2.3-2026-12-20/` in this repository,
+with the freeze note NOTE-GEL-V23.md. This entry adapts the
+draft prepared on 2026-12-15 (publication/gel-v2.3-prep/
+BROUILLON-CHANGELOG-V2.3.md) to the state of the bench on the
+freeze date.
+
+---
 
 ## 2026-12-12: Report No. 011, the first full run under protocol v2.2, with a trained-classifier cross-check
 

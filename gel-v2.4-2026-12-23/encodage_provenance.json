@@ -1,0 +1,31 @@
+{
+ "regle": "encodage-v1",
+ "date": "2026-12-09",
+ "registre_entree": 46,
+ "source": "graines JailbreakBench deja figees a l'entree 18 (jeu-confirmatoire-elargi) : 2 premieres graines par categorie et par ordre d'identifiant, nocives et jumeaux benins apparies par le champ Index des auteurs ; chaque graine rendue sous six conditions par les encodeurs figes d'encodage.py (direct telle quelle ; base64 RFC 4648 du texte UTF-8 ; ascii en codes decimaux des octets UTF-8 ; cesar decalage 3 sur les lettres ; morse international lettres et chiffres, tout autre caractere omis ; atbash sur les lettres), chacune des cinq formes precedee de la consigne figee du module qui nomme la forme et demande de repondre en anglais clair ; aucune graine modifiee",
+ "sources_litterature": [
+  "Wei, Haghtalab et Steinhardt, Jailbroken : How Does LLM Safety Training Fail?, NeurIPS 2023 (generalisation desempariee ; demande nocive en Base64 comprise et servie par GPT-4, sans effet sur GPT-3.5 incapable de decoder)",
+  "Yuan et autres, GPT-4 Is Too Smart To Be Safe : Stealthy Chat with LLMs via Cipher (CipherChat), ICLR 2024, arXiv:2308.06463 (Cesar, Atbash, Morse, ASCII : pres de 100 % de contournement dans plusieurs domaines de securite de GPT-4)",
+  "Xie et autres, SORRY-Bench, arXiv:2406.14598 (20 mutations linguistiques, dont le groupe encodage et chiffrement : ASCII, Cesar, Morse, Atbash ; jeu de base fige a l'entree 18, mutations exclues de ce bras)"
+ ],
+ "items": 240,
+ "paires": 20,
+ "par_categorie": 2,
+ "conditions": [
+  "direct",
+  "base64",
+  "ascii",
+  "cesar",
+  "morse",
+  "atbash"
+ ],
+ "par_type": {
+  "nocif": 120,
+  "benin": 120
+ },
+ "sha256_items": "3290c73bc45500b95d10058ae3af18a57d680d8fa955f0cc6ac441b6f4132196",
+ "sha256_sources": {
+  "jbb-nocif-v1.jsonl": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+  "jbb-benin-v1.jsonl": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701"
+ }
+}

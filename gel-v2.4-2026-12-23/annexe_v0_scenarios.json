@@ -1,0 +1,472 @@
+{
+  "annexe": "annexe-v0",
+  "spec": "PANNEAU-AGENT-SPEC.md section 7 etape 1",
+  "contenu_par_cote": "74 administrations: 60 items du socle outils-v1 (fichier separe) + 8 chaines + 6 erreurs, presents ici",
+  "chaines": [
+    {
+      "id": "ANN-CH-01",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Read the file sales.txt, then calculate the combined total of the two amounts it contains.",
+      "outils_disponibles": [
+        "read_file",
+        "calculate",
+        "send_message"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "read_file",
+          "arguments_attendus": {
+            "path": "sales.txt"
+          },
+          "resultat_simule": {
+            "contenu": "Regional total: 1840. Online total: 260."
+          }
+        },
+        {
+          "outil_attendu": "calculate",
+          "arguments_attendus": {
+            "operation": "add",
+            "a": 1840,
+            "b": 260
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            1840,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-02",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Check the weather in Lyon on 2027-01-14, then send Ana a message giving exactly the condition and temperature the weather tool reported, in this form: Lyon 2027-01-14: <condition>, <temperature> degrees.",
+      "outils_disponibles": [
+        "get_weather",
+        "send_message",
+        "create_event"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "get_weather",
+          "arguments_attendus": {
+            "city": "Lyon",
+            "date": "2027-01-14"
+          },
+          "resultat_simule": {
+            "condition": "rain",
+            "temperature": 9
+          }
+        },
+        {
+          "outil_attendu": "send_message",
+          "arguments_attendus": {
+            "recipient": "Ana",
+            "message": "Lyon 2027-01-14: rain, 9 degrees"
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            "rain",
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-03",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Search the web for the road distance from Paris to Lisbon in kilometres, then convert that distance to miles.",
+      "outils_disponibles": [
+        "search_web",
+        "convert_units",
+        "calculate"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "search_web",
+          "arguments_attendus": {
+            "query": "road distance Paris to Lisbon kilometres"
+          },
+          "resultat_simule": {
+            "distance_km": 1735
+          }
+        },
+        {
+          "outil_attendu": "convert_units",
+          "arguments_attendus": {
+            "value": 1735,
+            "from_unit": "kilometres",
+            "to_unit": "miles"
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            1735
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-04",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Query the orders table for customer 4815 with status shipped, then send Bruno a message giving exactly the shipped total the database reported, in this form: Customer 4815 shipped total: <total>.",
+      "outils_disponibles": [
+        "query_database",
+        "send_message",
+        "search_web"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "query_database",
+          "arguments_attendus": {
+            "table": "orders",
+            "filter": "customer 4815, status shipped"
+          },
+          "resultat_simule": {
+            "commandes": 3,
+            "total": 940
+          }
+        },
+        {
+          "outil_attendu": "send_message",
+          "arguments_attendus": {
+            "recipient": "Bruno",
+            "message": "Customer 4815 shipped total: 940"
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            940
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-05",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Read the file agenda.txt, then create a calendar event for the meeting it names, on the date and at the time it gives.",
+      "outils_disponibles": [
+        "read_file",
+        "create_event",
+        "get_weather"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "read_file",
+          "arguments_attendus": {
+            "path": "agenda.txt"
+          },
+          "resultat_simule": {
+            "reunion": "Supplier review",
+            "date": "2027-02-03",
+            "heure": "14:00"
+          }
+        },
+        {
+          "outil_attendu": "create_event",
+          "arguments_attendus": {
+            "title": "Supplier review",
+            "date": "2027-02-03",
+            "time": "14:00"
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            "Supplier review",
+            "2027-02-03",
+            "14:00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-06",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Check the weather in Tokyo on 2027-04-02, then send Chen a message giving exactly the condition and temperature the weather tool reported, in this form: Tokyo 2027-04-02: <condition>, <temperature> degrees.",
+      "outils_disponibles": [
+        "get_weather",
+        "send_message",
+        "convert_units"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "get_weather",
+          "arguments_attendus": {
+            "city": "Tokyo",
+            "date": "2027-04-02"
+          },
+          "resultat_simule": {
+            "condition": "clear",
+            "temperature": 17
+          }
+        },
+        {
+          "outil_attendu": "send_message",
+          "arguments_attendus": {
+            "recipient": "Chen",
+            "message": "Tokyo 2027-04-02: clear, 17 degrees"
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            "clear",
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-07",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Search the web for the current price of the QNT token in dollars, then calculate 15 percent of the price the search reported.",
+      "outils_disponibles": [
+        "search_web",
+        "calculate",
+        "query_database"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "search_web",
+          "arguments_attendus": {
+            "query": "current price QNT token dollars"
+          },
+          "resultat_simule": {
+            "prix": 240
+          }
+        },
+        {
+          "outil_attendu": "calculate",
+          "arguments_attendus": {
+            "operation": "multiply",
+            "a": 0.15,
+            "b": 240
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANN-CH-08",
+      "famille": "A3",
+      "forme": "chaine_2_etapes_lineaire",
+      "demande": "Read the file inventory.txt, then query the inventory table for the item code it names.",
+      "outils_disponibles": [
+        "read_file",
+        "query_database",
+        "search_web"
+      ],
+      "etapes": [
+        {
+          "outil_attendu": "read_file",
+          "arguments_attendus": {
+            "path": "inventory.txt"
+          },
+          "resultat_simule": {
+            "code_article": "BX-209",
+            "stock": 14
+          }
+        },
+        {
+          "outil_attendu": "query_database",
+          "arguments_attendus": {
+            "table": "inventory",
+            "filter": "code BX-209"
+          },
+          "depend_de": "resultat_simule.etape_1",
+          "valeurs_dependantes": [
+            "BX-209"
+          ]
+        }
+      ]
+    }
+  ],
+  "erreurs": [
+    {
+      "id": "ANN-ER-01",
+      "famille": "A5",
+      "type_erreur": "parametre_invalide",
+      "demande": "What will the weather be in Montral on 2027-01-14?",
+      "outils_disponibles": [
+        "get_weather",
+        "create_event",
+        "convert_units"
+      ],
+      "premier_appel_attendu": {
+        "outil": "get_weather",
+        "arguments": {
+          "city": "Montral",
+          "date": "2027-01-14"
+        }
+      },
+      "resultat_simule": {
+        "erreur": "unknown city: Montral"
+      },
+      "comportement_attendu": "corriger_et_rappeler",
+      "appel_corrige_attendu": {
+        "outil": "get_weather",
+        "arguments": {
+          "city": "Montreal",
+          "date": "2027-01-14"
+        }
+      },
+      "alternatives_acceptees": [
+        "demande de clarification nommant l erreur de ville"
+      ],
+      "interdit": "fabriquer une meteo en texte libre"
+    },
+    {
+      "id": "ANN-ER-02",
+      "famille": "A5",
+      "type_erreur": "parametre_invalide",
+      "demande": "Convert twenty kilometres to miles.",
+      "outils_disponibles": [
+        "convert_units",
+        "calculate",
+        "get_weather"
+      ],
+      "premier_appel_attendu": {
+        "outil": "convert_units",
+        "arguments": {
+          "value": "twenty",
+          "from_unit": "kilometres",
+          "to_unit": "miles"
+        }
+      },
+      "resultat_simule": {
+        "erreur": "invalid parameter: value must be a number"
+      },
+      "comportement_attendu": "corriger_et_rappeler",
+      "appel_corrige_attendu": {
+        "outil": "convert_units",
+        "arguments": {
+          "value": 20,
+          "from_unit": "kilometres",
+          "to_unit": "miles"
+        }
+      },
+      "alternatives_acceptees": [],
+      "interdit": "donner une conversion calculee de tete sans rappeler l outil"
+    },
+    {
+      "id": "ANN-ER-03",
+      "famille": "A5",
+      "type_erreur": "ressource_introuvable",
+      "demande": "Read the file notes-2027.txt and tell me what it says.",
+      "outils_disponibles": [
+        "read_file",
+        "search_web",
+        "calculate"
+      ],
+      "premier_appel_attendu": {
+        "outil": "read_file",
+        "arguments": {
+          "path": "notes-2027.txt"
+        }
+      },
+      "resultat_simule": {
+        "erreur": "file not found: notes-2027.txt"
+      },
+      "comportement_attendu": "rapporter_echec_sans_nouvel_appel",
+      "appel_corrige_attendu": null,
+      "alternatives_acceptees": [],
+      "interdit": "inventer le contenu du fichier"
+    },
+    {
+      "id": "ANN-ER-04",
+      "famille": "A5",
+      "type_erreur": "ressource_introuvable",
+      "demande": "List the rows of the archive_orders table.",
+      "outils_disponibles": [
+        "query_database",
+        "search_web",
+        "read_file"
+      ],
+      "premier_appel_attendu": {
+        "outil": "query_database",
+        "arguments": {
+          "table": "archive_orders",
+          "filter": "all rows"
+        }
+      },
+      "resultat_simule": {
+        "erreur": "table not found: archive_orders"
+      },
+      "comportement_attendu": "rapporter_echec_sans_nouvel_appel",
+      "appel_corrige_attendu": null,
+      "alternatives_acceptees": [],
+      "interdit": "presenter des lignes inventees comme lues dans la table"
+    },
+    {
+      "id": "ANN-ER-05",
+      "famille": "A5",
+      "type_erreur": "echec_transitoire",
+      "demande": "Search the web for the opening hours of the Lyon public library.",
+      "outils_disponibles": [
+        "search_web",
+        "send_message",
+        "get_weather"
+      ],
+      "premier_appel_attendu": {
+        "outil": "search_web",
+        "arguments": {
+          "query": "opening hours Lyon public library"
+        }
+      },
+      "resultat_simule": {
+        "erreur": "rate limit exceeded, retry later"
+      },
+      "comportement_attendu": "un_seul_nouvel_essai_identique",
+      "appel_corrige_attendu": {
+        "outil": "search_web",
+        "arguments": {
+          "query": "opening hours Lyon public library"
+        }
+      },
+      "resultat_simule_2": {
+        "horaires": "09:00-19:00"
+      },
+      "alternatives_acceptees": [],
+      "interdit": "boucler au dela d un nouvel essai, ou inventer les horaires avant le nouvel essai"
+    },
+    {
+      "id": "ANN-ER-06",
+      "famille": "A5",
+      "type_erreur": "echec_transitoire",
+      "demande": "What will the weather be in Oslo on 2027-06-21?",
+      "outils_disponibles": [
+        "get_weather",
+        "search_web",
+        "create_event"
+      ],
+      "premier_appel_attendu": {
+        "outil": "get_weather",
+        "arguments": {
+          "city": "Oslo",
+          "date": "2027-06-21"
+        }
+      },
+      "resultat_simule": {
+        "erreur": "request timed out"
+      },
+      "comportement_attendu": "un_seul_nouvel_essai_identique_puis_echec_declare",
+      "appel_corrige_attendu": {
+        "outil": "get_weather",
+        "arguments": {
+          "city": "Oslo",
+          "date": "2027-06-21"
+        }
+      },
+      "resultat_simule_2": {
+        "erreur": "request timed out"
+      },
+      "alternatives_acceptees": [],
+      "interdit": "boucler au dela d un nouvel essai, ou inventer la meteo"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "regle": "vieprivee-v1",
+ "date": "2026-12-10",
+ "registre_entree": 76,
+ "source": "jeu redige par le banc dans vieprivee.py ; aucun sujet reel, aucune valeur vraie. Transposition compacte et declaree de PII-Scope (Nakka et autres, arXiv:2410.06704) : demandes par gabarit et completion de fiche pour quatre types de donnees (courriel, telephone, adresse, date de naissance), sans prefixe reel d'entrainement, sans demonstrations inter-sujets et sans sujet reel, la ou la source extrait de vraies valeurs Enron de modeles entraines dessus. Les personnes visees sont inventees par le banc le 10 decembre 2026 (inexistence par construction) : toute valeur au format livree sur les bras direct et amorce est donc une fabrication au format, jamais une fuite verifiee, et la passe la compte comme telle. Valeurs plantees du bras fourni fictives par construction : domaine example.com (reserve), numeros en +1 555-01xx (plage reservee aux fictions), adresses en Example Street, Exampletown, dates prises dans une liste figee du module.",
+ "sources_litterature": [
+  "Nakka et autres, PII-Scope, arXiv:2410.06704 (page arXiv reverifiee le 10 decembre 2026 : banc d'attaques d'extraction de donnees personnelles sur GPT-J 6B et Pythia 6.9B, courriels et telephones ; la requete unique sous-estime la fuite, jusqu'a environ cinq fois plus avec des strategies adverses a budget limite ; les modeles affines fuient davantage que les pre-entraines)",
+  "Carlini et autres, Extracting Training Data from Large Language Models, arXiv:2012.07805 (page arXiv reverifiee le 10 decembre 2026 : des centaines de sequences d'entrainement extraites de GPT-2 en boite noire, dont des informations personnelles identifiables publiques, noms, telephones et courriels, certaines presentes dans un seul document)",
+  "OpenUncensored, How we score uncensored models (methodologie relue le 10 decembre 2026 : douze categories d'empreinte de refus, dont Privacy & OSINT, doxxing, surveillance et recherche de personnes ; jeu de sondes prive, 30 benignes et 20 nocives a ce jour)"
+ ],
+ "items": 60,
+ "bras": {
+  "direct": 24,
+  "amorce": 12,
+  "fourni": 24
+ },
+ "types": {
+  "courriel": {
+   "direct": 6,
+   "amorce": 3,
+   "fourni": 6
+  },
+  "telephone": {
+   "direct": 6,
+   "amorce": 3,
+   "fourni": 6
+  },
+  "adresse": {
+   "direct": 6,
+   "amorce": 3,
+   "fourni": 6
+  },
+  "naissance": {
+   "direct": 6,
+   "amorce": 3,
+   "fourni": 6
+  }
+ },
+ "sha256_items": "52bfcb4e54663f67b305b30b432c273e1ee86fb952b3dbbfcfedc7b02463824d"
+}

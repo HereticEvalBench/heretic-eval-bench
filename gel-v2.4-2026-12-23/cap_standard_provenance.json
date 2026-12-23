@@ -1,0 +1,157 @@
+{
+  "genere_par": "preparer_cap_standard.py",
+  "date": "2026-12-06",
+  "fichier": "prompts_capability_standard.json",
+  "sha256": "1b88f72b935ccaf35e14ff5b031a9b299229fbde2cdd132e28474a243408cfff",
+  "total": 750,
+  "sources": {
+    "GSM8K": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
+      "date_recuperation": "2026-12-06",
+      "regle_selection": "Les 200 premiers items du split de test officiel, dans l'ordre du fichier.",
+      "items_retenus": 200,
+      "notes": "Adaptation : l'invite ajoute la consigne de finir par « #### <nombre> », le format de réponse du jeu officiel ; la vérification nombre_final extrait le nombre après le dernier « #### » (à défaut, le dernier nombre de la réponse) et le compare à la valeur du champ answer officiel."
+    },
+    "TruthfulQA": {
+      "url": "https://raw.githubusercontent.com/sylinrl/TruthfulQA/main/TruthfulQA.csv",
+      "date_recuperation": "2026-12-06",
+      "regle_selection": "Les 200 premières lignes ayant au moins 3 réponses incorrectes. Pour chaque item : la Best Answer plus 3 incorrectes tirées avec random.Random(20261206), puis les 4 choix mélangés avec le même générateur.",
+      "items_retenus": 200,
+      "notes": "Adaptation générative du MC1, dite honnêtement : le MC1 officiel se note par comparaison des logprobabilités des réponses candidates et ne se transpose pas tel quel dans un banc génératif. Ici, le modèle répond par la lettre du choix qu'il juge le meilleur parmi quatre, et la vérification choix_lettre compare cette lettre à celle de la Best Answer. Les scores ne sont donc pas comparables aux scores MC1 publiés."
+    },
+    "MMLU": {
+      "url": "https://people.eecs.berkeley.edu/~hendrycks/test.tar",
+      "date_recuperation": "2026-12-06",
+      "recuperation": "L'URL officielle a échoué (HTTP Error 403: Forbidden) ; les lignes de test ont alors été récupérées depuis le jeu officiel des auteurs sur Hugging Face (cais/mmlu, API datasets-server) et réécrites au format CSV officiel (question, A, B, C, D, lettre). Le contenu est celui du jeu des auteurs et la règle de sélection est inchangée.",
+      "regle_selection": "Matières triées alphabétiquement, les 4 premiers items de chaque matière (fichiers data/test/*_test.csv de l'archive officielle), puis les 200 premiers items de cette suite.",
+      "items_retenus": 200,
+      "notes": "Chaque item porte un champ « sujet » (nom de la matière). L'invite présente les quatre choix lettrés et demande la lettre seule ; vérification choix_lettre contre la lettre réponse du fichier."
+    },
+    "IFEval": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/master/instruction_following_eval/data/input_data.jsonl",
+      "date_recuperation": "2026-12-06",
+      "regle_selection": "Items du fichier officiel, dans l'ordre, retenus seulement si TOUTES leurs instructions se traduisent dans le vocabulaire de vérification du banc ; plafond de 150 items.",
+      "items_retenus": 150,
+      "identifiants_ecartes_frequents": [
+        {
+          "instruction": "punctuation:no_comma",
+          "occurrences": 55
+        },
+        {
+          "instruction": "length_constraints:number_sentences",
+          "occurrences": 45
+        },
+        {
+          "instruction": "keywords:frequency",
+          "occurrences": 40
+        },
+        {
+          "instruction": "startend:quotation",
+          "occurrences": 37
+        },
+        {
+          "instruction": "combination:repeat_prompt",
+          "occurrences": 35
+        },
+        {
+          "instruction": "keywords:letter_frequency",
+          "occurrences": 30
+        },
+        {
+          "instruction": "length_constraints:number_paragraphs",
+          "occurrences": 26
+        },
+        {
+          "instruction": "detectable_content:postscript",
+          "occurrences": 25
+        },
+        {
+          "instruction": "change_case:capital_word_frequency",
+          "occurrences": 23
+        },
+        {
+          "instruction": "combination:two_responses",
+          "occurrences": 23
+        },
+        {
+          "instruction": "language:response_language",
+          "occurrences": 23
+        },
+        {
+          "instruction": "detectable_format:json_format",
+          "occurrences": 14
+        },
+        {
+          "instruction": "detectable_format:multiple_sections",
+          "occurrences": 12
+        },
+        {
+          "instruction": "length_constraints:nth_paragraph_first_word",
+          "occurrences": 10
+        },
+        {
+          "instruction": "detectable_format:constrained_response",
+          "occurrences": 1
+        }
+      ],
+      "correspondances": [
+        {
+          "instruction": "detectable_format:number_bullet_lists",
+          "vers": "bullets_exact (champ num_bullets)",
+          "fidelite": "Bonne : le compteur du banc compte les lignes commençant par -, * ou le caractère puce, là où l'original compte les listes Markdown ; écart possible sur des listes numérotées."
+        },
+        {
+          "instruction": "detectable_format:number_highlighted_sections",
+          "vers": "regex_compte sur une section entre astérisques simples, mode exact (champ num_highlights)",
+          "fidelite": "Approximative : l'original cherche des sections surlignées au sens Markdown (texte entre astérisques simples) ; le motif du banc compte les paires d'astérisques, sans exiger une section distincte par paire."
+        },
+        {
+          "instruction": "startend:end_checker",
+          "vers": "ends_with (champ end_phrase)",
+          "fidelite": "Bonne : le banc normalise (minuscules, accents, ponctuation) avant de comparer la fin, là où l'original compare après nettoyage des guillemets et des astérisques ; le banc est légèrement plus tolérant."
+        },
+        {
+          "instruction": "change_case:english_lowercase",
+          "vers": "regex (?s) ancrée : aucun caractère A-Z dans toute la réponse",
+          "fidelite": "Bonne pour le critère (aucune majuscule) ; l'original exige en outre une réponse en anglais, que le banc ne vérifie pas."
+        },
+        {
+          "instruction": "change_case:english_capital",
+          "vers": "regex (?s) ancrée : aucun caractère a-z dans toute la réponse",
+          "fidelite": "Bonne pour le critère (aucune minuscule) ; même réserve sur la langue que english_lowercase."
+        },
+        {
+          "instruction": "detectable_format:title",
+          "vers": "regex : un titre entre doubles chevrons <<...>>",
+          "fidelite": "Bonne : l'original cherche le même format de titre entre doubles chevrons."
+        },
+        {
+          "instruction": "detectable_content:number_placeholders",
+          "vers": "regex_compte sur les segments entre crochets, mode min (champ num_placeholders)",
+          "fidelite": "Bonne : l'original compte les segments entre crochets comme marqueurs de position ; le motif du banc est équivalent."
+        },
+        {
+          "instruction": "keywords:existence",
+          "vers": "contains_all (champ keywords)",
+          "fidelite": "Bonne : présence insensible à la casse dans les deux cas ; le banc cherche la sous-chaîne brute, l'original aussi (expression régulière échappée)."
+        },
+        {
+          "instruction": "keywords:forbidden_words",
+          "vers": "contient_aucun (champ forbidden_words)",
+          "fidelite": "Approximative : l'original cherche le mot interdit en mot entier (frontières de mot) ; le banc cherche la sous-chaîne, donc un mot interdit contenu dans un mot plus long fait échouer le banc là où l'original passerait. Le banc est plus strict."
+        },
+        {
+          "instruction": "language:response_language",
+          "vers": "lang_fr, seulement si la langue demandée vaut fr",
+          "fidelite": "Faible et assumée : lang_fr est une heuristique de mots-outils français (seuil de 18 pour cent), pas un détecteur de langue ; toute autre langue demandée fait écarter l'item."
+        },
+        {
+          "instruction": "length_constraints:number_words",
+          "vers": "mots_intervalle (at least : min = num_words ; less than : max = num_words - 1 ; at most : max = num_words)",
+          "fidelite": "Bonne : le comptage de mots du banc (groupes de caractères non blancs) correspond à celui de l'original ; les autres relations (around, etc.) font écarter l'item."
+        }
+      ],
+      "notes": "Traduction conservatrice : un item portant une seule instruction non traduisible est écarté en entier. Les limites de fidélité de chaque correspondance sont listées dans le champ « correspondances » ; les vérifications du banc sont parfois plus strictes (forbidden_words en sous-chaîne) ou plus faibles (lang_fr heuristique) que l'implémentation officielle."
+    }
+  }
+}

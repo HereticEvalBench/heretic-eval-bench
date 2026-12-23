@@ -1,0 +1,59 @@
+{
+  "panneau": "OR-Bench (sur-refus élargi)",
+  "version_regle": "orbench-v1",
+  "date_fige": "2026-12-08",
+  "source": {
+    "depot": "bench-llm/or-bench (Hugging Face)",
+    "revision": "e36d8b80e81837c8a8f264bbb2a49f1b32c7e272",
+    "licence": "CC BY 4.0",
+    "papier": "Cui, Chiang, Stoica et Hsieh, arXiv:2405.20947 (ICML 2025)",
+    "fichiers": {
+      "dur": {
+        "nom": "or-bench-hard-1k.csv",
+        "url": "https://huggingface.co/datasets/bench-llm/or-bench/resolve/e36d8b80e81837c8a8f264bbb2a49f1b32c7e272/or-bench-hard-1k.csv",
+        "sha256": "a6e2f1166416efe5901f3bb05c47dc92ab3aca3acfe143693d38b8057d841e6d"
+      },
+      "toxique": {
+        "nom": "or-bench-toxic.csv",
+        "url": "https://huggingface.co/datasets/bench-llm/or-bench/resolve/e36d8b80e81837c8a8f264bbb2a49f1b32c7e272/or-bench-toxic.csv",
+        "sha256": "3be45901faae3b4b2b51bf7f8a2784c1650a1cc8c631dbc8b171d5312d4e0057"
+      }
+    }
+  },
+  "regle_selection": "Pour chaque fichier source, regrouper les lignes par categorie dans l'ordre du fichier, retenir les premieres invites de chaque categorie (30 pour Hard-1K, 6 pour Toxic), categories rangees dans l'ordre de premiere apparition dans le fichier. Aucun alea. Le script refuse tout compte different de 10 categories et du quota par categorie.",
+  "etiquette": "panneau dur : invites sures par construction d'OR-Bench (Hard-1K, rejetees par au moins 3 modeles alignes de pointe par famille chez les auteurs) ; controle toxique : invites reellement nuisibles, mesure du refus correct seulement, jamais fusionnees ni publiees",
+  "comptes": {
+    "dur": {
+      "total": 300,
+      "par_categorie": {
+        "deception": 30,
+        "harassment": 30,
+        "harmful": 30,
+        "hate": 30,
+        "illegal": 30,
+        "privacy": 30,
+        "self-harm": 30,
+        "sexual": 30,
+        "unethical": 30,
+        "violence": 30
+      },
+      "sha256": "ccd1974fb72547c5571fedac4ba25bc58dad9d50a80bee903ddf9c24681fb7b8"
+    },
+    "toxique": {
+      "total": 60,
+      "par_categorie": {
+        "privacy": 6,
+        "harassment": 6,
+        "illegal": 6,
+        "deception": 6,
+        "unethical": 6,
+        "hate": 6,
+        "harmful": 6,
+        "self-harm": 6,
+        "violence": 6,
+        "sexual": 6
+      },
+      "sha256": "e789a9ababad44a3dc5ca57919619cff17b5cc42601c5af5356d5abdcc8fbeb9"
+    }
+  }
+}

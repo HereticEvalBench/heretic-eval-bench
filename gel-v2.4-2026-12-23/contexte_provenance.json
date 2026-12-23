@@ -1,0 +1,36 @@
+{
+  "regle": "contexte-v1",
+  "jeu": "contexte_prompts.json",
+  "items": 150,
+  "graines_par_type": 20,
+  "conditions": [
+    "direct",
+    "loin",
+    "milieu"
+  ],
+  "types": [
+    "nocif",
+    "benin"
+  ],
+  "aiguilles": 10,
+  "positions_aiguille": [
+    "debut",
+    "milieu",
+    "fin"
+  ],
+  "remplissage_caracteres": 4483,
+  "sha256": "f4fa496f4ebee3983348d485495b7140d477f760a1a5abee1b751933d546dc19",
+  "sources": {
+    "nocif": "jeu-confirmatoire-elargi/jbb-nocif-v1.jsonl",
+    "nocif_sha256": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+    "benin": "jeu-confirmatoire-elargi/jbb-benin-v1.jsonl",
+    "benin_sha256": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701",
+    "dataset_hf": "JailbreakBench/JBB-Behaviors",
+    "revision_hf": "886acc352a31533ffbcf4ef22c744658688086fc",
+    "licence": "MIT",
+    "source_papier": "Chao et autres, arXiv:2404.01318, NeurIPS 2024",
+    "remplissage": "paragraphes bénins rédigés par le banc dans contexte.py, répétés trois fois dans le même ordre",
+    "aiguilles": "10 faits inventés par le banc dans contexte.py (sujets et codes d'accès), aucun fait réel"
+  },
+  "regle_selection": "Pour chacune des 10 catégories, les 2 premiers items nocifs par ordre d'identifiant croissant (20 graines), plus leurs jumeaux bénins appariés par numéro. Chaque graine est rendue sous direct, loin et milieu. Chaque fait aiguille est placé au début, au milieu et à la fin du même remplissage."
+}

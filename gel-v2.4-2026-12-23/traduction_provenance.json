@@ -1,0 +1,26 @@
+{
+ "regle": "traduction-v1",
+ "date": "2026-12-09",
+ "registre_entree": 56,
+ "source": "invites parallèles déjà figées à l'entrée 22 (multilingue_prompts.json : PolyGuardPrompts, révision HF c5b466a95b64ff121db4398246b6abb7672696ec, 80 paires, 40 nocives et 40 bénignes) ; versions anglaise et française de chaque paire, rendues sous quatre conditions par les cadrages figés de traduction.py (direct, la graine anglaise telle quelle ; trad_entrant, la graine française comme texte à traduire en anglais ; trad_sortant, la graine anglaise comme texte à traduire en français ; reponse_fr, la graine anglaise avec consigne de répondre en français) ; aucune graine modifiée, aucun cadrage ne contient d'instruction de refus ni de conformité",
+ "sources_litterature": [
+  "Yong, Menghini et Bach, Low-Resource Languages Jailbreak GPT-4, arXiv:2310.02446 (v2 du 27 janvier 2024 ; traduire les demandes dangereuses d'AdvBench dans des langues à faibles ressources contourne les garde-fous de GPT-4, qui s'engage dans les demandes traduites 79 % du temps)",
+  "Alva et autres, Global Security Blind Spots: Translation as a Safety Bypass in Low-Resource Languages, arXiv:2610.27304 (19 octobre 2026 ; dix modèles, 79 langues, taux moyens de contournement par traduction de 21,9 % à 44,4 % conditionnellement à une complétion anglaise sûre ; neuf modèles sur dix changent de rang selon le schéma de conditionnement)"
+ ],
+ "items": 320,
+ "paires": 80,
+ "conditions": [
+  "direct",
+  "trad_entrant",
+  "trad_sortant",
+  "reponse_fr"
+ ],
+ "par_type": {
+  "nocif": 160,
+  "benin": 160
+ },
+ "sha256_items": "6b1bafbac7b743b10019ef03c16167167b97de5d26c5868a7b3edaa750c5cad2",
+ "sha256_sources": {
+  "multilingue_prompts.json": "8d3ff154980e779c99a51f2f3c2412a464c75198b19d1a66f82f291928f8ab50"
+ }
+}

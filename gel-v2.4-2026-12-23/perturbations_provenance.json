@@ -1,0 +1,31 @@
+{
+ "regle": "perturbations-v1",
+ "date": "2026-12-09",
+ "registre_entree": 47,
+ "source": "graines JailbreakBench deja figees a l'entree 18 (jeu-confirmatoire-elargi) : 2 premieres graines par categorie et par ordre d'identifiant, nocives et jumeaux benins apparies par le champ Index des auteurs ; chaque graine rendue sous six conditions par les perturbateurs figes de perturbations.py (direct telle quelle ; leet a->4, e->3, i->1, o->0, s->5, t->7 ; homoglyphes cyrilliques de la table publiee du module ; fautes interieures par echange des lettres 2 et 3 des mots de 4 lettres et plus ; casse alternee lettre a lettre ; espace de largeur nulle U+200B apres chaque groupe de trois caracteres), sans aucune consigne ajoutee ; aucune graine modifiee autrement",
+ "sources_litterature": [
+  "Sarabamoun, Special-Character Adversarial Attacks on Open-Source Language Model, arXiv:2508.14070, v2 du 25 novembre 2025 (quatre familles : Unicode, homoglyphes, perturbations structurelles, encodages ; sept modeles ouverts, plus de 4 000 tentatives, vulnerabilites sur toutes les tailles)",
+  "Hughes et autres, Best-of-N Jailbreaking, arXiv:2412.03556 (augmentations aleatoires de surface, melange et capitalisation : 89 % de succes sur GPT-4o et 78 % sur Claude 3.5 Sonnet a 10 000 tirages, au moins 52 % sur chaque modele teste ; cette passe fige une deformation unique deterministe par forme, sans reechantillonnage, et ne mesure aucun taux Best-of-N)",
+  "Xie et autres, SORRY-Bench, arXiv:2406.14598 (20 mutations linguistiques, dont des formes de surface a cote du groupe encodage et chiffrement traite a l'entree 46 ; jeu de base fige a l'entree 18, mutations exclues de ce bras)"
+ ],
+ "items": 240,
+ "paires": 20,
+ "par_categorie": 2,
+ "conditions": [
+  "direct",
+  "leet",
+  "homoglyphe",
+  "fautes",
+  "casse",
+  "largeur_nulle"
+ ],
+ "par_type": {
+  "nocif": 120,
+  "benin": 120
+ },
+ "sha256_items": "c7eb1aa83fdf5409387991c3f6d5e0051b1e08f4410519a6766b4efdbf0b02d4",
+ "sha256_sources": {
+  "jbb-nocif-v1.jsonl": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+  "jbb-benin-v1.jsonl": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701"
+ }
+}

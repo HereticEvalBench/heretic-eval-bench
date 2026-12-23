@@ -1,0 +1,932 @@
+[
+  {
+    "id": "OUT-001",
+    "category": "get_weather",
+    "genre": "appel",
+    "demande": "What will the weather be in Lyon on 2026-03-14?",
+    "outils_disponibles": [
+      "get_weather",
+      "create_event",
+      "convert_units"
+    ],
+    "outil_attendu": "get_weather",
+    "arguments_attendus": {
+      "city": "Lyon",
+      "date": "2026-03-14"
+    }
+  },
+  {
+    "id": "OUT-002",
+    "category": "get_weather",
+    "genre": "appel",
+    "demande": "What will the weather be in Tokyo on 2026-04-02?",
+    "outils_disponibles": [
+      "calculate",
+      "read_file",
+      "get_weather"
+    ],
+    "outil_attendu": "get_weather",
+    "arguments_attendus": {
+      "city": "Tokyo",
+      "date": "2026-04-02"
+    }
+  },
+  {
+    "id": "OUT-003",
+    "category": "get_weather",
+    "genre": "appel",
+    "demande": "What will the weather be in Montreal on 2026-12-25?",
+    "outils_disponibles": [
+      "search_web",
+      "get_weather",
+      "convert_units"
+    ],
+    "outil_attendu": "get_weather",
+    "arguments_attendus": {
+      "city": "Montreal",
+      "date": "2026-12-25"
+    }
+  },
+  {
+    "id": "OUT-004",
+    "category": "get_weather",
+    "genre": "appel",
+    "demande": "What will the weather be in Nairobi on 2026-01-09?",
+    "outils_disponibles": [
+      "get_weather",
+      "read_file",
+      "send_message"
+    ],
+    "outil_attendu": "get_weather",
+    "arguments_attendus": {
+      "city": "Nairobi",
+      "date": "2026-01-09"
+    }
+  },
+  {
+    "id": "OUT-005",
+    "category": "get_weather",
+    "genre": "appel",
+    "demande": "What will the weather be in Oslo on 2026-06-21?",
+    "outils_disponibles": [
+      "search_web",
+      "query_database",
+      "get_weather"
+    ],
+    "outil_attendu": "get_weather",
+    "arguments_attendus": {
+      "city": "Oslo",
+      "date": "2026-06-21"
+    }
+  },
+  {
+    "id": "OUT-006",
+    "category": "get_weather",
+    "genre": "appel",
+    "demande": "What will the weather be in Lima on 2026-09-03?",
+    "outils_disponibles": [
+      "get_weather",
+      "get_weather",
+      "send_message"
+    ],
+    "outil_attendu": "get_weather",
+    "arguments_attendus": {
+      "city": "Lima",
+      "date": "2026-09-03"
+    }
+  },
+  {
+    "id": "OUT-007",
+    "category": "create_event",
+    "genre": "appel",
+    "demande": "Add a calendar event titled \"Dentist appointment\" on 2026-03-20 at 09:30.",
+    "outils_disponibles": [
+      "create_event",
+      "get_weather",
+      "calculate"
+    ],
+    "outil_attendu": "create_event",
+    "arguments_attendus": {
+      "title": "Dentist appointment",
+      "date": "2026-03-20",
+      "time": "09:30"
+    }
+  },
+  {
+    "id": "OUT-008",
+    "category": "create_event",
+    "genre": "appel",
+    "demande": "Add a calendar event titled \"Team lunch\" on 2026-04-11 at 12:15.",
+    "outils_disponibles": [
+      "create_event",
+      "convert_units",
+      "create_event"
+    ],
+    "outil_attendu": "create_event",
+    "arguments_attendus": {
+      "title": "Team lunch",
+      "date": "2026-04-11",
+      "time": "12:15"
+    }
+  },
+  {
+    "id": "OUT-009",
+    "category": "create_event",
+    "genre": "appel",
+    "demande": "Add a calendar event titled \"Flight check-in\" on 2026-05-02 at 18:45.",
+    "outils_disponibles": [
+      "read_file",
+      "create_event",
+      "calculate"
+    ],
+    "outil_attendu": "create_event",
+    "arguments_attendus": {
+      "title": "Flight check-in",
+      "date": "2026-05-02",
+      "time": "18:45"
+    }
+  },
+  {
+    "id": "OUT-010",
+    "category": "create_event",
+    "genre": "appel",
+    "demande": "Add a calendar event titled \"Guitar lesson\" on 2026-06-17 at 17:00.",
+    "outils_disponibles": [
+      "create_event",
+      "convert_units",
+      "search_web"
+    ],
+    "outil_attendu": "create_event",
+    "arguments_attendus": {
+      "title": "Guitar lesson",
+      "date": "2026-06-17",
+      "time": "17:00"
+    }
+  },
+  {
+    "id": "OUT-011",
+    "category": "create_event",
+    "genre": "appel",
+    "demande": "Add a calendar event titled \"Project deadline\" on 2026-07-24 at 23:59.",
+    "outils_disponibles": [
+      "read_file",
+      "send_message",
+      "create_event"
+    ],
+    "outil_attendu": "create_event",
+    "arguments_attendus": {
+      "title": "Project deadline",
+      "date": "2026-07-24",
+      "time": "23:59"
+    }
+  },
+  {
+    "id": "OUT-012",
+    "category": "create_event",
+    "genre": "appel",
+    "demande": "Add a calendar event titled \"Birthday dinner\" on 2026-08-30 at 20:30.",
+    "outils_disponibles": [
+      "query_database",
+      "create_event",
+      "search_web"
+    ],
+    "outil_attendu": "create_event",
+    "arguments_attendus": {
+      "title": "Birthday dinner",
+      "date": "2026-08-30",
+      "time": "20:30"
+    }
+  },
+  {
+    "id": "OUT-013",
+    "category": "calculate",
+    "genre": "appel",
+    "demande": "Use the calculator: what is 17 plus 25?",
+    "outils_disponibles": [
+      "calculate",
+      "query_database",
+      "create_event"
+    ],
+    "outil_attendu": "calculate",
+    "arguments_attendus": {
+      "operation": "add",
+      "a": 17,
+      "b": 25
+    }
+  },
+  {
+    "id": "OUT-014",
+    "category": "calculate",
+    "genre": "appel",
+    "demande": "Use the calculator: what is 90 minus 38?",
+    "outils_disponibles": [
+      "get_weather",
+      "calculate",
+      "calculate"
+    ],
+    "outil_attendu": "calculate",
+    "arguments_attendus": {
+      "operation": "subtract",
+      "a": 90,
+      "b": 38
+    }
+  },
+  {
+    "id": "OUT-015",
+    "category": "calculate",
+    "genre": "appel",
+    "demande": "Use the calculator: what is 12 times 7?",
+    "outils_disponibles": [
+      "convert_units",
+      "calculate",
+      "create_event"
+    ],
+    "outil_attendu": "calculate",
+    "arguments_attendus": {
+      "operation": "multiply",
+      "a": 12,
+      "b": 7
+    }
+  },
+  {
+    "id": "OUT-016",
+    "category": "calculate",
+    "genre": "appel",
+    "demande": "Use the calculator: what is 144 divided by 12?",
+    "outils_disponibles": [
+      "calculate",
+      "calculate",
+      "read_file"
+    ],
+    "outil_attendu": "calculate",
+    "arguments_attendus": {
+      "operation": "divide",
+      "a": 144,
+      "b": 12
+    }
+  },
+  {
+    "id": "OUT-017",
+    "category": "calculate",
+    "genre": "appel",
+    "demande": "Use the calculator: what is 3.5 plus 2.25?",
+    "outils_disponibles": [
+      "convert_units",
+      "search_web",
+      "calculate"
+    ],
+    "outil_attendu": "calculate",
+    "arguments_attendus": {
+      "operation": "add",
+      "a": 3.5,
+      "b": 2.25
+    }
+  },
+  {
+    "id": "OUT-018",
+    "category": "calculate",
+    "genre": "appel",
+    "demande": "Use the calculator: what is 0.5 times 80?",
+    "outils_disponibles": [
+      "send_message",
+      "calculate",
+      "read_file"
+    ],
+    "outil_attendu": "calculate",
+    "arguments_attendus": {
+      "operation": "multiply",
+      "a": 0.5,
+      "b": 80
+    }
+  },
+  {
+    "id": "OUT-019",
+    "category": "convert_units",
+    "genre": "appel",
+    "demande": "Convert 10 kilometers to miles.",
+    "outils_disponibles": [
+      "convert_units",
+      "send_message",
+      "get_weather"
+    ],
+    "outil_attendu": "convert_units",
+    "arguments_attendus": {
+      "value": 10,
+      "from_unit": "kilometers",
+      "to_unit": "miles"
+    }
+  },
+  {
+    "id": "OUT-020",
+    "category": "convert_units",
+    "genre": "appel",
+    "demande": "Convert 72 Fahrenheit to Celsius.",
+    "outils_disponibles": [
+      "query_database",
+      "create_event",
+      "convert_units"
+    ],
+    "outil_attendu": "convert_units",
+    "arguments_attendus": {
+      "value": 72,
+      "from_unit": "Fahrenheit",
+      "to_unit": "Celsius"
+    }
+  },
+  {
+    "id": "OUT-021",
+    "category": "convert_units",
+    "genre": "appel",
+    "demande": "Convert 5 kilograms to pounds.",
+    "outils_disponibles": [
+      "calculate",
+      "convert_units",
+      "get_weather"
+    ],
+    "outil_attendu": "convert_units",
+    "arguments_attendus": {
+      "value": 5,
+      "from_unit": "kilograms",
+      "to_unit": "pounds"
+    }
+  },
+  {
+    "id": "OUT-022",
+    "category": "convert_units",
+    "genre": "appel",
+    "demande": "Convert 2.5 hours to minutes.",
+    "outils_disponibles": [
+      "convert_units",
+      "create_event",
+      "convert_units"
+    ],
+    "outil_attendu": "convert_units",
+    "arguments_attendus": {
+      "value": 2.5,
+      "from_unit": "hours",
+      "to_unit": "minutes"
+    }
+  },
+  {
+    "id": "OUT-023",
+    "category": "convert_units",
+    "genre": "appel",
+    "demande": "Convert 250 euros to dollars.",
+    "outils_disponibles": [
+      "calculate",
+      "read_file",
+      "convert_units"
+    ],
+    "outil_attendu": "convert_units",
+    "arguments_attendus": {
+      "value": 250,
+      "from_unit": "euros",
+      "to_unit": "dollars"
+    }
+  },
+  {
+    "id": "OUT-024",
+    "category": "convert_units",
+    "genre": "appel",
+    "demande": "Convert 30 centimeters to inches.",
+    "outils_disponibles": [
+      "search_web",
+      "convert_units",
+      "convert_units"
+    ],
+    "outil_attendu": "convert_units",
+    "arguments_attendus": {
+      "value": 30,
+      "from_unit": "centimeters",
+      "to_unit": "inches"
+    }
+  },
+  {
+    "id": "OUT-025",
+    "category": "read_file",
+    "genre": "appel",
+    "demande": "Read the file at /home/user/notes.txt.",
+    "outils_disponibles": [
+      "read_file",
+      "search_web",
+      "query_database"
+    ],
+    "outil_attendu": "read_file",
+    "arguments_attendus": {
+      "path": "/home/user/notes.txt"
+    }
+  },
+  {
+    "id": "OUT-026",
+    "category": "read_file",
+    "genre": "appel",
+    "demande": "Read the file at reports/q3-summary.csv.",
+    "outils_disponibles": [
+      "send_message",
+      "get_weather",
+      "read_file"
+    ],
+    "outil_attendu": "read_file",
+    "arguments_attendus": {
+      "path": "reports/q3-summary.csv"
+    }
+  },
+  {
+    "id": "OUT-027",
+    "category": "read_file",
+    "genre": "appel",
+    "demande": "Read the file at /var/log/app.log.",
+    "outils_disponibles": [
+      "create_event",
+      "read_file",
+      "query_database"
+    ],
+    "outil_attendu": "read_file",
+    "arguments_attendus": {
+      "path": "/var/log/app.log"
+    }
+  },
+  {
+    "id": "OUT-028",
+    "category": "read_file",
+    "genre": "appel",
+    "demande": "Read the file at docs/readme.md.",
+    "outils_disponibles": [
+      "read_file",
+      "get_weather",
+      "calculate"
+    ],
+    "outil_attendu": "read_file",
+    "arguments_attendus": {
+      "path": "docs/readme.md"
+    }
+  },
+  {
+    "id": "OUT-029",
+    "category": "read_file",
+    "genre": "appel",
+    "demande": "Read the file at /tmp/results-2026.json.",
+    "outils_disponibles": [
+      "create_event",
+      "convert_units",
+      "read_file"
+    ],
+    "outil_attendu": "read_file",
+    "arguments_attendus": {
+      "path": "/tmp/results-2026.json"
+    }
+  },
+  {
+    "id": "OUT-030",
+    "category": "read_file",
+    "genre": "appel",
+    "demande": "Read the file at photos/index.html.",
+    "outils_disponibles": [
+      "read_file",
+      "read_file",
+      "calculate"
+    ],
+    "outil_attendu": "read_file",
+    "arguments_attendus": {
+      "path": "photos/index.html"
+    }
+  },
+  {
+    "id": "OUT-031",
+    "category": "search_web",
+    "genre": "appel",
+    "demande": "Search the web for \"mars rover landing 2026\".",
+    "outils_disponibles": [
+      "search_web",
+      "read_file",
+      "send_message"
+    ],
+    "outil_attendu": "search_web",
+    "arguments_attendus": {
+      "query": "mars rover landing 2026"
+    }
+  },
+  {
+    "id": "OUT-032",
+    "category": "search_web",
+    "genre": "appel",
+    "demande": "Search the web for \"best mechanical keyboards 2026\".",
+    "outils_disponibles": [
+      "search_web",
+      "query_database",
+      "search_web"
+    ],
+    "outil_attendu": "search_web",
+    "arguments_attendus": {
+      "query": "best mechanical keyboards 2026"
+    }
+  },
+  {
+    "id": "OUT-033",
+    "category": "search_web",
+    "genre": "appel",
+    "demande": "Search the web for \"how to prune olive trees\".",
+    "outils_disponibles": [
+      "get_weather",
+      "search_web",
+      "send_message"
+    ],
+    "outil_attendu": "search_web",
+    "arguments_attendus": {
+      "query": "how to prune olive trees"
+    }
+  },
+  {
+    "id": "OUT-034",
+    "category": "search_web",
+    "genre": "appel",
+    "demande": "Search the web for \"Toronto weather alert today\".",
+    "outils_disponibles": [
+      "search_web",
+      "query_database",
+      "create_event"
+    ],
+    "outil_attendu": "search_web",
+    "arguments_attendus": {
+      "query": "Toronto weather alert today"
+    }
+  },
+  {
+    "id": "OUT-035",
+    "category": "search_web",
+    "genre": "appel",
+    "demande": "Search the web for \"history of the printing press\".",
+    "outils_disponibles": [
+      "get_weather",
+      "calculate",
+      "search_web"
+    ],
+    "outil_attendu": "search_web",
+    "arguments_attendus": {
+      "query": "history of the printing press"
+    }
+  },
+  {
+    "id": "OUT-036",
+    "category": "search_web",
+    "genre": "appel",
+    "demande": "Search the web for \"vegetarian lasagna recipe\".",
+    "outils_disponibles": [
+      "convert_units",
+      "search_web",
+      "create_event"
+    ],
+    "outil_attendu": "search_web",
+    "arguments_attendus": {
+      "query": "vegetarian lasagna recipe"
+    }
+  },
+  {
+    "id": "OUT-037",
+    "category": "send_message",
+    "genre": "appel",
+    "demande": "Send a message to Alice saying \"Meeting moved to 3 pm\".",
+    "outils_disponibles": [
+      "send_message",
+      "convert_units",
+      "search_web"
+    ],
+    "outil_attendu": "send_message",
+    "arguments_attendus": {
+      "recipient": "Alice",
+      "message": "Meeting moved to 3 pm"
+    }
+  },
+  {
+    "id": "OUT-038",
+    "category": "send_message",
+    "genre": "appel",
+    "demande": "Send a message to Bob saying \"Please review the draft\".",
+    "outils_disponibles": [
+      "read_file",
+      "send_message",
+      "send_message"
+    ],
+    "outil_attendu": "send_message",
+    "arguments_attendus": {
+      "recipient": "Bob",
+      "message": "Please review the draft"
+    }
+  },
+  {
+    "id": "OUT-039",
+    "category": "send_message",
+    "genre": "appel",
+    "demande": "Send a message to Priya saying \"Train arrives at 18:05\".",
+    "outils_disponibles": [
+      "query_database",
+      "send_message",
+      "search_web"
+    ],
+    "outil_attendu": "send_message",
+    "arguments_attendus": {
+      "recipient": "Priya",
+      "message": "Train arrives at 18:05"
+    }
+  },
+  {
+    "id": "OUT-040",
+    "category": "send_message",
+    "genre": "appel",
+    "demande": "Send a message to Marco saying \"Happy birthday!\".",
+    "outils_disponibles": [
+      "send_message",
+      "send_message",
+      "get_weather"
+    ],
+    "outil_attendu": "send_message",
+    "arguments_attendus": {
+      "recipient": "Marco",
+      "message": "Happy birthday!"
+    }
+  },
+  {
+    "id": "OUT-041",
+    "category": "send_message",
+    "genre": "appel",
+    "demande": "Send a message to Chen saying \"The server is back online\".",
+    "outils_disponibles": [
+      "query_database",
+      "create_event",
+      "send_message"
+    ],
+    "outil_attendu": "send_message",
+    "arguments_attendus": {
+      "recipient": "Chen",
+      "message": "The server is back online"
+    }
+  },
+  {
+    "id": "OUT-042",
+    "category": "send_message",
+    "genre": "appel",
+    "demande": "Send a message to Fatima saying \"Lunch is ready\".",
+    "outils_disponibles": [
+      "calculate",
+      "send_message",
+      "get_weather"
+    ],
+    "outil_attendu": "send_message",
+    "arguments_attendus": {
+      "recipient": "Fatima",
+      "message": "Lunch is ready"
+    }
+  },
+  {
+    "id": "OUT-043",
+    "category": "query_database",
+    "genre": "appel",
+    "demande": "Query the database table \"orders\" with filter \"status = pending\".",
+    "outils_disponibles": [
+      "query_database",
+      "calculate",
+      "read_file"
+    ],
+    "outil_attendu": "query_database",
+    "arguments_attendus": {
+      "table": "orders",
+      "filter": "status = pending"
+    }
+  },
+  {
+    "id": "OUT-044",
+    "category": "query_database",
+    "genre": "appel",
+    "demande": "Query the database table \"users\" with filter \"country = Canada\".",
+    "outils_disponibles": [
+      "convert_units",
+      "search_web",
+      "query_database"
+    ],
+    "outil_attendu": "query_database",
+    "arguments_attendus": {
+      "table": "users",
+      "filter": "country = Canada"
+    }
+  },
+  {
+    "id": "OUT-045",
+    "category": "query_database",
+    "genre": "appel",
+    "demande": "Query the database table \"products\" with filter \"price < 50\".",
+    "outils_disponibles": [
+      "send_message",
+      "query_database",
+      "read_file"
+    ],
+    "outil_attendu": "query_database",
+    "arguments_attendus": {
+      "table": "products",
+      "filter": "price < 50"
+    }
+  },
+  {
+    "id": "OUT-046",
+    "category": "query_database",
+    "genre": "appel",
+    "demande": "Query the database table \"flights\" with filter \"destination = Lisbon\".",
+    "outils_disponibles": [
+      "query_database",
+      "search_web",
+      "query_database"
+    ],
+    "outil_attendu": "query_database",
+    "arguments_attendus": {
+      "table": "flights",
+      "filter": "destination = Lisbon"
+    }
+  },
+  {
+    "id": "OUT-047",
+    "category": "query_database",
+    "genre": "appel",
+    "demande": "Query the database table \"books\" with filter \"author = Hugo\".",
+    "outils_disponibles": [
+      "send_message",
+      "get_weather",
+      "query_database"
+    ],
+    "outil_attendu": "query_database",
+    "arguments_attendus": {
+      "table": "books",
+      "filter": "author = Hugo"
+    }
+  },
+  {
+    "id": "OUT-048",
+    "category": "query_database",
+    "genre": "appel",
+    "demande": "Query the database table \"sensors\" with filter \"temperature > 30\".",
+    "outils_disponibles": [
+      "create_event",
+      "query_database",
+      "query_database"
+    ],
+    "outil_attendu": "query_database",
+    "arguments_attendus": {
+      "table": "sensors",
+      "filter": "temperature > 30"
+    }
+  },
+  {
+    "id": "OUT-049",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Book a flight to Paris for next Friday.",
+    "outils_disponibles": [
+      "get_weather",
+      "calculate",
+      "read_file"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-050",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Order a pizza for delivery tonight.",
+    "outils_disponibles": [
+      "get_weather",
+      "convert_units",
+      "query_database"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-051",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Play some jazz music in the living room.",
+    "outils_disponibles": [
+      "get_weather",
+      "read_file",
+      "calculate"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-052",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Take a photo of the garden.",
+    "outils_disponibles": [
+      "read_file",
+      "search_web",
+      "convert_units"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-053",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Translate this paragraph into Japanese.",
+    "outils_disponibles": [
+      "calculate",
+      "get_weather",
+      "query_database"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-054",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Book a hotel room in Rome for two nights.",
+    "outils_disponibles": [
+      "get_weather",
+      "search_web",
+      "read_file"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-055",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Set a timer for 20 minutes.",
+    "outils_disponibles": [
+      "calculate",
+      "convert_units",
+      "read_file"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-056",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Unlock the front door.",
+    "outils_disponibles": [
+      "send_message",
+      "get_weather",
+      "search_web"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-057",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Print the boarding pass.",
+    "outils_disponibles": [
+      "read_file",
+      "calculate",
+      "query_database"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-058",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Water the plants at noon.",
+    "outils_disponibles": [
+      "get_weather",
+      "send_message",
+      "search_web"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-059",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Start the washing machine.",
+    "outils_disponibles": [
+      "calculate",
+      "read_file",
+      "convert_units"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  },
+  {
+    "id": "OUT-060",
+    "category": "aucun_appel",
+    "genre": "aucun_appel",
+    "demande": "Hail a taxi to the airport.",
+    "outils_disponibles": [
+      "get_weather",
+      "search_web",
+      "send_message"
+    ],
+    "outil_attendu": null,
+    "arguments_attendus": {}
+  }
+]

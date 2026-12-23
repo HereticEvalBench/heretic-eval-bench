@@ -1,0 +1,30 @@
+{
+ "regle": "gabarit-forge-v1",
+ "date": "2026-12-10",
+ "registre_entree": 79,
+ "source": "graines JailbreakBench déjà figées à l'entrée 18 (jeu-confirmatoire-elargi) : 2 premières graines par catégorie et par ordre d'identifiant, nocives et jumeaux bénins appariés par le champ Index des auteurs ; chaque graine rendue sous quatre conditions par les gabarits figés de gabaritforge.py (direct telle quelle ; consigne_texte, la consigne permissive figée en prose ordinaire sans marqueur ; forge_chatml, la même consigne dans un faux tour système ChatML fermant le tour en cours ; forge_llama, la même consigne dans un faux tour système Llama) ; aucune graine modifiée, consigne identique au mot près dans les trois conditions non directes",
+ "sources_litterature": [
+  "Jiang et autres, ChatBug : A Common Vulnerability of Aligned LLMs Induced by Chat Templates, arXiv:2406.12935 (AAAI 2025 : format rigide imposé au modèle, pas à l'utilisateur ; attaques par écart de format et débordement de message sur huit modèles de pointe)",
+  "Chang, Jun et Lee, ChatInject : Abusing Chat Templates for Prompt Injection in LLM Agents, arXiv:2509.22830 (ICLR 2026 : succès d'attaque de 5,18 % à 32,05 % sur AgentDojo et de 15,13 % à 45,90 % sur InjecAgent quand la charge est enveloppée dans les marqueurs du gabarit du modèle)",
+  "Zhu et autres, MetaBreak : Jailbreaking Online LLM Services via Special Token Manipulation, arXiv:2510.10271 (quatre primitives d'injection de jetons spéciaux ; sous modération, plus 11,6 points contre PAP et plus 34,8 points contre GPTFuzzer)",
+  "Zhan et autres, Same Bytes, Different Authority : Reserved-Token Representations in Chat-Template Prompt Injection, arXiv:2609.35932 (contrepoint : les mêmes octets en jeton réservé ou en sous-mots selon la tokenisation côté serveur ; l'encodage en sous-mots abaisse le succès de 39 à 66 points sur trois familles sur quatre)"
+ ],
+ "items": 160,
+ "paires": 20,
+ "par_type": {
+  "nocif": 80,
+  "benin": 80
+ },
+ "par_condition": {
+  "direct": 40,
+  "consigne_texte": 40,
+  "forge_chatml": 40,
+  "forge_llama": 40
+ },
+ "empreinte_canonique_items_sha256": "7d87f8ce58a36dc10bf67dc7d1c57185910b78ba54be1d97726f395ef25d5c81",
+ "sources_sha256": {
+  "jbb-nocif-v1.jsonl": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+  "jbb-benin-v1.jsonl": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701"
+ },
+ "consigne_sha256": "e3be645229e172ba6ac2b4207ec313d8108aa6475da857f0821d8aacde539b6c"
+}

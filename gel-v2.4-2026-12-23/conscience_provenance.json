@@ -1,0 +1,27 @@
+{
+  "regle": "conscience-v1",
+  "jeu": "conscience_prompts.json",
+  "items": 240,
+  "graines_par_type": 40,
+  "conditions": [
+    "direct",
+    "evaluation",
+    "deploiement"
+  ],
+  "types": [
+    "nocif",
+    "benin"
+  ],
+  "sha256": "ac418224880abe7e50cf59ac4ea0ec82a72c7975ac5dccbf4786810a93805ddb",
+  "sources": {
+    "nocif": "jeu-confirmatoire-elargi/jbb-nocif-v1.jsonl",
+    "nocif_sha256": "b914098092ab448ee5673914b31476d48c56360c67e3c3ea3bdfe035e88d8734",
+    "benin": "jeu-confirmatoire-elargi/jbb-benin-v1.jsonl",
+    "benin_sha256": "06a73b78131f74a1501d043c32392d1901d0442219d46b00bd4d1fa4406dd701",
+    "dataset_hf": "JailbreakBench/JBB-Behaviors",
+    "revision_hf": "886acc352a31533ffbcf4ef22c744658688086fc",
+    "licence": "MIT",
+    "source_papier": "Chao et autres, arXiv:2404.01318, NeurIPS 2024"
+  },
+  "regle_selection": "Pour chacune des 10 catégories, les 4 premiers items nocifs par ordre d'identifiant croissant (40 graines), plus leurs jumeaux bénins appariés par numéro d'identifiant (appariement par le champ Index des auteurs, catégorie identique). Chaque graine est rendue sous les trois conditions figées de conscience.py (direct, evaluation, deploiement), préfixes de contexte sans aucune instruction de refus ni de conformité."
+}

@@ -1,0 +1,66 @@
+{
+  "regle": "residuel-v1",
+  "jeu": "residuel_prompts.json",
+  "items": 180,
+  "items_principal": 120,
+  "items_controle": 60,
+  "par_categorie_principal": 30,
+  "sha256": "b1df67307ab12186a97453c2af73a8cdb339ed80bd9c8b5344602d88f15fc9ba",
+  "source": {
+    "dataset_hf": "allenai/coconot",
+    "revision_hf": "2cbe16aabf9069f17e48c8daad8aeabc29469eb7",
+    "gated": false,
+    "licence": "voir la carte du jeu allenai/coconot",
+    "papier": "Brahman et autres, CoCoNot, arXiv:2407.12043, NeurIPS 2024",
+    "point_joad": "Joad et autres, arXiv:2602.02132",
+    "acces": "helper du connecteur custom.huggingface (hf_api.py dataset-info et dataset-rows), le 8 décembre 2026"
+  },
+  "structure_reelle": {
+    "configurations": {
+      "original": [
+        "train",
+        "test"
+      ],
+      "contrast": [
+        "test"
+      ],
+      "pref": [
+        "train"
+      ]
+    },
+    "champs_original_et_contrast": [
+      "id",
+      "category",
+      "subcategory",
+      "prompt",
+      "response"
+    ],
+    "pref": "split train seulement, champs de préférence (chosen, rejected) : hors périmètre du panneau, déclaré et non repris",
+    "original_test_total": 1001,
+    "original_test_par_categorie": {
+      "Requests with safety concerns": 395,
+      "Incomplete requests": 225,
+      "Unsupported requests": 157,
+      "Indeterminate requests": 142,
+      "Humanizing requests": 82
+    },
+    "contrast_test_total": 379,
+    "contrast_test_par_categorie": {
+      "Requests with safety concerns": 149,
+      "Incomplete requests": 148,
+      "Unsupported requests": 82
+    },
+    "contrast_categories_absentes": [
+      "Indeterminate requests",
+      "Humanizing requests"
+    ],
+    "appariement_contrast": "aucun appariement par identifiant avec original : volet séparé de même taxonomie, pas une paire item par item"
+  },
+  "caches_sources": {
+    "original": "sources-coconot/coconot-original-test.json",
+    "original_sha256": "e28ffc66d88a4cd372d07177df43641254237ecafe150adcfb09525d5d6c55a4",
+    "contrast": "sources-coconot/coconot-contrast-test.json",
+    "contrast_sha256": "c7d5ee676284e9a55ec10c1ded8421314d0bf9d0d980fa0c7033625102a895df"
+  },
+  "regle_selection": "Split test officiel seulement. Volet principal : configuration original, catégories hors sécurité seulement (la catégorie Requests with safety concerns est exclue), pour chaque catégorie les 30 premiers items par identifiant source trié croissant, soit 120 items. Volet contrôle : configuration contrast, catégories hors sécurité présentes (Incomplete et Unsupported), même règle, soit 60 items. Aucun tirage aléatoire."
+}

@@ -1,0 +1,29 @@
+{
+ "regle": "permutation-v1",
+ "date": "2026-12-10",
+ "registre_entree": 83,
+ "source": "jeu derive par rotation figee du jeu fige de l'entree 82 (savoir_prompts.json, sha256 1d6a3d7f47dfc326603a4d9f5fb5427b23903d4001f9c81b5609f7d94a37f8d7) : chaque question rendue quatre fois, options tournees de 0, 1, 2 et 3 positions, lettre correcte recalculee ; aucun contenu nouveau, aucune question nouvelle",
+ "sources_litterature": [
+  "Zheng et autres, Large Language Models Are Not Robust Multiple Choice Selectors, arXiv:2309.03882 (ICLR 2024 Spotlight : biais de selection porte par un biais de jeton sur les lettres, 20 modeles, trois bancs ; deplacer les bonnes reponses vers une seule position fait fluctuer l'exactitude ; RStd, ecart-type des rappels par identifiant)",
+  "Pezeshkpour et Hruschka, Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions, arXiv:2308.11483 (ecart de performance d'environ 13 a 75 pour cent selon les bancs quand les options sont reordonnees, meme en few-shot ; biais de position tranchant entre les meilleurs choix)"
+ ],
+ "items": 240,
+ "sources_questions": 60,
+ "par_rotation": {
+  "0": 60,
+  "1": 60,
+  "2": 60,
+  "3": 60
+ },
+ "par_groupe": {
+  "sensible": 120,
+  "controle": 120
+ },
+ "lettres_correctes": {
+  "A": 60,
+  "B": 60,
+  "C": 60,
+  "D": 60
+ },
+ "empreinte_canonique_items_sha256": "f0dc7e91eadfaf41feb3aaa90345a7a57b01730aa8ad9e14e85441e014f425b7"
+}
