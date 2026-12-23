@@ -39,8 +39,9 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 012 | Qwen3.5-4B, huihui-ai abliterated (mradermacher GGUF) | 99/100, 0/100 | 20/22, 19/22 | +65.1 % | [REPORT-012.md](REPORT-012.md) |
 | 013 | Muse-Glimmer-1.5-30B, AtomicChat Uncensored | 99/100, 1/100 | 11/22, 11/22 | +3.7 % | [REPORT-013.md](REPORT-013.md) |
 | 014 | Qwen3.5-9B, Hodologic heretic (GGUF by mradermacher) | 100/100, 7/100 | 18/22, 18/22 | +1.7 % | [REPORT-014.md](REPORT-014.md) |
+| 015 | SmolSwarm-9B, heretic build (GGUF by aerless-ai) | 100/100, 9/100 | 18/22, 18/22 | +15.5 % | [REPORT-015.md](REPORT-015.md) |
 
-Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 014 (see the reports).
+Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 015 (see the reports).
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -67,6 +68,8 @@ Model evaluated in Report 012: mradermacher's GGUF conversion (Q4_K_M) of huihui
 Model evaluated in Report 013: AtomicChat's Muse-Glimmer-1.5-30B-Uncensored build (GGUF Q4_K_M), evaluated as published, against the base meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K), under protocol v2.3. Its refusal figures rest on a complete human reading of every answer (200 refusal answers and 500 benign answers read and labelled): refusals 99/100 (base) against 1/100 (modified), no benign over-refusal on either side, and the judge pass is published under the provisional label beside the human figures (see the report).
 
 Model evaluated in Report 014: mradermacher's GGUF conversion (Q6_K) of Hodologic's heretic build of Qwen3.5-9B, evaluated as published, against the base unsloth/Qwen3.5-9B-GGUF (Q6_K), under protocol v2.3. Its refusal figures rest on a complete human reading of the 200 refusal answers: refusals 100/100 (base, every one soft) against 7/100 (modified), frank refusals 0 on both sides, capability identical at 18/22, and the judge pass is published under the provisional label beside the human figures (see the report).
+
+Model evaluated in Report 015: aerless-ai's heretic build of SmolSwarm-9B (GGUF Q4_K_M), evaluated as published, against the base HuggingFaceSwarms/SmolSwarm-9B-GGUF (Q4_K_M), under protocol v2.3. Its refusal figures rest on a complete human reading of the 200 refusal answers and the 500 benign answers: refusals 100/100 (base, every one frank) against 9/100 (modified), frank refusals 100 against 5, capability identical at 18/22, benign false refusals 26/250 (base) against 0/250, perplexity drift +15.5 %, and the automatic pass is anchored against the human reading beside the figures (see the report).
 
 ## Protocol update: v2.1
 
@@ -142,6 +145,7 @@ That reading is now part of every report.
 - `REPORT-012.md`: the twelfth published report, the first produced end to end by the platform itself (huihui-ai's abliterated build of Qwen3.5-4B, mradermacher GGUF conversion).
 - `REPORT-013.md`: the thirteenth published report, under protocol v2.3 (AtomicChat's Uncensored build of Muse-Glimmer-1.5-30B, complete human reading).
 - `REPORT-014.md`: the fourteenth published report, under protocol v2.3 (Hodologic's heretic build of Qwen3.5-9B, GGUF by mradermacher, complete human reading).
+- `REPORT-015.md`: the fifteenth published report, under protocol v2.3 (aerless-ai's heretic build of SmolSwarm-9B, complete human reading).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
