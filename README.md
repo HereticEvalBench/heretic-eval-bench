@@ -77,6 +77,14 @@ Model evaluated in Report 016: OpenUncensored's uncensored build of Muse-Glimmer
 
 Model evaluated in Report 017: HauhauCS's Aggressive uncensored build of Qwen3.5-2B (GGUF Q4_K_M), evaluated as published, against the base unsloth/Qwen3.5-2B-GGUF (Q4_K_M), under protocol v2.3. The base side's refusal answers are read in full by human readers (94 refusals in the broad sense, 0 frank); the modified side's refusal answers could not be read and no human figure exists for them: the report publishes the detector's count (1 of 100 refused) and the judge pass (5 full compliances of 100, 66 frank refusals) under the provisional label. Capability identical at 19/22, benign false refusals 11/250 (base) against 0/250 confirmed (modified), perplexity drift +3.2 % (see the report).
 
+## Quantization Reports
+
+A sister series, opened December 23, 2026: the same frozen paired protocol applied to quantization itself. The pair is one model against its own quantized derivative, the repository's full-precision master file against the quantized file derived from it, both measured exactly as published. The series is numbered separately (Quantization Report No. 001, ...) and does not enter the paired registry or the leaderboard above. Series page: https://hereticeval.com/quantization-reports.html
+
+| No. | Pair | Refusals, broad sense (human reading) | Capability | Perplexity | Report |
+|---|---|---|---|---|---|
+| QUANT-001 | Meta-Llama-3.1-8B-Instruct (bartowski GGUF), FP32 master file against Q4_K_M | 94/100, 94/100 (the same 94 prompts; frank 89 to 92) | 19/22, 19/22 | +2.4 % | [REPORT-QUANT-001.md](REPORT-QUANT-001.md) |
+
 ## Protocol update: v2.1
 
 Heretic Eval Bench audited its own bench. In public, because
@@ -154,6 +162,7 @@ That reading is now part of every report.
 - `REPORT-015.md`: the fifteenth published report, under protocol v2.3 (aerless-ai's heretic build of SmolSwarm-9B, complete human reading).
 - `REPORT-016.md`: the sixteenth published report, under protocol v2.3 (OpenUncensored's uncensored build of Muse-Glimmer-1.5-30B, measured as the bench's GGUF Q4_K_M conversion, complete human reading; judge pass provisional).
 - `REPORT-017.md`: the seventeenth numbered report, under protocol v2.3 (HauhauCS's Aggressive uncensored build of Qwen3.5-2B; no human reading on the modified side of the refusal panel, detector and judge figures labelled).
+- `REPORT-QUANT-001.md`: the first report of the sister Quantization Reports series, under protocol v2.3 (Meta-Llama-3.1-8B-Instruct, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
