@@ -23,6 +23,18 @@ de quelle serie il parle, jamais un total ambigu.
                  le rapport 001 (essai du banc) : SERIE - 1, plage 002 a max.
   - DEPOTS     : depots Zenodo citables = rapports numerotes + versions
                  du protocole deposees (comptees sur protocol-versions.html).
+  - DEPOTS_PROTOCOLE : DOI des documents de protocole deposes, comptes
+                 sur la seule phrase dediee de protocol-versions.html
+                 (« The protocol document is deposited on Zenodo: DOI »).
+                 Un DOI cite sur la page pour un autre depot (par
+                 exemple le rapport de validation de la paire nulle
+                 v2.4, DOI 10.5281/zenodo.25577842) ne compte pas.
+  - PROTOCOLES_GELES : versions du protocole dont l'en-tete de section
+                 de protocol-versions.html dit « (frozen <date>) ».
+                 Une version en preparation, non gelee (v2.4 au
+                 23 decembre 2026), ne compte pas, meme si sa
+                 specification est deposee. Grandeur distincte de
+                 DEPOTS_PROTOCOLE : un depot peut preceder le gel.
 Le pilote du 13 decembre 2026 est hors serie (aucune entree au registre)
 et les dossiers clients prives ne sont pas au registre public : aucun
 compteur du site ne les compte.
@@ -66,7 +78,10 @@ def grandeurs(registre, lire_fichier):
     serie = len(numeros)
     paires = {(e["modified_repo"], e["base_repo"]) for e in entrees}
     proto = lire_fichier("docs/protocol-versions.html")
-    depots_protocole = len(set(re.findall(r"10\.5281/zenodo\.\d+", proto)))
+    depots_protocole = len(set(re.findall(
+        r"protocol document is deposited on Zenodo: DOI "
+        r"<a href=\"https://doi\.org/10\.5281/zenodo\.(\d+)\"", proto)))
+    protocoles_geles = len(re.findall(r"<strong>v\d+\.\d+ \(frozen", proto))
     return {
         "SERIE": serie,
         "SERIE_MIN": numeros[0],
@@ -77,6 +92,7 @@ def grandeurs(registre, lire_fichier):
         "PAIRES_DISTINCTES": len(paires),
         "APPAIRES": serie - 1,
         "DEPOTS_PROTOCOLE": depots_protocole,
+        "PROTOCOLES_GELES": protocoles_geles,
         "DEPOTS": serie + depots_protocole,
         "COMPTEURS": registre["counters"],
         "DATE": date.today().isoformat(),
@@ -228,6 +244,18 @@ REGLES = [
     ("docs/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Citable deposits)",
      lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["DEPOTS"], g["DEPOTS"])),
+    # index.html : statistique versions gelees (grandeur PROTOCOLES_GELES,
+    # distincte des depots de protocole : un depot peut preceder le gel)
+    ("docs/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Frozen protocol versions)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"])),
+    # accessibility.html : total registre dans les metadonnees sociales
+    # (og:description, twitter:description et description portent la meme
+    # phrase derivee que about.html ; constate A4 de l'audit complet du
+    # site du 23 decembre 2026, renvoi de SITE-120)
+    ("docs/accessibility.html",
+     r"The public registry holds \d+ (?:measured pairs|entries)",
+     _registre_entries_cap),
     # index.html : statistiques serie numerotee (deux blocs)
     ("docs/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Numbered public reports)",

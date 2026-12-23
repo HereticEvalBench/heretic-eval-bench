@@ -203,10 +203,10 @@ def main():
                   "%d rapports listes" % g["SERIE"])
     index = lire("docs/index.html")
     mproto = re.search(r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Frozen protocol versions)", index)
-    if mproto and mproto.group(0) != "<em data-count=\"%d\">%d</em>" % (g["DEPOTS_PROTOCOLE"], g["DEPOTS_PROTOCOLE"]):
+    if mproto and mproto.group(0) != "<em data-count=\"%d\">%d</em>" % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"]):
         ecart("docs/index.html", mproto.group(0),
-              "<em data-count=\"%d\">%d</em> (versions deposees sur protocol-versions.html)"
-              % (g["DEPOTS_PROTOCOLE"], g["DEPOTS_PROTOCOLE"]))
+              "<em data-count=\"%d\">%d</em> (versions gelees sur protocol-versions.html)"
+              % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"]))
 
     # 5b. Archive du registre : fichier fige, coherence interne seulement
     if not existe("docs/registry-archive.json"):
@@ -234,7 +234,7 @@ def main():
     # (nouvelle formulation perimee) tombe ici.
     valeurs_connues = {g["SERIE"], g["APPAIRES"], g["REGISTRE"],
                        g["PAIRES_DISTINCTES"], g["DEPOTS"], g["PLATEFORME"],
-                       g["DEPOTS_PROTOCOLE"]}
+                       g["DEPOTS_PROTOCOLE"], g["PROTOCOLES_GELES"]}
     mot_valeur = {}
     for n in list(range(1, 26)) + [30]:
         mot_valeur[cc.mot_en(n)] = n
