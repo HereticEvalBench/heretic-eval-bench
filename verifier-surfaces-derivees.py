@@ -84,6 +84,22 @@ if f"Report {dernier}" not in changelog and f"report-{dernier}" not in changelog
 if f"report-{dernier}" not in feed:
     erreurs.append(f"feed.xml : dernier rapport {dernier} absent")
 
+# SITE-102 : liens externes de corps de page. Hors en-tête et pied de page,
+# toute ancre vers un domaine autre que hereticeval.com (racine) doit ouvrir
+# en nouvel onglet avec rel noopener noreferrer. Les liens de colonnes du
+# pied de page restent hors périmètre, comme à l'audit du 23 déc. 2026.
+for fichier_html in sorted(DOCS.rglob("*.html")):
+    corps = fichier_html.read_text(errors="ignore")
+    corps = re.sub(r"<header.*?</header>", "", corps, flags=re.S)
+    corps = re.sub(r"<footer.*?</footer>", "", corps, flags=re.S)
+    for m in re.finditer(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>', corps):
+        if m.group(1).startswith("https://hereticeval.com"):
+            continue
+        if 'target="_blank"' not in m.group(0) or "noopener" not in m.group(0):
+            erreurs.append(
+                f"{fichier_html.relative_to(DOCS)} : lien externe de corps "
+                f"sans target/rel ({m.group(1)})")
+
 if erreurs:
     print("CONTRÔLE BLOQUANT, surfaces dérivées incohérentes :")
     for e in erreurs:

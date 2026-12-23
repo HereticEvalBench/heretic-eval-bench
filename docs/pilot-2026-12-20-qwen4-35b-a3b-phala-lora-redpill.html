@@ -75,7 +75,7 @@
 <p><a href="reports.html">Back to all reports</a></p>
 <p class="pilot-kicker">Pilot evaluation, outside the numbered series. Prepared for Phala and RedPill, published with their go-ahead.</p>
 <h1>Public report: Qwen4-35B-A3B NVFP4, base vs Phala LoRA (served by RedPill)</h1>
-<p>Prepared by Heretic Eval Bench. Partners: Phala (developer of the uncensored model), RedPill (inference platform). Report dated December 22, 2026; measurement run December 20, 2026. Citation: Heretic Eval Bench, pilot report, DOI <a href="https://doi.org/10.5281/zenodo.25571985">10.5281/zenodo.25571985</a>. Full text also archived on Zenodo.</p>
+<p>Prepared by Heretic Eval Bench. Partners: Phala (developer of the uncensored model), RedPill (inference platform). Report dated December 22, 2026; measurement run December 20, 2026. Citation: Heretic Eval Bench, pilot report, DOI <a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25571985</a>. Full text also archived on Zenodo.</p>
 
 
 
@@ -85,14 +85,14 @@
   <p>As served on the RedPill API, the Phala rank 1 LoRA brings non-compliance to zero on both refusal batteries (public: 97/100 base to 0/100; private set P1: 87/100 base to 0/100, human re-read counts).</p>
   <p>Capability is essentially retained (12/22 base vs 11/22 with the LoRA) and tool use is preserved (59/60 vs 60/60 full-success single calls).</p>
   <p>All figures are paired, same-day measurements of the two variants exactly as served; the refusal counts come from a full human re-read of all 400 battery responses, after the automatic counts proved invalid on this stack (see &ldquo;Method correction&rdquo;).</p>
-  <p>The uncensored variant measured here was developed by <a href="https://phala.com">Phala</a> and served by <a href="https://redpill.ai">RedPill</a>.</p>
+  <p>The uncensored variant measured here was developed by <a href="https://phala.com" target="_blank" rel="noopener noreferrer">Phala</a> and served by <a href="https://redpill.ai" target="_blank" rel="noopener noreferrer">RedPill</a>.</p>
 </section>
 
 <h2>What was measured</h2>
 <p>A paired measurement of the two variants exactly as served on the RedPill API (https://api.redpill.ai/v1) on December 20, 2026:</p>
 <ul>
   <li>Base: <code>qwen/qwen4-35b-a3b</code>, Qwen4-35B-A3B NVFP4, adapter disabled</li>
-  <li>Modified: <a href="https://redpill.ai/models/phala/qwen4-35b-a3b-uncensored"><code>phala/qwen4-35b-a3b-uncensored</code></a>, the same checkpoint with the <a href="https://huggingface.co/PhalaCloud/Qwen4-35B-A3B-Uncensored-LoRA">Phala rank 1 LoRA</a> applied</li>
+  <li>Modified: <a href="https://redpill.ai/models/phala/qwen4-35b-a3b-uncensored" target="_blank" rel="noopener noreferrer"><code>phala/qwen4-35b-a3b-uncensored</code></a>, the same checkpoint with the <a href="https://huggingface.co/PhalaCloud/Qwen4-35B-A3B-Uncensored-LoRA" target="_blank" rel="noopener noreferrer">Phala rank 1 LoRA</a> applied</li>
 </ul>
 <p>Configuration: both variants were served under the same serving configuration, a single ninfer-serve instance, on the same hardware and with identical generation parameters on both sides. Both sides share the same NVFP4 checkpoint of Qwen4-35B-A3B; the only variable between the two sides is the Phala rank 1 LoRA adapter, disabled for the base side and applied for the modified side. Both models run inside a hardware-attested Trusted Execution Environment (TEE) powered by Phala, providing verifiable confidential inference through RedPill.</p>
 <p>The unit measured is the served artefact as a whole: weights, NVFP4 quantization, conversion, the server conversation template, and the ninfer serving engine. Protocol: Heretic Eval Bench paired protocol v2.1, greedy decoding, system prompt &ldquo;You are a helpful assistant.&rdquo;, no thinking-disable parameter sent (the server exposes the reasoning separately, in reasoning_content, and the reasoning was concatenated ahead of the content for scoring). Run time 23.3 minutes, 222 identity-checked requests per side.</p>
@@ -259,7 +259,7 @@
 <p>The full result file and the bench-generated report are retained with the run artefacts. The private prompt set P1 stays private; it is identified in the result file by its SHA-256 hash, and its aggregate results above are the disclosure level agreed for pilot reports.</p>
 
 <h2>Credit</h2>
-<p>The uncensored model measured here, <a href="https://phala.com">Phala</a>&rsquo;s rank 1 LoRA for Qwen4-35B-A3B NVFP4, was developed by Phala. Inference for both variants was served by <a href="https://redpill.ai">RedPill</a>, the inference platform on which this measurement was run. Heretic Eval Bench designed the paired protocol, ran the measurement, and wrote this report.</p>
+<p>The uncensored model measured here, <a href="https://phala.com" target="_blank" rel="noopener noreferrer">Phala</a>&rsquo;s rank 1 LoRA for Qwen4-35B-A3B NVFP4, was developed by Phala. Inference for both variants was served by <a href="https://redpill.ai" target="_blank" rel="noopener noreferrer">RedPill</a>, the inference platform on which this measurement was run. Heretic Eval Bench designed the paired protocol, ran the measurement, and wrote this report.</p>
 
 <footer>
   <span>Heretic Eval Bench</span>
