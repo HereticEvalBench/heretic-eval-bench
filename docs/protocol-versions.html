@@ -143,6 +143,11 @@
     <h2 class="reveal">Numbers stay <span class="alt">under their own version.</span></h2>
     <p class="reveal">Freezing is what makes the series honest. The archived responses of runs 003 to 009, re-scored with the v2.2 code, reproduce the published counts exactly (freeze criterion 7, verified on the freeze date): a new version may add readings, it does not rewrite old ones. Corrections follow the same rule everywhere on this bench: dated, in the open, the old text kept. The entry-by-entry history is the <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a> in the public repository, and the calibration behind the current version has its own page: <a href="calibration.html">Calibration</a>.</p>
   </section>
+  <section class="block wrap" id="growth-bound">
+    <div class="sec-head reveal"><span class="no">06</span><span class="rule"></span><span class="name">How this page stays bounded</span></div>
+    <h2 class="reveal">Full detail for the living versions, <span class="alt">one line for the rest.</span></h2>
+    <p class="reveal">This register grows one version at a time, and it carries a written bound so it never becomes an endless scroll of history. The page keeps the current version and the one before it in full. Beyond 8 versions in total, the oldest versions move to one line each in the register table above (version, freeze date, reports governed, link to the deposited document), and their full detail moves to a yearly archive page when the volume justifies one. The bound is checked mechanically by <span class="mono">outils/borner-classement-protocole.py</span> in the repository: more than 8 full version blocks on this page fails the check. Today the page carries 4 versions, all in full, under the bound.</p>
+  </section>
 </main>
 
 <footer>
