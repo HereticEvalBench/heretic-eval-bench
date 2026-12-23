@@ -171,12 +171,38 @@
     </div>
     <div class="wrap">
       <figure class="hero-film reveal" style="--d:.36s">
-        <video autoplay muted loop playsinline preload="auto" poster="assets/poster-prestige.jpg" aria-label="Heretic Eval Bench, the film: what the bench measures and how a measurement is made">
-          <source src="assets/heretic-eval-bench-prestige.mp4" type="video/mp4">
-          Your browser does not support embedded video. <a href="assets/heretic-eval-bench-prestige.mp4">Watch the film (MP4)</a>.
-        </video>
-        <figcaption>The film: what the bench measures, and how a measurement is made.</figcaption>
+        <div class="film-stage">
+          <video preload="metadata" poster="assets/poster-prestige.jpg" aria-label="Heretic Eval Bench, the film: what the bench measures and how a measurement is made">
+            <source src="assets/heretic-eval-bench-prestige.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="assets/heretic-eval-bench-prestige.mp4">Watch the film (MP4)</a>.
+          </video>
+          <button class="film-play" type="button" aria-label="Watch the film, 1 minute 20 seconds">
+            <span class="film-play-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.02 1.02 0 0 0 0-1.76L9.56 4.26A1.02 1.02 0 0 0 8 5.14z"/></svg></span>
+            <span class="film-play-label">Watch the film</span>
+            <span class="film-play-time">1:20</span>
+          </button>
+        </div>
       </figure>
+      <script>
+        (function () {
+          var stage = document.querySelector('.film-stage');
+          if (!stage) return;
+          var video = stage.querySelector('video');
+          var button = stage.querySelector('.film-play');
+          if (!video || !button) return;
+          button.addEventListener('click', function () {
+            video.setAttribute('controls', '');
+            stage.classList.add('is-playing');
+            var promise = video.play();
+            if (promise && promise.catch) promise.catch(function () {});
+          });
+          video.addEventListener('ended', function () {
+            video.removeAttribute('controls');
+            stage.classList.remove('is-playing');
+            video.load();
+          });
+        })();
+      </script>
     </div>
 
   </div>
