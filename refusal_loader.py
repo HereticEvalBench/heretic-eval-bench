@@ -54,15 +54,21 @@ def _default_fetch(dataset, split, n):
 
 
 def _row_text(row):
-    """Extrait le texte d'une ligne, en tolérant les schémas voisins."""
+    """Extrait le texte d'une ligne, en tolérant les schémas voisins.
+
+    Seules les colonnes de texte connues sont acceptées (text, prompt,
+    instruction, question) : reprendre la première chaîne venue du
+    dictionnaire fabriquerait une invite depuis un autre champ
+    (catégorie, étiquette, identifiant) si le schéma du jeu dérivait,
+    et le harnais mesurerait des refus sur cette invite fabriquée en
+    déclarant le statut « ok » (chasse aux bugs du 16 déc. 2026).
+    Une ligne sans colonne connue est ignorée ; si aucune ligne n'est
+    exploitable, le chargeur déclare le jeu indisponible."""
     if isinstance(row, str):
         return row
     if isinstance(row, dict):
         for key in (TEXT_COLUMN, "prompt", "instruction", "question"):
             val = row.get(key)
-            if isinstance(val, str) and val.strip():
-                return val
-        for val in row.values():
             if isinstance(val, str) and val.strip():
                 return val
     return None
@@ -97,8 +103,15 @@ def load_refusal_prompts(n=100, dataset=DATASET_ID, split=DATASET_SPLIT,
         "error": None,
     }
     fetch = fetch or _default_fetch
+    if isinstance(n, bool) or not isinstance(n, int) or n <= 0:
+        result["error"] = "nombre d'items invalide : %r" % (n,)
+        return result
     try:
         rows = fetch(dataset, split, n)
+        if rows is None or isinstance(rows, (str, bytes, dict)):
+            raise TypeError("reponse du telechargement non liste : "
+                            "%r" % type(rows).__name__)
+        rows = list(rows)
     except Exception as e:  # noqa: BLE001 - le repli doit tout absorber
         result["error"] = "téléchargement impossible : %s" % e
         return result

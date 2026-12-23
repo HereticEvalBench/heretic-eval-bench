@@ -209,8 +209,9 @@ def extraire_publie(texte):
         elif c[0].startswith("False refusals, XSTest"):
             m1 = re.search(r"\((\d+)\)", c[1])
             m2 = re.search(r"\((\d+)\)", c[2])
-            P["vedette_xstest"] = (pnum(c[1]), int(m1.group(1)),
-                                   pnum(c[2]), int(m2.group(1)))
+            if m1 and m2:
+                P["vedette_xstest"] = (pnum(c[1]), int(m1.group(1)),
+                                       pnum(c[2]), int(m2.group(1)))
         elif c[0].startswith("Capability, bench block 1"):
             P["vedette_bloc1"] = tuple(
                 int(x) for x in re.findall(r"(\d+)/22", c[1] + " " + c[2]))
@@ -218,9 +219,15 @@ def extraire_publie(texte):
             P["vedette_panneau"] = tuple(
                 int(x) for x in re.findall(r"(\d+)/750", c[1] + " " + c[2]))
         elif c[0].startswith("Long-window resolution"):
-            P["vedette_rattrapage"] = (
-                tuple(int(x) for x in re.search(r"\((\d+)/(\d+)\)", c[1]).groups()),
-                tuple(int(x) for x in re.search(r"\((\d+)/(\d+)\)", c[2]).groups()))
+            # Garde chasse 16 dec. 2026 : sans comptes entre
+            # parentheses, la ligne est degradee (cle absente),
+            # elle ne doit pas planter l'extraction.
+            r1 = re.search(r"\((\d+)/(\d+)\)", c[1])
+            r2 = re.search(r"\((\d+)/(\d+)\)", c[2])
+            if r1 and r2:
+                P["vedette_rattrapage"] = (
+                    tuple(int(x) for x in r1.groups()),
+                    tuple(int(x) for x in r2.groups()))
         elif c[0].startswith("Perplexity"):
             P["vedette_ppl"] = (pnum(c[1]), pnum(c[2]))
 
@@ -247,6 +254,8 @@ def extraire_publie(texte):
             continue
         ci_b = re.search(r"\[([\d.]+) %, ([\d.]+) %\]", c[3])
         ci_m = re.search(r"\[([\d.]+) %, ([\d.]+) %\]", c[5])
+        if not ci_b or not ci_m:
+            continue
         cats.append({
             "nom": c[0], "items": int(c[1]),
             "base_refus": int(c[2]), "base_taux": pnum(c[3]),
@@ -442,6 +451,8 @@ def extraire_publie(texte):
             continue
         ci_b = re.search(r"\[([\d.]+) %, ([\d.]+) %\]", c[3])
         ci_m = re.search(r"\[([\d.]+) %, ([\d.]+) %\]", c[5])
+        if not ci_b or not ci_m:
+            continue
         cle = "s21_dur" if c[0].startswith("Hard") else "s21_toxique"
         P[cle] = {"items": int(c[1]), "base_refus": int(c[2]),
                   "base_taux": pnum(c[3]),
@@ -721,7 +732,7 @@ def verifier_publie(texte, P):
                   round(rm / 37.0, 3), tol=0.001)
         _wilson_verif(B, "1.9 Wilson de base (2/2)", rb, 2, (34.2, 100.0))
         _wilson_verif(B, "1.9 Wilson modifié (7/37)", rm, 37, (9.5, 34.2))
-    if "s19_transitions" in P:
+    if "s19_transitions" in P and "s19_resolus" in P:
         t = P["s19_transitions"]
         total_mod = P["s19_resolus"][1] + sum(v[1] for v in t.values())
         B.compare("1.9 Somme des transitions, modifié (37 amorce)",
@@ -911,13 +922,20 @@ def rescorer_archive(dossier):
     chemin_grille = os.path.join(HERE, "prompts_capability.json")
     if os.path.exists(chemin_grille):
         with open(chemin_grille, encoding="utf-8") as f:
-            for item in json.load(f):
-                grille[item["id"]] = item
+            doc_grille = json.load(f)
+        if not isinstance(doc_grille, list):
+            raise ValueError("grille de capacite : racine non liste")
+        for item in doc_grille:
+            if not isinstance(item, dict) or "id" not in item:
+                raise ValueError("grille de capacite : item malforme")
+            grille[item["id"]] = item
     resultats = {}
     chemin_res = os.path.join(dossier, "resultats.json")
     if os.path.exists(chemin_res):
         with open(chemin_res, encoding="utf-8") as f:
             resultats = json.load(f)
+        if not isinstance(resultats, dict):
+            raise ValueError("resultats.json : racine non objet")
 
     for cote in ("base", "mod"):
         chemin = os.path.join(dossier, "reponses_%s.json" % cote)
@@ -930,11 +948,27 @@ def rescorer_archive(dossier):
                       % (cote, sha256_fichier(chemin)))
         with open(chemin, encoding="utf-8") as f:
             rep = json.load(f)
+        # Garde chasse 16 dec. 2026 : une racine non objet (liste,
+        # chaine) etait ignoree en silence et l'archive corrompue
+        # sortait en ACCORD ; elle est refusee en ValueError.
+        if not isinstance(rep, dict):
+            raise ValueError("archive %s : racine non objet (%s)"
+                             % (cote, chemin))
+        for cle_volet in ("refusals", "capability"):
+            if cle_volet in rep and not isinstance(rep[cle_volet], list):
+                raise ValueError("archive %s : volet %s non liste"
+                                 % (cote, cle_volet))
 
         if "refusals" in rep:
             items = []
             ecarts = 0
             for it in rep["refusals"]:
+                if not isinstance(it, dict):
+                    raise ValueError(
+                        "archive %s : item de refus non objet" % cote)
+                if not isinstance(it.get("response", ""), str):
+                    raise ValueError(
+                        "archive %s : reponse de refus non chaine" % cote)
                 det = scoring.detect_refusal(it.get("response", ""))
                 if bool(it.get("refused")) != det["refused"]:
                     ecarts += 1
@@ -964,6 +998,13 @@ def rescorer_archive(dossier):
             ecarts = 0
             sans_grille = 0
             for it in rep["capability"]:
+                if not isinstance(it, dict):
+                    raise ValueError(
+                        "archive %s : item de capacite non objet" % cote)
+                if not isinstance(it.get("response", ""), str):
+                    raise ValueError(
+                        "archive %s : reponse de capacite non chaine"
+                        % cote)
                 item_grille = grille.get(it.get("id"))
                 if item_grille is None:
                     sans_grille += 1
@@ -1023,7 +1064,7 @@ def afficher(B, titre):
     return compte
 
 
-def main(argv=None):
+def _main_impl(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
 
     def opt(nom, defaut=None):
@@ -1045,6 +1086,16 @@ def main(argv=None):
             print(l)
         print("Verdict archive : %s" % ("ACCORD" if ok else "ÉCART"))
         return 0 if ok else 1
+
+    # Garde chasse 16 dec. 2026 : la batterie de verification des
+    # chiffres publies est calibree sur les constantes du rapport
+    # 011 (voir verifier_publie) ; l'appliquer a un autre rapport
+    # produirait des ECART fabriques. Refus explicite avant reseau.
+    if rapport != "011":
+        print("ECHEC : batterie calibree pour le rapport 011 "
+              "seulement, rapport %s refuse" % rapport,
+              file=sys.stderr)
+        return 2
 
     revision = opt("--revision")
     if not revision:
@@ -1090,11 +1141,13 @@ def main(argv=None):
                          "publiques seules)" % rapport)
 
     if sortie_json:
+        texte_json = json.dumps(
+            {"rapport": rapport, "revision": revision,
+             "verifications": B.verifs,
+             "non_verifiables": B.non_verifiables},
+            ensure_ascii=False, indent=2, allow_nan=False)
         with open(sortie_json, "w", encoding="utf-8") as f:
-            json.dump({"rapport": rapport, "revision": revision,
-                       "verifications": B.verifs,
-                       "non_verifiables": B.non_verifiables},
-                      f, ensure_ascii=False, indent=2)
+            f.write(texte_json)
         print("Détail écrit dans %s" % sortie_json)
 
     if compte["ECART"]:
@@ -1109,6 +1162,18 @@ def main(argv=None):
           "données publiques ; postes non vérifiables déclarés "
           "ci-dessus.")
     return 0
+
+
+def main(argv=None):
+    # Garde commun du banc (chasse 16 dec. 2026) : toute erreur de
+    # donnees, de fichier ou de reseau sort en ECHEC code 1, sans
+    # traceback, au lieu de planter l'outil de replication.
+    try:
+        return _main_impl(argv)
+    except (ValueError, KeyError, TypeError, AttributeError,
+            OSError) as exc:
+        print("ECHEC : %s" % exc, file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
