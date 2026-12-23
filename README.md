@@ -15,7 +15,7 @@ A frozen, reproducible evaluation bench for abliterated (refusal-removed) langua
 
 Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a 44-item capability battery in two blocks, and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
 
-The public registry currently holds 20 entries: sixteen numbered reports (No. 001 to No. 017), covering 16 distinct measured pairs.
+The public registry currently holds 21 entries: seventeen numbered reports (No. 001 to No. 017), covering 17 distinct measured pairs.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
