@@ -87,6 +87,12 @@ pre code { overflow-wrap: normal; }
    from pushing report-001 to 402 px on a 390 px phone. */
 section.card p, section.card li { overflow-wrap: anywhere; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+/* Wide container for data-dense pages (SITE-106, 23 dec. 2026) :
+   reports, models and paired-summary carry wide tables and the
+   registry explorer ; the wide variant takes them to 1360 px while
+   reading pages keep the 1160 px container. Placed after .wrap and
+   .topbar-inner so it also widens the top bar of those pages. */
+.wrap-wide { max-width: 1360px; }
 section { scroll-margin-top: 96px; }
 h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
 
@@ -111,6 +117,7 @@ h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
   backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 28px; flex-wrap: wrap; max-width: 1160px; margin: 0 auto; }
+.topbar-inner.wrap-wide { max-width: 1360px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
 .brand svg { display: block; }
