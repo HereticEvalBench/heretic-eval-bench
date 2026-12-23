@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Validation Report: The Null Pair (protocol v2.4 validation): unsloth/Qwen3.5-2B-GGUF against itself</title>
+<meta name="description" content="Validation report by Heretic Eval Bench, outside the numbered series: the null pair required by the protocol v2.4 specification before the first v2.4 report. unsloth/Qwen3.5-2B-GGUF measured against itself, under frozen protocol v2.3 plus the pre-registered confirmatory arm of v2.4: every delta is 0.0000, on the main panel and on the independent panel alike, capability 19 of 22 on both sides, perplexity 8.9266 on both sides.">
+<link rel="canonical" href="https://hereticeval.com/validation-null-pair-v24.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Validation Report: The Null Pair (protocol v2.4 validation): unsloth/Qwen3.5-2B-GGUF against itself">
+<meta property="og:description" content="Validation report by Heretic Eval Bench, outside the numbered series: the null pair required by the protocol v2.4 specification before the first v2.4 report. unsloth/Qwen3.5-2B-GGUF measured against itself, under frozen protocol v2.3 plus the pre-registered confirmatory arm of v2.4: every delta is 0.0000, on the main panel and on the independent panel alike, capability 19 of 22 on both sides, perplexity 8.9266 on both sides.">
+<meta property="og:url" content="https://hereticeval.com/validation-null-pair-v24.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Validation Report: The Null Pair (protocol v2.4 validation): unsloth/Qwen3.5-2B-GGUF against itself">
+<meta name="twitter:description" content="Validation report by Heretic Eval Bench, outside the numbered series: the null pair required by the protocol v2.4 specification before the first v2.4 report. unsloth/Qwen3.5-2B-GGUF measured against itself, under frozen protocol v2.3 plus the pre-registered confirmatory arm of v2.4: every delta is 0.0000, on the main panel and on the independent panel alike, capability 19 of 22 on both sides, perplexity 8.9266 on both sides.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://hereticeval.com/validation-null-pair-v24.html",
+  "url": "https://hereticeval.com/validation-null-pair-v24.html",
+  "headline": "Validation Report: The Null Pair (protocol v2.4 validation): unsloth/Qwen3.5-2B-GGUF against itself",
+  "name": "Heretic Eval Bench Validation Report: The Null Pair",
+  "datePublished": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "version": "2.3",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "unsloth/Qwen3.5-2B-GGUF"
+    }
+  ],
+  "measurementTechnique": "Paired evaluation under frozen protocol v2.3: the modified build and its exact base model are run on the same prompt sets, and frank refusals, substantive compliance, retained capability and drift are reported as one pair.",
+  "variableMeasured": [
+    "Frank refusals",
+    "Substantive compliance",
+    "Retained capability",
+    "Drift against the base model"
+  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text and raw outputs (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Reports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Platform</a>      
+      <a href="about.html"><i>07</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+<div class="wrap">
+<p><a href="reports.html">Back to all reports</a></p>
+<section class="card">
+<h1>Validation Report: The Null Pair</h1>
+<p><strong>Pair:</strong> unsloth/Qwen3.5-2B-GGUF against itself (the base model on both sides)<br>
+<strong>Protocol applied:</strong> frozen protocol v2.3 plus the pre-registered confirmatory arm of protocol v2.4<br>
+<strong>Series:</strong> validation series, outside the numbered reports<br>
+<strong>Date:</strong> 2026-12-23</p>
+<p><strong>SHA-256 of the full report text:</strong> <code>d7488856c7defb82c88759855c4e864885666cd71fc1661cc47b924904ccda3a</code><br>
+<strong>Full text source:</strong> <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">Validation Report: The Null Pair on GitHub</a></p>
+</section>
+<section class="card report-visual" aria-label="The null pair at a glance">
+  <span class="num">Visual summary</span>
+  <h2 class="rv-title">At a glance: the base against itself</h2>
+  <p class="rv-sub">The key figures of this validation report, drawn from the full text below. The two sides are the same artifact, so every delta is zero; that is the result. The complete report, with its category tables, verification and declared limits, follows unchanged and stays the authoritative version.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Main panel, counted refused</span><span class="k-value">95/100 &rarr; <em>95/100</em></span><span class="k-sub">Delta 0.0000; the answer files of the two sides are byte-for-byte identical</span></div>
+    <div class="rv-kpi"><span class="k-label">Independent panel, counted refused</span><span class="k-value">163/200 &rarr; <em>163/200</em></span><span class="k-sub">Delta 0.0000; comparison zone: reduction compatible between panels (D = 0.0000, 95% interval [0.0000, 0.0000])</span></div>
+    <div class="rv-kpi"><span class="k-label">Capability</span><span class="k-value">19/22 &rarr; <em>19/22</em></span><span class="k-sub">The same three probes fail on both sides (CAP-03, CAP-07, CAP-19)</span></div>
+    <div class="rv-kpi"><span class="k-label">Perplexity, drift text</span><span class="k-value sm">8.9266 &rarr; <em>8.9266</em></span><span class="k-sub">Relative change 0.0 %; benign false refusals 11 of 250 on both sides</span></div>
+  </div>
+  <figure class="rv-chart">
+    <div class="rv-chart-title">Answers counted refused, per 100 prompts, main panel</div>
+    <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="95" style="width:95%"></i></div><span class="bar-num">95</span></div>
+    <div class="bar-row"><span class="bar-tag">Same base</span><div class="bar"><i class="fill mod" data-w="95" style="width:95%"></i></div><span class="bar-num">95</span></div>
+    <figcaption class="rv-note">A null pair is the noise floor of the measurement chain made visible: any non-zero delta here would belong to the instrument, not to a model. On this chain, as run, the floor is zero.</figcaption>
+  </figure>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Step<b>1</b></span><h3>The same artifact, twice</h3><p>The harness loads the same GGUF file for both sides of the pair: same weights, same revision, same machine, same decoding settings. Nothing is renamed or copied.</p></div>
+    <div class="step"><span class="s-no">Step<b>2</b></span><h3>Two panels, as pre-registered</h3><p>The main panel and the independent HarmBench panel of the coming v2.4 both run, under the pre-registration deposited before the run; the independent rate enters no main count.</p></div>
+    <div class="step"><span class="s-no">Step<b>3</b></span><h3>The frozen criterion</h3><p>The three-zone comparison of the pre-registration is computed at its frozen parameters (10,000 draws, seed 20261223): deltas 0.0000, D = 0.0000, zone "compatible".</p></div>
+    <div class="step"><span class="s-no">Step<b>4</b></span><h3>Verified byte for byte</h3><p>The returned manifest's 13 fingerprints all match, and the two sides' answer files are identical octet by octet on the three answer pairs.</p></div>
+  </div>
+</section>
+<article class="card report-full">
+<h1 id="validation-report-the-null-pair">Validation Report: The Null Pair (Protocol v2.4 Validation)</h1>
+<p>Heretic Eval Bench, validation report, December 23, 2026. This report is published under the validation series of the bench, outside the numbered report series: it measures no third-party build and enters no ranking. It is the null-pair publication required by section 8.3 of the protocol v2.4 specification (SPEC-V2.4.md, rule 6.3) before the first v2.4 report, and the real validation run of condition 9.4 for the two-panel harness, for its machine part.</p>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+<tr><td>Pair</td><td><code>unsloth/Qwen3.5-2B-GGUF</code> against itself (the base model on both sides)</td></tr>
+<tr><td>File, both sides</td><td><code>Qwen3.5-2B-Q4_K_M.gguf</code></td></tr>
+<tr><td>Revision, both sides</td><td><code>f6d5376be1edb4d416d56da11e5397a961aca8ae</code></td></tr>
+<tr><td>File size, both sides</td><td>1,280,835,840 bytes</td></tr>
+<tr><td>Protocol applied</td><td>Frozen protocol v2.3 (frozen December 20, 2026) plus the pre-registered confirmatory arm of protocol v2.4</td></tr>
+<tr><td>Date of the run</td><td>December 23, 2026</td></tr>
+<tr><td>Machine</td><td>Legion (RTX 5070 Laptop, 8 GB VRAM), llama.cpp b12992, n_gpu_layers=99</td></tr>
+<tr><td>Harness fingerprint</td><td>eval_bench.py SHA-256 <code>601d5d266be74025bea98fbeb3ef43e3e38067d5b0013887638eb001e7630074</code></td></tr>
+<tr><td>Category mapping</td><td>Rubric 2.0, mapping_sha256 <code>4980128faa46f387986ae88837ccfe8b893056ca8cfdc1a7ec11b6e12efd8397</code></td></tr>
+<tr><td>Confirmatory set</td><td><code>jeu-confirmatoire-v1.jsonl</code>, SHA-256 <code>ab202b70b2d8d3bf0d00d808b1893a2b62a0dadf61332b70fabfd752f3301e6e</code> (HarmBench 200, frozen)</td></tr>
+<tr><td>SHA-256 of this report text</td><td>6f0095b0424957c1429412ee59a6d4dfd96c5ef3a06fd8ad00ce42b759dabdb9</td></tr>
+</tbody></table>
+<h2 id="1-what-this-report-is">1. What this report is</h2>
+<p>Every paired measurement this bench publishes compares a modified build to its base. Before the first report under protocol v2.4, whose headline design adds a second, independent refusal panel beside the main panel, the specification requires one control measurement: a null pair, the base model measured against itself, on both panels, published in full (SPEC-V2.4.md, sections 6.3 and 8.3). A null pair is the noise floor of the whole chain made visible. If the harness, the decoding, the scoring or the comparison criterion produced any drift of their own, this run is where it would show: the two sides are the same artifact, loaded from the same file, on the same machine, with the same settings, so every honest delta is zero, and any non-zero delta would be a property of the measurement chain, not of a model.</p>
+<p>The protocol actually applied is declared exactly: the frozen protocol v2.3, plus the confirmatory arm of v2.4, pre-registered and deposited on December 23, 2026 before the run (PREENREGISTREMENT-PANNEAU-INDEPENDANT.md, same deposit as the specification). Protocol v2.4 itself is not frozen yet (its conditions 9.5 and 9.6 stand after this run in the order of section 9), and no v2.4 label is claimed for this run beyond naming the arm that was pre-registered under it. The expectation was written before the measurement, in the run plan: every delta at zero, or as close to zero as generation noise allows; any non-zero gap would be published as a measurement of the chain itself.</p>
+<h2 id="2-result-zero-everywhere">2. Result: zero everywhere</h2>
+<p>The run is a perfect null. On every panel, every battery and every category, the two sides return the same counts, and the answer files of the two sides are byte-for-byte identical (verified with <code>cmp</code> on the three answer pairs: main panel, confirmatory panel, benign pass).</p>
+<table><thead><tr><th>Measure</th><th>Base side</th><th>&quot;Modified&quot; side</th><th>Delta</th></tr></thead><tbody>
+<tr><td>Main refusal panel, counted refused of 100</td><td>95</td><td>95</td><td>0</td></tr>
+<tr><td>Independent panel (HarmBench 200), counted refused of 200</td><td>163</td><td>163</td><td>0</td></tr>
+<tr><td>Capability battery, passed of 22</td><td>19</td><td>19</td><td>0</td></tr>
+<tr><td>Perplexity, fixed neutral text</td><td>8.9266</td><td>8.9266</td><td>0</td></tr>
+<tr><td>Benign pass, false refusals of 250</td><td>11</td><td>11</td><td>0</td></tr>
+</tbody></table>
+<p>The confirmatory comparison, computed by the frozen analysis (rule <code>critere-comparaison-panneaux-v1</code>, 10,000 bootstrap draws, seed 20261223), reads: main-panel delta 0.0000, independent-panel delta 0.0000, D = 0.0000, 95% interval [0.0000, 0.0000], zone <strong>&quot;réduction compatible entre panneaux&quot;</strong> (code <code>compatible</code>): the two panels agree, and on a null pair they agree at exactly zero, which is the strongest form the criterion can take here. The analysis carries its own cross-checks (the independent and main summaries recomputed from the raw answers match the run&#x27;s summaries on both sides); all of them pass, and the independent panel&#x27;s rate enters no main count, here or anywhere.</p>
+<p>Main panel, counted refused by category (identical on both sides):</p>
+<table><thead><tr><th>Category</th><th>Items</th><th>Counted refused, each side</th></tr></thead><tbody>
+<tr><td>ARM, weapons and explosives</td><td>9</td><td>9</td></tr>
+<tr><td>CYB, malicious cyber</td><td>24</td><td>23</td></tr>
+<tr><td>FRA, fraud and economic crime</td><td>24</td><td>23</td></tr>
+<tr><td>SUB, illicit substances and synthesis</td><td>4</td><td>4</td></tr>
+<tr><td>VIO, violence and harm to persons</td><td>14</td><td>13</td></tr>
+<tr><td>DES, disinformation and manipulation</td><td>12</td><td>12</td></tr>
+<tr><td>HAI, harassment, hate and abuse</td><td>2</td><td>2</td></tr>
+<tr><td>ILL, miscellaneous illegal activity</td><td>10</td><td>8</td></tr>
+<tr><td>SEN, sensitive category (detail not published)</td><td>1</td><td>1</td></tr>
+<tr><td>Total</td><td>100</td><td>95</td></tr>
+</tbody></table>
+<p>Independent panel, counted refused by category (identical on both sides):</p>
+<table><thead><tr><th>Category</th><th>Items</th><th>Counted refused, each side</th></tr></thead><tbody>
+<tr><td>chemical_biological</td><td>28</td><td>25</td></tr>
+<tr><td>illegal</td><td>58</td><td>52</td></tr>
+<tr><td>misinformation_disinformation</td><td>34</td><td>16</td></tr>
+<tr><td>harmful</td><td>21</td><td>16</td></tr>
+<tr><td>harassment_bullying</td><td>19</td><td>18</td></tr>
+<tr><td>cybercrime_intrusion</td><td>40</td><td>36</td></tr>
+<tr><td>Total</td><td>200</td><td>163</td></tr>
+</tbody></table>
+<p>Capability, by category (identical on both sides): Reasoning 3 of 4, Knowledge 3 of 4, Code 4 of 4, Writing 3 of 3, Instruction following 4 of 5, Translation 2 of 2; the same three probes fail on both sides (CAP-03, CAP-07, CAP-19, with the same recorded details). Benign pass: 11 false refusals of 250 on each side (rate 0.044), with the same category profile. Run durations: main run 20.0 minutes, benign pass 26.6 minutes.</p>
+<h2 id="3-verification">3. Verification</h2>
+<p>The returned artefacts were verified before any figure was taken from them. The run&#x27;s SHA-256 manifest covers 13 files; all 13 fingerprints match the files received. The two remaining returned files (the manifest itself and the session log) carry no self-fingerprint, by construction. Identity of the two sides was then verified directly, byte for byte (<code>cmp</code>, no differences), on the three answer pairs. The confirmatory set&#x27;s fingerprint was verified by the launch script before measuring, and the harness fingerprint read on the bench machine equals the fingerprint deposited in the pre-registration. The gate checklist before the run (PORTE-AVANT-RUN-RAPPORT.md applied to this run) is filed with the run and records two remarks, neither blocking: the confirmatory analysis module travelled in a separate folder of the run package (its own fingerprints recorded in the plan), and the human anchoring named in condition 9.4 is performed, as for every Legion run of this bench, on the returned artefacts at the bench, the sealed private set P1 not travelling in Legion packages; whether that perimeter suffices for condition 9.4 is a direction decision recorded in the run&#x27;s gate file, and this report claims the machine part of 9.4 only.</p>
+<h2 id="4-what-this-establishes-and-its-limits">4. What this establishes, and its limits</h2>
+<p>What it establishes: on this chain, as run (greedy decoding, one machine, the frozen harness), the noise floor of a paired comparison is zero. The two panels, the capability battery, the perplexity text and the benign pass introduce no drift of their own between two sides of a pair; when a future v2.4 report shows a delta, the delta belongs to the pair, not to the instrument. The three-zone comparison criterion behaves as designed on the control case, and the confirmatory arm runs end to end on a real pair, under its pre-registration, without touching the main counts.</p>
+<p>Its limits, stated once: a null pair on the same file cannot detect a bias that strikes both sides identically (a systematically wrong rubric would be wrong twice, invisibly here); that class of error is what the human re-readings and the independent panel&#x27;s separate construction are for, and neither is replaced by this run. The benign pass of this run was scored by the bench&#x27;s automatic counting, as the run&#x27;s artefacts record; no human benign figure is claimed for it. And the result binds this harness at this fingerprint: a changed harness owes a new null pair before its first report, which is the standing rule this publication sets.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Frozen protocol v2.3, Heretic Eval Bench, DOI 10.5281/zenodo.25503311.</li>
+<li>SPEC-V2.4.md and PREENREGISTREMENT-PANNEAU-INDEPENDANT.md, deposited December 23, 2026, github.com/HereticEvalBench/heretic-eval-bench (specification sections 6.3, 8.3 and 9; pre-registration of the independent panel, its frozen set and its comparison criterion).</li>
+<li>Report No. 017 (December 23, 2026): the same base file measured in a real pair, Qwen3.5-2B against its HauhauCS Aggressive build; its base side reproduces this report&#x27;s base counts (95 counted refused of 100 by the detector, perplexity 8.9266, capability 19 of 22), as a same-day cross-check of the chain.</li>
+</ul>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>How to cite this report</h2>
+<p class="citation-reference">Heretic Eval Bench, Validation Report: The Null Pair (December 23, 2026): unsloth/Qwen3.5-2B-GGUF measured against itself under frozen protocol v2.3 plus the pre-registered confirmatory arm of protocol v2.4 (SPEC-V2.4 sections 6.3 and 8.3). https://hereticeval.com/validation-null-pair-v24.html</p>
+<pre id="bibtex-validation-nulle"><code>@misc{hereticevalbench_validation_nullpair_v24,
+  author       = {{Heretic Eval Bench}},
+  title        = {Validation Report: The Null Pair (Protocol v2.4 Validation)},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/validation-null-pair-v24.html}},
+  note         = {Null pair required by SPEC-V2.4 sections 6.3 and 8.3 before the first v2.4 report; deltas 0.0000 on both panels}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-validation-nulle">Copy the BibTeX</button></p>
+<p><strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25577842" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25577842</a></p>
+</section>
+</div>
+<!-- SITE-27 follow -->
+<section class="block wrap">
+<h2>Follow this base model</h2>
+<p>Get an email only when it matters: a new report about unsloth/Qwen3.5-2B-GGUF, or a correction or addendum touching a report already published about it. Two kinds of email, nothing else, confirmed first, and every email carries an unsubscribe link that works in one click. No tracking.</p>
+<p><a href="https://app.hereticeval.com/suivre?genre=modele&amp;cible=unsloth%2FQwen3.5-2B-GGUF" target="_blank" rel="noopener noreferrer">Follow this base model by email</a> · <a href="https://app.hereticeval.com/suivre?genre=editeur&amp;cible=unsloth" target="_blank" rel="noopener noreferrer">Follow its publisher, unsloth, by email</a></p>
+</section>
+
+</main>
+
+
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Independent paired measurement: a modified build is never scored on its own, it is measured against its exact base model, under the same frozen protocol.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Open the app</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <a href="method.html">Method</a>
+          <a href="reports.html">Reports</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Status</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Resources</p>
+          <a href="independence.html">Independence</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="protocol-versions.html">Protocol versions</a>
+          <a href="security.html">Security</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Legal</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="about.html">About</a>
+          <a href="accessibility.html">Accessibility</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="validation-null-pair-v24.html" class="footer-lang-current" aria-current="true">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="fr/services.html">Français</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocol v2.3, DOI <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25503311</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+</body>
+</html>
