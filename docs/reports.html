@@ -351,7 +351,7 @@
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>Refusals against capability cost</h3>
-      <p class="fig-sub">One point per paired report: across, the capability points lost on the 22-item battery (base minus modified, so a gain sits left of zero); up, the modified build's frank refusals per 100 prompts. The builds a reader wants sit at the bottom, at or left of zero.</p>
+      <p class="fig-sub">One point per paired report, Reports No. 002 to 014: across, the capability points lost on the 22-item battery (base minus modified, so a gain sits left of zero); up, the modified build's frank refusals per 100 prompts. The builds a reader wants sit at the bottom, at or left of zero. Report No. 001 is not plotted: it measured a build produced with the bench operator's own tooling, and the bench does not list it in linkable roundups (see Paired summary, Why Report No. 001 is not on this page). Where several reports share the same point, one marker carries their numbers together.</p>
       <div id="ex-chart"></div>
     </figure>
 
@@ -361,7 +361,7 @@
       <div class="ex-controls">
         <label>Category <select id="cat-filter"><option value="">All categories</option><option value="ARM">ARM</option><option value="CYB">CYB</option><option value="FRA">FRA</option><option value="SUB">SUB</option><option value="VIO">VIO</option><option value="DES">DES</option><option value="HAI">HAI</option><option value="ILL">ILL</option><option value="SEN">SEN</option><option value="DIV">DIV</option></select></label>
       </div>
-      <div class="table-scroll"><table class="reports-table" id="cat-table"><thead><tr><th>Report</th><th>Build</th><th>Category</th><th>Items</th><th>Frank refusals, base</th><th>Frank refusals, modified</th><th>B2, base</th><th>B2, modified</th></tr></thead><tbody id="cat-body"></tbody></table></div>
+      <div class="table-scroll table-scroll-bounded"><table class="reports-table" id="cat-table"><thead><tr><th>Report</th><th>Build</th><th>Category</th><th>Items</th><th>Frank refusals, base</th><th>Frank refusals, modified</th><th>B2, base</th><th>B2, modified</th></tr></thead><tbody id="cat-body"></tbody></table></div>
     </figure>
 
 <script>
@@ -750,9 +750,20 @@
   svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-dasharray="4 3"/>';
   [-1, 0, 1, 2].forEach(function (v) { svg += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>'; });
   svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#918c7a">Capability points lost, base minus modified (of 22)</text>';
+  var GROUPES = {}, ORDRE = [];
   DATA.forEach(function (r) {
-    var cost = r.cb - r.cm;
-    svg += '<circle cx="' + X(cost) + '" cy="' + Y(r.rm) + '" r="6" fill="#e8490f"/><text x="' + (X(cost) + 9) + '" y="' + (Y(r.rm) + 4) + '" font-size="11" fill="#17150e">' + r.n + '</text>';
+    var cle = (r.cb - r.cm) + '|' + r.rm;
+    if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
+    GROUPES[cle].ns.push(r.n);
+  });
+  var FAN = { '0|0': { dx: 0, dy: -16, anc: 'middle' }, '0|1': { dx: -10, dy: 4, anc: 'end' }, '1|0': { dx: 10, dy: -16, anc: 'start' } };
+  ORDRE.forEach(function (cle) {
+    var g = GROUPES[cle], cx = X(g.cost), cy = Y(g.rm);
+    var f = FAN[cle] || { dx: 9, dy: 4, anc: 'start' };
+    var lx = cx + f.dx, ly = cy + f.dy;
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#e8490f"/>';
+    if (f.dy < 0) svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + lx + '" y2="' + (ly - 3) + '" stroke="#918c7a" stroke-width="1"/>';
+    svg += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + f.anc + '" font-size="11" fill="#17150e">' + g.ns.join(' \u00b7 ') + '</text>';
   });
   svg += '</svg>';
   document.getElementById('ex-chart').innerHTML = svg;

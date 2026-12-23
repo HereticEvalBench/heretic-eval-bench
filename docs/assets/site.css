@@ -455,6 +455,10 @@ td .ci { display: block; white-space: normal; font-family: var(--sans); font-siz
    wide, figures compact), and the table scrolls inside its own
    container on narrow screens instead of being compressed. */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 20px 0 28px; }
+/* Bounded tables (SITE-99, 23 dec. 2026): long breakdowns scroll inside
+   their own container under a sticky header instead of stretching the page. */
+.table-scroll-bounded { max-height: 520px; overflow-y: auto; }
+.table-scroll-bounded thead th { position: sticky; top: 0; background: var(--paper); z-index: 2; }
 .table-scroll > table { margin: 0 !important; }
 .report-body .table-scroll > table.data-table { display: table; width: 100%; }
 .report-body table.data-table th { color: var(--ink); border-bottom: 2px solid var(--ink); }
