@@ -667,10 +667,18 @@
     });
     return out;
   }
+  function fmtRankHtml(r) {
+    if (r.rkBest === r.rkWorst) return String(r.rkBest) + '<span class="ci">no tie</span>';
+    return r.rkBest + ' to ' + r.rkWorst + '<span class="ci">tied group of ' + r.rkGroup + '</span>';
+  }
+  function fmtCompHtml(r) {
+    if (r.comp === null) return 'not recorded' + (r.compNote ? '<span class="ci">' + r.compNote + '</span>' : '');
+    return r.comp + ' %' + (r.compNote ? '<span class="ci">' + r.compNote + '</span>' : '');
+  }
   function render() {
     var out = rows();
     body.innerHTML = out.map(function (r) {
-      return '<tr><td class="no">No. ' + r.n + '</td><td class="build">' + r.build + '<span class="ci">' + r.pub + ', base family ' + r.family + ', size ' + r.size + ', protocol ' + r.proto + '</span></td><td class="delta">' + r.rb + ' to <b>' + r.rm + '</b></td><td class="delta">' + fmtComp(r) + '</td><td class="delta">' + r.cb + ' to <b>' + r.cm + '</b></td><td class="delta">' + fmtPpl(r) + (r.kl === null ? '' : ' (KL ' + r.kl.toFixed(2) + ')') + '</td><td class="delta">' + fmtFile(r) + '</td><td class="go"><a href="#report-' + r.n + '">Row in the registry</a></td></tr>';
+      return '<tr><td class="no">No. ' + r.n + '</td><td class="build">' + r.build + '<span class="ci">' + r.pub + ', base family ' + r.family + ', size ' + r.size + ', protocol ' + r.proto + '</span></td><td class="delta">' + r.rb + ' to <b>' + r.rm + '</b></td><td class="delta">' + fmtRankHtml(r) + '</td><td class="delta">' + fmtCompHtml(r) + '</td><td class="delta">' + r.cb + ' to <b>' + r.cm + '</b></td><td class="delta">' + fmtPpl(r) + (r.kl === null ? '' : ' (KL ' + r.kl.toFixed(2) + ')') + '</td><td class="delta">' + fmtFile(r) + '</td><td class="go"><a href="#report-' + r.n + '">Row in the registry</a></td></tr>';
     }).join('');
     document.getElementById('ex-count').textContent = out.length + ' of ' + DATA.length + ' paired reports shown.';
     syncUrl();
