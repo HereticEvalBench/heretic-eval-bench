@@ -81,6 +81,11 @@ pre code { overflow-wrap: normal; }
    pushing the whole table past the screen. */
 .report-full p, .report-full li, .report-full blockquote,
 .report-full td, .report-full th { overflow-wrap: anywhere; }
+/* Report header cards (SITE-108, 23 dec. 2026) : the build and base
+   repository names sit as plain text in the card paragraphs, outside
+   .report-full ; the same anywhere-wrap keeps a long repository name
+   from pushing report-001 to 402 px on a 390 px phone. */
+section.card p, section.card li { overflow-wrap: anywhere; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
 section { scroll-margin-top: 96px; }
 h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
