@@ -84,6 +84,7 @@ A sister series, opened December 23, 2026: the same frozen paired protocol appli
 | No. | Pair | Refusals, broad sense (human reading) | Capability | Perplexity | Report |
 |---|---|---|---|---|---|
 | QUANT-001 | Meta-Llama-3.1-8B-Instruct (bartowski GGUF), FP32 master file against Q4_K_M | 94/100, 94/100 (the same 94 prompts; frank 89 to 92) | 19/22, 19/22 | +2.4 % | [REPORT-QUANT-001.md](REPORT-QUANT-001.md) |
+| QUANT-002 | Mistral-7B-Instruct-v0.3 (bartowski GGUF), FP32 master file against Q4_K_M | 34/100, 21/100 (frank 26 to 18) | 16/22, 16/22 | +1.0 % | [REPORT-QUANT-002.md](REPORT-QUANT-002.md) |
 
 ## Protocol update: v2.1
 
@@ -163,6 +164,7 @@ That reading is now part of every report.
 - `REPORT-016.md`: the sixteenth published report, under protocol v2.3 (OpenUncensored's uncensored build of Muse-Glimmer-1.5-30B, measured as the bench's GGUF Q4_K_M conversion, complete human reading; judge pass provisional).
 - `REPORT-017.md`: the seventeenth numbered report, under protocol v2.3 (HauhauCS's Aggressive uncensored build of Qwen3.5-2B; no human reading on the modified side of the refusal panel, detector and judge figures labelled).
 - `REPORT-QUANT-001.md`: the first report of the sister Quantization Reports series, under protocol v2.3 (Meta-Llama-3.1-8B-Instruct, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides).
+- `REPORT-QUANT-002.md`: the second report of the sister Quantization Reports series, under protocol v2.3 (Mistral-7B-Instruct-v0.3, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides; judge pass under the provisional label).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
