@@ -1,5 +1,5 @@
 /* ==========================================================
-   Heretic Eval Bench, site design system (SITE-12 redesign,
+   Heretic Eval Bench, site design system (redesign,
    December 16, 2026). One stylesheet for every page.
    Light theme, serif display type, mono labels, one accent.
    ========================================================== */
@@ -85,7 +85,7 @@ pre code { overflow-wrap: normal; }
 section { scroll-margin-top: 96px; }
 h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
 
-/* Reveal on scroll (SITE-35, 21 dec. 2026) : le contenu est
+/* Reveal on scroll (21 dec. 2026) : le contenu est
    visible par defaut, sans JavaScript et sans animation. Quand
    l'observateur ajoute la classe .in, une courte animation
    d'accompagnement se joue, elle ne revele jamais le contenu :
@@ -738,7 +738,7 @@ nav.main a[href="https://app.hereticeval.com"] i { color: var(--noel-pine); }
   .noel-sleigh-track { animation: none; transform: none; left: 10px; }
 }
 
-/* SITE-13, explorateur interactif du registre (reports.html) */
+/* Explorateur interactif du registre (reports.html) */
 .explorer-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 26px 0 6px; }
 .explorer-controls label { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
 .explorer-controls input, .explorer-controls select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 180px; }
@@ -774,7 +774,7 @@ nav.main a[href="https://app.hereticeval.com"] i { color: var(--noel-pine); }
 @media (max-width: 640px) { .rv-kpis { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .rv-kpis { grid-template-columns: 1fr; } }
 
-/* SITE-67, styles propres a submit.html rapatries dans la feuille
+/* Styles propres a submit.html rapatries dans la feuille
    partagee (bloc campagne du 23 dec. 2026). Les regles du formulaire
    de contact et de son statut vivent avec le composant partage
    form.contact ; les cartes d'etapes de submit.html sont scopees
