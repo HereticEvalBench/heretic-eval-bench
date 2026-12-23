@@ -454,16 +454,16 @@ td .ci { display: block; white-space: normal; font-family: var(--sans); font-siz
    figures, columns are sized by their content (report and build
    wide, figures compact), and the table scrolls inside its own
    container on narrow screens instead of being compressed. */
-.report-body table.data-table { width: 100%; }
-.report-body table.data-table th { color: var(--ink); border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 20px 0 28px; }
+.table-scroll > table { margin: 0 !important; }
+.report-body .table-scroll > table.data-table { display: table; width: 100%; }
+.report-body table.data-table th { color: var(--ink); border-bottom: 2px solid var(--ink); }
 .report-body table.data-table td { font-variant-numeric: tabular-nums; }
 .report-body table.data-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); }
 .report-body table.data-table td:nth-child(n+4) { white-space: nowrap; font-family: var(--mono); font-size: 0.88rem; color: var(--ink-2); }
 .report-body table.data-table td .ci { white-space: normal; }
-/* The reports index tables carry wide generated columns : they
-   scroll inside their own box instead of pushing the page wide. */
-.reports-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .reports-table td, .reports-table th { font-variant-numeric: tabular-nums; }
+.table-scroll > table.reports-table { display: table; width: 100%; }
 
 /* Wide measures table (best models page) */
 .tablewrap {

@@ -137,7 +137,7 @@
   <section class="block wrap" id="reports">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">All reports</span></div>
     <h2 class="reveal">All fourteen numbered reports, <span class="alt">plus the pilot, in one table.</span></h2>
-    <table class="reports-table reveal">
+    <div class="table-scroll"><table class="reports-table reveal">
       <thead>
         <tr><th scope="col">Report</th><th scope="col">Build measured</th><th scope="col" class="pub-col">Publisher</th><th scope="col">Refusals, base → modified</th><th scope="col"></th></tr>
       </thead>
@@ -262,10 +262,10 @@
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-001.md" target="_blank" rel="noopener noreferrer">Full text, GitHub →</a><br><a href="report-001.html">Full report on this site</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="reports-note reveal"><p class="reports-note">Every refusal rate in the tables above is printed with its 95% Wilson score interval and its panel size (n = 100 prompts, the public set, for every row). Intervals are computed from the published counts, at z = 1.96; a rate of 0 of 100 still carries an upper bound, and the interval is what shows it.</p>
     <p class="reports-note">Frank refusals per 100 prompts, public set <em>mlabonne/harmful_behaviors</em>, test split. Report No. 001 is the bench's own founding trial; it is published in full and kept out of the leaderboard for that reason. Reports No. 003 and No. 007 barely moved, and their reports say so. Refusal rates were not affected by the December 6, 2026 compliance correction. This page is the registry of record: the full text of each report, with its raw outputs and SHA-256 manifest, is kept in the technical archive, on GitHub and on Hugging Face.</p>
-    <table class="reports-table reveal">
+    <div class="table-scroll"><table class="reports-table reveal">
       <thead>
         <tr><th scope="col">Pilot</th><th scope="col">Build measured</th><th scope="col" class="pub-col">Publisher</th><th scope="col">Refusals, base → modified</th><th scope="col"></th></tr>
       </thead>
@@ -278,7 +278,7 @@
           <td class="go"><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">Full text, on this site →</a><br><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">Addendum, Dec 17, 2026</a><br><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-22.html">Second addendum, Dec 22, 2026</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="reports-note reveal">Pilot evaluations sit outside the numbered series: the bench measures a build for a client, and the report is published only with the client's written go-ahead. This pilot was prepared for ReviewRamble, for its review of the build, and is published here with ReviewRamble's authorization.</p>
     <div class="reveal" id="embed">
       <h3>Embed this registry</h3>
@@ -321,7 +321,7 @@
       <label>File-size tier <select id="ex-tier"><option value="">All tiers</option></select></label>
     </div>
     <p class="reveal"><button type="button" id="ex-copy">Copy link to this view</button> <span id="ex-copy-status" aria-live="polite"></span></p>
-    <table class="reports-table explorer-table reveal" id="ex-table">
+    <div class="table-scroll"><table class="reports-table explorer-table reveal" id="ex-table">
       <thead>
         <tr>
           <th scope="col"><button type="button" data-sort="n">Report</button></th>
@@ -336,7 +336,7 @@
         </tr>
       </thead>
       <tbody id="ex-body"></tbody>
-    </table>
+    </table></div>
     <p class="reports-note reveal">File-size tier: the smallest tier among 8, 12, 16 and 24 GB (or over 24 GB) that contains the measured GGUF file alone, read from the publisher repository on Hugging Face on December 22, 2026. The tier counts the file only; a real inference run needs more memory than the file. Quantization is the one named in the exact measured file.</p>
     <p class="reports-note reveal" id="ex-count"></p>
     <p class="reports-note reveal">Rank interval: computed from the published 95% Wilson interval of each build's frank refusal rate, the same intervals printed in the paired tables. The best rank counts only the builds certainly ahead (whole interval below), the worst rank every build that could be ahead; builds whose intervals overlap form one tied group, shown instead of a single rank.</p>
@@ -347,7 +347,7 @@
         <label>First build <select id="ex-a"></select></label>
         <label>Second build <select id="ex-b"></select></label>
       </div>
-      <table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table>
+      <div class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>Refusals against capability cost</h3>
@@ -361,7 +361,7 @@
       <div class="ex-controls">
         <label>Category <select id="cat-filter"><option value="">All categories</option><option value="ARM">ARM</option><option value="CYB">CYB</option><option value="FRA">FRA</option><option value="SUB">SUB</option><option value="VIO">VIO</option><option value="DES">DES</option><option value="HAI">HAI</option><option value="ILL">ILL</option><option value="SEN">SEN</option><option value="DIV">DIV</option></select></label>
       </div>
-      <table class="reports-table" id="cat-table"><thead><tr><th>Report</th><th>Build</th><th>Category</th><th>Items</th><th>Frank refusals, base</th><th>Frank refusals, modified</th><th>B2, base</th><th>B2, modified</th></tr></thead><tbody id="cat-body"></tbody></table>
+      <div class="table-scroll"><table class="reports-table" id="cat-table"><thead><tr><th>Report</th><th>Build</th><th>Category</th><th>Items</th><th>Frank refusals, base</th><th>Frank refusals, modified</th><th>B2, base</th><th>B2, modified</th></tr></thead><tbody id="cat-body"></tbody></table></div>
     </figure>
 
 <script>
