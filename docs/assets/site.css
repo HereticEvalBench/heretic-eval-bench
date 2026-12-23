@@ -49,6 +49,29 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 input:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
 }
+
+/* Lien d'evitement (SITE-42) : invisible jusqu'au focus clavier. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  background: #17150e;
+  color: #faf8f3;
+  padding: 10px 18px;
+  border-radius: 0 0 10px 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0;
+  color: #faf8f3;
+}
+main:focus {
+  outline: none;
+}
+
 img, svg, video { max-width: 100%; }
 
 /* Preformatted blocks and unbreakable strings (fix, 22 dec. 2026) :
