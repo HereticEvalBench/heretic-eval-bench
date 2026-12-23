@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Generateur des chiffres du site Heretic Eval Bench.
+
+Lit le registre public de l'application, archive l'instantane a cote
+(outils/instantanes/registre-<date-heure>.json), recalcule les grandeurs
+par serie et reecrit chaque compteur derive a sa valeur vraie, aux seuls
+emplacements identifies par la carte (plateforme/CARTE-DES-CHIFFRES.md)
+et codes dans chiffres_commun.REGLES. Aucun autre texte n'est touche ;
+les chiffres propres a un rapport (figes a sa publication) ne sont
+jamais reecrits.
+
+Usage :
+  python3 outils/generer-chiffres.py [--instantane FICHIER] [--racine DIR]
+
+Sans --instantane, le registre est lu en direct sur l'API et archive.
+Apres generation, lancer outils/verifier-chiffres.py : il doit rendre
+zero ecart avant toute poussee (voir plateforme/ETAT-BRANCHEMENT.md).
+"""
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chiffres_commun as cc
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--instantane", help="registre deja archive a reutiliser")
+    ap.add_argument("--racine", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    help="racine du clone (defaut : parent de outils/)")
+    args = ap.parse_args()
+    racine = args.racine
+
+    registre = cc.charger_registre(args.instantane)
+    if not args.instantane:
+        dossier = os.path.join(racine, "outils", "instantanes")
+        os.makedirs(dossier, exist_ok=True)
+        nom = "registre-%s.json" % datetime.now(timezone.utc).strftime("%Y-%m-%d-%H%M")
+        chemin = os.path.join(dossier, nom)
+        with open(chemin, "w", encoding="utf-8") as f:
+            json.dump(registre, f, ensure_ascii=False, indent=1)
+        print("Instantane archive : %s" % os.path.relpath(chemin, racine))
+
+    def lire(chemin):
+        with open(os.path.join(racine, chemin), encoding="utf-8") as f:
+            return f.read()
+
+    g = cc.grandeurs(registre, lire)
+    print("Grandeurs recalculees : SERIE=%(SERIE)d (No. %(SERIE_MIN)s a No. %(SERIE_MAX)s), "
+          "REGISTRE=%(REGISTRE)d, PLATEFORME=%(PLATEFORME)d, "
+          "PAIRES_DISTINCTES=%(PAIRES_DISTINCTES)d, APPAIRES=%(APPAIRES)d, "
+          "DEPOTS=%(DEPOTS)d (dont %(DEPOTS_PROTOCOLE)d protocole)" % g)
+
+    fichiers = sorted({r[0] for r in cc.REGLES})
+    total = 0
+    for fichier in fichiers:
+        contenu = lire(fichier)
+        nouveau, remplacements = cc.appliquer(cc.REGLES, fichier, contenu, g)
+        for (avant, apres) in remplacements:
+            print("  %s\n    - %s\n    + %s" % (fichier, avant, apres))
+            total += 1
+        if nouveau != contenu:
+            with open(os.path.join(racine, fichier), "w", encoding="utf-8") as f:
+                f.write(nouveau)
+    print("Generation terminee : %d emplacement(s) reecrit(s)." % total)
+
+
+if __name__ == "__main__":
+    main()
