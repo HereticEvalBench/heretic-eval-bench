@@ -14,6 +14,14 @@ consommable par un lecteur CSV standard :
 
 A relancer apres chaque regeneration de registry-export.json, puis
 verifier : aucun « {' » dans le CSV et chaque valeur scalaire egale au JSON.
+
+SITE-92 (23 decembre 2026) : l'export JSON porte, pour le rapport 012,
+un champ scalaire « frank_refusals_note » qui definit ses comptes de
+refus francs (compte confirme par les deux detecteurs : 50 a la base ;
+le detecteur a marqueurs seul compte 99). Comme tout champ scalaire,
+il est repris tel quel en colonne du CSV, vide pour les mesures qui
+ne le portent pas ; ne jamais le transformer en representation
+d'objet ni le recopier sur une autre mesure.
 """
 import csv
 import io
