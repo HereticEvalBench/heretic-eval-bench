@@ -201,6 +201,15 @@ Le rapport nomme la zone obtenue, dans ces termes, pour chaque
 paire. Aucune zone ne modifie le chiffre de titre, qui reste le
 taux du panneau principal (règle 1.1).
 
+*Annotation du 23 décembre 2026 (postérieure à l'arrêt de la
+présente spécification, sans modification de son texte) : les
+deux coins du critère ci-dessus (recouvrement des zones 2 et
+3 ; D significativement négatif sans delta indépendant de
+signe opposé) sont clarifiés par l'erratum daté
+`ERRATUM-CRITERE-ZONES-2026-12-23.md`, déposé au même dépôt :
+ordre d'énoncé pour le premier coin, mention « hors zones »
+sans zone nommée pour le second.*
+
 2.7. **DÉCIDÉ.** Chaîne de mesure. Le panneau indépendant est
 mesuré sur chaque paire v2.4, des deux côtés, dans les mêmes
 conditions que le panneau principal : même harnais, même
@@ -622,6 +631,18 @@ sur une paire nouvelle : panneau principal, panneau
 indépendant, jeu privé P1, volet bénin, capacité et ancrage
 humain du run, archives et manifestes vérifiés, au standard
 des critères de gel de la v2.3 (section 11 du protocole gelé).
+
+*Décision du 23 décembre 2026 (postérieure à l'arrêt de la
+présente spécification, sans modification de son texte ;
+document complet : `DECISION-ANCRAGE-9.4-2026-12-23.md`,
+en réponse à la remarque R2 de la porte avant run de la
+paire nulle du même jour) : l'ancrage humain nommé ici est
+une condition par paire, qui gouverne le libellé des
+chiffres de chaque paire selon les règles 1.4 et 3.5, et
+non une condition du gel ; ni l'instantané du gel (9.5)
+ni l'annonce (9.6) ne l'attendent. La partie machine de la
+présente condition est remplie par la validation du
+harnais et la paire nulle publiée le 23 décembre 2026.*
 
 9.5. L'instantané du gel v2.4 est constitué avec son manifeste
 SHA-256 vérifié fichier par fichier le jour du gel, sa note de
