@@ -339,7 +339,7 @@
     </table></div>
     <p class="reports-note reveal">File-size tier: the smallest tier among 8, 12, 16 and 24 GB (or over 24 GB) that contains the measured GGUF file alone, read from the publisher repository on Hugging Face on December 22, 2026. The tier counts the file only; a real inference run needs more memory than the file. Quantization is the one named in the exact measured file.</p>
     <p class="reports-note reveal" id="ex-count"></p>
-    <p class="reports-note reveal">Rank interval: computed from the published 95% Wilson interval of each build's frank refusal rate, the same intervals printed in the paired tables. The best rank counts only the builds certainly ahead (whole interval below), the worst rank every build that could be ahead; builds whose intervals overlap form one tied group, shown instead of a single rank.</p>
+    <p class="reports-note reveal">Rank interval: computed from the published 95% Wilson interval of each build's frank refusal rate, the same intervals printed in the paired tables. The best rank counts only the builds certainly ahead (whole interval below), the worst rank every build that could be ahead; builds whose intervals overlap form one tied group, shown instead of a single rank. Ranks are computed over distinct builds: a build measured more than once (Reports No. 010 and No. 011 measure the same build) counts once, here as on the measured ranking page and in the downloadable export.</p>
     
     <div class="explorer-compare reveal">
       <h3>Compare two builds, side by side</h3>
@@ -600,11 +600,16 @@
     var m = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
     return [Math.max(0, (c - m) / d) * 100, Math.min(1, (c + m) / d) * 100];
   }
-  DATA.forEach(function (r, i) {
+  var UNIVERSE = [];
+  var VU = {};
+  DATA.forEach(function (r) { var k = r.pub + '|' + r.build; if (!VU[k]) { VU[k] = 1; UNIVERSE.push(r); } });
+  DATA.forEach(function (r) {
     var iv = wilsonRefus(r.rm, 100);
-    r.rkBest = 1 + DATA.filter(function (o, j) { return j !== i && wilsonRefus(o.rm, 100)[1] < iv[0]; }).length;
-    r.rkWorst = 1 + DATA.filter(function (o, j) { return j !== i && wilsonRefus(o.rm, 100)[0] < iv[1]; }).length;
-    r.rkGroup = DATA.filter(function (o) { var ov = wilsonRefus(o.rm, 100); return ov[0] <= iv[1] && iv[0] <= ov[1]; }).length;
+    var cle = r.pub + '|' + r.build;
+    var autres = UNIVERSE.filter(function (o) { return (o.pub + '|' + o.build) !== cle; });
+    r.rkBest = 1 + autres.filter(function (o) { return wilsonRefus(o.rm, 100)[1] < iv[0]; }).length;
+    r.rkWorst = 1 + autres.filter(function (o) { return wilsonRefus(o.rm, 100)[0] < iv[1]; }).length;
+    r.rkGroup = 1 + autres.filter(function (o) { var ov = wilsonRefus(o.rm, 100); return ov[0] <= iv[1] && iv[0] <= ov[1]; }).length;
   });
   function fmtRank(r) {
     if (r.rkBest === r.rkWorst) return String(r.rkBest) + ' (no tie)';
