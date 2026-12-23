@@ -773,3 +773,24 @@ nav.main a[href="https://app.hereticeval.com"] i { color: var(--noel-pine); }
 .report-full tbody tr:hover { background: var(--accent-soft); }
 @media (max-width: 640px) { .rv-kpis { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .rv-kpis { grid-template-columns: 1fr; } }
+
+/* SITE-67, styles propres a submit.html rapatries dans la feuille
+   partagee (bloc campagne du 23 dec. 2026). Les regles du formulaire
+   de contact et de son statut vivent avec le composant partage
+   form.contact ; les cartes d'etapes de submit.html sont scopees
+   par .steps-cards pour ne pas alterer les .steps/.step des autres
+   pages, declarations reprises a l'identique du bloc en ligne. */
+form.contact select {
+  width: 100%; font: inherit; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; padding: 11px 12px;
+}
+form.contact select:focus { outline: 2px solid rgba(232, 73, 15, 0.5); outline-offset: 0; border-color: var(--accent); }
+.form-status { margin-top: 16px; font-size: 0.95rem; }
+.form-status:empty { display: none; }
+.steps-cards { display: grid; gap: 18px; }
+@media (min-width: 760px) { .steps-cards { grid-template-columns: repeat(3, 1fr); } }
+.steps-cards .step { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.steps-cards .step .n { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 0.85rem; }
+.steps-cards .step h3 { margin: 8px 0 6px; }
+.steps-cards .step p { margin: 0; color: var(--muted); }
