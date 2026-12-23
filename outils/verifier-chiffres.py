@@ -77,8 +77,17 @@ def main():
             chemin = os.path.join(racine, f)
             os.makedirs(os.path.dirname(chemin), exist_ok=True)
             req = urllib.request.Request(url, headers={"User-Agent": "heretic-chiffres/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                contenu = r.read().decode("utf-8")
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    contenu = r.read().decode("utf-8")
+            except Exception:
+                # Repli curl : urllib rend parfois des lectures
+                # tronquees (IncompleteRead) sur ce site, artefact de
+                # transport deja classe les 20 et 23 dec. 2026.
+                import subprocess
+                contenu = subprocess.run(
+                    ["curl", "-s", "--max-time", "60", url],
+                    capture_output=True, check=True).stdout.decode("utf-8")
             with open(chemin, "w", encoding="utf-8") as fh:
                 fh.write(contenu)
         print("Mode vivant : pages telechargees depuis %s" % base)
