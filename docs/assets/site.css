@@ -339,6 +339,11 @@ h2 .alt { font-style: italic; font-weight: 450; }
 .block p strong { color: var(--ink); font-weight: 600; }
 .block ul.prose { color: var(--muted); max-width: 44em; margin: 0 0 16px; padding-left: 22px; }
 .block ul.prose li { margin-bottom: 9px; }
+/* Plain-text hashes in identity lists (SITE-96, 23 dec. 2026) :
+   revisions and SHA-256 also appear outside <code> in the
+   revision-check items ; they wrap rather than pushing the
+   page past the phone screen. */
+.block ul.prose li { overflow-wrap: anywhere; }
 .block ul.prose strong { color: var(--ink); font-weight: 600; }
 .more-link { font-weight: 600; }
 
@@ -400,6 +405,19 @@ h2 .alt { font-style: italic; font-weight: 450; }
 .step .s-no b { display: block; font-family: var(--serif); font-size: 1.95rem; font-style: italic; font-weight: 450; color: var(--accent); letter-spacing: 0; margin-top: 4px; }
 .step h3 { font-family: var(--serif); font-weight: 600; font-size: 1.32rem; margin: 0; line-height: 1.3; }
 .step p { color: var(--muted); font-size: 0.98rem; margin: 0; max-width: none; }
+
+/* Log tables (independence page, SITE-94, 23 dec. 2026) :
+   fixed layout so the columns share the screen width and the
+   cells wrap, instead of the table pushing past a 360 px
+   phone screen. Same dress as the reports table. */
+.log-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 26px 0 10px; }
+.log-table th {
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--faint); text-align: left;
+  padding: 0 12px 10px 0; border-bottom: 2px solid var(--ink); overflow-wrap: break-word;
+}
+.log-table td { padding: 14px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+.log-table th:last-child, .log-table td:last-child { padding-right: 0; }
 
 /* Reports table */
 .reports-table { width: 100%; border-collapse: collapse; margin: 38px 0 14px; }
