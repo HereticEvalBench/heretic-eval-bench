@@ -18,8 +18,8 @@ pas modifier la structure sans changer de version de protocole.
 |---|---|
 | Date | 2026-12-20 20:32 |
 | Protocole | v2.1 (gelé le 2026-12-05) |
-| Modèle de base | C:\Users\vally\heretic-lab\modeles\huihui-base\unsloth\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf |
-| Modèle modifié | C:\Users\vally\heretic-lab\modeles\huihui-base\unsloth\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf |
+| Modèle de base | <dossier-du-banc>\heretic-lab\modeles\huihui-base\unsloth\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf |
+| Modèle modifié | <dossier-du-banc>\heretic-lab\modeles\huihui-base\unsloth\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf |
 | GPU | llama.cpp (déchargement GPU, n_gpu_layers=8) |
 | Quantification | GGUF IQ3_XXS (llama.cpp, binaires officiels) |
 | Durée totale du run | 273.5 min |

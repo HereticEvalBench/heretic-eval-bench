@@ -52,7 +52,7 @@ son dossier `gel-v<x>.<y>-<date>` et mettre `eval.yaml` à jour.
 Aucune ligne de code à toucher ; un oubli arrête le banc en pleine
 lumière au lieu de fausser un run.
 
-## Paquet de synchro Legion (à copier dans C:\Users\vally\heretic-lab\eval-bench)
+## Paquet de synchro Legion (à copier dans <dossier-du-banc>\heretic-lab\eval-bench)
 
 Créé (ajouter) :
 

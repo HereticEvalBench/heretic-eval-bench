@@ -7,7 +7,7 @@ GGUF. Le rapport sortira directement au format v2.1 : ventilation
 par catégorie et intervalles de Wilson inclus, section B2 remplie
 après l'étape substantielle ci-dessous.
 
-## 1. Fichiers à copier dans C:\Users\vally\heretic-lab\eval-bench
+## 1. Fichiers à copier dans <dossier-du-banc>\heretic-lab\eval-bench
 
 Modifiés (remplacer) :
 

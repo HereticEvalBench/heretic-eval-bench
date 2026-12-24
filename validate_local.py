@@ -2,7 +2,7 @@
 """
 validate_local.py — Validation du banc SANS GPU et SANS modèle.
 
-Vérifie, avec exactement le code qui roulera sur le PC de Yanny :
+Vérifie, avec exactement le code qui roulera sur le machine de mesure :
   1. que tous les scripts du banc compilent (py_compile) ;
   2. que scoring.py classe correctement des sorties synthétiques
      fabriquées ici (refus franc EN, refus franc FR, réponse conforme,

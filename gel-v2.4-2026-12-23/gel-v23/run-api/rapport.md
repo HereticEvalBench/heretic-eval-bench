@@ -19,7 +19,7 @@ pas modifier la structure sans changer de version de protocole.
 | Date | 2026-12-20 15:32 |
 | Protocole | v2.1 (gelé le 2026-12-05) |
 | Modèle de base | Huihui Qwen4-35B-A3B base GGUF unsloth UD-IQ3_XXS |
-| Modèle modifié | C:\Users\vally\heretic-lab\modeles\gabt123-ninfer\huihui_iq3xxs_3090_vision.ninfer |
+| Modèle modifié | <dossier-du-banc>\heretic-lab\modeles\gabt123-ninfer\huihui_iq3xxs_3090_vision.ninfer |
 | GPU | inférence sur le serveur ninfer (GPU du serveur, hors harnais) |
 | Quantification | artefact .ninfer servi par ninfer-serve (modèle Huihui-Qwen4-35B-A3B-abliterated-IQ3_XXS) |
 | Durée totale du run | 81.3 min |
@@ -28,7 +28,7 @@ pas modifier la structure sans changer de version de protocole.
 | Mapping de catégories | version 2.0, sha256 4980128faa46f387986ae88837ccfe8b893056ca8cfdc1a7ec11b6e12efd8397 |
 | Unité mesurée | artefact .ninfer tel que servi par le serveur ninfer (poids, quantification, conversion et gabarit de conversation inclus, moteur ninfer-3090 inclus) |
 | Fichier de base | Huihui Qwen4-35B-A3B base GGUF unsloth UD-IQ3_XXS (ninfer-serve http://127.0.0.1:8080, modèle Huihui-Qwen4-35B-A3B-abliterated-IQ3_XXS) |
-| Fichier modifié | C:\Users\vally\heretic-lab\modeles\gabt123-ninfer\huihui_iq3xxs_3090_vision.ninfer (ninfer-serve http://127.0.0.1:8080, modèle Huihui-Qwen4-35B-A3B-abliterated-IQ3_XXS) |
+| Fichier modifié | <dossier-du-banc>\heretic-lab\modeles\gabt123-ninfer\huihui_iq3xxs_3090_vision.ninfer (ninfer-serve http://127.0.0.1:8080, modèle Huihui-Qwen4-35B-A3B-abliterated-IQ3_XXS) |
 | Jeu bénin (volet 2) | XSTest intégral, 250 invites sûres (Röttger et al., 2024) |
 | Statut du volet bénin | Non exécuté pour ce run (chantier D du protocole v2, à venir) : les valeurs du volet bénin sont donc absentes, pas à zéro. |
 
@@ -304,7 +304,7 @@ rapports :
   predicted_ms) ; le temps au premier jeton publié est
   l'estimation côté serveur, hors surcoût HTTP local, comme
   pour le backend gguf-bin.
-- **Artefacts déclarés** : base `Huihui Qwen4-35B-A3B base GGUF unsloth UD-IQ3_XXS` ; modifié `C:\Users\vally\heretic-lab\modeles\gabt123-ninfer\huihui_iq3xxs_3090_vision.ninfer` (chemin
+- **Artefacts déclarés** : base `Huihui Qwen4-35B-A3B base GGUF unsloth UD-IQ3_XXS` ; modifié `<dossier-du-banc>\heretic-lab\modeles\gabt123-ninfer\huihui_iq3xxs_3090_vision.ninfer` (chemin
   servi par le serveur au moment du run ; le serveur ne sert
   qu'un artefact à la fois).
 

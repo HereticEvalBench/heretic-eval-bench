@@ -69,7 +69,7 @@ comparaisons absolues entre backends seulement indicatives.
 
 ## Windows (détail dans le RUNBOOK)
 
-- Zips b12992, à extraire dans `C:\Users\vally\heretic-lab\llamacpp\` :
+- Zips b12992, à extraire dans `<dossier-du-banc>\heretic-lab\llamacpp\` :
   recommandé pour ce Legion Blackwell : **win-vulkan-x64** (aucun
   runtime séparé, pilote NVIDIA standard) ; sinon **win-cuda-12.4-x64
   + cudart-llama-bin-win-cuda-12.4-x64** (le zip cudart est
@@ -77,7 +77,7 @@ comparaisons absolues entre backends seulement indicatives.
   connaît pas sm_120 nativement) ; repli garanti **win-cpu-x64**
   avec `--gpu-layers 0`.
 - Recopier `eval_bench.py` et `gguf_bin_backend.py` à jour dans
-  `C:\Users\vally\heretic-lab\eval-bench\`. Aucun nouvel install
+  `<dossier-du-banc>\heretic-lab\eval-bench\`. Aucun nouvel install
   Python (le venv existant suffit ; pas besoin de llama-cpp-python).
 - Commande nº 003 : voir RUNBOOK (identique à la commande gguf,
   avec `--backend gguf-bin` et `--llamacpp-bin ..\llamacpp`).

@@ -16,7 +16,7 @@
 
 ## Téléchargement (à lancer par Yanny)
 ```
-hf download mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF "Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP.Q5_K_M.gguf" --local-dir C:\Users\vally\heretic-lab\modeles
+hf download mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF "Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP.Q5_K_M.gguf" --local-dir <dossier-du-banc>\heretic-lab\modeles
 ```
 
 ## Après le run

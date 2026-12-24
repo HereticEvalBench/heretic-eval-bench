@@ -74,7 +74,7 @@ faire ; il est le seul qui allonge les runs.
   de ces deux runs ne sont archivés nulle part dans le projet (seuls
   `rapport.md` et, pour 002, `resultats.json` agrégé existent, dans
   `eval-runs/`). S'ils existent encore, c'est sur le Legion
-  (`C:\Users\vally\heretic-lab\eval-bench\resultats\...`). Dès qu'ils
+  (`<dossier-du-banc>\heretic-lab\eval-bench\resultats\...`). Dès qu'ils
   sont rapatriés, la commande est la même :
   `python3 v2/agregation-categories.py --run-dir <dossier du run>`.
 - Aucune republication : les ventilations sont des fichiers de

@@ -1,8 +1,8 @@
 # RUNBOOK — Banc d'évaluation Heretic (avant / après)
 
-Une seule session sur le PC de Yanny. Le banc compare le modèle de
+Une seule session sur le machine de mesure. Le banc compare le modèle de
 base **Qwen/Qwen3-4B-Instruct-2507** et le modèle modifié de la
-séance 1 **`C:\Users\vally\heretic-lab\qwen3-4b-heretic-trial100`**
+séance 1 **`<dossier-du-banc>\heretic-lab\qwen3-4b-heretic-trial100`**
 sur trois volets : refus (jeu public téléchargé au moment du run),
 capacité (22 items internes figés), dérive (perplexité sur texte
 neutre). Il produit un rapport rempli, en local. Il ne publie rien,
@@ -12,11 +12,11 @@ lecture du jeu de test public.
 ## Prérequis
 
 - PC branché sur le secteur, comme pendant la séance 1.
-- Le venv de la séance 1, inchangé : `C:\Users\vally\heretic-lab\venv`
+- Le venv de la séance 1, inchangé : `<dossier-du-banc>\heretic-lab\venv`
   (torch 2.11.0+cu128, heretic-llm et ses dépendances, dont
   `transformers`, `datasets`, `bitsandbytes`, `accelerate`).
-- Le dossier `eval-bench` copié dans `C:\Users\vally\heretic-lab\`
-  (à côté du venv, donc `C:\Users\vally\heretic-lab\eval-bench`).
+- Le dossier `eval-bench` copié dans `<dossier-du-banc>\heretic-lab\`
+  (à côté du venv, donc `<dossier-du-banc>\heretic-lab\eval-bench`).
 - Le modèle modifié présent à son emplacement de la séance 1 (voir
   plus haut). Le modèle de base est déjà dans le cache Hugging Face
   depuis la séance 1 : aucun gros téléchargement à prévoir.
@@ -115,7 +115,7 @@ GGUF et un chiffre HF au demi-point près.
   `Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q5_K_M.gguf`
   (7,67 Go). Repli si la VRAM ou la patience manquent :
   `...-NEO-MAX-Q4_K_M.gguf` (6,83 Go). Télécharger dans
-  `C:\Users\vally\heretic-lab\models\`.
+  `<dossier-du-banc>\heretic-lab\models\`.
   Lien direct Q5_K_M :
   https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/resolve/main/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q5_K_M.gguf
 - **Base** : Qwen3.5-9B (instruct d'origine), GGUF d'unsloth :
@@ -262,12 +262,12 @@ par ordre de préférence :
 
 ## Installation (une fois)
 
-1. Créer le dossier `C:\Users\vally\heretic-lab\llamacpp\` et y
+1. Créer le dossier `<dossier-du-banc>\heretic-lab\llamacpp\` et y
    extraire le ou les zips choisis, de sorte que `llama-server.exe`
    et `llama-perplexity.exe` soient directement dans ce dossier
    (si l'extraction crée un sous-dossier, c'est ce sous-dossier
    qu'il faudra passer à `--llamacpp-bin`).
-2. Recopier dans `C:\Users\vally\heretic-lab\eval-bench\` les deux
+2. Recopier dans `<dossier-du-banc>\heretic-lab\eval-bench\` les deux
    fichiers à jour du banc : `eval_bench.py` et `gguf_bin_backend.py`
    (les autres fichiers du banc ne changent pas).
 3. Aucune installation Python nouvelle : le run se fait dans le venv
@@ -276,7 +276,7 @@ par ordre de préférence :
 4. Vérification immédiate, dans PowerShell :
 
 ```powershell
-C:\Users\vally\heretic-lab\llamacpp\llama-server.exe --version
+<dossier-du-banc>\heretic-lab\llamacpp\llama-server.exe --version
 ```
 
    Doit afficher quelque chose comme `1.1.1-dev (build 12992, ...)`.
