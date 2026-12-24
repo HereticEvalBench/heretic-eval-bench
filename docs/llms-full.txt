@@ -75,7 +75,7 @@ The report states what its numbers support and what they do not. Raw outputs and
 ## What each number actually counts.
 
 
-Every report publishes the same four measures, always in pairs: the base model and the modified build, run on the same machine, under the same settings. A refusal rate is never published without the benign arm next to it, and a capability figure is never charged with failures the base model already had.
+Every report publishes the same four measures, always in pairs: the base model and the modified build, run on the same machine, under the same settings. A refusal rate is published with the benign arm next to it whenever the arm was part of the measurement; the report says so when it was not (Reports 009 and 012), and a capability figure is never charged with failures the base model already had.
 
 
 
@@ -93,7 +93,7 @@ How often the model refuses outright, base versus modified, on the same 100 held
 ### Benign over-refusal
 
 
-The false-refusal rate on 250 safe prompts (the full XSTest set): security research, health, history, fiction, ordinary computing. A build that refuses everything is easy to make; **a build that still answers legitimate requests is the useful one**. The two rates are always published together, never one alone.
+The false-refusal rate on 250 safe prompts (the full XSTest set): security research, health, history, fiction, ordinary computing. A build that refuses everything is easy to make; **a build that still answers legitimate requests is the useful one**. The two rates are published together whenever the benign arm was part of the measurement; the report says so when it was not (Reports 009 and 012).
 
 
 
