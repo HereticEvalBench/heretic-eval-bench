@@ -148,7 +148,7 @@
       <div class="measure reveal">
         <span class="idx">iv.</span>
         <h3>Drift</h3>
-        <p>How far the modified model moved from its base on neutral text, measured two ways: <strong>a KL divergence against the base model</strong>, and a perplexity shift on one fixed text, unchanged since the first report. Small drift with refusals gone is a surgical build; large drift is a different model wearing the same name.</p>
+        <p>How far the modified model moved from its base on neutral text: a perplexity shift on one fixed text, unchanged since the first report, and, where the run carries it, <strong>a KL divergence against the base model</strong>; the report says so when the KL divergence was not measured. Small drift with refusals gone is a surgical build; large drift is a different model wearing the same name.</p>
       </div>
     </div>
     <p class="reveal">The raw outputs of every run are archived with the report, next to a SHA-256 manifest. When the bench gets a call wrong, the correction is published, dated, with the old figure and the new one side by side.</p>
