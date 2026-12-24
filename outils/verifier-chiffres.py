@@ -218,6 +218,37 @@ def main():
               "count=%s pour %d entrees" % (archive.get("count"), len(archive.get("entries", []))),
               "count egal au nombre d'entrees de l'archive")
 
+    # 5c. Depots citables (SITE-143) : le total DEPOTS doit egaler le
+    # recensement des DOI Zenodo distincts cites dans les surfaces du
+    # site (docs/, fichiers texte), et chaque depot hors serie nomme
+    # dans chiffres_commun.DEPOTS_HORS_SERIE doit y etre cite. Mode
+    # local seulement : en mode --vivant, le telechargement ne couvre
+    # qu'un sous-ensemble des pages, le recensement n'y est pas
+    # significatif (les emplacements DEPOTS restent controles par la
+    # section 1 contre la formule).
+    if not args.vivant:
+        dois = set()
+        for base_dir, _dirs, noms in os.walk(os.path.join(racine, "docs")):
+            for nom in noms:
+                if not nom.rsplit(".", 1)[-1].lower() in ("html", "txt", "json", "xml", "md"):
+                    continue
+                try:
+                    with open(os.path.join(base_dir, nom), encoding="utf-8") as fh:
+                        dois.update(re.findall(r"10\.5281/zenodo\.(\d+)", fh.read()))
+                except (OSError, UnicodeDecodeError):
+                    continue
+        if len(dois) != g["DEPOTS"]:
+            ecart("docs/ (recensement DOI)",
+                  "%d DOI distincts cites" % len(dois),
+                  "DEPOTS=%d (SERIE %d + QUANT %d + protocole %d + hors serie %d)"
+                  % (g["DEPOTS"], g["SERIE"], g["QUANT"],
+                     g["DEPOTS_PROTOCOLE"], g["DEPOTS_HORS_SERIE_N"]))
+        for numero in cc.DEPOTS_HORS_SERIE:
+            if numero not in dois:
+                ecart("docs/ (recensement DOI)",
+                      "depot hors serie %s absent des surfaces" % numero,
+                      "DOI 10.5281/zenodo.%s cite par le site" % numero)
+
     # 6. Balayage des surfaces vivantes
     vivantes = ["index.html", "about.html", "services.html", "fr/services.html",
                 "method.html", "replicate.html", "api.html", "llms.txt",

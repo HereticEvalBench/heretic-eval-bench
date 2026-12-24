@@ -21,8 +21,19 @@ de quelle serie il parle, jamais un total ambigu.
                  toutes series confondues ; toujours libelle « distinct ».
   - APPAIRES   : rapports apparies, c'est-a-dire la serie numerotee hors
                  le rapport 001 (essai du banc) : SERIE - 1, plage 002 a max.
-  - DEPOTS     : depots Zenodo citables = rapports numerotes + versions
-                 du protocole deposees (comptees sur protocol-versions.html).
+  - DEPOTS     : depots Zenodo citables, tous les depots que le site
+                 cite pour ses propres travaux = rapports numerotes
+                 (SERIE) + rapports Quantization (QUANT) + versions du
+                 protocole deposees (DEPOTS_PROTOCOLE, comptees sur
+                 protocol-versions.html) + depots hors serie listes dans
+                 DEPOTS_HORS_SERIE (paire nulle v2.4 et pilote RedPill
+                 au 24 decembre 2026). L'ancienne definition (SERIE +
+                 DEPOTS_PROTOCOLE = 23) omettait les Quantization, la
+                 paire nulle et le pilote : SITE-143, 24 decembre 2026.
+                 Le verificateur recoupe ce total contre le recensement
+                 des DOI distincts cites dans docs/ : tout DOI nouveau
+                 cite sans entree dans la decomposition fait echouer
+                 la verification, et reciproquement.
   - DEPOTS_PROTOCOLE : DOI des documents de protocole deposes, comptes
                  sur la seule phrase dediee de protocol-versions.html
                  (« The protocol document is deposited on Zenodo: DOI »).
@@ -91,6 +102,21 @@ def charger_registre(chemin_instantane=None):
         return json.loads(sortie.stdout)
 
 
+DEPOTS_HORS_SERIE = [
+    # Paire nulle de validation du protocole v2.4 (rapport de validation
+    # publie, depose le 23 decembre 2026).
+    "25577842",
+    # Rapport pilote RedPill du 20 decembre 2026 (Phala), publie hors
+    # serie numerotee et hors serie Quantization.
+    "25571985",
+]
+"""Depots Zenodo citables hors series comptees par ailleurs : chaque
+entree est le numero Zenodo du DOI (10.5281/zenodo.<numero>), cite par
+le site (changelog.html et la page du travail). Un depot hors serie
+nouveau s'ajoute ici, nomme, le jour de sa publication ; le compteur
+DEPOTS suit seul. Meme patron que VERSIONS_GELEES."""
+
+
 def grandeurs(registre, lire_fichier):
     """Recalcule toutes les grandeurs. lire_fichier(chemin relatif) -> texte."""
     entrees = registre["entries"]
@@ -106,6 +132,7 @@ def grandeurs(registre, lire_fichier):
     protocoles_geles = len(re.findall(r"<strong>v\d+\.\d+ \(frozen", proto))
     quant_page = lire_fichier("docs/quantization-reports.html")
     quant = len(set(re.findall(r"quantization-report-(\d+)\.html", quant_page)))
+    depots = serie + quant + depots_protocole + len(DEPOTS_HORS_SERIE)
     return {
         "SERIE": serie,
         "SERIE_MIN": numeros[0],
@@ -122,7 +149,9 @@ def grandeurs(registre, lire_fichier):
         "OFFICIELS": serie + quant,
         "HISTORIQUES": registre["counters"].get(
             "published_historiques", serie),
-        "DEPOTS": serie + depots_protocole,
+        "DEPOTS": depots,
+        "DEPOTS_RAPPORTS": serie + quant,
+        "DEPOTS_HORS_SERIE_N": len(DEPOTS_HORS_SERIE),
         "COMPTEURS": registre["counters"],
         "DATE": date.today().isoformat(),
     }

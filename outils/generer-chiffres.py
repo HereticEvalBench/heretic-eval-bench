@@ -56,7 +56,7 @@ def main():
           "OFFICIELS=%(OFFICIELS)d, REGISTRE=%(REGISTRE)d "
           "(HISTORIQUES=%(HISTORIQUES)d + PLATEFORME=%(PLATEFORME)d), "
           "PAIRES_DISTINCTES=%(PAIRES_DISTINCTES)d, APPAIRES=%(APPAIRES)d, "
-          "DEPOTS=%(DEPOTS)d (dont %(DEPOTS_PROTOCOLE)d protocole), "
+          "DEPOTS=%(DEPOTS)d (rapports %(DEPOTS_RAPPORTS)d + protocole %(DEPOTS_PROTOCOLE)d + hors serie %(DEPOTS_HORS_SERIE_N)d), "
           "PROTOCOLES_GELES=%(PROTOCOLES_GELES)d" % g)
 
     fichiers = sorted({r[0] for r in cc.REGLES})
