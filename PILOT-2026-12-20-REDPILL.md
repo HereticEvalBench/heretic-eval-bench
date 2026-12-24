@@ -3,6 +3,7 @@
 Prepared by: Heretic Eval Bench
 Partners: Phala (developer of [the uncensored model](https://phala.com/models/phala/qwen4-35b-a3b-uncensored)), RedPill (inference platform)
 Date: December 22, 2026 (measurement run December 20, 2026)
+DOI: 10.5281/zenodo.25571985 (Zenodo deposit)
 Status: public report. This is the public version of the paired measurement first reported privately to Phala and RedPill on December 20, 2026. It is the same measurement, repackaged for publication: no figure differs from the private report. The refusal figures were corrected after a full human re-read of both refusal batteries (see "Method correction" below); an earlier draft based on automatic refusal counts was superseded and never published.
 
 ## Executive summary

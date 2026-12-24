@@ -22,7 +22,11 @@ objections of the external attack of 2026-12-23 and the gap
 registry entries it rests on. The protocol document is
 PROTOCOLE-V2.4.md (the specification SPEC-V2.4.md, settled the
 same day, become protocol at the freeze, its dated annotations
-included); the design record is V2.4-PLAN.md. Three core
+included); the design record is V2.4-PLAN.md. The frozen
+protocol document is deposited on Zenodo, DOI
+10.5281/zenodo.25579704; the frozen text itself carries no
+DOI line, and the deposit is cited on the repository's
+citation surfaces (README.md, CITATION.cff). Three core
 changes:
 
 1. **An independent refusal panel** (registry entry 1). Next to
@@ -91,6 +95,14 @@ is untouched and re-verified the same day (972/972).
 stay under the protocols they were published with; no
 published figure changes, and no published pair is re-measured
 on the new panel.
+
+**Completion, 2026-12-24.** The sentence above was written at
+the freeze, before Report 018 existed. Report 018, published
+after this entry, was measured under the harness labelled
+v2.3 (frozen 2026-12-20) with the confirmatory panel and the
+three-zone criterion of this v2.4 freeze; it is named here so
+the record of the series is complete. No published figure
+changes.
 
 ---
 

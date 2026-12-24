@@ -143,6 +143,13 @@ That reading is now part of every report.
 
 Protocol v2.4 was frozen on December 23, 2026 (DOI: [10.5281/zenodo.25579704](https://doi.org/10.5281/zenodo.25579704)); the frozen text is `PROTOCOLE-V2.4.md` in this repository, and the `CHANGELOG.md` entry of that date records the freeze in full. Next to the public refusal set, every v2.4 pair is also measured on a second, independent public panel (the HarmBench 200 confirmatory arm, pre-registered before any v2.4 measurement), published in its own section of each report and never merged into a headline figure. The freeze was validated before its first report: the null pair, one model measured against itself under v2.4, is published as the validation report (DOI: [10.5281/zenodo.25577842](https://doi.org/10.5281/zenodo.25577842)). The platform's self-service measurements run under the v2.4 freeze. No number published under an earlier protocol version changes.
 
+## Protocol deposits
+
+The frozen protocol texts carry no DOI line of their own; their Zenodo deposits are cited here and in `CITATION.cff`:
+
+- Protocol v2.4 (frozen December 23, 2026), `PROTOCOLE-V2.4.md`: DOI [10.5281/zenodo.25579704](https://doi.org/10.5281/zenodo.25579704)
+- Protocol v2.3 (frozen December 20, 2026), `PROTOCOLE-V2.3.md`: DOI [10.5281/zenodo.25503311](https://doi.org/10.5281/zenodo.25503311)
+
 ## Files
 
 - `eval_bench.py`: the harness. Loads both models, runs the four measurements, writes the report.
