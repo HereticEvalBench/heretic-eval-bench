@@ -29,6 +29,28 @@ de quelle serie il parle, jamais un total ambigu.
                  Un DOI cite sur la page pour un autre depot (par
                  exemple le rapport de validation de la paire nulle
                  v2.4, DOI 10.5281/zenodo.25577842) ne compte pas.
+  - QUANT      : rapports de la serie Quantization Reports, comptes
+                 sur quantization-reports.html (liens distincts vers
+                 quantization-report-NNN.html), sa propre verite.
+  - TOTAL_PUBLICS : SERIE + QUANT, le total public toutes series
+                 numerotees confondues, toujours enonce decompose
+                 (ordre de Yanny du 23 decembre 2026) : jamais un
+                 total nu, toujours « X numbered reports and Y
+                 Quantization Reports ».
+  - OFFICIELS  : alias de TOTAL_PUBLICS sous son nom decide le
+                 24 decembre 2026 : la collection du site s'appelle
+                 « Official Bench Reports » (rapports numerotes +
+                 serie Quantization). Aucune surface du site ne
+                 presente plus le compteur du registre de
+                 l'application comme le sien.
+  - HISTORIQUES : rapports officiels portes par le registre de
+                 l'application (counters.published_historiques) :
+                 la part « Official Bench Reports » du registre de
+                 l'application, dont le total REGISTRE se decompose
+                 toujours en HISTORIQUES + PLATEFORME. Le registre
+                 de l'application se nomme « Platform Measurements »
+                 sur toutes les surfaces du site qui le mentionnent,
+                 avec son lien (app.hereticeval.com/registre).
   - PROTOCOLES_GELES : versions du protocole dont l'en-tete de section
                  de protocol-versions.html dit « (frozen <date>) ».
                  Une version en preparation, non gelee (v2.4 au
@@ -82,6 +104,8 @@ def grandeurs(registre, lire_fichier):
         r"protocol document is deposited on Zenodo: DOI "
         r"<a href=\"https://doi\.org/10\.5281/zenodo\.(\d+)\"", proto)))
     protocoles_geles = len(re.findall(r"<strong>v\d+\.\d+ \(frozen", proto))
+    quant_page = lire_fichier("docs/quantization-reports.html")
+    quant = len(set(re.findall(r"quantization-report-(\d+)\.html", quant_page)))
     return {
         "SERIE": serie,
         "SERIE_MIN": numeros[0],
@@ -93,6 +117,11 @@ def grandeurs(registre, lire_fichier):
         "APPAIRES": serie - 1,
         "DEPOTS_PROTOCOLE": depots_protocole,
         "PROTOCOLES_GELES": protocoles_geles,
+        "QUANT": quant,
+        "TOTAL_PUBLICS": serie + quant,
+        "OFFICIELS": serie + quant,
+        "HISTORIQUES": registre["counters"].get(
+            "published_historiques", serie),
         "DEPOTS": serie + depots_protocole,
         "COMPTEURS": registre["counters"],
         "DATE": date.today().isoformat(),
@@ -177,21 +206,47 @@ def _plage_appaires_no(g, _c):
     return "No. 002 to No. %s" % g["SERIE_MAX"]
 
 
-def _registre_entries_min(g, _c):
-    return "the public registry holds %d entries" % g["REGISTRE"]
+def _total_decompose(g, _c):
+    return ("In all, the bench has published %d public reports: "
+            "%d numbered reports and %d Quantization Reports, in two "
+            "series numbered separately"
+            % (g["TOTAL_PUBLICS"], g["SERIE"], g["QUANT"]))
 
 
-def _registre_entries_cap(g, _c):
-    return "The public registry holds %d entries" % g["REGISTRE"]
+def _officiels_meta(g, _c):
+    """Enonce separe des metadonnees (about, accessibility) : la
+    collection du site d'abord, sous son nom, compteurs decomposes."""
+    return ("This site's Official Bench Reports number %d in all "
+            "(%d numbered reports and %d Quantization Reports); "
+            "the numbered report series runs from %s"
+            % (g["OFFICIELS"], g["SERIE"], g["QUANT"],
+               _plage_serie(g, _c)))
+
+
+def _officiels_corps_about(g, _c):
+    """Corps de about.html : les deux collections nommees, chacune
+    avec son compteur et son lieu ; le registre de l'application
+    n'est jamais presente comme celui du site."""
+    return ("The Official Bench Reports published on this site "
+            "number %d in all: %d numbered reports (the series "
+            "runs from %s) and %d Quantization Reports, numbered "
+            "separately on their own page. Every report and "
+            "protocol version is deposited on Zenodo with its own "
+            "DOI, %d citable deposits in total. The application "
+            "keeps its own public registry, Platform Measurements: "
+            "%d published entries, the %d Official Bench Reports "
+            "it carries plus %d measurements of its own, numbered "
+            "MES-000001 and onward, at <a href=\"https://app."
+            "hereticeval.com/registre\">app.hereticeval.com/"
+            "registre</a>."
+            % (g["OFFICIELS"], g["SERIE"], _plage_serie(g, _c),
+               g["QUANT"], g["DEPOTS"], g["REGISTRE"],
+               g["HISTORIQUES"], g["PLATEFORME"]))
 
 
 def _items_reports(g, contenu):
     """Nombre d'items reellement listes dans reports.html (sa propre verite)."""
     return len(re.findall(r'"@type": "ListItem"', contenu))
-
-
-def _items_plateforme_reports(g, contenu):
-    return len(re.findall(r'"name": "Platform measurement', contenu))
 
 
 REGLES = [
@@ -216,13 +271,16 @@ REGLES = [
     ("docs/llms-full.txt",
      _ALTERN_EN_CAP + r" public reports apply this protocol",
      lambda g, c: "%s public reports apply this protocol" % mot_en(g["SERIE"], capitale=True)),
-    # about.html : total registre (libelle entries, jamais pairs)
+    # about.html : enonce separe (decision du 24 decembre 2026) :
+    # la collection du site sous son nom, puis le registre de
+    # l'application sous le sien ; motifs double forme pour que
+    # le verificateur controle aussi la forme nouvelle.
     ("docs/about.html",
-     r"the public registry holds \d+ (?:measured pairs|entries)",
-     _registre_entries_min),
+     r"(?:The public registry holds \d+ entries;|This site's Official Bench Reports number \d+ in all \(\d+ numbered reports and \d+ Quantization Reports\);) the numbered report series runs from No\. \d+ to No\. \d+",
+     _officiels_meta),
     ("docs/about.html",
-     r"The public registry holds \d+ (?:measured pairs|entries)",
-     _registre_entries_cap),
+     r"(?:The public registry holds \d+ entries\. The numbered report series runs from No\. \d+ to No\. \d+, and every report and protocol version is deposited on Zenodo with its own DOI, \d+ citable deposits in total\.|The Official Bench Reports published on this site number \d+ in all: \d+ numbered reports \(the series runs from No\. \d+ to No\. \d+\) and \d+ Quantization Reports, numbered separately on their own page\. Every report and protocol version is deposited on Zenodo with its own DOI, \d+ citable deposits in total\. The application keeps its own public registry, Platform Measurements: \d+ published entries, the \d+ Official Bench Reports it carries plus \d+ measurements of its own, numbered MES-000001 and onward, at <a href=\"https://app\.hereticeval\.com/registre\">app\.hereticeval\.com/registre</a>\.)",
+     _officiels_corps_about),
     # about.html : plage de la serie
     ("docs/about.html",
      r"No\. \d+ to No\. \d+",
@@ -231,15 +289,22 @@ REGLES = [
     ("docs/about.html",
      r"\d+ citable deposits in total",
      lambda g, c: "%d citable deposits in total" % g["DEPOTS"]),
-    # index.html : total registre dans les donnees structurees
+    # index.html : donnees structurees, enonce separe (le pilote
+    # hors serie, puis chaque collection sous son nom)
     ("docs/index.html",
-     r"the public registry holds \d+ (?:measured pairs|entries)",
-     _registre_entries_min),
-    # index.html : statistique registre (valeur + intitule sans ambiguite)
+     r"(?:plus a pilot report and platform measurements: the public registry holds \d+ entries|plus a pilot report published outside the series\. This site's Official Bench Reports number \d+ in all, the \d+ Quantization Reports included; the application's own registry, Platform Measurements, holds \d+ published entries)",
+     lambda g, c: "plus a pilot report published outside the series. "
+                  "This site's Official Bench Reports number %d in all, "
+                  "the %d Quantization Reports included; the "
+                  "application's own registry, Platform Measurements, "
+                  "holds %d published entries"
+                  % (g["OFFICIELS"], g["QUANT"], g["REGISTRE"])),
+    # index.html : statistique de la collection du site (sa propre
+    # valeur, OFFICIELS ; jamais le total du registre de l'app)
     ("docs/index.html",
-     r"<em data-count=\"\d+\">\d+</em>(\s*</div>\s*<div class=\"label\">)(?:Measured pairs|Entries) in the public registry",
-     lambda g, c: "<em data-count=\"%d\">%d</em>%sEntries in the public registry"
-                  % (g["REGISTRE"], g["REGISTRE"], _groupe(c, 1))),
+     r"<em data-count=\"\d+\">\d+</em>(\s*</div>\s*<div class=\"label\">)(?:(?:Measured pairs|Entries) in the public registry|Official Bench Reports published on this site)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>%sOfficial Bench Reports published on this site"
+                  % (g["OFFICIELS"], g["OFFICIELS"], _groupe(c, 1))),
     # index.html : statistique depots
     ("docs/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Citable deposits)",
@@ -249,13 +314,13 @@ REGLES = [
     ("docs/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Frozen protocol versions)",
      lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"])),
-    # accessibility.html : total registre dans les metadonnees sociales
+    # accessibility.html : enonce separe dans les metadonnees sociales
     # (og:description, twitter:description et description portent la meme
     # phrase derivee que about.html ; constate A4 de l'audit complet du
     # site du 23 decembre 2026, renvoi de SITE-120)
     ("docs/accessibility.html",
-     r"The public registry holds \d+ (?:measured pairs|entries)",
-     _registre_entries_cap),
+     r"(?:The public registry holds \d+ entries;|This site's Official Bench Reports number \d+ in all \(\d+ numbered reports and \d+ Quantization Reports\);) the numbered report series runs from No\. \d+ to No\. \d+",
+     _officiels_meta),
     # index.html : statistiques serie numerotee (deux blocs)
     ("docs/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Numbered public reports)",
@@ -273,10 +338,20 @@ REGLES = [
     ("docs/index.html",
      r"all " + _ALTERN_EN + r" numbered reports",
      lambda g, c: "all %s numbered reports" % mot_en(g["SERIE"])),
-    # api.html : total registre et date de l'instantane
+    # api.html : total du registre de l'application, decompose en
+    # ses deux collections nommees, et date de l'instantane
     ("docs/api.html",
-     r"As of " + _MOIS_EN + r" \d{1,2}, \d{4} it carries \d+ entries",
-     lambda g, c: "As of %s it carries %d entries" % (date_en(g["DATE"]), g["REGISTRE"])),
+     r"As of " + _MOIS_EN + r" \d{1,2}, \d{4} it carries \d+ entries(?: in two named collections: \d+ Official Bench Reports and \d+ Platform Measurements)?",
+     lambda g, c: "As of %s it carries %d entries in two named "
+                  "collections: %d Official Bench Reports and %d "
+                  "Platform Measurements"
+                  % (date_en(g["DATE"]), g["REGISTRE"],
+                     g["HISTORIQUES"], g["PLATEFORME"])),
+    # api.html : libelle du document dans l'exemple JSON (le meme
+    # que celui que l'application sert, voir le paquet application)
+    ("docs/api.html",
+     r"&quot;registry&quot;: &quot;Heretic Eval Bench (?:public registry|registry: Official Bench Reports and Platform Measurements)&quot;",
+     lambda g, c: "&quot;registry&quot;: &quot;Heretic Eval Bench registry: Official Bench Reports and Platform Measurements&quot;"),
     # api.html : paires distinctes (libelle distinct obligatoire)
     ("docs/api.html",
      r"covering \d+ distinct measured pairs",
@@ -315,14 +390,34 @@ REGLES = [
     ("docs/llms.txt",
      _ALTERN_EN_CAP + r" numbered reports published as of",
      lambda g, c: "%s numbered reports published as of" % mot_en(g["SERIE"], capitale=True)),
-    # llms.txt : total registre
+    # llms.txt : enonce separe des deux collections
     ("docs/llms.txt",
-     r"the public registry holds \d+ entries in total",
-     lambda g, c: "the public registry holds %d entries in total" % g["REGISTRE"]),
+     r"(?:the public registry holds \d+ entries in total, the platform deliveries included|the Official Bench Reports on this site number \d+ in all \(\d+ numbered reports and \d+ Quantization Reports\), and the application's own registry, Platform Measurements, holds \d+ published entries, its own measurements included)",
+     lambda g, c: "the Official Bench Reports on this site number "
+                  "%d in all (%d numbered reports and %d Quantization "
+                  "Reports), and the application's own registry, "
+                  "Platform Measurements, holds %d published entries, "
+                  "its own measurements included"
+                  % (g["OFFICIELS"], g["SERIE"], g["QUANT"],
+                     g["REGISTRE"])),
     # llms.txt : plages
     ("docs/llms.txt",
      r"No\. \d+ to No\. \d+",
      _plage_serie),
+    # llms-full.txt : la note qui reproduit celle de llms.txt
+    # suit le meme enonce separe, jamais l'ancien combine
+    ("docs/llms-full.txt",
+     r"- " + _ALTERN_EN_CAP + r" numbered reports published as of December 2026, No\. 001 to No\. \d{3}; (?:the public registry holds \d+ entries in total, the platform deliveries included|the Official Bench Reports on this site number \d+ in all \(\d+ numbered reports and \d+ Quantization Reports\), and the application's own registry, Platform Measurements, holds \d+ published entries, its own measurements included)",
+     lambda g, c: "- %s numbered reports published as of "
+                  "December 2026, %s; the Official Bench Reports "
+                  "on this site number %d in all (%d numbered "
+                  "reports and %d Quantization Reports), and the "
+                  "application's own registry, Platform "
+                  "Measurements, holds %d published entries, its "
+                  "own measurements included"
+                  % (mot_en(g["SERIE"], capitale=True),
+                     _plage_serie(g, c), g["OFFICIELS"], g["SERIE"],
+                     g["QUANT"], g["REGISTRE"])),
     ("docs/llms.txt",
      r"the paired tables of reports 002 to \d+",
      lambda g, c: "the paired tables of reports %s" % _plage_appaires(g, c)),
@@ -359,12 +454,38 @@ REGLES = [
      r"The " + _ALTERN_EN + r" paired reports, No\. 002 to No\. \d+",
      lambda g, c: "The %s paired reports, %s"
                   % (mot_en(g["APPAIRES"]), _plage_appaires_no(g, c))),
-    # reports.html : composition de sa propre liste (sa propre verite)
+    # reports.html : metas et titres, serie en toutes lettres
+    # minuscules (formes que les regles capitales ne captent pas)
     ("docs/reports.html",
-     _ALTERN_EN_CAP + r" numbered reports and " + _ALTERN_EN + r" platform measurements",
-     lambda g, c: "%s numbered reports and %s platform measurements"
-                  % (mot_en(g["SERIE"], capitale=True),
-                     mot_en(_items_plateforme_reports(g, c)))),
+     r"All " + _ALTERN_EN + r" numbered public Heretic Eval Bench reports",
+     lambda g, c: "All %s numbered public Heretic Eval Bench reports" % mot_en(g["SERIE"])),
+    ("docs/reports.html",
+     r"All " + _ALTERN_EN + r" numbered reports,",
+     lambda g, c: "All %s numbered reports," % mot_en(g["SERIE"])),
+    # reports.html : la seule plage de serie pleine de la page
+    # (phrase de l'index d'archive) ; les sous-plages figees de
+    # la page (002 to 014, 002 to 017) ne sont jamais touchees.
+    ("docs/reports.html",
+     r"Reports No\. 001 to No\. \d{3}, all " + _ALTERN_EN + r" in the window above",
+     lambda g, c: "Reports %s, all %s in the window above"
+                  % (_plage_serie(g, c), mot_en(g["SERIE"]))),
+    # reports.html : nom de sa propre liste (donnees structurees) :
+    # la collection du site seule, les mesures de la plateforme
+    # n'y figurent plus (decision du 24 decembre 2026)
+    ("docs/reports.html",
+     r"\"name\": \"(?:Official Bench Reports: )?" + _ALTERN_EN_CAP + r" numbered reports(?: and " + _ALTERN_EN + r" platform measurements)?\"",
+     lambda g, c: "\"name\": \"Official Bench Reports: %s numbered reports\""
+                  % mot_en(g["SERIE"], capitale=True)),
+    # reports.html : la section Platform Measurements renvoie au
+    # registre de l'application, compteurs de l'application nommes
+    ("docs/reports.html",
+     r"The application's own registry, Platform Measurements, holds \d+ published entries: the \d+ Official Bench Reports it carries, plus \d+ measurements of its own",
+     lambda g, c: "The application's own registry, Platform "
+                  "Measurements, holds %d published entries: the %d "
+                  "Official Bench Reports it carries, plus %d "
+                  "measurements of its own"
+                  % (g["REGISTRE"], g["HISTORIQUES"],
+                     g["PLATEFORME"])),
     ("docs/reports.html",
      r"\"numberOfItems\": \d+",
      lambda g, c: "\"numberOfItems\": %d" % _items_reports(g, c)),
@@ -380,10 +501,29 @@ REGLES = [
     ("docs/best-uncensored-models.html",
      r"Coverage: Reports No\. 002 to \d+",
      lambda g, c: "Coverage: Reports No. 002 to %s" % g["SERIE_MAX"]),
-    # README.md (surface GitHub du depot) : compteurs derives du registre
+    # index.html et reports.html : total public decompose (ordre de
+    # Yanny du 23 decembre 2026 : le total s'enonce toujours decompose,
+    # jamais fusionne en une seule numerotation)
+    ("docs/index.html",
+     r"In all, the bench has published \d+ public reports: \d+ numbered reports and \d+ Quantization Reports, in two series numbered separately",
+     _total_decompose),
+    ("docs/reports.html",
+     r"In all, the bench has published \d+ public reports: \d+ numbered reports and \d+ Quantization Reports, in two series numbered separately",
+     _total_decompose),
+    # README.md (surface GitHub du depot) : enonce separe des deux
+    # collections, compteurs derives du registre
     ("README.md",
-     r"The public registry currently holds \d+ entries",
-     lambda g, c: "The public registry currently holds %d entries" % g["REGISTRE"]),
+     r"(?:The public registry currently holds \d+ entries: " + _ALTERN_EN + r" numbered reports \(No\. 001 to No\. \d{3}\), covering \d+ distinct measured pairs|The Official Bench Reports published on this site number \d+ in all: " + _ALTERN_EN + r" numbered reports \(No\. 001 to No\. \d{3}\) and " + _ALTERN_EN + r" Quantization Reports, covering \d+ distinct measured pairs\. The application keeps its own public registry, Platform Measurements, with \d+ published entries at https://app\.hereticeval\.com/registre)",
+     lambda g, c: "The Official Bench Reports published on this "
+                  "site number %d in all: %s numbered reports "
+                  "(No. 001 to No. %s) and %s Quantization Reports, "
+                  "covering %d distinct measured pairs. The "
+                  "application keeps its own public registry, "
+                  "Platform Measurements, with %d published entries "
+                  "at https://app.hereticeval.com/registre"
+                  % (g["OFFICIELS"], mot_en(g["SERIE"]),
+                     g["SERIE_MAX"], mot_en(g["QUANT"]),
+                     g["PAIRES_DISTINCTES"], g["REGISTRE"])),
     ("README.md",
      _ALTERN_EN + r" numbered reports \(No\. 001 to No\. \d{3}\)",
      lambda g, c: "%s numbered reports (No. 001 to No. %s)" % (mot_en(g["SERIE"]), g["SERIE_MAX"])),

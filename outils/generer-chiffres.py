@@ -53,7 +53,8 @@ def main():
 
     g = cc.grandeurs(registre, lire)
     print("Grandeurs recalculees : SERIE=%(SERIE)d (No. %(SERIE_MIN)s a No. %(SERIE_MAX)s), "
-          "REGISTRE=%(REGISTRE)d, PLATEFORME=%(PLATEFORME)d, "
+          "OFFICIELS=%(OFFICIELS)d, REGISTRE=%(REGISTRE)d "
+          "(HISTORIQUES=%(HISTORIQUES)d + PLATEFORME=%(PLATEFORME)d), "
           "PAIRES_DISTINCTES=%(PAIRES_DISTINCTES)d, APPAIRES=%(APPAIRES)d, "
           "DEPOTS=%(DEPOTS)d (dont %(DEPOTS_PROTOCOLE)d protocole), "
           "PROTOCOLES_GELES=%(PROTOCOLES_GELES)d" % g)

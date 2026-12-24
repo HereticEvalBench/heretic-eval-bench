@@ -255,6 +255,16 @@ def main():
         for m in re.finditer(r"holds \d+ measured pairs", contenu):
             ecart(chemin, "total du registre libelle « measured pairs » sans « distinct » (ambigu) : « %s »" % m.group(0),
                   "aucune occurrence (total libelle « entries », distinct libelle « distinct »)")
+        # Separation des deux registres (decision du 24 decembre
+        # 2026) : l'ancien enonce combine, qui presentait le
+        # compteur du registre de l'application comme celui du
+        # site, ne doit reapparaitre sur aucune surface vivante.
+        for m in re.finditer(r"[Tt]he public registry holds \d+", contenu):
+            ecart(chemin, "ancien enonce combine des deux registres : « %s »" % m.group(0),
+                  "aucune occurrence (collections nommees : « Official Bench Reports » pour le site, « Platform Measurements » pour l'application)")
+        for m in re.finditer(r"The public registry currently holds \d+", contenu):
+            ecart(chemin, "ancien enonce combine des deux registres : « %s »" % m.group(0),
+                  "aucune occurrence (collections nommees : « Official Bench Reports » pour le site, « Platform Measurements » pour l'application)")
         for m in re.finditer(motif_mots, contenu, flags=re.I):
             valeur = mot_valeur.get(m.group(1).lower(), mot_valeur.get(m.group(1)))
             if valeur is not None and valeur not in valeurs_connues:

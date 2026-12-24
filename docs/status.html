@@ -100,7 +100,7 @@
         <tr><td class="no">Running</td><td id="st-running">not yet read</td></tr>
         <tr><td class="no">Measurements delivered by the platform</td><td id="st-delivered">not yet read</td></tr>
         <tr><td class="no">Compute capacity</td><td id="st-capacity">not yet read</td></tr>
-        <tr><td class="no">Public reports in the registry</td><td id="st-registry">not yet read</td></tr>
+        <tr><td class="no">Published entries in the application registry, Platform Measurements</td><td id="st-registry">not yet read</td></tr>
         <tr><td class="no">Sign-ups</td><td id="st-signups">not yet read</td></tr>
       </tbody>
     </table>
@@ -111,7 +111,7 @@
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">If the application is down</span></div>
     <h2 class="reveal">What this page <span class="alt">can and cannot say.</span></h2>
     <p class="reveal">If the application server stops answering, this page stays online and the live check above reports the application as unreachable, with the time of the failed check. The counters cannot be read in that state, because they live on the application; this page shows none rather than an old copy.</p>
-    <p class="reveal">Measurements already delivered stay readable in the public registry and in the published reports, which live with this website and the public repositories, not on the application server. To report an outage you can see and we have not, write to <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>; the security reporting channel is on the <a href="security.html">Security page</a>.</p>
+    <p class="reveal">Measurements already delivered stay readable in the application's registry, Platform Measurements, and in the Official Bench Reports published on this website, which live with this website and the public repositories, not on the application server. To report an outage you can see and we have not, write to <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>; the security reporting channel is on the <a href="security.html">Security page</a>.</p>
   </section>
 <script>
 (function () {
@@ -139,7 +139,7 @@
       set("st-running", String(doc.queue.running));
       set("st-delivered", String(doc.queue.delivered));
       set("st-capacity", doc.compute_capacity_available ? "available" : "unavailable, queued work keeps its place");
-      set("st-registry", String(doc.public_registry_reports));
+      set("st-registry", String(doc.application_registry_published !== undefined ? doc.application_registry_published : doc.public_registry_reports));
       set("st-signups", doc.signups_open ? "open" : "closed");
     })
     .catch(function () { clearTimeout(minuteur); fail(); });

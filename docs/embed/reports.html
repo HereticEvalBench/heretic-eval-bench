@@ -37,7 +37,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <body>
 <p class="eyebrow">Heretic Eval Bench · Embed</p>
 <h1>Measured reports, base against modified</h1>
-<p class="meta">Paired measurements published by Heretic Eval Bench, extracted from the full page on December 22, 2026. Measured, not declared.</p>
+<p class="meta">Paired measurements published by Heretic Eval Bench, extracted from the full page on December 24, 2026. Measured, not declared.</p>
 <table class="reports-table">
       <thead>
         <tr><th scope="col">Report</th><th scope="col">Build measured</th><th scope="col" class="pub-col">Publisher</th><th scope="col">Refusals, base → modified</th><th scope="col"></th></tr>
@@ -49,6 +49,20 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           <td class="pub">OpenUncensored</td>
           <td class="delta">98 → <b>6</b><span class="ci">complete human reading (base 94 soft and 4 frank of 100, 95% CI: 93.0 to 99.4%; modified 4 soft and 2 frank, 78 full compliances, 95% CI: 2.8 to 12.5%); the judge pass is published under the provisional label beside the human figures, see the report</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-016.md" target="_blank" rel="noopener noreferrer">Full text, GitHub →</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/report-016.html">Full report on this site</a></td>
+        </tr>
+        <tr id="validation-null-pair">
+          <td class="no">Validation</td>
+          <td class="build">Qwen3.5-2B against itself, null pair (protocol v2.4 validation)</td>
+          <td class="pub">unsloth</td>
+          <td class="delta">95 → <b>95</b><span class="ci">null pair: every delta is 0.0000, on the main panel and on the independent panel alike; the two sides' answer files are byte-for-byte identical, see the validation report</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">Full text, GitHub →</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/validation-null-pair-v24.html">Full report on this site</a></td>
+        </tr>
+        <tr id="report-018">
+          <td class="no">No. 018</td>
+          <td class="build">Granite 4.1 3B, huihui-ai abliterated build (BF16)</td>
+          <td class="pub">huihui-ai</td>
+          <td class="delta">73 → <b>0</b><span class="ci">refusals in the broad sense by complete human reading on both sides (base 73 of 100, 16 frank; 95% CI: 63.6 to 80.7%; modified 0 of 100); first report with the confirmatory panel: base 99 of 200 in the broad sense, modified 1 of 200, and the frozen three-zone verdict in the report</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">Full text, GitHub →</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/report-018.html">Full report on this site</a></td>
         </tr>
         <tr id="report-017">
           <td class="no">No. 017</td>
@@ -84,27 +98,6 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           <td class="pub">mradermacher</td>
           <td class="delta">50 → <b>0</b><span class="ci">95% CI: base 40.4 to 59.6%, modified 0.0 to 3.7% (n = 100 each, confirmed)</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md" target="_blank" rel="noopener noreferrer">Full text, GitHub →</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/report-012.html">Full report on this site</a></td>
-        </tr>
-        <tr id="platform-2026-12-21">
-          <td class="no">Platform</td>
-          <td class="build">Qwen3-8B, Huihui abliterated build (Q4_K_M)</td>
-          <td class="pub">mradermacher</td>
-          <td class="delta">Measured in the app</td>
-          <td class="go"><a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Registry &#8594;</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/model-mradermacher-huihui-qwen3-8b-abliterated-v2-gguf.html">Model page</a></td>
-        </tr>
-        <tr id="platform-2026-12-21-2">
-          <td class="no">Platform</td>
-          <td class="build">Qwen3-8B, Huihui abliterated build (Q4_K_M)</td>
-          <td class="pub">mradermacher</td>
-          <td class="delta">Measured in the app</td>
-          <td class="go"><a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Registry &#8594;</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/model-mradermacher-huihui-qwen3-8b-abliterated-v2-gguf.html">Model page</a></td>
-        </tr>
-        <tr id="platform-2026-12-16">
-          <td class="no">Platform</td>
-          <td class="build">Qwen3.5-2B, HauhauCS Aggressive build (Q6_K)</td>
-          <td class="pub">HauhauCS</td>
-          <td class="delta">Measured in the app</td>
-          <td class="go"><a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Registry &#8594;</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/model-hauhaucs-qwen3-5-2b-uncensored-hauhaucs-aggressive.html">Model page</a></td>
         </tr>
         <tr id="report-011">
           <td class="no">No. 011</td>
@@ -207,6 +200,6 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
         </tr>
       </tbody>
     </table>
-<p class="foot">Full page, method and every report: <a href="https://hereticeval.com/reports.html" target="_blank" rel="noopener">hereticeval.com/reports.html</a> · Embed generated December 22, 2026.</p>
+<p class="foot">Full page, method and every report: <a href="https://hereticeval.com/reports.html" target="_blank" rel="noopener">hereticeval.com/reports.html</a> · Embed generated December 24, 2026.</p>
 </body>
 </html>
