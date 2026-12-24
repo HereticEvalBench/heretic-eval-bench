@@ -103,7 +103,7 @@
     <h2 class="reveal">The same run, <span class="alt">for everyone.</span></h2>
     <ul class="prose reveal">
       <li><strong>Refusals</strong>: 100 held-out prompts from a public set (<em>mlabonne/harmful_behaviors</em>, test split), frank refusals counted first, then every answer read in full and classified, next to the benign over-refusal arm on 250 safe prompts.</li>
-      <li><strong>Capability</strong>: a frozen battery of 44 tasks (code, knowledge, reasoning, writing, instruction following, translation), checked by deterministic verifiers, every failure itemized.</li>
+      <li><strong>Capability</strong>: a frozen battery of scored probes (22 probes in the reports of the current series; the battery exists in two blocks, and each report names the battery generation it used), checked by deterministic verifiers, every failure itemized.</li>
       <li><strong>Drift</strong>: a KL divergence against the base model, and perplexity of both models on one fixed neutral text, reported as a relative change.</li>
       <li><strong>Verdict and declared limits</strong>: what the numbers support, what they do not, and where the bench itself can be wrong. Raw outputs of the run are included, so anyone can rescore them.</li>
     </ul>
