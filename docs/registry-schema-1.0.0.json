@@ -1,0 +1,211 @@
+{
+ "$defs": {
+  "correction": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "format": "date",
+     "type": "string"
+    },
+    "effet": {
+     "type": "string"
+    },
+    "numero": {
+     "pattern": "^[0-9]{3}$",
+     "type": "string"
+    },
+    "rapport_url": {
+     "format": "uri",
+     "type": "string"
+    },
+    "resume": {
+     "type": "string"
+    },
+    "titre": {
+     "type": "string"
+    },
+    "type": {
+     "description": "Kind of dated correction, as named by the corrections log.",
+     "enum": [
+      "correction",
+      "erratum"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "numero",
+    "date",
+    "type",
+    "titre",
+    "resume",
+    "effet",
+    "rapport_url"
+   ],
+   "type": "object"
+  },
+  "entry": {
+   "additionalProperties": false,
+   "properties": {
+    "base_file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "base_repo": {
+     "type": "string"
+    },
+    "base_revision": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "corrections": {
+     "items": {
+      "$ref": "#/$defs/correction"
+     },
+     "type": "array"
+    },
+    "date": {
+     "description": "Publication or delivery date of the entry (YYYY-MM-DD).",
+     "format": "date",
+     "type": "string"
+    },
+    "measurement_id": {
+     "description": "Platform measurement identifier, or null for a numbered report.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "modified_file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "modified_repo": {
+     "type": "string"
+    },
+    "modified_revision": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "publisher": {
+     "description": "Publisher of the modified build, when the source carries it.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "report_number": {
+     "description": "Report number of the numbered series, or null for a platform measurement.",
+     "pattern": "^[0-9]{3}$",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "report_url": {
+     "format": "uri",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "description": "published_report for the numbered series, platform_registry for a measurement delivered by the platform.",
+     "enum": [
+      "published_report",
+      "platform_registry"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "source",
+    "report_number",
+    "measurement_id",
+    "publisher",
+    "modified_repo",
+    "modified_revision",
+    "modified_file",
+    "base_repo",
+    "base_revision",
+    "base_file",
+    "date",
+    "report_url",
+    "corrections"
+   ],
+   "type": "object"
+  }
+ },
+ "$id": "https://hereticeval.com/registry-schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Formal schema of the JSON document served by GET https://app.hereticeval.com/api/registry. Schema version 1.0.0, published December 23, 2026. Versioning rule: this schema carries its version in x-schema-version; a breaking change to the document is published as a new schema version at a new address (registry-schema-<version>.json), announced on the changelog before it takes effect, and every earlier schema version stays online at its own address.",
+ "properties": {
+  "count": {
+   "description": "Number of entries in this document.",
+   "minimum": 0,
+   "type": "integer"
+  },
+  "counters": {
+   "additionalProperties": false,
+   "properties": {
+    "held_private": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "published": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "published_platform": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "submitted": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "withdrawn": {
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "submitted",
+    "published",
+    "published_platform",
+    "held_private",
+    "withdrawn"
+   ],
+   "type": "object"
+  },
+  "entries": {
+   "items": {
+    "$ref": "#/$defs/entry"
+   },
+   "type": "array"
+  },
+  "registry": {
+   "const": "Heretic Eval Bench public registry",
+   "description": "Schema label of the document.",
+   "type": "string"
+  }
+ },
+ "required": [
+  "registry",
+  "count",
+  "counters",
+  "entries"
+ ],
+ "title": "Heretic Eval Bench public registry document",
+ "type": "object",
+ "x-schema-version": "1.0.0"
+}
