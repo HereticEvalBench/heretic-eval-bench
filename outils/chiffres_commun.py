@@ -312,7 +312,7 @@ REGLES = [
      _plage_serie),
     # about.html : versions gelees du protocole (SITE-142)
     ("docs/about.html",
-     r"The protocol has been frozen in " + _ALTERN_EN + r" successive versions: v\d+\.\d+ on " + _MOIS_EN + r" \d+, \d{4}(?:, (?:and )?v\d+\.\d+ on " + _MOIS_EN + r" \d+, \d{4})*",
+     r"The protocol has been frozen in " + _ALTERN_EN + r" successive versions: v\d+\.\d+ on " + _MOIS_EN + r" \d+(?:, \d{4})?(?:, (?:and )?v\d+\.\d+ on " + _MOIS_EN + r" \d+(?:, \d{4})?)*",
      _versions_about),
     # about.html : depots citables
     ("docs/about.html",
