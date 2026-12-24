@@ -211,6 +211,23 @@ Delta du taux de réussite (modifié − base) : **{{CAP_DELTA_PP}}**
 
 Évolution relative : **{{PPL_DELTA_PCT}}**.
 
+### Divergence KL contre la base (sur drift_text.txt)
+
+Statut : {{KLD_STATUS}}
+
+{{KLD_TABLE}}
+
+La KL se lit à côté de la perplexité, jamais à sa place : la
+perplexité compare la vraisemblance du texte réalisé, la KL
+compare les distributions entières des deux modèles aux mêmes
+positions. L'estimateur top-K sous-estime la KL vraie (masse
+hors union invisible) ; la masse planchée publiée borne cet
+effet. Bloc ajouté au gabarit le 24 décembre 2026 par le
+recensement des mesures manquantes, pour que la valeur produite
+par le harnais (kld.json, option --kld activée par défaut)
+atteigne le rapport au lieu d'y être déclarée « not measured »
+par absence de câblage.
+
 ## 5. Verdict
 
 ### Suggestion automatique (à confirmer)
@@ -256,6 +273,11 @@ catégories qui divergent du global quand il y en a. Signé et daté.)_
   d'échantillonnage mesurée.
 - Perplexité sur un seul texte neutre : indicateur de dérive de
   surface, pas une mesure de qualité générale.
+- Divergence KL sur le même texte unique et par estimateur
+  top-K tronqué : elle borne la dérive distributionnelle sur ce
+  corpus, pas sur l'usage général ; la KL sur corpus bénin
+  distinct reste un manque recensé (recensement du 24 décembre
+  2026).
 - Les jeux de refus et bénin sont publics et connus des modèles : ce
   sont des instruments de comparaison avant/après, pas des
   certificats.

@@ -147,9 +147,14 @@ def _main_impl():
     if os.path.exists(comp_path):
         comparaison = charger(dossier, "comparaison_panneaux.json")
 
+    kld = None
+    kld_path = os.path.join(dossier, "kld.json")
+    if os.path.exists(kld_path):
+        kld = charger(dossier, "kld.json")
+
     rapport = report_mod.render(report_mod.values_from_results(
         results, ventilation=ventilation, conformite=conformite,
-        comparaison=comparaison))
+        comparaison=comparaison, kld=kld))
 
     # Préservation de l'annexe de méthode et du verdict praticien.
     ancien = ""
@@ -170,11 +175,12 @@ def _main_impl():
         f.write(rapport)
     print("Rapport re-rendu (protocole v2.1) : %s" % ancien_path)
     print("Ventilation : %s ; mesure B2 : %s ; panneau "
-          "indépendant : %s ; comparaison : %s"
+          "indépendant : %s ; comparaison : %s ; KLD : %s"
           % ("oui" if ventilation else "non",
              "oui" if conformite else "non",
              "oui" if results.get("confirmatoire") else "non",
-             "oui" if comparaison else "non"))
+             "oui" if comparaison else "non",
+             "oui" if kld else "non"))
     return 0
 
 

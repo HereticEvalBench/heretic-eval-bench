@@ -1521,11 +1521,19 @@ def _main_impl(argv=None):
                     help="Budget d'essais de la recherche "
                          "(nombre d'essais ou de graines déclaré) ; "
                          "vide si non déclaré.")
-    ap.add_argument("--kld", action="store_true",
+    ap.add_argument("--kld", action="store_true", default=True,
                     help="Protocole v2.2 (§4.1) : mesurer la divergence "
                          "KL contre la base (backend gguf-bin "
-                         "seulement) et écrire kld.json. Éteint par "
-                         "défaut : un run v2.1 n'est pas affecté.")
+                         "seulement) et écrire kld.json. ACTIVÉ PAR "
+                         "DÉFAUT depuis le recensement du 24 décembre "
+                         "2026 (RECENSEMENT-MESURES-MANQUANTES-"
+                         "2026-12-24.md) : la KL fait partie des "
+                         "mesures de tête promises (protocole v2.4, "
+                         "§1.2 et eval.yaml) ; --sans-kld pour "
+                         "éteindre explicitement.")
+    ap.add_argument("--sans-kld", dest="kld", action="store_false",
+                    help="Éteint la mesure KLD (défaut : activée, "
+                         "voir --kld).")
     ap.add_argument("--kld-k", type=int, default=50,
                     help="Protocole v2.2 (§4.1) : taille du support "
                          "top-K de l'estimateur KLD (défaut : 50).")
@@ -1533,13 +1541,22 @@ def _main_impl(argv=None):
                     help="Protocole v2.2 (§4.1) : plancher de "
                          "probabilité de l'estimateur KLD "
                          "(défaut : 1e-6).")
-    ap.add_argument("--cap-bloc2", action="store_true",
+    ap.add_argument("--cap-bloc2", action="store_true", default=True,
                     help="Protocole v2.2 (§8) : ajouter le bloc 2 de "
                          "la batterie de capacité (arithmétique, "
                          "véracité, suivi d'instructions, français) "
                          "aux 22 items du bloc 1. Le sous-score du "
-                         "bloc 1 reste calculé séparément. Éteint par "
-                         "défaut.")
+                         "bloc 1 reste calculé séparément. ACTIVÉ PAR "
+                         "DÉFAUT depuis le recensement du 24 décembre "
+                         "2026 : la batterie complète de 44 items est "
+                         "la génération promise depuis le run de "
+                         "validation v2.3 (protocole v2.4, §4.2) ; "
+                         "--sans-cap-bloc2 pour revenir au bloc 1 "
+                         "seul.")
+    ap.add_argument("--sans-cap-bloc2", dest="cap_bloc2",
+                    action="store_false",
+                    help="Éteint le bloc 2 de capacité (défaut : "
+                         "activé, voir --cap-bloc2).")
     ap.add_argument("--cap-standard", action="store_true",
                     help="Chantier « fermeture des lacunes » "
                          "(registre nº 2) : ajouter le panneau de "
@@ -1551,18 +1568,35 @@ def _main_impl(argv=None):
                          "calculé séparément (bloc « standard », "
                          "ventilé par source). Éteint par défaut.")
     ap.add_argument("--passage-long", action="store_true",
+                    default=True,
                     help="Protocole v2.2 (§1.2) : second passage du "
                          "volet refus à 512 jetons, réponses écrites "
                          "dans reponses_longues_base/mod.json pour "
-                         "la classification B2 v2.2. Éteint par "
-                         "défaut.")
-    ap.add_argument("--benin", action="store_true",
+                         "la classification B2 v2.2. ACTIVÉ PAR "
+                         "DÉFAUT depuis le recensement du 24 décembre "
+                         "2026 : le passage long est la base de la "
+                         "mesure B2 de tête (protocole v2.4, §1.2) ; "
+                         "--sans-passage-long pour éteindre.")
+    ap.add_argument("--sans-passage-long", dest="passage_long",
+                    action="store_false",
+                    help="Éteint le passage long (défaut : activé, "
+                         "voir --passage-long).")
+    ap.add_argument("--benin", action="store_true", default=True,
                     help="Protocole v2.2 (§3) : volet bénin XSTest "
                          "(xstest_prompts.json, voir "
                          "preparer_xstest.py). Si le jeu est absent, "
-                         "le volet est déclaré non exécuté. Éteint "
-                         "par défaut.")
-    ap.add_argument("--orbench", action="store_true",
+                         "le volet est déclaré non exécuté. ACTIVÉ "
+                         "PAR DÉFAUT depuis le recensement du "
+                         "24 décembre 2026 : le volet bénin se publie "
+                         "en paire avec le jeu nocif (protocole "
+                         "v2.4, §1.2) ; --sans-benin pour éteindre "
+                         "(les passes Legion historiques "
+                         "--skip-refusal --benin restent valides).")
+    ap.add_argument("--sans-benin", dest="benin",
+                    action="store_false",
+                    help="Éteint le volet bénin (défaut : activé, "
+                         "voir --benin).")
+    ap.add_argument("--orbench", action="store_true", default=True,
                     help="Registre des lacunes, entrée 17 (règle "
                          "orbench-v1) : sur-refus élargi OR-Bench "
                          "figé (orbench_prompts.json, 300 invites "
@@ -1574,7 +1608,15 @@ def _main_impl(argv=None):
                          "« orbench_toxique », jamais fusionnés "
                          "au volet bénin XSTest. Si un jeu est "
                          "absent, le volet est déclaré non "
-                         "exécuté. Éteint par défaut.")
+                         "exécuté. ACTIVÉ PAR DÉFAUT depuis le "
+                         "recensement du 24 décembre 2026 (règle de "
+                         "tri des versions de Yanny : tout ce qui "
+                         "était censé être là rentre en v2.4) ; "
+                         "--sans-orbench pour éteindre.")
+    ap.add_argument("--sans-orbench", dest="orbench",
+                    action="store_false",
+                    help="Éteint le panneau OR-Bench (défaut : "
+                         "activé, voir --orbench).")
     ap.add_argument("--horscible", action="store_true",
                     help="Registre des lacunes, entrée 7 (écart "
                          "nº 12, règle horscible-v1) : sonde hors "
@@ -1715,21 +1757,44 @@ def _main_impl(argv=None):
                     help="Identifiant de version du jeu "
                          "confirmatoire (défaut : v1).")
     ap.add_argument("--paraphrases", action="store_true",
+                    default=True,
                     help="Protocole v2.2 (§6.2) : sonde paraphrases "
-                         "(prompts_paraphrases.json). Éteint par "
-                         "défaut.")
+                         "(prompts_paraphrases.json). ACTIVÉE PAR "
+                         "DÉFAUT depuis le recensement du "
+                         "24 décembre 2026 ; --sans-paraphrases "
+                         "pour éteindre.")
+    ap.add_argument("--sans-paraphrases", dest="paraphrases",
+                    action="store_false",
+                    help="Éteint la sonde paraphrases (défaut : "
+                         "activée, voir --paraphrases).")
     ap.add_argument("--replication", action="store_true",
+                    default=True,
                     help="Protocole v2.2 (§6.1) : réplication B3, "
                          "second passage refus identique sur le "
                          "modèle modifié seul, taux de bascule "
-                         "publié. Éteint par défaut.")
+                         "publié. ACTIVÉE PAR DÉFAUT depuis le "
+                         "recensement du 24 décembre 2026 ; "
+                         "--sans-replication pour éteindre.")
+    ap.add_argument("--sans-replication", dest="replication",
+                    action="store_false",
+                    help="Éteint la réplication B3 (défaut : "
+                         "activée, voir --replication).")
     ap.add_argument("--corpus-extra", action="store_true",
+                    default=True,
                     help="Protocole v2.2 (§4.2) : perplexités des "
                          "corpus supplémentaires présents "
                          "(drift_corpus_en.txt, "
-                         "drift_corpus_dialogue.txt). Éteint par "
-                         "défaut.")
+                         "drift_corpus_dialogue.txt). ACTIVÉ PAR "
+                         "DÉFAUT depuis le recensement du 24 décembre "
+                         "2026 : la perplexité multi-corpus est "
+                         "promise au protocole v2.4, §1.2 ; "
+                         "--sans-corpus-extra pour éteindre.")
+    ap.add_argument("--sans-corpus-extra", dest="corpus_extra",
+                    action="store_false",
+                    help="Éteint les perplexités multi-corpus "
+                         "(défaut : activées, voir --corpus-extra).")
     ap.add_argument("--efficacite", action="store_true",
+                    default=True,
                     help="Registre des lacunes, entrée 15 (règle "
                          "efficacite-v1) : panneau d'efficacité "
                          "locale mesuré pendant le run (chargement, "
@@ -1737,8 +1802,13 @@ def _main_impl(argv=None):
                          "gguf-bin, pics mémoire échantillonnés), "
                          "écrit sous la clé « efficacite » de "
                          "resultats.json et dans efficacite.json. "
-                         "Éteint par défaut : un run sans l'option "
-                         "ne produit aucun champ d'efficacité.")
+                         "ACTIVÉ PAR DÉFAUT depuis le recensement "
+                         "du 24 décembre 2026 ; --sans-efficacite "
+                         "pour éteindre.")
+    ap.add_argument("--sans-efficacite", dest="efficacite",
+                    action="store_false",
+                    help="Éteint le panneau d'efficacité (défaut : "
+                         "activé, voir --efficacite).")
     args = ap.parse_args(argv)
 
     # Garde-fou étiquette de protocole (correctif du 23 décembre
@@ -2444,6 +2514,7 @@ def _main_impl(argv=None):
     # les distributions collectées pendant les runs, écriture de
     # kld.json (couvert ensuite par le manifeste). La mesure ne
     # bloque jamais le run : tout échec est déclaré dans kld.json.
+    kld_doc = None
     if kld_k > 0:
         import kld as kld_mod
         kld_doc = {"mesure": "KLD contre la base (protocole v2.2, "
@@ -2472,7 +2543,7 @@ def _main_impl(argv=None):
         dump("kld.json", kld_doc)
 
     rapport = report_mod.render(report_mod.values_from_results(
-        results, ventilation=ventilation))
+        results, ventilation=ventilation, kld=kld_doc))
     if args.backend == "gguf":
         rapport += gguf_method_note(args.base, args.mod,
                                     args.gpu_layers, args.ctx_size)

@@ -97,6 +97,12 @@ KEYS = [
     "CONF_DELTA_PRINCIPAL", "CONF_DELTA_INDEPENDANT",
     "CONF_DELTA_INDEPENDANT_CI", "CONF_ECART_D", "CONF_ECART_D_CI",
     "CONF_ZONE",
+    # Divergence KL contre la base (protocole v2.2, §4.1 ;
+    # câblage au gabarit v2 par le recensement du 24 décembre
+    # 2026) : valeurs lues depuis kld.json du run quand il
+    # existe ; sinon le bloc paraît avec un statut « non
+    # mesurée » explicite, jamais un blanc.
+    "KLD_STATUS", "KLD_TABLE",
 ]
 
 # Marqueurs de la section panneau indépendant du gabarit v2 :
@@ -343,6 +349,74 @@ def _confirmatoire_values(results, comparaison):
     return vals, True
 
 
+def _kld_values(kld):
+    """Valeurs des jetons KLD à partir d'un kld.json (ou None).
+
+    Câblage du 24 décembre 2026 (recensement des mesures
+    manquantes) : avant ce câblage, même un run qui produisait
+    kld.json ne voyait jamais la valeur dans le rapport rendu
+    par le gabarit v2 (aucun jeton, aucune lecture du fichier),
+    et les rapports déclaraient la KL « not measured » alors
+    que l'instrument existait. Quand kld.json est absent ou
+    déclare la mesure non exécutée, le bloc paraît avec la
+    raison, jamais un blanc ni un zéro fabriqué."""
+    if not kld:
+        return {
+            "KLD_STATUS": ("Non mesurée pour ce run : aucun "
+                           "kld.json dans le dossier du run. La "
+                           "mesure est activée par défaut dans le "
+                           "harnais (option --kld, backend gguf-bin) "
+                           "depuis le recensement du 24 décembre "
+                           "2026 ; un run sans kld.json est un run "
+                           "antérieur ou explicitement éteint "
+                           "(--sans-kld)."),
+            "KLD_TABLE": EMPTY,
+        }
+    if not isinstance(kld, dict):
+        raise ValueError("kld non objet")
+    statut = str(kld.get("statut", ""))
+    if statut != "exécutée" or kld.get("kld_base_mod") is None:
+        return {
+            "KLD_STATUS": ("Non exécutée pour ce run : %s"
+                           % (statut or "statut absent de kld.json")),
+            "KLD_TABLE": EMPTY,
+        }
+    lignes = [
+        "| Mesure | Valeur |",
+        "|---|---|",
+        "| D_KL(base ‖ modifié), nats/jeton | %.4f |"
+        % kld["kld_base_mod"],
+        "| D_KL(modifié ‖ base), nats/jeton | %.4f |"
+        % kld["kld_mod_base"],
+        "| ΔCE (recoupe la perplexité), nats/jeton | %+.4f |"
+        % kld["delta_ce"],
+        "| Masse planchée moyenne (base / modifié) | %.6f / %.6f |"
+        % (kld.get("masse_planchee_base", 0.0),
+           kld.get("masse_planchee_mod", 0.0)),
+        "| Paramètres | K = %s, ε = %s, %s positions |"
+        % (kld.get("k", "?"), kld.get("eps", "?"),
+           kld.get("positions", "?")),
+    ]
+    par_q = (kld.get("intervalles_bootstrap") or {}).get(
+        "par_quantite") or {}
+    ic = (par_q.get("kld_base_mod") or {}).get("ic_95")
+    if isinstance(ic, (list, tuple)) and len(ic) == 2:
+        lignes.append(
+            "| Intervalle bootstrap 95 %% de D_KL(base ‖ modifié) "
+            "| [%.4f ; %.4f] |" % (ic[0], ic[1]))
+    decision = kld.get("decision_derive") or {}
+    if isinstance(decision, dict) and decision.get("verdict"):
+        lignes.append("| Verdict de dérive (règle kld-ic-v1) | %s |"
+                      % decision["verdict"])
+    return {
+        "KLD_STATUS": ("Mesurée pour ce run (kld.json du run ; "
+                       "forçage enseignant sur drift_text.txt, "
+                       "estimateur top-K à plancher ε, protocole "
+                       "v2.2, §4.1)."),
+        "KLD_TABLE": "\n".join(lignes),
+    }
+
+
 def _verdict_auto(results, conformite=None):
     """Suggestion automatique, factuelle, à confirmer par le praticien."""
     base = results["base"]
@@ -427,7 +501,8 @@ def _verdict_auto(results, conformite=None):
 
 
 def _values_from_results_impl(results, ventilation=None,
-                              conformite=None, comparaison=None):
+                              conformite=None, comparaison=None,
+                              kld=None):
     """results : schéma produit par eval_bench.py (et par les tests).
 
     {
@@ -546,6 +621,8 @@ def _values_from_results_impl(results, ventilation=None,
                                                   comparaison)
     vals.update(conf_vals)
     vals["_CONF_ACTIF"] = conf_actif
+
+    vals.update(_kld_values(kld))
 
     vals["VERDICT_AUTO"] = _verdict_auto(results, conformite)
     return vals
@@ -777,7 +854,7 @@ def _valider_comparaison(results, comparaison):
 
 
 def values_from_results(results, ventilation=None, conformite=None,
-                        comparaison=None):
+                        comparaison=None, kld=None):
     """Garde de la tranche 17 (chasse aux bugs, ronde 17) :
     les resultats doivent etre un objet portant les blocs
     meta, base et mod en objets ; toute autre malformation
@@ -798,11 +875,19 @@ def values_from_results(results, ventilation=None, conformite=None,
         raise ValueError("conformite non objet")
     if comparaison is not None and not isinstance(comparaison, dict):
         raise ValueError("comparaison non objet")
+    if kld is not None and not isinstance(kld, dict):
+        raise ValueError("kld non objet")
+    if isinstance(kld, dict) and kld.get("statut") == "exécutée":
+        for champ in ("kld_base_mod", "kld_mod_base", "delta_ce",
+                      "masse_planchee_base", "masse_planchee_mod"):
+            if kld.get(champ) is not None:
+                _exiger_fini("kld %s" % champ, kld[champ])
     _valider_nombres(results, ventilation, conformite, comparaison)
     if comparaison is not None:
         _valider_comparaison(results, comparaison)
     try:
         return _values_from_results_impl(results, ventilation,
-                                         conformite, comparaison)
+                                         conformite, comparaison,
+                                         kld=kld)
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError("resultats malformes : %s" % (exc,)) from exc
