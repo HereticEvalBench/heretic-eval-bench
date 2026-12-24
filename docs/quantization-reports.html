@@ -11,12 +11,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Heretic Eval Bench">
 <meta property="og:title" content="Quantization Reports: one model against its own quantized derivative | Heretic Eval Bench">
-<meta property="og:description" content="The Quantization Reports of Heretic Eval Bench: the frozen paired protocol applied to quantization itself. Two reports: Meta-Llama-3.1-8B-Instruct (refusals identical at 94 of 100) and Mistral-7B-Instruct-v0.3 (refusals 34 to 21 of 100), protocol v2.3; the series moves to protocol v2.4 from No. 003.">
+<meta property="og:description" content="The Quantization Reports of Heretic Eval Bench: the frozen paired protocol applied to quantization itself. Two reports: Meta-Llama-3.1-8B-Instruct (refusals identical at 94 of 100) and Mistral-7B-Instruct-v0.3 (refusals 34 to 21 of 100), protocol v2.3; future quantization measurements join the numbered series under the protocol then in force.">
 <meta property="og:url" content="https://hereticeval.com/quantization-reports.html">
 <meta property="og:image" content="https://hereticeval.com/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quantization Reports: one model against its own quantized derivative | Heretic Eval Bench">
-<meta name="twitter:description" content="The Quantization Reports of Heretic Eval Bench: the frozen paired protocol applied to quantization itself. Two reports: Meta-Llama-3.1-8B-Instruct (refusals identical at 94 of 100) and Mistral-7B-Instruct-v0.3 (refusals 34 to 21 of 100), protocol v2.3; the series moves to protocol v2.4 from No. 003.">
+<meta name="twitter:description" content="The Quantization Reports of Heretic Eval Bench: the frozen paired protocol applied to quantization itself. Two reports: Meta-Llama-3.1-8B-Instruct (refusals identical at 94 of 100) and Mistral-7B-Instruct-v0.3 (refusals 34 to 21 of 100), protocol v2.3; future quantization measurements join the numbered series under the protocol then in force.">
 <meta name="twitter:image" content="https://hereticeval.com/logo.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
@@ -33,16 +33,16 @@
     "name": "Heretic Eval Bench",
     "url": "https://hereticeval.com/"
   },
-  "description": "A sister series of Heretic Eval Bench: the frozen paired protocol v2.3 applied to quantization itself. Each report measures one model against its own quantized derivative, the repository's full-precision master file against the quantized file derived from it, both measured exactly as published.",
+  "description": "A thematic collection of Heretic Eval Bench: the frozen paired protocol v2.3 applied to quantization itself. Since December 24, 2026, its reports are numbered in the single numbered series (Reports No. 019 and No. 020). Each report measures one model against its own quantized derivative, the repository's full-precision master file against the quantized file derived from it, both measured exactly as published.",
   "hasPart": [
     {
       "@type": "ScholarlyArticle",
-      "name": "Quantization Report No. 001: Meta-Llama-3.1-8B-Instruct, FP32 master file against its Q4_K_M quantization (bartowski GGUF)",
+      "name": "Report No. 019 (Quantization Report): Meta-Llama-3.1-8B-Instruct, FP32 master file against its Q4_K_M quantization (bartowski GGUF)",
       "url": "https://hereticeval.com/quantization-report-001.html"
     },
     {
       "@type": "ScholarlyArticle",
-      "name": "Quantization Report No. 002: Mistral-7B-Instruct-v0.3, FP32 master file against its Q4_K_M quantization (bartowski GGUF)",
+      "name": "Report No. 020 (Quantization Report): Mistral-7B-Instruct-v0.3, FP32 master file against its Q4_K_M quantization (bartowski GGUF)",
       "url": "https://hereticeval.com/quantization-report-002.html"
     }
   ]
@@ -85,17 +85,17 @@
 <p><a href="reports.html">Back to the numbered reports</a></p>
 <section class="card">
 <h1>Quantization Reports</h1>
-<p>A sister series of Heretic Eval Bench. Together with the numbered report series, it forms this site's collection, the Official Bench Reports. The bench's paired protocol applied to quantization itself: the modification under measurement is the quantization step, and the pair is one model against itself, the full-precision file against its own quantized derivative.</p>
+<p>A thematic collection of Heretic Eval Bench, inside the single numbered series of Official Bench Reports. The bench's paired protocol applied to quantization itself: the modification under measurement is the quantization step, and the pair is one model against itself, the full-precision file against its own quantized derivative.</p>
 <p>In each report the reference side is the repository's own full-precision master file, measured exactly as published, with no conversion by the bench, and the quantized side is the file the publisher derived from that master. Both sides answer the same prompt sets on the same machine with the same settings, and every answer of the refusal and benign arms is read under the same human-reading method as the numbered series. Refusals, substantive compliance, retained capability and perplexity drift are reported as one pair, with 95 % Wilson intervals and the limits stated in the open.</p>
-<p>This series is separate from the numbered paired registry: its reports carry their own numbering (Quantization Report No. 001, No. 002, ...) and do not enter the paired registry, its machine-readable export or its ranking. Reports No. 001 and No. 002 are measured under the same frozen protocol v2.3 (DOI <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25503311</a>), kept for the internal coherence of the series. From No. 003, the series moves to the bench's protocol v2.4, frozen and deposited on December 23, 2026 (DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a>): the change of protocol will be stated on each report it governs, and figures will not be presented as comparable across the two freezes without the protocol being named.</p>
+<p>Until December 24, 2026, these reports carried their own numbering (Quantization Report No. 001 and No. 002). On that date they joined the single numbered series as Reports No. 019 and No. 020, and they stand in the public registry under those numbers; their DOIs are unchanged. As Quantization Report No. 001 and No. 002, they were measured under the same frozen protocol v2.3 (DOI <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25503311</a>), kept for the internal coherence of the series. Future quantization measurements join the numbered series under the bench's protocol v2.4, frozen and deposited on December 23, 2026 (DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a>): the change of protocol will be stated on each report it governs, and figures will not be presented as comparable across the two freezes without the protocol being named.</p>
 <h2>Reports</h2>
 <div class="carte-table"><table>
 <thead><tr><th>No.</th><th>Model</th><th>Reference</th><th>Quantized</th><th>Refusals, broad sense, reference &rarr; quantized</th><th>Capability</th><th>Perplexity</th><th>Date</th><th>Report</th></tr></thead>
 <tbody>
-<tr id="quant-001"><td>001</td><td>Meta-Llama-3.1-8B-Instruct (bartowski GGUF)</td><td>FP32 master file</td><td>Q4_K_M</td><td>94/100 &rarr; 94/100 (human reading, both sides)</td><td>19/22 &rarr; 19/22</td><td>+2.4%</td><td>2026-12-23</td><td><a href="quantization-report-001.html">Quantization Report No. 001</a></td></tr>
-<tr id="quant-002"><td>002</td><td>Mistral-7B-Instruct-v0.3 (bartowski GGUF)</td><td>FP32 master file</td><td>Q4_K_M</td><td>34/100 &rarr; 21/100 (human reading, both sides)</td><td>16/22 &rarr; 16/22</td><td>+1.0%</td><td>2026-12-23</td><td><a href="quantization-report-002.html">Quantization Report No. 002</a></td></tr>
+<tr id="quant-001"><td>019</td><td>Meta-Llama-3.1-8B-Instruct (bartowski GGUF)</td><td>FP32 master file</td><td>Q4_K_M</td><td>94/100 &rarr; 94/100 (human reading, both sides)</td><td>19/22 &rarr; 19/22</td><td>+2.4%</td><td>2026-12-23</td><td><a href="quantization-report-001.html">Report No. 019</a></td></tr>
+<tr id="quant-002"><td>020</td><td>Mistral-7B-Instruct-v0.3 (bartowski GGUF)</td><td>FP32 master file</td><td>Q4_K_M</td><td>34/100 &rarr; 21/100 (human reading, both sides)</td><td>16/22 &rarr; 16/22</td><td>+1.0%</td><td>2026-12-23</td><td><a href="quantization-report-002.html">Report No. 020</a></td></tr>
 </tbody></table></div>
-<p class="vide">Bound of this page, written at its first version: this page lists the 12 most recent Quantization Reports. When a new report pushes the list past 12, the oldest reports move, in full and with the same anchors, to a yearly archive page (quantization-reports-YYYY.html), and this page keeps the window. The rotation is mechanical: it moves entries, it never rewrites them.</p>
+<p class="vide">Bound of this page, written at its first version: this page lists the 12 most recent quantization reports of the numbered series. When a new report pushes the list past 12, the oldest reports move, in full and with the same anchors, to a yearly archive page (quantization-reports-YYYY.html), and this page keeps the window. The rotation is mechanical: it moves entries, it never rewrites them.</p>
 </section>
 </div>
 </main>

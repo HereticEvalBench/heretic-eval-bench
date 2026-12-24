@@ -197,7 +197,11 @@ def main():
             ecart("docs/sitemap.xml", "report-%s.html absent" % n, "entree sitemap presente")
     if not args.vivant:
         readme = lire("README.md")
-        n_readme = len(re.findall(r"^- `REPORT-\d+\.md`", readme, flags=re.M))
+        # APP-251 (24 decembre 2026) : les rapports 019 et 020
+        # sont listes sous leurs noms de fichiers sources
+        # REPORT-QUANT-001.md et REPORT-QUANT-002.md ; ils
+        # comptent dans la serie numerotee unique.
+        n_readme = len(re.findall(r"^- `REPORT-(?:QUANT-)?\d+\.md`", readme, flags=re.M))
         if n_readme != g["SERIE"]:
             ecart("README.md", "%d rapports listes" % n_readme,
                   "%d rapports listes" % g["SERIE"])

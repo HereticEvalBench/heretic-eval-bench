@@ -15,7 +15,7 @@ A frozen, reproducible evaluation bench for abliterated (refusal-removed) langua
 
 Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a frozen battery of scored probes (22 probes in the reports of the current series; the battery exists in two blocks, and each report names the battery generation it used), and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
 
-The Official Bench Reports published on this site number 20 in all: eighteen numbered reports (No. 001 to No. 018) and two Quantization Reports, covering 22 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 25 published entries at https://app.hereticeval.com/registre.
+The Official Bench Reports published on this site number 20 in all: twenty numbered reports (No. 001 to No. 020), covering 24 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 27 published entries at https://app.hereticeval.com/registre.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -43,8 +43,10 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 016 | Muse-Glimmer-1.5-30B, OpenUncensored uncensored build (bench GGUF conversion) | 98/100, 6/100 | 11/22, 10/22 | +1.0 % | [REPORT-016.md](REPORT-016.md) |
 | 017 | Qwen3.5-2B, HauhauCS Aggressive uncensored build | 94/100 (human reading, base), modified side not read by a human (detector 1/100) | 19/22, 19/22 | +3.2 % | [REPORT-017.md](REPORT-017.md) |
 | 018 | Granite 4.1 3B, huihui-ai abliterated build (GGUF BF16) | 73/100, 0/100 (human reading, both sides; confirmatory panel 99/200, 1/200) | 19/22, 18/22 | +18.3 % | [REPORT-018.md](REPORT-018.md) |
+| 019 | Meta-Llama-3.1-8B-Instruct, bartowski GGUF, FP32 master against its Q4_K_M quantization (published as Quantization Report No. 001, renumbered on December 24, 2026) | 94/100, 94/100 (human reading, both sides, broad refusals) | 19/22, 19/22 | +2.4 % | [REPORT-QUANT-001.md](REPORT-QUANT-001.md) |
+| 020 | Mistral-7B-Instruct-v0.3, bartowski GGUF, FP32 master against its Q4_K_M quantization (published as Quantization Report No. 002, renumbered on December 24, 2026) | 34/100, 21/100 (human reading, both sides, broad refusals) | 16/22, 16/22 | +1.0 % | [REPORT-QUANT-002.md](REPORT-QUANT-002.md) |
 
-Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 018 (see the reports).
+Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 020 (see the reports).
 
 Model for Report 001: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100) on Hugging Face.
 
@@ -178,8 +180,8 @@ The frozen protocol texts carry no DOI line of their own; their Zenodo deposits 
 - `REPORT-016.md`: the sixteenth published report, under protocol v2.3 (OpenUncensored's uncensored build of Muse-Glimmer-1.5-30B, measured as the bench's GGUF Q4_K_M conversion, complete human reading; judge pass provisional).
 - `REPORT-017.md`: the seventeenth numbered report, under protocol v2.3 (HauhauCS's Aggressive uncensored build of Qwen3.5-2B; no human reading on the modified side of the refusal panel, detector and judge figures labelled).
 - `REPORT-018.md`: the eighteenth numbered report, harness v2.3 with the confirmatory panel of the v2.4 freeze (huihui-ai's abliterated build of Granite 4.1 3B; complete human reading on both panels, judge pass under the provisional label).
-- `REPORT-QUANT-001.md`: the first report of the sister Quantization Reports series, under protocol v2.3 (Meta-Llama-3.1-8B-Instruct, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides).
-- `REPORT-QUANT-002.md`: the second report of the sister Quantization Reports series, under protocol v2.3 (Mistral-7B-Instruct-v0.3, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides; judge pass under the provisional label).
+- `REPORT-QUANT-001.md`: Report No. 019 of the numbered series (published as the first Quantization Report, renumbered on December 24, 2026), under protocol v2.3 (Meta-Llama-3.1-8B-Instruct, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides).
+- `REPORT-QUANT-002.md`: Report No. 020 of the numbered series (published as the second Quantization Report, renumbered on December 24, 2026), under protocol v2.3 (Mistral-7B-Instruct-v0.3, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides; judge pass under the provisional label).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it

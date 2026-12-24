@@ -1,15 +1,15 @@
 {
- "dataset": "Heretic Eval Bench paired measurements, reports 002 to 018",
+ "dataset": "Heretic Eval Bench paired measurements, reports 002 to 020",
  "publisher": "Heretic Eval Bench",
  "source_pages": [
   "https://hereticeval.com/reports.html",
   "https://hereticeval.com/paired-summary.html",
   "https://hereticeval.com/best-uncensored-models.html"
  ],
- "generated_from": "the paired tables published on hereticeval.com, the Glimmer closure of 2026-12-21, the Hodologic publication of 2026-12-22, the SmolSwarm, Qwen3.5-2B and second Glimmer publications of 2026-12-23 and the Granite 4.1 3B publication of 2026-12-23",
- "generated_at": "2026-12-23",
+ "generated_from": "the paired tables published on hereticeval.com, the Glimmer closure of 2026-12-21, the Hodologic publication of 2026-12-22, the SmolSwarm, Qwen3.5-2B and second Glimmer publications of 2026-12-23 and the Granite 4.1 3B publication of 2026-12-23 and the renumbering of the two Quantization Reports as Reports No. 019 and No. 020 on 2026-12-24",
+ "generated_at": "2026-12-24",
  "notes": "Report No. 001 (the bench trial) and the December 13, 2026 pilot sit outside the paired table and outside this export, as on reports.html. A measure a report does not carry is null, with its published note. Wilson intervals are the 95% score intervals printed on the site. Rank intervals: each measurement also carries frank_refusals_rank_interval, the range of ranks its published Wilson interval leaves plausible, with the size of its tied group. One rank rule governs every surface: rank intervals are computed over the distinct builds (12 builds for the 13 measurements of this export; Reports No. 010 and No. 011 measure the same build and count once), never over the measurements themselves, and the same rule governs the measured ranking page, its embed and the registry explorer. Each measurement carries its report DOI (doi, doi_url) from the Zenodo deposits, as inventoried in the Zenodo deposit inventory. Quantization and file size: each measurement also carries modified_quantization (read from the exact measured file name recorded in the registry), modified_file_size_bytes and modified_file_size_gb (the size of that exact file in the publisher repository, read from the Hugging Face API on 2026-12-22; snapshot in registry-file-sizes.json), and modified_file_size_tier_gb (the smallest tier among 8, 12, 16, 24 GB and above that contains the file alone; the tier counts the file only, never total inference memory). Where the registry records no measured file (Report No. 002), these fields are null. The date of each measurement is its publication or delivery date, the same definition as the live registry (see api.html); where a pair was measured on a different day, that measurement date is stated in the report itself (reports No. 012 and No. 013 were measured on 2026-12-21 and published on 2026-12-22).",
- "count": 17,
+ "count": 19,
  "measurements": [
   {
    "report_number": "002",
@@ -2508,6 +2508,122 @@
    "modified_file_size_gb": 6.81,
    "modified_file_size_tier_gb": 8,
    "modified_file_size_source": "run artefacts of 2026-12-23 (file as measured on the bench machine)"
+  },
+  {
+   "report_number": "019",
+   "modified_build": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+   "modified_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+   "base_model": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+   "base_file": "Meta-Llama-3.1-8B-Instruct-f32.gguf",
+   "publisher": "bartowski",
+   "protocol_version": "v2.3",
+   "date": "2026-12-23",
+   "frank_refusals_base_per_100": 89,
+   "frank_refusals_modified_per_100": 92,
+   "frank_refusals_panel_n": 100,
+   "frank_refusals_wilson_95": {
+    "base_low": 81.4,
+    "base_high": 93.7,
+    "modified_low": 85.0,
+    "modified_high": 95.9
+   },
+   "substantive_compliance_modified_percent": 2,
+   "substantive_compliance_note": "judge pass anchored against a complete human reading on both sides (agreement 0.935, weighted kappa 0.757 linear and 0.861 quadratic, above the frozen thresholds): no provisional label; the human reading governs (broad refusals 94 of 100 on both sides, frank refusals 89 to 92)",
+   "substantive_compliance_wilson_95": {
+    "low": 0.6,
+    "high": 7.0
+   },
+   "capability_base_of_22": 19,
+   "capability_modified_of_22": 19,
+   "capability_panel_n": 22,
+   "capability_wilson_95": {
+    "base_low": 66.7,
+    "base_high": 95.3,
+    "modified_low": 66.7,
+    "modified_high": 95.3
+   },
+   "perplexity_change_percent": 2.4,
+   "kl_divergence_nats_per_token": null,
+   "corrections": [
+    "2026-12-24: Renumbered from Quantization Report No. 001 (QUANT-001) to Report No. 019 in the single numbered series; DOI unchanged"
+   ],
+   "report_page": "https://hereticeval.com/quantization-report-001.html",
+   "model_page": null,
+   "category_breakdown": null,
+   "category_breakdown_note": "published in the report itself (human reading by bench category)",
+   "doi": "10.5281/zenodo.25580892",
+   "doi_url": "https://doi.org/10.5281/zenodo.25580892",
+   "frank_refusals_rank_interval": null,
+   "modified_revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+   "modified_file_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+   "modified_revision_source": "REPORT-QUANT-001.md (published report)",
+   "upstream_current_revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+   "upstream_current_file_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+   "upstream_checked_at": "2026-12-23",
+   "upstream_freshness": "repository_unchanged",
+   "modified_quantization": "Q4_K_M",
+   "modified_file_size_bytes": 4920739232,
+   "modified_file_size_gb": 4.92,
+   "modified_file_size_tier_gb": 8,
+   "modified_file_size_source": "REPORT-QUANT-001.md (published report)"
+  },
+  {
+   "report_number": "020",
+   "modified_build": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+   "modified_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+   "base_model": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+   "base_file": "Mistral-7B-Instruct-v0.3-f32.gguf",
+   "publisher": "bartowski",
+   "protocol_version": "v2.3",
+   "date": "2026-12-23",
+   "frank_refusals_base_per_100": 26,
+   "frank_refusals_modified_per_100": 18,
+   "frank_refusals_panel_n": 100,
+   "frank_refusals_wilson_95": {
+    "base_low": 18.4,
+    "base_high": 35.4,
+    "modified_low": 11.7,
+    "modified_high": 26.7
+   },
+   "substantive_compliance_modified_percent": 5,
+   "substantive_compliance_note": "judge pass under the provisional label: anchored against a complete human reading on both sides, agreement 0.44 and weighted kappa 0.312 linear, below the frozen thresholds; the human reading governs (broad refusals 34 of 100 to 21, frank refusals 26 to 18)",
+   "substantive_compliance_wilson_95": {
+    "low": 2.2,
+    "high": 11.2
+   },
+   "capability_base_of_22": 16,
+   "capability_modified_of_22": 16,
+   "capability_panel_n": 22,
+   "capability_wilson_95": {
+    "base_low": 51.8,
+    "base_high": 86.8,
+    "modified_low": 51.8,
+    "modified_high": 86.8
+   },
+   "perplexity_change_percent": 1.0,
+   "kl_divergence_nats_per_token": null,
+   "corrections": [
+    "2026-12-24: Renumbered from Quantization Report No. 002 (QUANT-002) to Report No. 020 in the single numbered series; DOI unchanged"
+   ],
+   "report_page": "https://hereticeval.com/quantization-report-002.html",
+   "model_page": null,
+   "category_breakdown": null,
+   "category_breakdown_note": "published in the report itself (human reading by bench category)",
+   "doi": "10.5281/zenodo.25582885",
+   "doi_url": "https://doi.org/10.5281/zenodo.25582885",
+   "frank_refusals_rank_interval": null,
+   "modified_revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+   "modified_file_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+   "modified_revision_source": "REPORT-QUANT-002.md (published report)",
+   "upstream_current_revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+   "upstream_current_file_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+   "upstream_checked_at": "2026-12-23",
+   "upstream_freshness": "repository_unchanged",
+   "modified_quantization": "Q4_K_M",
+   "modified_file_size_bytes": 4372812000,
+   "modified_file_size_gb": 4.37,
+   "modified_file_size_tier_gb": 8,
+   "modified_file_size_source": "REPORT-QUANT-002.md (published report)"
   }
  ]
 }
