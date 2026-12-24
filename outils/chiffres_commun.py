@@ -591,10 +591,10 @@ REGLES = [
     # SERVICES.md (surface GitHub du depot) : serie numerotee
     ("SERVICES.md",
      r"## Proof: " + _ALTERN_EN + r" public reports",
-     lambda g, c: "## Proof: %s public reports" % mot_en(g["SERIE"])),
+     lambda g, c: "## Proof: %s public reports" % mot_en(g["TOTAL_PUBLICS"])),
     ("SERVICES.md",
      _ALTERN_EN_CAP + r" paired reports are public",
-     lambda g, c: "%s paired reports are public" % mot_en(g["SERIE"], capitale=True)),
+     lambda g, c: "%s paired reports are public" % mot_en(g["TOTAL_PUBLICS"], capitale=True)),
 ]
 
 
