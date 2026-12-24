@@ -23,6 +23,25 @@ cette borne :
 Les lignes pilotes et plateforme de reports.html ne tournent jamais :
 seuls les rapports numerotes comptent dans la fenetre. L'explorateur de
 reports.html garde le registre complet : il n'est pas touche.
+
+ORDRE DU TABLEAU (SITE-134, 24 dec. 2026) : le tableau principal de
+reports.html doit emettre la serie numerotee en decroissant strict
+(du plus recent au plus ancien), sans interruption, et les lignes hors
+serie (validation de la paire nulle, etc.) apres le bloc numerote.
+L'ItemList JSON-LD de la meme page suit sa convention propre : croissant
+strict des numeros, hors serie en dernier, positions sequentielles.
+Les insertions ligne a ligne des scripts de publication ont casse cet
+ordre le 24 dec. 2026 (016, validation, 018, 017 en tete) ; le tri est
+donc mecanise ici, jamais retouche a la main :
+
+  python3 outils/borner-rapports.py --trier
+      Reordonne mecaniquement le tableau principal et l'ItemList de
+      reports.html selon les regles ci-dessus (lignes deplacees a
+      l'identique, jamais reecrites ; positions JSON-LD renumerotees).
+
+  python3 outils/borner-rapports.py --verifier
+      Verifie en plus l'ordre des deux representations et echoue
+      (code 1) si l'une d'elles n'est pas canonique.
 """
 import argparse, json, pathlib, re, sys
 
@@ -46,6 +65,92 @@ def lignes_rapports_paired(texte: str):
     """Paragraphes « Report NNN: ... » de la section recapitulative."""
     return [(m.group(1), m.group(0)) for m in
             re.finditer(r'<p>Report (\d{3}):.*?</p>', texte, re.S)]
+
+def _tbody_principal(texte):
+    """Le <tbody> du tableau principal de reports.html (celui qui porte
+    les lignes id=\"report-NNN\"), ou None."""
+    for m in re.finditer(r'<tbody[^>]*>(.*?)</tbody>', texte, re.S):
+        if 'id="report-' in m.group(1):
+            return m
+    return None
+
+def lignes_tableau_principal(texte):
+    """Toutes les lignes <tr id=\"...\"> du tableau principal, dans
+    l'ordre du fichier : (identifiant, numero ou None si hors serie,
+    texte complet de la ligne, blanc initial compris)."""
+    m = _tbody_principal(texte)
+    if not m:
+        return []
+    out = []
+    for r in re.finditer(r'\s*<tr id="([^"]+)">.*?</tr>', m.group(1), re.S):
+        num = re.fullmatch(r'report-(\d{3})', r.group(1))
+        out.append((r.group(1), int(num.group(1)) if num else None, r.group(0)))
+    return out
+
+def ordre_canonique_tableau(lignes):
+    """Ordre exige (SITE-134) : numerotes en decroissant strict, puis
+    les lignes hors serie dans leur ordre relatif d'origine."""
+    nums = sorted((l for l in lignes if l[1] is not None), key=lambda l: -l[1])
+    hors = [l for l in lignes if l[1] is None]
+    return nums + hors
+
+def items_jsonld(texte):
+    """Items de l'ItemList JSON-LD de reports.html : (numero ou None,
+    position affichee, texte de l'objet). (None, []) si introuvable ou
+    ambigu."""
+    if len(re.findall(r'"itemListElement": \[', texte)) != 1:
+        return None, []
+    m = re.search(r'"itemListElement": \[(.*?)\n      \]', texte, re.S)
+    if not m:
+        return None, []
+    out = []
+    for it in re.finditer(r'\{ "@type": "ListItem", "position": (\d+), "name": "([^"]+)", "url": "[^"]*" \}', m.group(1)):
+        num = re.match(r'Report (\d{3}):', it.group(2))
+        out.append((int(num.group(1)) if num else None, int(it.group(1)), it.group(0)))
+    return m, out
+
+def ordre_canonique_jsonld(items):
+    """Convention de l'ItemList : croissant strict des numeros, lignes
+    hors serie en dernier."""
+    nums = sorted((i for i in items if i[0] is not None), key=lambda i: i[0])
+    hors = [i for i in items if i[0] is None]
+    return nums + hors
+
+def trier():
+    p = DOCS / "reports.html"
+    texte = p.read_text(encoding="utf-8")
+    lignes = lignes_tableau_principal(texte)
+    if not lignes:
+        print("REFUS : tableau principal introuvable dans reports.html.")
+        return 1
+    canon = ordre_canonique_tableau(lignes)
+    if [l[0] for l in canon] != [l[0] for l in lignes]:
+        m = _tbody_principal(texte)
+        corps = m.group(1)
+        dernier = None
+        for r in re.finditer(r'\s*<tr id="[^"]+">.*?</tr>', corps, re.S):
+            dernier = r
+        nouveau_corps = "".join(l[2] for l in canon) + corps[dernier.end():]
+        texte = texte[:m.start(1)] + nouveau_corps + texte[m.end(1):]
+        print("tableau principal retrie : %s." % ", ".join(l[0] for l in canon))
+    else:
+        print("tableau principal deja dans l'ordre canonique.")
+    m, items = items_jsonld(texte)
+    if m is None or not items:
+        print("REFUS : ItemList JSON-LD introuvable ou ambigu dans reports.html.")
+        return 1
+    canon_j = ordre_canonique_jsonld(items)
+    if [i[2] for i in canon_j] != [i[2] for i in items] or \
+       [i[1] for i in items] != list(range(1, len(items) + 1)):
+        morceaux = ["        " + re.sub(r'"position": \d+', '"position": %d' % pos,
+                                        obj, count=1)
+                    for pos, (_, _, obj) in enumerate(canon_j, 1)]
+        texte = texte[:m.start(1)] + "\n" + ",\n".join(morceaux) + texte[m.end(1):]
+        print("ItemList JSON-LD retriee : numeros croissants, hors serie en dernier, positions renumerotees de 1 a %d." % len(items))
+    else:
+        print("ItemList JSON-LD deja dans l'ordre canonique.")
+    p.write_text(texte, encoding="utf-8")
+    return 0
 
 def periodes_connues():
     export = json.loads((DOCS / "registry-export.json").read_text(encoding="utf-8"))
@@ -150,14 +255,34 @@ def verifier():
     paired = (DOCS / "paired-summary.html").read_text(encoding="utf-8")
     nr, np_ = len(lignes_rapports_reports(reports)), len(lignes_rapports_paired(paired))
     print("reports.html : %d rapports numerotes (borne %d) ; paired-summary.html : %d lignes (borne %d)." % (nr, BORNE, np_, BORNE))
-    return 0 if nr <= BORNE and np_ <= BORNE else 1
+    ok = nr <= BORNE and np_ <= BORNE
+    lignes = lignes_tableau_principal(reports)
+    actuel = [l[0] for l in lignes]
+    attendu = [l[0] for l in ordre_canonique_tableau(lignes)]
+    if actuel != attendu:
+        ok = False
+        print("ORDRE CASSE (SITE-134) : tableau principal de reports.html : %s ; attendu : %s." % (", ".join(actuel), ", ".join(attendu)))
+    m, items = items_jsonld(reports)
+    if m is None or not items:
+        ok = False
+        print("ORDRE NON VERIFIABLE (SITE-134) : ItemList JSON-LD introuvable ou ambigu dans reports.html.")
+    elif [i[2] for i in ordre_canonique_jsonld(items)] != [i[2] for i in items] or \
+            [i[1] for i in items] != list(range(1, len(items) + 1)):
+        ok = False
+        print("ORDRE CASSE (SITE-134) : ItemList JSON-LD de reports.html non canonique (croissant strict, hors serie en dernier, positions sequentielles).")
+    if ok:
+        print("ordre du tableau et de l'ItemList : canonique (SITE-134).")
+    return 0 if ok else 1
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--verifier", action="store_true")
     ap.add_argument("--tourner", action="store_true")
+    ap.add_argument("--trier", action="store_true")
     ap.add_argument("--defaut-periode", default=None)
     a = ap.parse_args()
     if a.tourner:
         sys.exit(tourner(a.defaut_periode))
+    if a.trier:
+        sys.exit(trier())
     sys.exit(verifier())
