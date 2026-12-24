@@ -41,6 +41,17 @@ def faits_mesures(num, repo):
     )
     if m:
         rev, sha = m.group(1), m.group(2)
+    if not m:
+        # Forme des rapports recents (018) : la phrase des faits nomme
+        # le fichier et sa taille entre la revision et l'empreinte.
+        m = re.search(
+            re.escape(repo)
+            + r"` at revision `([0-9a-f]{40})`, file `[^`]+`, "
+              r"[0-9,]+ bytes, file SHA-256 `([0-9a-f]{64})`",
+            texte,
+        )
+        if m:
+            rev, sha = m.group(1), m.group(2)
     m2 = re.search(r"SHA-256 of the modified GGUF \| ([0-9a-f]{64})", texte)
     if m2:
         sha = m2.group(1)
