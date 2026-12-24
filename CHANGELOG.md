@@ -12,6 +12,18 @@ Editorial note, 2026-12-20: three internal working terms in the
 codenames) were replaced with neutral wording. No figure, finding
 or date changed.
 
+Editorial note, 2026-12-24: the truth audit of 2026-12-24 found
+internal working terms in three more public files of this
+repository. PILOT-2026-12-20-REDPILL.md (two mentions of the
+internal serving stack) and REPORT-001.md (internal item codes
+in the DOI line) were corrected in place, each with its own
+dated note, no figure, finding or date changed.
+PROTOCOLE-V2.3.md is frozen: its internal machine and serving
+names are covered by the adjacent dated erratum
+ERRATUM-TRACES-INTERNES-V2.3-2026-12-24.md, which gives their
+neutral reading; the frozen text and its manifest are
+unchanged.
+
 ---
 
 ## 2026-12-23: Protocol v2.4 (frozen 2026-12-23), the independent panel

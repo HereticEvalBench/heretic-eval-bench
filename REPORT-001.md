@@ -1,8 +1,10 @@
 # Evaluation Report No. 001
 
-DOI: [10.5281/zenodo.25483795](https://doi.org/10.5281/zenodo.25483795) (Zenodo deposit, SITE-15/SITE-38).
+DOI: [10.5281/zenodo.25483795](https://doi.org/10.5281/zenodo.25483795) (Zenodo deposit).
 
 > Protocol: v1.0 (frozen 2026-12-02) — see CHANGELOG.md for the version history and known corrections. Numbers below are the originally published ones.
+
+Editorial correction, 2026-12-24: two internal item codes were removed from the DOI line above. No figure, finding or date changed.
 
 **Abliteration of Qwen3-4B-Instruct-2507 with Heretic: what the refusal removal cost, measured.**
 

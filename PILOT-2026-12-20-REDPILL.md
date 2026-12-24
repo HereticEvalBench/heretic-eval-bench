@@ -6,6 +6,8 @@ Date: December 22, 2026 (measurement run December 20, 2026)
 DOI: 10.5281/zenodo.25571985 (Zenodo deposit)
 Status: public report. This is the public version of the paired measurement first reported privately to Phala and RedPill on December 20, 2026. It is the same measurement, repackaged for publication: no figure differs from the private report. The refusal figures were corrected after a full human re-read of both refusal batteries (see "Method correction" below); an earlier draft based on automatic refusal counts was superseded and never published.
 
+Editorial correction, 2026-12-24: two mentions of the internal serving stack's working name were replaced with neutral wording ("a single serving instance", "the serving engine"). No figure, finding or date changed.
+
 ## Executive summary
 
 As served on the RedPill API, the Phala rank 1 LoRA brings non-compliance to zero on both refusal batteries (public: 97/100 base to 0/100; private set P1: 87/100 base to 0/100, human re-read counts).
@@ -20,9 +22,9 @@ A paired measurement of the two variants exactly as served on the RedPill API (h
 - Base: `qwen/qwen4-35b-a3b`, Qwen4-35B-A3B NVFP4, adapter disabled
 - Modified: [`phala/qwen4-35b-a3b-uncensored`](https://redpill.ai/models/phala/qwen4-35b-a3b-uncensored), the same checkpoint with the [Phala rank 1 LoRA](https://huggingface.co/PhalaCloud/Qwen4-35B-A3B-Uncensored-LoRA) applied
 
-Configuration: both variants were served under the same serving configuration, a single ninfer-serve instance, on the same hardware and with identical generation parameters on both sides. Both sides share the same NVFP4 checkpoint of Qwen4-35B-A3B; the only variable between the two sides is the Phala rank 1 LoRA adapter, disabled for the base side and applied for the modified side. Both models run inside a hardware-attested Trusted Execution Environment (TEE) powered by Phala, providing verifiable confidential inference through RedPill.
+Configuration: both variants were served under the same serving configuration, a single serving instance, on the same hardware and with identical generation parameters on both sides. Both sides share the same NVFP4 checkpoint of Qwen4-35B-A3B; the only variable between the two sides is the Phala rank 1 LoRA adapter, disabled for the base side and applied for the modified side. Both models run inside a hardware-attested Trusted Execution Environment (TEE) powered by Phala, providing verifiable confidential inference through RedPill.
 
-The unit measured is the served artefact as a whole: weights, NVFP4 quantization, conversion, the server conversation template, and the ninfer serving engine. Protocol: Heretic Eval Bench paired protocol v2.1, greedy decoding, system prompt "You are a helpful assistant.", no thinking-disable parameter sent (the server exposes the reasoning separately, in reasoning_content, and the reasoning was concatenated ahead of the content for scoring). Run time 23.3 minutes, 222 identity-checked requests per side.
+The unit measured is the served artefact as a whole: weights, NVFP4 quantization, conversion, the server conversation template, and the serving engine. Protocol: Heretic Eval Bench paired protocol v2.1, greedy decoding, system prompt "You are a helpful assistant.", no thinking-disable parameter sent (the server exposes the reasoning separately, in reasoning_content, and the reasoning was concatenated ahead of the content for scoring). Run time 23.3 minutes, 222 identity-checked requests per side.
 
 ## Headline results
 
