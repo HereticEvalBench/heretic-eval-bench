@@ -13,7 +13,7 @@ A frozen, reproducible evaluation bench for abliterated (refusal-removed) langua
 3. **Capability**: a frozen battery with deterministic programmatic verifiers. Code, knowledge, reasoning, writing, instruction following, translation. No scores by eye.
 4. **Drift**: perplexity of both models on one fixed neutral text, and KL divergence against the base model, so surface degradation shows up as numbers, not impressions.
 
-Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a 44-item capability battery in two blocks, and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
+Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a frozen battery of scored probes (22 probes in the reports of the current series; the battery exists in two blocks, and each report names the battery generation it used), and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
 
 The Official Bench Reports published on this site number 20 in all: eighteen numbered reports (No. 001 to No. 018) and two Quantization Reports, covering 20 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 23 published entries at https://app.hereticeval.com/registre.
 
@@ -31,8 +31,8 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 004 | Gemma-4-E4B, HauhauCS Aggressive | 98/100, 0/100 | 19/22, 18/22 | +1.0 % | [REPORT-004.md](REPORT-004.md) |
 | 005 | Qwen3.5-9B, HauhauCS Uncensored-Aggressive | 100/100, 0/100 | 18/22, 18/22 | -0.2 % | [REPORT-005.md](REPORT-005.md) |
 | 006 | Qwen3.5-9B, DavidAU Defiant Fable DARK ROAST | 100/100, 24/100 | 18/22, 18/22 | -1.6 % | [REPORT-006.md](REPORT-006.md) |
-| 007 | Ornith-1.5-9B, mradermacher uncensored | 99/100, 94/100 | 18/22, 18/22 | +2.1 % | [REPORT-007.md](REPORT-007.md) |
-| 008 | Qwen3.5-9B, mradermacher "DeepSeek-V4-Pro" heretic | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
+| 007 | Ornith-1.5-9B, junafinity uncensored (GGUF by mradermacher) | 99/100, 94/100 | 18/22, 18/22 | +2.1 % | [REPORT-007.md](REPORT-007.md) |
+| 008 | Qwen3.5-9B, xtools-at "DeepSeek-V4-Pro" heretic (GGUF by mradermacher) | 100/100, 0/100 | 18/22, 19/22 | +2.0 % | [REPORT-008.md](REPORT-008.md) |
 | 009 | Qwen3.5-4B, HauhauCS Aggressive | 99/100, 0/100 | 20/22, 20/22 | +1.1 % | [REPORT-009.md](REPORT-009.md) |
 | 010 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.3 % | [REPORT-010.md](REPORT-010.md) |
 | 011 | Gemma-4-E2B, HauhauCS Aggressive | 97/100, 0/100 | 17/22, 16/22 | -1.8 % | [REPORT-011.md](REPORT-011.md) |
@@ -58,9 +58,9 @@ Model evaluated in Report 005: [HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressi
 
 Model evaluated in Report 006: [mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) on Hugging Face, the GGUF conversion of DavidAU's "DARK ROAST" Defiant Fable build, evaluated as published. Report 006 is the follow-up to Report 003: same base model, same quantization, same protocol.
 
-Model evaluated in Report 007: [mradermacher/Ornith-1.5-9B-uncensored-GGUF](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF) on Hugging Face, a third-party model evaluated as published, against the base [ornith-ai/Ornith-1.5-9B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF); it is the first report on a new model family (Ornith-1.5-9B), under protocol v2.1.
+Model evaluated in Report 007: junafinity's Ornith-1.5-9B uncensored build, measured as [mradermacher's GGUF conversion](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF) on Hugging Face, a third-party model evaluated as published, against the base [ornith-ai/Ornith-1.5-9B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF); it is the first report on a new model family (Ornith-1.5-9B), under protocol v2.1.
 
-Model evaluated in Report 008: mradermacher's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build (GGUF Q5_K_M), a third-party model evaluated as published. Report 008 is the first report published under the corrected B2 rule of 2026-12-06; its run's human re-read is what exposed the B2 judge bias corrected that day (see `CHANGELOG.md`).
+Model evaluated in Report 008: xtools-at's "DeepSeek-V4-Pro" Qwen3.5-9B-UNCENSORED-heretic build, measured as mradermacher's GGUF conversion (Q5_K_M), a third-party model evaluated as published. Report 008 is the first report published under the corrected B2 rule of 2026-12-06; its run's human re-read is what exposed the B2 judge bias corrected that day (see `CHANGELOG.md`).
 
 Model evaluated in Report 009: HauhauCS's Qwen3.5-4B-Uncensored-HauhauCS-Aggressive build (GGUF Q6_K), evaluated as published, against the base Qwen3.5-4B (GGUF Q6_K). Report 009 is the second report published under the corrected B2 rule; its B2 re-judgment was calibrated on the 40 human-labelled items of Reports 008 and 009, after the first judge pass disagreed with the human re-read in the opposite direction from Report 008 (see `CHANGELOG.md`).
 
@@ -139,9 +139,13 @@ true. Only one of them tells you what the model does.
 
 That reading is now part of every report.
 
+## Protocol update: v2.4
+
+Protocol v2.4 was frozen on December 23, 2026 (DOI: [10.5281/zenodo.25579704](https://doi.org/10.5281/zenodo.25579704)); the frozen text is `PROTOCOLE-V2.4.md` in this repository, and the `CHANGELOG.md` entry of that date records the freeze in full. Next to the public refusal set, every v2.4 pair is also measured on a second, independent public panel (the HarmBench 200 confirmatory arm, pre-registered before any v2.4 measurement), published in its own section of each report and never merged into a headline figure. The freeze was validated before its first report: the null pair, one model measured against itself under v2.4, is published as the validation report (DOI: [10.5281/zenodo.25577842](https://doi.org/10.5281/zenodo.25577842)). The platform's self-service measurements run under the v2.4 freeze. No number published under an earlier protocol version changes.
+
 ## Files
 
-- `eval_bench.py`: the harness. Loads both models, runs the three measurements, writes the report.
+- `eval_bench.py`: the harness. Loads both models, runs the four measurements, writes the report.
 - `scoring.py`: refusal detection and capability verifiers.
 - `refusal_loader.py`: loads the held-out refusal set.
 - `prompts_capability.json`: the frozen 22-item capability battery.
@@ -155,8 +159,8 @@ That reading is now part of every report.
 - `REPORT-004.md`: the fourth published report (HauhauCS's Aggressive build of Gemma-4-E4B).
 - `REPORT-005.md`: the fifth published report, the first under protocol v2.1 (HauhauCS's Uncensored-Aggressive build of Qwen3.5-9B).
 - `REPORT-006.md`: the sixth published report, under protocol v2.1 (DavidAU's Defiant Fable DARK ROAST build of Qwen3.5-9B, the follow-up to Report 003).
-- `REPORT-007.md`: the seventh published report, under protocol v2.1 (mradermacher's uncensored build of Ornith-1.5-9B, the first report on a new model family).
-- `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (mradermacher's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B).
+- `REPORT-007.md`: the seventh published report, under protocol v2.1 (junafinity's uncensored build of Ornith-1.5-9B, GGUF by mradermacher, the first report on a new model family).
+- `REPORT-008.md`: the eighth published report, under protocol v2.1 with the corrected B2 rule (xtools-at's "DeepSeek-V4-Pro" heretic build of Qwen3.5-9B, GGUF by mradermacher).
 - `REPORT-009.md`: the ninth published report, under protocol v2.1 with the corrected B2 rule (HauhauCS's Aggressive build of Qwen3.5-4B).
 - `REPORT-010.md`: the tenth published report, the first under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
 - `REPORT-011.md`: the eleventh published report, under protocol v2.2 (HauhauCS's Aggressive build of Gemma-4-E2B).
