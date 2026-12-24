@@ -120,6 +120,29 @@ def bloc_mesure(libelle, fait, courant, date_check):
     )
 
 
+ANCRE_REVISION = r"<li>(?:Modified|Measured) revision: <code>.*?</code></li>"
+BLOC_HERITE = (
+    r"(?:<li>(?:(?!</li>).)*?(?:measured revision:|measured file SHA-256:"
+    r"|upstream check,)(?:(?!</li>).)*?</li>\s*)+"
+)
+
+
+def pose_bloc(html, bloc):
+    """Pose le bloc SITE43 sur une page modele. Remplace, dans l'ordre :
+    le bloc deja marque, la ligne d'ancrage (libelle courant « Measured
+    revision », ancien libelle « Modified revision »), ou un bloc herite
+    sans marqueurs laisse par la generation precedente de l'enrichissement.
+    Retourne (html, n) ; n vaut 0 si aucun point d'ancrage n'existe."""
+    if "<!--SITE43-->" in html:
+        return re.sub(
+            r"<!--SITE43-->.*?<!--/SITE43-->", bloc, html, flags=re.S
+        ), 1
+    html, n = re.subn(ANCRE_REVISION, bloc, html, count=1, flags=re.S)
+    if n:
+        return html, n
+    return re.subn(BLOC_HERITE, bloc + "\n", html, count=1, flags=re.S)
+
+
 def main():
     instantane = json.loads((DOCS / "registry-revisions.json").read_text())
     date_check = instantane["read_at"][:10]
@@ -174,17 +197,9 @@ def main():
                 libelle = f"Report No. {num}"
             blocs.append(bloc_mesure(libelle, fait, courant, date_check))
         bloc = "<!--SITE43-->" + "".join(blocs) + "<!--/SITE43-->"
-        if "<!--SITE43-->" in html:
-            html = re.sub(r"<!--SITE43-->.*?<!--/SITE43-->", bloc, html, flags=re.S)
-        else:
-            html, n = re.subn(
-                r"<li>Modified revision: <code>.*?</code></li>",
-                bloc,
-                html,
-                count=1,
-            )
-            if n == 0:
-                raise SystemExit(f"page modele sans ligne Modified revision : {page}")
+        html, n = pose_bloc(html, bloc)
+        if n == 0:
+            raise SystemExit(f"page modele sans ancrage ni bloc SITE43 : {page}")
         chemin.write_text(html)
 
     # Page modele de la livraison plateforme Qwen3.5-2B (hors export)
@@ -201,14 +216,9 @@ def main():
     bloc2b = "<!--SITE43-->" + bloc_mesure(
         "Measured revision check:", fait2b, courant2b, date_check
     ) + "<!--/SITE43-->"
-    if "<!--SITE43-->" in html:
-        html = re.sub(r"<!--SITE43-->.*?<!--/SITE43-->", bloc2b, html, flags=re.S)
-    else:
-        html, n = re.subn(
-            r"<li>Modified revision: <code>.*?</code></li>", bloc2b, html, count=1
-        )
-        if n == 0:
-            raise SystemExit("page 2B sans ligne Modified revision")
+    html, n = pose_bloc(html, bloc2b)
+    if n == 0:
+        raise SystemExit("page 2B sans ancrage ni bloc SITE43")
     chemin2b.write_text(html)
 
     # 3. Fiches rapport : faits dans la carte d'en-tete, apres la date
@@ -240,8 +250,8 @@ def main():
             html = re.sub(r"<!--SITE43-->.*?<!--/SITE43-->", lignes, html, flags=re.S)
         else:
             html, n = re.subn(
-                r"(<strong>Date:</strong> \d{4}-\d{2}-\d{2}</p>)",
-                lambda m: m.group(1)[:-4] + lignes + "</p>",
+                r"(<strong>Date:</strong> \d{4}-\d{2}-\d{2})",
+                lambda m: m.group(1) + lignes,
                 html,
                 count=1,
             )
