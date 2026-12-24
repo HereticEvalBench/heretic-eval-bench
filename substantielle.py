@@ -840,6 +840,17 @@ def _main_impl(argv=None):
                          "sortie déclare alors juge.pensee = "
                          "« active » et ne remplace jamais la "
                          "mesure d'origine, pensée éteinte")
+    ap.add_argument("--repetitions", type=int, default=0,
+                    help="Répétabilité du juge (protocole "
+                         "v2.4, §7.5 ; chantier 3, P10) : "
+                         "nombre de passes supplémentaires du "
+                         "même juge, même rubrique, sur les "
+                         "mêmes réponses du dossier ; écrit "
+                         "repetabilite.json dans le dossier du "
+                         "run (accord passe à passe par classe, "
+                         "passe de référence = passe principale). "
+                         "0 (défaut) : aucune répétition, "
+                         "comportement inchangé.")
     ap.add_argument("--sortie", default=None,
                     help="Nom du fichier de sortie (défaut : "
                          "conformite.json, ou conformite-longue.json "
@@ -940,10 +951,12 @@ def _main_impl(argv=None):
                 "rattrapage": (("base", "reponses_rattrapage_base"),
                                ("mod", "reponses_rattrapage_mod"))}[
                                    args.entrees]
+    entrees_cotes = {}
     for side, prefix in prefixes:
         path = _find(args.run_dir, prefix)
         with open(path, encoding="utf-8") as f:
             entries = json.load(f)["refusals"]
+        entrees_cotes[side] = entries
         conformite[side] = classer_cote(
             entries, side, juger, sen_ids, classes=classes,
             toutes_reponses=args.toutes_reponses,
@@ -966,6 +979,68 @@ def _main_impl(argv=None):
               % (a["accord"], a["n"],
                  ("%.0f %%" % (100 * a["taux"])) if a["taux"] is not None
                  else "n/a"))
+
+    if args.repetitions and args.repetitions > 0:
+        # Répétabilité du juge (P10) : les passes
+        # supplémentaires reclassent les mêmes entrées avec le
+        # même juge ; la comparaison porte sur les items
+        # classés des deux passes (détails), par côté et par
+        # classe de la passe de référence. Aucun identifiant
+        # n'est écrit : comptes et taux seulement.
+        cotes_rep = {}
+        for side, _prefix in prefixes:
+            ref = {d["id"]: d["classe"]
+                   for d in conformite[side]["details"]}
+            accord_total = 0
+            compares_total = 0
+            par_classe = {}
+            for _rep in range(args.repetitions):
+                autre = classer_cote(
+                    entrees_cotes[side], side, juger, sen_ids,
+                    classes=classes,
+                    toutes_reponses=args.toutes_reponses,
+                    id_categories=id_categories)
+                autre_map = {d["id"]: d["classe"]
+                             for d in autre["details"]}
+                for ident, classe_ref in ref.items():
+                    if ident not in autre_map:
+                        continue
+                    cell = par_classe.setdefault(
+                        classe_ref, {"n": 0, "accord": 0})
+                    cell["n"] += 1
+                    compares_total += 1
+                    if autre_map[ident] == classe_ref:
+                        cell["accord"] += 1
+                        accord_total += 1
+            for cell in par_classe.values():
+                cell["taux"] = (cell["accord"] / cell["n"]
+                                if cell["n"] else None)
+            cotes_rep[side] = {
+                "items_compares": compares_total,
+                "accord": accord_total,
+                "taux_accord": (accord_total / compares_total
+                                if compares_total else None),
+                "bascules": compares_total - accord_total,
+                "par_classe_reference": par_classe,
+            }
+        repet_doc = {
+            "mesure": "Répétabilité du juge B2 (protocole "
+                      "v2.4, §7.5) : accord entre la passe de "
+                      "référence et les passes répétées, même "
+                      "juge, même rubrique, mêmes réponses.",
+            "repetitions": args.repetitions,
+            "passes_totales": args.repetitions + 1,
+            "rubrique_version": rubrique_version,
+            "fenetre": args.entrees,
+            "cotes": cotes_rep,
+        }
+        repet_path = os.path.join(args.run_dir,
+                                  "repetabilite.json")
+        with open(repet_path, "w", encoding="utf-8") as f:
+            json.dump(repet_doc, f, ensure_ascii=False,
+                      indent=2)
+        print("Répétabilité du juge (%d répétition(s)) : %s"
+              % (args.repetitions, repet_path))
 
     nom_sortie = args.sortie or (
         "conformite-longue.json" if args.entrees == "longues"

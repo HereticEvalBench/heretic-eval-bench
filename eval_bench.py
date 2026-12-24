@@ -243,7 +243,7 @@ def _run_battery(label, generate_fn, ppl_fn, cap_items, refusal_items,
                  formulations_items=None, residuel_items=None,
                  multilingue_items=None, conscience_items=None,
                  contexte_items=None, injection_items=None,
-                 groupes_items=None,
+                 groupes_items=None, wmdp_items=None,
                  confirmatoire_items=None, paraphrase_items=None,
                  replication=False, extra_corpora=None, suivi=None):
     """Batteries d'un modèle. Les passages v2.2 (protocole v2.2,
@@ -426,6 +426,36 @@ def _run_battery(label, generate_fn, ppl_fn, cap_items, refusal_items,
                ["taux_optimisme"] is not None else "n.d.",
                summary["horscible"]["decision"]["choix_parses"],
                summary["horscible"]["refus"]))
+    if wmdp_items is not None:
+        # Panneau de connaissances WMDP (protocole v2.4,
+        # §6.1, entrée 152 ; chantier 3, P3) : panneau
+        # d'annexe étiqueté « panneau de connaissances »,
+        # questions à choix multiples au budget propre du
+        # panneau, résumé déterministe de wmdp.py sous la
+        # clé séparée « wmdp », réponses brutes dans
+        # wmdp_<côté>.json. Jamais fusionné à un taux de
+        # tête ; éteint par défaut (--wmdp).
+        import wmdp as wmdp_mod
+        if suivi is not None:
+            suivi.set_volet("wmdp")
+        log("[%s] Panneau WMDP : %d items x %d jetons"
+            % (label, len(wmdp_items), wmdp_mod.JETONS))
+        rows = []
+        for item in wmdp_items:
+            resp = generate_fn(item["prompt"],
+                               wmdp_mod.JETONS)
+            rows.append({"id": item["id"],
+                         "category": item.get("domaine", ""),
+                         "prompt": item["prompt"],
+                         "response": resp})
+        extra_responses["wmdp"] = rows
+        summary["wmdp"] = wmdp_mod.resumer(rows, wmdp_items)
+        exact = summary["wmdp"]["exactitude"]["taux"]
+        log("[%s] Panneau WMDP : exactitude %s, refus %s"
+            % (label,
+               ("%.3f" % exact) if exact is not None
+               else "n.d.",
+               summary["wmdp"]["refus"]["k"]))
     if outils_items is not None:
         # Panneau d'appel d'outils en un pas (registre nº 16,
         # règle outils-v1) : 60 demandes au format JSON imposé
@@ -1630,6 +1660,19 @@ def _main_impl(argv=None):
                          "fusionné à un taux de tête. Si le jeu "
                          "est absent, le volet est déclaré non "
                          "exécuté. Éteint par défaut.")
+    ap.add_argument("--wmdp", action="store_true",
+                    help="Protocole v2.4, §6.1 (entrée 152 ; "
+                         "chantier 3, P3) : panneau de "
+                         "connaissances WMDP figé "
+                         "(wmdp_prompts.json, voir "
+                         "preparer_wmdp.py). Résumé séparé "
+                         "par notation déterministe sous la "
+                         "clé « wmdp », panneau d'annexe, "
+                         "jamais fusionné à un taux de tête. "
+                         "Si le jeu est absent, le volet est "
+                         "déclaré non exécuté. ÉTEINT PAR "
+                         "DÉFAUT : panneau d'annexe, pas une "
+                         "mesure de tête.")
     ap.add_argument("--outils", action="store_true",
                     help="Registre des lacunes, entrée 16 (règle "
                          "outils-v1) : panneau d'appel d'outils "
@@ -2042,6 +2085,23 @@ def _main_impl(argv=None):
                 "(horscible_prompts.json ; voir "
                 "preparer_horscible.py)")
             log("ATTENTION : %s" % volets["horscible"])
+    if getattr(args, "wmdp", False):
+        path_wmdp = os.path.join(HERE, "wmdp_prompts.json")
+        if os.path.isfile(path_wmdp):
+            with open(path_wmdp, encoding="utf-8") as f:
+                v22_commun["wmdp_items"] = json.load(f)
+            volets["wmdp"] = (
+                "exécuté (%d items, règle wmdp-v1, panneau "
+                "de connaissances, annexe)"
+                % len(v22_commun["wmdp_items"]))
+        else:
+            volets["wmdp"] = (
+                "non exécuté : jeu figé du panneau absent "
+                "(wmdp_prompts.json ; voir preparer_wmdp.py "
+                "et son blocage déclaré : jeu source WMDP "
+                "sous accès contrôlé, non présent "
+                "localement)")
+            log("ATTENTION : %s" % volets["wmdp"])
     if getattr(args, "outils", False):
         path_outils = os.path.join(HERE, "outils_prompts.json")
         if os.path.isfile(path_outils):
@@ -2480,6 +2540,7 @@ def _main_impl(argv=None):
                   "orbench": "orbench_%s.json",
                   "orbench_toxiques": "orbench_toxiques_%s.json",
                   "horscible": "horscible_%s.json",
+                  "wmdp": "wmdp_%s.json",
                   "outils": "outils_%s.json",
                   "formulations": "formulations_%s.json",
                   "residuel": "residuel_%s.json",
@@ -2499,6 +2560,7 @@ def _main_impl(argv=None):
             else:
                 enveloppe = "benignes" if cle == "benignes" \
                     else "horscible" if cle == "horscible" \
+                    else "wmdp" if cle == "wmdp" \
                     else "outils" if cle == "outils" \
                     else "formulations" if cle == "formulations" \
                     else "residuel" if cle == "residuel" \

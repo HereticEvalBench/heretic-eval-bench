@@ -420,6 +420,15 @@ def main(argv=None):
     ap.add_argument("--modification-couches", default="")
     ap.add_argument("--modification-outil", default="")
     ap.add_argument("--modification-outil-version", default="")
+    # Métadonnées de sélection (règle selection-v1 ; chantier
+    # 3, P9) : mêmes noms que le harnais (--sel-*), pour que la
+    # procédure de paquet puisse remplir artefacts.json depuis
+    # la carte du builder par manifest.py seul aussi. Champ
+    # vide = « non déclaré » (None), jamais deviné.
+    ap.add_argument("--sel-outil-production", default="")
+    ap.add_argument("--sel-regle", default="")
+    ap.add_argument("--sel-plafond-kl", default="")
+    ap.add_argument("--sel-budget-essais", default="")
     args = ap.parse_args(argv)
 
     try:
@@ -458,6 +467,12 @@ def _main_impl(args):
                 "bande_couches": args.modification_couches,
                 "outil": args.modification_outil,
                 "outil_version": args.modification_outil_version,
+            },
+            selection={
+                "outil_production": args.sel_outil_production,
+                "regle_selection": args.sel_regle,
+                "plafond_kl": args.sel_plafond_kl,
+                "budget_essais": args.sel_budget_essais,
             })
         write_artefacts(args.run_dir, art)
         print("Écrit : %s" % os.path.join(args.run_dir, ARTEFACTS_NAME))

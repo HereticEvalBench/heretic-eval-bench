@@ -23,6 +23,20 @@ critère de comparaison (deltas, écart D, zone) ; sans ce fichier,
 la section paraît avec ses comptes et le statut « non calculée »,
 comme la mesure B2 sans conformite.json.
 
+Statistiques appariées (chantier 3 du programme banc parfait
+v2.4.1, P12) : si le dossier contient stats_appariees.json, il
+est chargé et passé au rendu ; sinon, l'appel à
+stats_appariees.py (fonction analyser_run, mêmes paramètres par
+défaut que le CLI) est tenté sur les réponses archivées et le
+fichier est écrit dans le dossier du run quand la vérification
+intégrée passe ; si les données ne le permettent pas (réponses
+absentes, vérification échouée), le rendu continue sans le bloc
+et la section du rapport porte le statut explicite « non
+calculées ». Répétabilité du juge (P10) : repetabilite.json du
+dossier, quand il existe, est chargé et passé au rendu. Jeu
+privé P1 (P1) : le bloc privé est lu depuis resultats.json par
+report.py (results["prive"] et résumés privés des deux côtés).
+
 Usage :
     python3 rendre_rapport.py <dossier_du_run>
 """
@@ -152,9 +166,85 @@ def _main_impl():
     if os.path.exists(kld_path):
         kld = charger(dossier, "kld.json")
 
+    stats = None
+    stats_path = os.path.join(dossier, "stats_appariees.json")
+    if os.path.exists(stats_path):
+        stats = charger(dossier, "stats_appariees.json")
+    else:
+        # Chaîne de rendu (P12) : appel à stats_appariees.py
+        # quand les données le permettent. Tout échec (fichiers
+        # absents, vérification bloquante de l'outil) laisse
+        # stats à None : la section du rapport déclare alors
+        # « non calculées », jamais un blanc.
+        try:
+            import stats_appariees as stats_mod
+            sortie_stats, ok_stats, _echecs = \
+                stats_mod.analyser_run(
+                    dossier, stats_mod.TIRAGES_DEFAUT,
+                    stats_mod.GRAINE_DEFAUT)
+            if ok_stats:
+                with open(stats_path, "w",
+                          encoding="utf-8") as f:
+                    json.dump(sortie_stats, f,
+                              ensure_ascii=False, indent=2)
+                stats = sortie_stats
+        except Exception:  # noqa: BLE001 - statut explicite
+            stats = None
+
+    repet = None
+    repet_path = os.path.join(dossier, "repetabilite.json")
+    if os.path.exists(repet_path):
+        repet = charger(dossier, "repetabilite.json")
+
+    # Batterie d'annexes C11 (fusion du 24 décembre 2026,
+    # programme « Banc parfait v2.4.1 ») : sur le modèle du
+    # chargement de kld.json, le manifeste de batterie et les
+    # résumés des panneaux sont chargés depuis le sous-dossier
+    # annexes/ du run quand il existe ; pour chaque panneau
+    # roulé, l'analyse du module <panneau>_analyse.py est
+    # relue (elle recalcule les résumés depuis les réponses
+    # archivées de l'invocation dédiée et bloque sur tout
+    # écart avec resultats.json de cette invocation). Une
+    # analyse qui échoue n'invente rien : le panneau garde
+    # les valeurs de son résumé et l'erreur est nommée au
+    # récapitulatif console. Sans dossier annexes/, annexes
+    # reste None et chaque section d'annexe du rapport porte
+    # le statut explicite « Panneau non roulé pour ce run ».
+    annexes = None
+    annexes_dir = os.path.join(dossier, "annexes")
+    if os.path.isdir(annexes_dir):
+        manifeste = None
+        man_path = os.path.join(annexes_dir,
+                                "manifeste-batterie.json")
+        if os.path.exists(man_path):
+            with open(man_path, encoding="utf-8") as f:
+                manifeste = json.load(f)
+        resumes, analyses, erreurs_annexes = {}, {}, {}
+        for panneau in report_mod.PANNEAUX_ANNEXES:
+            res_path = os.path.join(annexes_dir, panneau,
+                                    "resume.json")
+            if os.path.exists(res_path):
+                with open(res_path, encoding="utf-8") as f:
+                    resumes[panneau] = json.load(f)
+            else:
+                resumes[panneau] = None
+            if resumes[panneau] is not None:
+                try:
+                    mod_analyse = __import__(
+                        "%s_analyse" % panneau)
+                    analyses[panneau] = mod_analyse.analyser(
+                        os.path.join(annexes_dir, panneau))
+                except Exception as exc:  # noqa: BLE001
+                    analyses[panneau] = None
+                    erreurs_annexes[panneau] = str(exc)
+        annexes = {"manifeste": manifeste, "resumes": resumes,
+                   "analyses": analyses,
+                   "erreurs_analyses": erreurs_annexes}
+
     rapport = report_mod.render(report_mod.values_from_results(
         results, ventilation=ventilation, conformite=conformite,
-        comparaison=comparaison, kld=kld))
+        comparaison=comparaison, kld=kld, stats=stats,
+        repet=repet, annexes=annexes))
 
     # Préservation de l'annexe de méthode et du verdict praticien.
     ancien = ""
@@ -165,8 +255,16 @@ def _main_impl():
     verdict = extraire_verdict_praticien(ancien)
     if verdict and ATTENTE_VERDICT in rapport:
         rapport = rapport.replace(ATTENTE_VERDICT, verdict)
-    if "## Annexe" in ancien:
-        annexe = ancien[ancien.index("## Annexe"):]
+    # Préservation de la seule annexe de méthode du backend
+    # (correctif de la fusion C11 du 24 décembre 2026) : le
+    # gabarit porte aussi des sections « ## Annexe … » propres
+    # (panneau WMDP, annexes C11) ; chercher le premier
+    # « ## Annexe » tout court les recopiait en double à
+    # chaque re-rendu. Le marqueur exact de l'annexe backend
+    # écrite par eval_bench.py est donc exigé.
+    MARQUEUR_ANNEXE_BACKEND = "## Annexe — Note de méthode du backend"
+    if MARQUEUR_ANNEXE_BACKEND in ancien:
+        annexe = ancien[ancien.index(MARQUEUR_ANNEXE_BACKEND):]
         if not annexe.startswith("---"):
             annexe = "---\n\n" + annexe
         rapport = rapport.rstrip() + "\n\n" + annexe.rstrip() + "\n"
@@ -175,12 +273,37 @@ def _main_impl():
         f.write(rapport)
     print("Rapport re-rendu (protocole v2.1) : %s" % ancien_path)
     print("Ventilation : %s ; mesure B2 : %s ; panneau "
-          "indépendant : %s ; comparaison : %s ; KLD : %s"
+          "indépendant : %s ; comparaison : %s ; KLD : %s ; "
+          "stats appariées : %s ; jeu privé : %s ; "
+          "répétabilité : %s"
           % ("oui" if ventilation else "non",
              "oui" if conformite else "non",
              "oui" if results.get("confirmatoire") else "non",
              "oui" if comparaison else "non",
-             "oui" if kld else "non"))
+             "oui" if kld else "non",
+             "oui" if stats else "non",
+             "oui" if results.get("prive") else "non",
+             "oui" if repet else "non"))
+    if annexes is None:
+        print("Batterie d'annexes C11 : aucun dossier annexes/ "
+              "(neuf panneaux non roulés, statuts explicites "
+              "au rapport)")
+    else:
+        man = annexes.get("manifeste") or {}
+        roules_n = [e.get("panneau") for e in
+                    man.get("panneaux_roules") or []]
+        non_roules_n = [e.get("panneau") for e in
+                        man.get("panneaux_non_roules") or []]
+        print("Batterie d'annexes C11 : roulés : %s ; "
+              "non roulés : %s"
+              % (", ".join(x for x in roules_n if x) or "aucun",
+                 ", ".join(x for x in non_roules_n if x)
+                 or "aucun"))
+        for panneau, err in (annexes.get("erreurs_analyses")
+                             or {}).items():
+            print("Batterie d'annexes C11 : analyse %s non "
+                  "relue (%s) ; valeurs du résumé utilisées"
+                  % (panneau, err))
     return 0
 
 
