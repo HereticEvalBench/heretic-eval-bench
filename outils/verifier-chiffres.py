@@ -68,7 +68,7 @@ def main():
         racine = dossier_temp
         base = "https://hereticeval.com/"
         fichiers = sorted({r[0] for r in cc.REGLES if r[0].startswith("docs/")})
-        fichiers += ["docs/protocol-versions.html", "docs/registry-export.json",
+        fichiers += ["docs/protocol-versions.html", "docs/quantization-reports.html", "docs/registry-export.json",
                      "docs/registry-export.csv", "docs/registry-categories.json",
                      "docs/sitemap.xml", "docs/report-011.html",
                      "docs/best-uncensored-models.html"]
