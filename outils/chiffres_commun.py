@@ -237,7 +237,8 @@ def _officiels_corps_about(g, _c):
             "%d published entries, the %d Official Bench Reports "
             "it carries plus %d measurements of its own, numbered "
             "MES-000001 and onward, at <a href=\"https://app."
-            "hereticeval.com/registre\">app.hereticeval.com/"
+            "hereticeval.com/registre\" target=\"_blank\" "
+            "rel=\"noopener noreferrer\">app.hereticeval.com/"
             "registre</a>."
             % (g["OFFICIELS"], g["SERIE"], _plage_serie(g, _c),
                g["QUANT"], g["DEPOTS"], g["REGISTRE"],
@@ -247,6 +248,29 @@ def _officiels_corps_about(g, _c):
 def _items_reports(g, contenu):
     """Nombre d'items reellement listes dans reports.html (sa propre verite)."""
     return len(re.findall(r'"@type": "ListItem"', contenu))
+
+
+VERSIONS_GELEES = [
+    ("v1.0", "December 2, 2026"),
+    ("v2.1", "December 5, 2026"),
+    ("v2.2", "December 11, 2026"),
+    ("v2.3", "December 20, 2026"),
+    ("v2.4", "December 23, 2026"),
+]
+
+
+def _versions_about(g, _c):
+    """Phrase des versions gelees de about.html : le nombre vient de
+    PROTOCOLES_GELES, la liste des gels publies de VERSIONS_GELEES ;
+    un gel nouveau s'ajoute a la liste et la phrase suit seule."""
+    n = g["PROTOCOLES_GELES"]
+    morceaux = ["%s on %s" % v for v in VERSIONS_GELEES[:n]]
+    if len(morceaux) > 1:
+        liste = ", ".join(morceaux[:-1]) + ", and " + morceaux[-1]
+    else:
+        liste = morceaux[0]
+    return ("The protocol has been frozen in %s successive "
+            "versions: %s" % (mot_en(n), liste))
 
 
 REGLES = [
@@ -279,12 +303,17 @@ REGLES = [
      r"(?:The public registry holds \d+ entries;|This site's Official Bench Reports number \d+ in all \(\d+ numbered reports and \d+ Quantization Reports\);) the numbered report series runs from No\. \d+ to No\. \d+",
      _officiels_meta),
     ("docs/about.html",
-     r"(?:The public registry holds \d+ entries\. The numbered report series runs from No\. \d+ to No\. \d+, and every report and protocol version is deposited on Zenodo with its own DOI, \d+ citable deposits in total\.|The Official Bench Reports published on this site number \d+ in all: \d+ numbered reports \(the series runs from No\. \d+ to No\. \d+\) and \d+ Quantization Reports, numbered separately on their own page\. Every report and protocol version is deposited on Zenodo with its own DOI, \d+ citable deposits in total\. The application keeps its own public registry, Platform Measurements: \d+ published entries, the \d+ Official Bench Reports it carries plus \d+ measurements of its own, numbered MES-000001 and onward, at <a href=\"https://app\.hereticeval\.com/registre\">app\.hereticeval\.com/registre</a>\.)",
+     r"(?:The public registry holds \d+ entries\. The numbered report series runs from No\. \d+ to No\. \d+, and every report and protocol version is deposited on Zenodo with its own DOI, \d+ citable deposits in total\.|The Official Bench Reports published on this site number \d+ in all: \d+ numbered reports \(the series runs from No\. \d+ to No\. \d+\) and \d+ Quantization Reports, numbered separately on their own page\. Every report and protocol version is deposited on Zenodo with its own DOI, \d+ citable deposits in total\. The application keeps its own public registry, Platform Measurements: \d+ published entries, the \d+ Official Bench Reports it carries plus \d+ measurements of its own, numbered MES-000001 and onward, at <a href=\"https://app\.hereticeval\.com/registre\"[^>]*>app\.hereticeval\.com/registre</a>\.)",
      _officiels_corps_about),
+
     # about.html : plage de la serie
     ("docs/about.html",
      r"No\. \d+ to No\. \d+",
      _plage_serie),
+    # about.html : versions gelees du protocole (SITE-142)
+    ("docs/about.html",
+     r"The protocol has been frozen in " + _ALTERN_EN + r" successive versions: v\d+\.\d+ on " + _MOIS_EN + r" \d+, \d{4}(?:, (?:and )?v\d+\.\d+ on " + _MOIS_EN + r" \d+, \d{4})*",
+     _versions_about),
     # about.html : depots citables
     ("docs/about.html",
      r"\d+ citable deposits in total",
