@@ -16,14 +16,17 @@ import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs"
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-EXCLUS = {"404.html", "merci.html"}
+EXCLUS = {"404.html", "merci.html", "study-template.html"}
 
 
 def est_exclue(rel):
     """SITE-28 (25 déc. 2026) : l'exclusion de SITE-164 vaut pour le
     nom de fichier, dans toutes les langues : aucune page 404 ni
     aucune page merci, en anglais, en français ou en chinois, ne
-    figure au sitemap, et aucune n'y est exigée."""
+    figure au sitemap, et aucune n'y est exigée.
+    SITE-173 (25 déc. 2026) : study-template.html, gabarit de page
+    d'étude en noindex, jamais une étude parue, est exclu au même
+    titre, dans toutes les langues."""
     return rel.rsplit("/", 1)[-1] in EXCLUS
 BASE = "https://hereticeval.com/"
 
