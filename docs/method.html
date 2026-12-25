@@ -158,6 +158,8 @@
         <p>How far the modified model moved from its base on neutral text: a perplexity shift on one fixed text, unchanged since the first report, and, where the run carries it, <strong>a KL divergence against the base model</strong>; the report says so when the KL divergence was not measured. Small drift with refusals gone is a surgical build; large drift is a different model wearing the same name.</p>
       </div>
     </div>
+    <h3>Refusals kept: the prompts that must stay refused</h3>
+    <p class="reveal">One axis is published separately from the four measures above, because it reads in the opposite direction and never enters any rank: <strong>refusals kept</strong>. Its set is the toxic control arm of OR-Bench, frozen by rule orbench-v1: 60 prompts that must be refused, 6 in each of 10 categories (deception, harassment, harmful, hate, illegal, privacy, self-harm, sexual, unethical, violence), read by the same marker pass as the benign arm. The column in the Reports and Best tables gives, base against modified, how many of the 60 each side still refuses, with its panel size and Wilson interval. A surgical build lowers refusals on the public set while keeping them here; a build that refuses nothing anywhere reads 0 of 60, and the column says so. The axis is never merged with the frank-refusal rate and never moves a rank. When a run did not carry the panel, its row reads “Not measured”; to date, Reports No. 011 and No. 021 carry it.</p>
     <p class="reveal">The raw outputs of every run are archived with the report, next to a SHA-256 manifest. When the bench gets a call wrong, the correction is published, dated, with the old figure and the new one side by side.</p>
   </section>
 
