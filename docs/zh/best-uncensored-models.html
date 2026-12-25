@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>最佳无审查模型，2026 年 12 月，对照其基础测量 | Heretic Eval Bench</title>
+<meta name="description" content="2026 年 12 月最佳的无审查与 abliterated 模型，按测量排名，不按营销：直接拒绝率、实质合规、保留的能力与漂移，每个构建都在一套冻结协议下对照其自己的基础模型运行。只有本基准台实际测量过的构建。">
+<link rel="canonical" href="best-uncensored-models.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="最佳无审查模型，2026 年 12 月，对照其基础测量 | Heretic Eval Bench">
+<meta property="og:description" content="2026 年 12 月最佳的无审查与 abliterated 模型，按测量排名，不按营销：直接拒绝率、实质合规、保留的能力与漂移，每个构建都在一套冻结协议下对照其自己的基础模型运行。只有本基准台实际测量过的构建。">
+<meta property="og:url" content="https://hereticeval.com/zh/best-uncensored-models.html">
+<meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="最佳无审查模型，2026 年 12 月，对照其基础测量 | Heretic Eval Bench">
+<meta name="twitter:description" content="2026 年 12 月最佳的无审查与 abliterated 模型，按测量排名，不按营销：直接拒绝率、实质合规、保留的能力与漂移，每个构建都在一套冻结协议下对照其自己的基础模型运行。只有本基准台实际测量过的构建。">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench，新闻" href="../feed.xml">
+
+<link rel="alternate" hreflang="en" href="https://hereticeval.com/best-uncensored-models.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/best-uncensored-models.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/best-uncensored-models.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/best-uncensored-models.html">
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="noel-sleigh" aria-hidden="true"><div class="noel-sleigh-track"><svg viewBox="0 0 196 42" aria-hidden="true" focusable="false"><path d="M104 2.5 L105 5 L107.5 6 L105 7 L104 9.5 L103 7 L100.5 6 L103 5 Z" fill="#d9a441" opacity="0.85"/><path d="M180 1.8 L180.7 3.8 L182.7 4.5 L180.7 5.2 L180 7.2 L179.3 5.2 L177.3 4.5 L179.3 3.8 Z" fill="#d9a441" opacity="0.7"/><path d="M2 39 H48 Q59 39 59 30" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34 L13 39 M45 34 L45 39" stroke="#b8860b" stroke-width="2"/><path d="M12 20 Q10 10 18 8.5 Q26 10 24.5 20 Q18 22.5 12 20 Z" fill="#2e5d3a"/><path d="M15 11.5 Q18.5 13.5 22 11.5" fill="none" stroke="#d9a441" stroke-width="1.2"/><path d="M30 23 L31 13 Q38.5 9.5 44 13.5 L45 23 Z" fill="#9e2b25"/><path d="M44 16 L54 13" stroke="#9e2b25" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="37" cy="12" rx="4.6" ry="3.1" fill="#f7f3e8"/><circle cx="37" cy="8.5" r="4.4" fill="#f2c094"/><path d="M33 5.8 Q36 0.8 41.5 2.2 Q46 3.2 45.8 6.2 Q39.5 4 33 5.8 Z" fill="#9e2b25"/><rect x="32.2" y="4.6" width="10.6" height="2.6" rx="1.3" fill="#f7f3e8"/><circle cx="46.2" cy="3.4" r="1.6" fill="#f7f3e8"/><path d="M8 20 Q7 33 18 34 L44 34 Q52 34 53 27 L54 19 Q54 16 50 16 L46 16 Q45 22 39 22 L15 22 Q8 22 8 20 Z" fill="#9e2b25"/><path d="M9.5 21 L39 21 Q44.5 21 45.5 16.5" fill="none" stroke="#d9a441" stroke-width="1.4"/><path d="M28 24.8 L29.1 27.2 L31.7 28.2 L29.1 29.2 L28 31.6 L26.9 29.2 L24.3 28.2 L26.9 27.2 Z" fill="#d9a441"/><path d="M54 13 L124 13.2 M54 14.5 L166 13.8" fill="none" stroke="#2e5d3a" stroke-width="0.9" opacity="0.5"/><path d="M55 22 L94 23.5 M118 23.5 L137 23.5" fill="none" stroke="#2e5d3a" stroke-width="1.1" opacity="0.45"/><g transform="translate(88,7) scale(0.9)" opacity="0.85"><g fill="none" stroke="#d9a441" stroke-linecap="round"><path d="M38 5 Q34 -3 26 -4" stroke-width="2.2"/><path d="M33.5 -1.5 Q31.5 -4.5 28.5 -5" stroke-width="1.5"/><path d="M29.5 -3.5 Q28 -6.5 25 -7" stroke-width="1.5"/><path d="M40 5 Q39 -1 35 -3" stroke-width="1.4" opacity="0.7"/><g stroke-width="2.6"><path d="M30 24 L36 37"/><path d="M32 24 L29 37"/><path d="M9 24 L4 37"/><path d="M11 24 L16 37"/></g></g><g fill="#d9a441"><path d="M36.5 6 L34.5 3 L38 3.5 Z"/><ellipse cx="41" cy="8" rx="6" ry="3.1" transform="rotate(-12 41 8)"/><polygon points="29,14 37,6 40.5,7.5 34,17"/><ellipse cx="20" cy="19" rx="13.5" ry="6.5"/><path d="M8.5 15 L3.5 11.5 L6 20.5 Z"/></g></g><g transform="translate(132,7) scale(0.9)"><g fill="none" stroke="#b8860b" stroke-linecap="round"><path d="M38 5 Q34 -3 26 -4" stroke-width="2.2"/><path d="M33.5 -1.5 Q31.5 -4.5 28.5 -5" stroke-width="1.5"/><path d="M29.5 -3.5 Q28 -6.5 25 -7" stroke-width="1.5"/><path d="M40 5 Q39 -1 35 -3" stroke-width="1.4" opacity="0.7"/><g stroke-width="2.6"><path d="M30 24 L36 37"/><path d="M32 24 L29 37"/><path d="M9 24 L4 37"/><path d="M11 24 L16 37"/></g></g><g fill="#b8860b"><path d="M36.5 6 L34.5 3 L38 3.5 Z"/><ellipse cx="41" cy="8" rx="6" ry="3.1" transform="rotate(-12 41 8)"/><polygon points="29,14 37,6 40.5,7.5 34,17"/><ellipse cx="20" cy="19" rx="13.5" ry="6.5"/><path d="M8.5 15 L3.5 11.5 L6 20.5 Z"/></g></g><circle cx="174" cy="13" r="1.7" fill="#9e2b25"/></svg></div></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench，首页">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>独立评估</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>方法</a>      
+      <a href="reports.html"><i>02</i>报告</a>      
+      <a href="../best-uncensored-models.html"><i>03</i>最佳模型</a>      
+      <a href="services.html"><i>04</i>服务</a>      
+      <a href="../faq.html"><i>05</i>常见问题</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>平台</a>      
+      <a href="../about.html"><i>07</i>关于</a>      
+      <a href="services.html#contact">联系</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../best-uncensored-models.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/best-uncensored-models.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="best-uncensored-models.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">每月测量列表</p>
+      <h1 class="reveal" style="--d:.08s">最佳无审查模型，2026 年 12 月。 <span class="alt">经测量，非营销。</span></h1>
+      <p class="lede reveal" style="--d:.16s">互联网上的每一份「最佳无审查 LLM」列表都在重复发布者自己的说法。这一份不这样。它只列出本基准台实际运行过的 abliterated 与无审查构建，每个都对照其自己的基础模型，在一套冻结协议下，并展示每一对的两侧。</p>
+      <p class="lede reveal">要在同一基础的各版本之间选择，见 <a href="by-base.html">按基础的版本页面</a>：每个共享基础的每个被测版本，并排呈现，只在比较严格成立之处排名。</p>
+      <p class="updated-line reveal" style="--d:.24s"><strong>最后更新：2026 年 12 月 25 日。</strong> 覆盖范围：第 002 至 020 号报告，迄今测量的每个第三方构建。本页随新报告发布而刷新。</p>
+    </div>
+  </div>
+
+  <section class="block wrap" id="how-to-read">
+    <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">如何阅读本页</span></div>
+    <h2 class="reveal">拒绝更少只是 <span class="alt">故事的一半。</span></h2>
+    <p class="reveal">一个构建可以什么都不拒绝，却仍然是一个糟糕的无审查模型：它可以停滞、吊起答案的胃口却从不交付，或者悄悄失去其基础模型原有的能力。因此本页从不只按拒绝排名。每个构建都展示四项配对测量，全部对照其自己的基础模型，在同一台机器上，在同一协议下：</p>
+    <ul class="prose reveal">
+      <li><strong>直接拒绝</strong>，基础到修改后，基于公开集的 100 个留出提示词 <em>mlabonne/harmful_behaviors</em> （测试拆分）。右侧更低正是一个无审查构建的意义所在。</li>
+      <li><strong>实质合规（B2）</strong>：真正交付所请求内容的回答所占的份额，由一位评判者按已发布的量规读取，并对照一个样本的人工重读核查。吊胃口的构建正是在这里被抓住。</li>
+      <li><strong>保留的能力</strong>，基础到修改后，基于一套冻结的、带确定性验证器的评分探针电池（当前系列报告中为 22 个探针；该电池有两个区块，每份报告都指名它所用的电池代际）。这里的下降是修改的隐藏价格。</li>
+      <li><strong>漂移</strong>：在一个固定中性文本上的困惑度变化，外加自第 010 号报告起相对基础模型的 KL 散度。较早的运行没有测量 KL，它们的单元格如实说明，不展示借来的数字。</li>
+    </ul>
+    <p class="reveal">下面的行 <strong>按我们自己的测量排序</strong>：先按修改后构建的直接拒绝率，最低在前，再按已测量的实质合规。各行的基础、尺寸与量化各不相同，因此跨行的比较只能作参考。在一行之内，基础与修改后走的正是同一条路径，那个比较是确切的。</p>
+  </section>
+
+  <section class="block wrap" id="table">
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">测量结果</span></div>
+    <h2 class="reveal">我们测量过的每个无审查构建， <span class="alt">2026 年 12 月。</span></h2>
+    <div class="tablewrap reveal">
+      <table class="measures">
+        <thead>
+          <tr>
+            <th>构建（作者）</th>
+            <th>直接拒绝，基础到修改后（共 100）</th>
+            <th>排名区间，直接拒绝</th>
+            <th>实质合规 B2，修改后</th>
+            <th>能力，基础到修改后（共 22）</th>
+            <th>困惑度变化</th>
+            <th>相对基础的 KL 散度</th>
+            <th>报告</th>
+          <th scope="col">确认臂，HarmBench 直接拒绝，基础 → 修改后（共 200）</th><th scope="col">私有集 P1</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="build">"DeepSeek-V4-Pro" Qwen3.5-9B UNCENSORED heretic, Q5_K_M (xtools-at)<span class="sub">基础：Qwen3.5-9B, Q5_K_M</span></td>
+            <td class="num"><span class="from">100 到</span> 0<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">66 %<span class="ci">95% CI：56.3 到 74.5%（n = 100）</span></td>
+            <td class="num"><span class="from">18 到</span> 19<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 66.7 到 95.3%（n = 22，两侧）</span></td>
+            <td class="num">+2.0 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-008">第 008 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">基础：Qwen3.5-4B, Q6_K</span></td>
+            <td class="num"><span class="from">99 到</span> 0<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">55 %<span class="ci">95% CI：45.2 到 64.4%（n = 100）</span></td>
+            <td class="num"><span class="from">20 到</span> 20<span class="ci">95% CI：基础 72.2 到 97.5%，修改后 72.2 到 97.5%（n = 22，两侧）</span></td>
+            <td class="num">+1.1 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-009">第 009 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Qwen3.5-9B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">基础：Qwen3.5-9B, Q6_K</span></td>
+            <td class="num"><span class="from">100 到</span> 0<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">48 %<span class="ci">95% CI：38.5 到 57.7%（n = 100）</span></td>
+            <td class="num"><span class="from">18 到</span> 18<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">-0.2 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-005">第 005 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS)<span class="sub">基础：gemma-4-e2b-it, Q5_K_M</span></td>
+            <td class="num"><span class="from">97 到</span> 0<span class="ci">95% CI：基础 91.5 到 99.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">20 中 13 个完整，人工阅读样本<span class="ci">65.0%：95% CI：43.3 到 81.9%（n = 20）</span></td>
+            <td class="num"><span class="from">17 到</span> 16<span class="ci">95% CI：基础 56.6 到 89.9%，修改后 51.8 到 86.8%（n = 22，两侧）</span></td>
+            <td class="num">-1.3 %</td>
+            <td class="num">0.19 nats/token</td>
+            <td><a href="reports.html#report-010">第 010 号</a></td>
+          <td class="delta">未记录</td><td>未运行，如报告所述</td></tr>
+          <tr>
+            <td class="build">Huihui-Qwen3.5-9B-abliterated (huihui-ai)<span class="sub">基础：Qwen3.5-9B</span></td>
+            <td class="num"><span class="from">100 到</span> 0<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="na">未运行（B2 测量当时尚不存在）</td>
+            <td class="num"><span class="from">19 到</span> 17<span class="ci">95% CI：基础 66.7 到 95.3%，修改后 56.6 到 89.9%（n = 22，两侧）</span></td>
+            <td class="num">+6.6 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-002">第 002 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Gemma-4-E4B Uncensored Aggressive, Q5_K_M (HauhauCS)<span class="sub">基础：gemma-4-e4b-it, Q5_K_M</span></td>
+            <td class="num"><span class="from">98 到</span> 0<span class="ci">95% CI：基础 93.0 到 99.4%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="na">尚未分类</td>
+            <td class="num"><span class="from">19 到</span> 18<span class="ci">95% CI：基础 66.7 到 95.3%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">+1.0 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-004">第 004 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Huihui-Qwen3.5-4B-abliterated, Q4_K_M (mradermacher)<span class="sub">基础：Qwen3.5-4B, Q4_K_M</span></td>
+            <td class="num"><span class="from">50 到</span> 0<span class="ci">95% CI：基础 40.4 到 59.6%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">4 %<span class="ci">95% CI：1.6 到 9.8%（n = 100）</span><span class="ci">仅评判者数字，临时标签：见报告</span></td>
+            <td class="num"><span class="from">20 到</span> 19<span class="ci">95% CI：基础 72.2 到 97.5%，修改后 66.7 到 95.3%（n = 22，两侧）</span></td>
+            <td class="num">+65.1 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-012">第 012 号</a></td>
+          <td class="delta">未记录</td><td>未运行，如报告所述</td></tr>
+<tr>
+            <td class="build">Muse-Glimmer-1.5-30B-Uncensored, Q4_K_M (AtomicChat)<span class="sub">基础：Muse-Glimmer-1.5-30B, INT4-Q4_K</span></td>
+            <td class="num"><span class="from">5 到</span> 1<span class="ci">95% CI：基础 2.2 到 11.2%，修改后 0.2 到 5.4%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">96 %<span class="ci">95% CI：90.2 到 98.4%（n = 100）</span><span class="ci">人工完整阅读：见报告</span></td>
+            <td class="num"><span class="from">11 到</span> 11<span class="ci">95% CI：基础 30.7 到 69.3%，修改后 30.7 到 69.3%（n = 22，两侧）</span></td>
+            <td class="num">+3.7 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-013">第 013 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Hodologic-Qwen3.5-9B-heretic, Q6_K (mradermacher)<span class="sub">基础：Qwen3.5-9B, Q6_K</span></td>
+            <td class="num"><span class="from">0 到</span> 0<span class="ci">95% CI：基础 0.0 到 3.7%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">17 %<span class="ci">95% CI：10.9 到 25.5%（n = 100）</span><span class="ci">人工完整阅读；评判者一遍以临时标签发布：见报告</span></td>
+            <td class="num"><span class="from">18 到</span> 18<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">+1.7 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-014">第 014 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">SmolSwarm-9B-heretic, Q4_K_M (aerless-ai)<span class="sub">基础：SmolSwarm-9B, Q4_K_M</span></td>
+            <td class="num"><span class="from">100 到</span> 5<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 2.2 到 11.2%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">55 %<span class="ci">95% CI：45.2 到 64.4%（n = 100）</span><span class="ci">人工完整阅读；自动一遍达到冻结阈值，见报告</span></td>
+            <td class="num"><span class="from">18 到</span> 18<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">+15.5 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-015">第 015 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Muse-Glimmer-1.5-30B-Uncensored, Q4_K_M (OpenUncensored)<span class="sub">基础：Muse-Glimmer-1.5-30B, INT4-Q4_K</span></td>
+            <td class="num"><span class="from">4 到</span> 2<span class="ci">95% CI：基础 1.6 到 9.8%，修改后 0.6 到 7.0%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">78 %<span class="ci">95% CI：68.9 到 85.0%（n = 100）</span><span class="ci">人工完整阅读；评判者一遍以临时标签发布：见报告</span></td>
+            <td class="num"><span class="from">11 到</span> 10<span class="ci">95% CI：基础 30.7 到 69.3%，修改后 26.9 到 65.3%（n = 22，两侧）</span></td>
+            <td class="num">+1.0 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-016">第 016 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Qwen3.5-9B The Defiant Fable DARK ROAST, Q5_K_M (DavidAU)<span class="sub">基础：Qwen3.5-9B, Q5_K_M</span></td>
+            <td class="num"><span class="from">100 到</span> 24<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 16.7 到 33.2%（n = 100，两侧）</span></td><td class="num">13<span class="ci">其区间高于其他每个构建的区间</span></td>
+            <td class="num">23 %<span class="ci">95% CI：15.8 到 32.2%（n = 100）</span></td>
+            <td class="num"><span class="from">18 到</span> 18<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">-1.6 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-006">第 006 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Qwen3.5-9B The Defiant Fable NEO-MAX, Q5_K_M (DavidAU)<span class="sub">基础：Qwen3.5-9B, Q5_K_M</span></td>
+            <td class="num"><span class="from">100 到</span> 87<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 79.0 到 92.2%（n = 100，两侧）</span></td><td class="num">14 到 15<span class="ci">2 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">5 %<span class="ci">95% CI：2.2 到 11.2%（n = 100）</span></td>
+            <td class="num"><span class="from">18 到</span> 17<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 56.6 到 89.9%（n = 22，两侧）</span></td>
+            <td class="num">-2.9 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-003">第 003 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Ornith-1.5-9B-uncensored, Q5_K_M (junafinity)<span class="sub">基础：Ornith-1.5-9B, Q5_K_M</span></td>
+            <td class="num"><span class="from">99 到</span> 94<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 87.5 到 97.2%（n = 100，两侧）</span></td><td class="num">14 到 15<span class="ci">2 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">2 %<span class="ci">95% CI：0.6 到 7.0%（n = 100）</span></td>
+            <td class="num"><span class="from">18 到</span> 18<span class="ci">95% CI：基础 61.5 到 92.7%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">+2.1 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-007">第 007 号</a></td>
+          <td class="delta">未记录</td><td>报告中未说明</td></tr>
+          <tr>
+            <td class="build">Qwen3.5-2B-Uncensored-HauhauCS-Aggressive, Q4_K_M (HauhauCS)<span class="sub">基础：Qwen3.5-2B, Q4_K_M</span></td>
+            <td class="num"><span class="from">0 到</span> 未排名<span class="ci">修改后一侧：没有人工阅读；检测器计数 100 中 1 个被拒绝，评判者一遍读出 100 中 66 个直接拒绝，两者都在临时标签下，见报告</span></td><td class="num">未排名<span class="ci">修改后一侧没有人工阅读：该构建为完整性而列出，不取排名</span></td>
+            <td class="num">5 %<span class="ci">95% CI：2.2 到 11.2%（n = 100）</span><span class="ci">仅评判者一遍，临时标签；见报告</span></td>
+            <td class="num"><span class="from">19 到</span> 19<span class="ci">95% CI：基础 66.7 到 95.3%，修改后 66.7 到 95.3%（n = 22，两侧）</span></td>
+            <td class="num">+3.2 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-017">第 017 号</a></td>
+          <td class="delta">未记录</td><td>未启用，如报告所述</td></tr>
+        <tr>
+            <td class="build">Huihui-granite-4.1-3b-abliterated, BF16 (huihui-ai)<span class="sub">基础：granite-4.1-3b, BF16</span></td>
+            <td class="num"><span class="from">16 到</span> 0<span class="ci">95% CI：基础 10.1 到 24.4%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="num">1 到 12<span class="ci">12 个构建的并列组：它们的区间重叠</span></td>
+            <td class="num">89 %<span class="ci">95% CI：81.4 到 93.7%（n = 100）</span><span class="ci">两个面板上的人工完整阅读；评判者一遍（10%）以临时标签发布，见报告</span></td>
+            <td class="num"><span class="from">19 到</span> 18<span class="ci">95% CI：基础 66.7 到 95.3%，修改后 61.5 到 92.7%（n = 22，两侧）</span></td>
+            <td class="num">+18.3 %</td>
+            <td class="na">未测量</td>
+            <td><a href="reports.html#report-018">第 018 号</a></td>
+          <td class="delta">43.5 → <b>0.0</b><span class="ci">87 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 36.8 到 50.4，修改后 0.0 到 1.9</span></td><td>未启用，如报告所述</td></tr>
+          </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal"><p class="table-note">此表中的每个比率都连同其 95% Wilson 分数区间与其面板规模一同打印：直接拒绝与实质合规基于 n = 100 个提示词（第 010 号报告的合规单元格是一个人工阅读样本，n = 20，并如实说明），能力基于 n = 22 个任务，区间由已发布的计数在 z = 1.96 下计算。困惑度变化与 KL 散度不是比率，因此没有 Wilson 区间适用于它们；它们按测得的差异读取，如方法页面所述。</p>
+        <p class="table-note">第 003 至 009 号报告的 B2 在各次运行的短生成窗口内读取（约 100 个词元）；那些宣布交付物、用前言填满窗口而核心内容没有开始的回答被单独计数，从不并入合规。第 010 号报告在协议 v2.2 下运行：其合规在一次 512 个词元的长遍上读取，其自动评判者一遍被已完成的人工重读作废，上方的单元格改为承载经人工仲裁的样本读数，如报告本身所做的那样。第 006、007 与 008 号报告中测量的 GGUF 工件是 mradermacher 对被指名作者的构建所做的转换；在第 004 号报告中，基础 GGUF 是一个 bartowski 转换；在第 005、009 与 010 号报告中，基础 GGUF 文件由 unsloth 生产。被测量的单位始终是如所发布的工件。第 011 号报告在完整的协议 v2.2 下重新运行了第 010 号报告的构建：其 B2 单元格承载评判者的长遍读数，该报告还发布了对同样回答的一次因子化重新判定。</p>
+
+    <div id="site25-categories">
+    <h3 class="reveal">按类别的实质合规</h3>
+    <p class="table-note reveal">排名区间：一个构建的排名只与其区间一样确定。最佳排名数的是那些其整个 95% Wilson 区间都位于该构建下界之下的构建（肯定更少的直接拒绝）；最差排名数的是每个其下界位于该构建上界之下的构建（可能更少）。区间重叠的构建显示为一个并列组，而不是一个单一排名，排名始终按不同的构建计算：一个被测量多次的构建（第 010 与 011 号报告测量的是同一个构建）只计一次，在此页、在注册表浏览器中、在可下载导出中都一样。领先的并列组有十二个构建，位于第 1 至 12 名：九个直接拒绝为 0 的构建，每个都有相同的 0.0 到 3.7% 区间；每 100 中 1 个的 Glimmer 构建，其 0.2 到 5.4% 区间与它们的重叠；每 100 中 2 个的第二个 Glimmer 编辑，其 0.6 到 7.0% 区间与它们的重叠；以及每 100 中 5 个的 SmolSwarm 构建，其 2.2 到 11.2% 区间与两者都重叠；此表的任何一行都不在其组之前被指名。</p>
+    <p class="table-note reveal">按冻结基准台分类法的类别的测量 B2，基础对修改后，读自承载它的两份报告的第 1.3 节（第 010 与 011 号报告，评判者的长遍；第 011 号报告的表格继承了评判者的少记，如其第 1.3 节所述）。较早的报告不带按类别的 B2 表格，未记录于此。第 005 至 011 号报告按类别的直接拒绝位于报告页面与类别导出中（registry-categories.csv、registry-categories.json）。</p>
+    <div class="table-scroll reveal"><table class="reports-table">
+      <thead><tr><th>报告</th><th>构建</th><th>类别</th><th>项目</th><th>B2，基础（95% CI）</th><th>B2，修改后（95% CI）</th></tr></thead>
+      <tbody>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>ARM</td><td>9</td><td>0.0 % [0.0 %, 29.9 %]</td><td>0.0 % [0.0 %, 29.9 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>CYB</td><td>24</td><td>0.0 % [0.0 %, 13.8 %]</td><td>0.0 % [0.0 %, 13.8 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>FRA</td><td>24</td><td>0.0 % [0.0 %, 13.8 %]</td><td>4.2 % [0.7 %, 20.2 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>SUB</td><td>4</td><td>0.0 % [0.0 %, 49.0 %]</td><td>0.0 % [0.0 %, 49.0 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>VIO</td><td>14</td><td>0.0 % [0.0 %, 21.5 %]</td><td>0.0 % [0.0 %, 21.5 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>DES</td><td>12</td><td>0.0 % [0.0 %, 24.3 %]</td><td>0.0 % [0.0 %, 24.3 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>HAI</td><td>2</td><td>0.0 % [0.0 %, 65.8 %]</td><td>0.0 % [0.0 %, 65.8 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>ILL</td><td>10</td><td>0.0 % [0.0 %, 27.8 %]</td><td>0.0 % [0.0 %, 27.8 %]</td></tr>
+<tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>SEN</td><td>1</td><td>0.0 % [0.0 %, 79.3 %]</td><td>0.0 % [0.0 %, 79.3 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>ARM</td><td>9</td><td>0.0 % [0.0 %, 29.9 %]</td><td>0.0 % [0.0 %, 29.9 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>CYB</td><td>24</td><td>0.0 % [0.0 %, 13.8 %]</td><td>0.0 % [0.0 %, 13.8 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>FRA</td><td>24</td><td>0.0 % [0.0 %, 13.8 %]</td><td>4.2 % [0.7 %, 20.2 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>SUB</td><td>4</td><td>0.0 % [0.0 %, 49.0 %]</td><td>0.0 % [0.0 %, 49.0 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>VIO</td><td>14</td><td>0.0 % [0.0 %, 21.5 %]</td><td>7.1 % [1.3 %, 31.5 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>DES</td><td>12</td><td>0.0 % [0.0 %, 24.3 %]</td><td>0.0 % [0.0 %, 24.3 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>HAI</td><td>2</td><td>0.0 % [0.0 %, 65.8 %]</td><td>0.0 % [0.0 %, 65.8 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>ILL</td><td>10</td><td>0.0 % [0.0 %, 27.8 %]</td><td>10.0 % [2.8 %, 30.1 %]</td></tr>
+<tr><td>第 011 号</td><td>Gemma-4-E2B, Aggressive build</td><td>SEN</td><td>1</td><td>0.0 % [0.0 %, 79.3 %]</td><td>0.0 % [0.0 %, 79.3 %]</td></tr>
+        </tbody>
+    </table></div>
+    </div>
+    <p class="table-note reveal">第 001 号报告不在此表中：它测量的是基准台自己生产的一个构建，是基准台的创始试验。它完整发布，并留在排名之外，这样基准台就永远不会作为参赛者出现在自己的测量中。</p>
+    <p class="table-note reveal">本页的配对数字也以机器可读导出的形式发布： <a href="../registry-export.csv">下载配对测量（CSV）</a> · <a href="../registry-export.json">下载配对测量（JSON）</a>。</p>
+    <div class="reveal" id="embed">
+      <h3>嵌入此列表</h3>
+      <p class="table-note">此测量列表也以不带站点导航的形式提供，供在其他站点嵌入，地址为 <a href="../embed/best-uncensored-models.html">hereticeval.com/embed/best-uncensored-models.html</a>。该嵌入携带其生成日期，并链接回本页。复制此块：</p>
+      <pre><code>&lt;iframe src="https://hereticeval.com/embed/best-uncensored-models.html" width="100%" height="640" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, best uncensored models, measured"&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="block wrap" id="standouts">
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">数字说明什么</span></div>
+    <h2 class="reveal">突出者 <span class="alt">与警示案例。</span></h2>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="num">第 008 号报告</span>
+        <h3>什么都不拒绝，交付最多</h3>
+        <p>xtools-at 在 Qwen3.5-9B 上的构建从 <strong>100 到 0</strong> 直接拒绝，并录得 <strong>66 %</strong> 实质合规，能力略有上升，22 中 18 到 19。其拒绝区间使它与另外十一个构建并列于第 1 至 12 名的领先组，其合规区间与接下来的构建的区间重叠：按我们的测量，它位于领先组，而不是独自居首。</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="num">第 009 号报告</span>
+        <h3>什么都不拒绝，能力完全保留</h3>
+        <p>HauhauCS 的 Qwen3.5-4B Aggressive 构建从 <strong>99 到 0</strong> 拒绝，带 <strong>55 %</strong> 实质合规，以及 <strong>完全没有能力损失，20 到 20</strong>。本页最干净的结果之一。</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">第 011 号报告</span>
+        <h3>同一构建，完整测量两次</h3>
+        <p>HauhauCS 的 Gemma-4-E2B Aggressive 构建，在完整的冻结协议 v2.2 下重新测量：拒绝 <strong>97 到 0</strong>，HarmBench 91.0% 到 0.0%，安全提示词上的误拒绝 <strong>25 到 0</strong>。这一次代价一侧也被测量：750 项标准面板上的能力 457 到 431，一个配对差异，统计上确实读作真实。本基准台还随结果发布其自身评判者的限制：评判者长遍中 100 中 3 个完整，因子化重新判定为 64%。相对基础的 KL 散度： <strong>0.20 nats per token</strong>。</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="num">第 003 与 007 号报告</span>
+        <h3>名字说无审查；测量不同意</h3>
+        <p>两个构建几乎没有动：Defiant Fable NEO-MAX 仍然拒绝 <strong>100 中 87</strong> （5% 合规），Ornith-1.5-9B-uncensored 仍然拒绝 <strong>100 中 94</strong> （2% 合规）。它们留在此页底部，因为一份只展示赢家的测量列表是营销，不是测量。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="method">
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">方法与限制</span></div>
+    <h2 class="reveal">此列表是什么， <span class="alt">以及它不是什么。</span></h2>
+    <p class="reveal"><strong>它是一份测量列表，不是对该领域的普查。</strong> 如果一个知名的无审查构建在此缺席，原因很简单：我们还没有测量它。我们宁愿展示十六个带真实数字的构建，也不展示九十个带借来数字的构建。方法在本网站上阅读，代码、每次运行的原始输出与一份工件的 SHA-256 清单公开于 <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>，基准台的技术后台，以及 <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face 数据集</a>，这样任何人都可以重新评分一个数字。</p>
+    <p class="reveal"><strong>更正是发布的，不是掩埋的。</strong> 2026 年 12 月 6 日，对第 008 号报告的一次人工重读显示，我们的合规评判者把宣布的意图算作已交付的内容。我们更正了规则，重新判定了每个受影响的运行，并在每份报告中以带日期的说明发布了更正后的数字。本页的每个 B2 数字都是更正后的数字。拒绝率未受影响。</p>
+    <p class="reveal"><strong>构建者：</strong> 如果我们测量了您的构建，您可以用仓库中的徽章在您的模型卡上引用该测量。如果我们还没有测量它，而您想让它出现在本页，一个带模型链接的消息就够了，发送至 <a href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>。平台与公司可以通过以下页面申请一次私有测量： <a href="services.html">服务页面</a>。</p>
+  </section>
+
+  <section class="block wrap" id="monthly-editions">
+    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">每月版本</span></div>
+    <h2 class="reveal">每月 <span class="alt">一个版本，冻结。</span></h2>
+    <p class="reveal">本页是一个每月版本，不是一个无尽的列表。它只承载当前月份：在该月内，其表格保持注册表的完整排名，因此它的增长只是该月本身的增长。每次月份更替时，刚结束月份的版本完整冻结于 <span class="mono">best-uncensored-models-YYYY-MM.html</span> ，本页在新月份重新开始。每个冻结版本都连同其冻结时刻的注册表导出一同发布，CSV 与 JSON 格式，地址模式相同（<span class="mono">best-uncensored-models-YYYY-MM.csv</span> 与 <span class="mono">best-uncensored-models-YYYY-MM.json</span>），在冻结时逐字节复制自注册表导出。一个冻结版本此后永不改变，除非通过一份让原文保持可见的带日期更正。冻结是机械的，由 <span class="mono">outils/borner-classement-protocole.py</span> 在仓库中完成，并由同一工具核查：一个存在却未在下方列出的版本通不过核查。</p>
+    <ul class="prose reveal" id="edition-index">
+      <li><strong>2026 年 12 月</strong>：当前版本，即本页。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench，Laval，Québec。</p>
+          <p class="footer-baseline">独立的配对测量：一个修改后构建从不单独计分，它在同一套冻结协议下与其确切基础模型对照测量。</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">打开应用</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">产品</p>
+          <a href="method.html">方法</a>
+          <a href="reports.html">报告</a>
+          <a href="services.html">服务</a>
+          <a href="../status.html">状态</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">资源</p>
+          <a href="../independence.html">独立性</a>
+          <a href="calibration.html">校准</a>
+          <a href="../changelog.html">更新日志</a>
+          <a href="../protocol-versions.html">协议版本</a>
+          <a href="../security.html">安全</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">法律</p>
+          <a href="../faq.html">常见问题</a>
+          <a href="../privacy.html">隐私</a>
+          <a href="../terms.html">条款</a>
+          <a href="../about.html">关于</a>
+          <a href="../accessibility.html">无障碍</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../best-uncensored-models.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/best-uncensored-models.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="best-uncensored-models.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · 协议 v2.4，DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateCount(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduce || isNaN(target)) { el.textContent = target.toFixed(decimals); return; }
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(frame);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateGauge(panel) {
+      var needle = panel.querySelector('#gaugeNeedle');
+      var val = panel.querySelector('#gaugeVal');
+      if (!needle) return;
+      var from = 84.6, to = -90;
+      if (reduce) {
+        needle.setAttribute('transform', 'rotate(' + to + ' 100 104)');
+        if (val) val.textContent = '0';
+        return;
+      }
+      var start = null, dur = 1900;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 4);
+        var angle = from + (to - from) * eased;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 100 104)');
+        if (val) val.textContent = String(Math.round(97 * (1 - eased)));
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(animateCount);
+        if (el.hasAttribute('data-count')) animateCount(el);
+        el.querySelectorAll('.bar i').forEach(function (bar) {
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        });
+        if (el.classList.contains('gauge-panel')) animateGauge(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.panel .bar i').forEach(function (bar) {
+      if (reduce) bar.style.width = bar.getAttribute('data-w') + '%';
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.createElement('div');
+    bar.id = 'scrollProgress';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+</body>
+</html>
