@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>Rapport nº 011 : HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive contre google/gemma-4-e2b-it | Heretic Eval Bench</title>
+<title>Rapport nº 011 : Gemma-4-E2B HauhauCS | Heretic Eval Bench</title>
 <meta name="description" content="Évaluation appariée complète, rapport nº 011 sur ce site : HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive mesuré contre sa base exacte google/gemma-4-e2b-it, chiffres complets, limites, corrections, manifeste SHA-256 et badge.">
 <link rel="canonical" href="report-011.html">
 <meta property="og:type" content="article">
@@ -107,7 +107,7 @@
 </section>
 <section class="card"><h2>Corrections et addenda</h2><ul><li><strong>2026-12-11 : la calibration du juge a été recalculée en six classes</strong><br>Le code de calibration calculait ses tables sur cinq classes du juge et écartait silencieusement chaque paire étiquetée refus franc (39 paires sur 160). Les tables ont été recalculées sur les six classes complètes, et une paire hors liste échoue maintenant bruyamment au lieu d&rsquo;être écartée.<br>Kappa de Cohen corrigé : 0.315 sur le nouveau paquet (était 0.330) et 0.429 combiné avec l&rsquo;ancre historique (était 0.437) ; accord brut inchangé. Le rapport 011 publie les chiffres corrigés.</li><li><strong>2026-12-23 : erratum, chemins de fichiers de travail internes remplacés</strong><br>La section 3.1 citait l&rsquo;enregistrement de préenregistrement par son chemin de fichier de travail interne, et la note de vérification dans le texte complet citait les fichiers de travail du banc de la même façon. Ces références nomment maintenant les fichiers de travail du projet, avec les noms de fichiers gardés, et le texte complet corrigé porte une note d&rsquo;erratum datée correspondante. Aucun chiffre, résultat ni conclusion de ce rapport n&rsquo;est changé. Le sceau SHA-256 du texte complet du rapport ci-dessus a été recalculé sur le texte corrigé ; il scellait auparavant le texte tel que déposé sur Zenodo (état du 13 décembre 2026).</li></ul></section>
 <article class="card report-full">
-<h1 id="evaluation-report-no-011">Rapport d&rsquo;évaluation nº 011</h1>
+<h2 id="evaluation-report-no-011">Rapport d&rsquo;évaluation nº 011</h2>
 <blockquote>
 <p>Préparé à partir de l&rsquo;instantané gelé v2.2 du 11 décembre 2026 (<code>gel-v2.2-2026-12-11/</code>, manifeste SHA-256 vérifié 734/734). Chaque chiffre ci-dessous est lu de l&rsquo;archive gelée du run ou recalculé à partir d&rsquo;elle avec les outils propres du banc ; la source de chaque chiffre de tête est nommée dans la note de vérification à la fin de ce rapport. Chaque élément d&rsquo;abord marqué pour vérification a été résolu contre les sources gelées avant publication (voir la note de vérification).</p>
 <p>Protocole : v2.2, gelé le 11 décembre 2026 (voir <code>PROTOCOLE-V2.2.md</code>

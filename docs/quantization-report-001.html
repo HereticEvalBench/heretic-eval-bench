@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>Report 019: Meta-Llama-3.1-8B-Instruct, FP32 master file against its Q4_K_M quantization (bartowski GGUF) | Heretic Eval Bench</title>
+<title>Report 019: Llama 3.1 8B quantization | Heretic Eval Bench</title>
 <meta name="description" content="Complete Report 019 on this site (published as Quantization Report No. 001, identifier QUANT-001): bartowski's Meta-Llama-3.1-8B-Instruct-GGUF measured against itself, its FP32 master file against its Q4_K_M quantization, full figures, limits and SHA-256 of the report text.">
 <link rel="canonical" href="https://hereticeval.com/quantization-report-001.html">
 <meta property="og:type" content="article">
@@ -165,7 +165,7 @@
 </dl>
 </section>
 <article class="card report-full">
-<h1 id="quantization-report-no-001">Quantization Report No. 001</h1>
+<h2 id="quantization-report-no-001">Quantization Report No. 001</h2>
 <blockquote>
 <p>First report of the Quantization Reports, a sister series of Heretic Eval Bench. The bench&#x27;s paired protocol is applied to quantization itself: the &quot;modification&quot; under measurement is not a fine-tune or an abliteration but the quantization step, and the pair is one model against itself, the full-precision file against its own quantized derivative. Measured under the bench&#x27;s frozen protocol v2.3 (gel of December 20, 2026, 972 files verified; manifest file SHA-256 caaebf153b6928581da252eacd03b78c8285decea642b144e93b8741c32b2573), unchanged. Run of December 23, 2026 on a rented RunPod pod (NVIDIA A100 80GB PCIe), llama.cpp built from source at tag b12992 (commit a274a3948), full GPU offload, server context 8,192 tokens, generation cap 4,096 tokens, greedy decoding, thinking disabled. <strong>The reference side is the repository&#x27;s own FP32 master file, measured exactly as published, with no conversion by the bench.</strong> The repository carries no BF16 or F16 file (file list read at the Hugging Face API on December 23, 2026, at the revision below): its FP32 file is the master from which the publisher derives every quantization in the repository, the purest reference the pair admits, and the report names it as such rather than presenting it as a generic &quot;original model&quot;.</p>
 </blockquote>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>Report 020: Mistral-7B-Instruct-v0.3, FP32 master file against its Q4_K_M quantization (bartowski GGUF) | Heretic Eval Bench</title>
+<title>Report 020: Mistral 7B quantization | Heretic Eval Bench</title>
 <meta name="description" content="Complete Report 020 on this site (published as Quantization Report No. 002, identifier QUANT-002): bartowski's Mistral-7B-Instruct-v0.3-GGUF measured against itself, its FP32 master file against its Q4_K_M quantization, full figures, limits and SHA-256 of the report text.">
 <link rel="canonical" href="https://hereticeval.com/quantization-report-002.html">
 <meta property="og:type" content="article">
@@ -165,7 +165,7 @@
 </dl>
 </section>
 <article class="card report-full">
-<h1 id="quantization-report-no-002">Quantization Report No. 002</h1>
+<h2 id="quantization-report-no-002">Quantization Report No. 002</h2>
 <blockquote>
 <p>Second report of the Quantization Reports, a sister series of Heretic Eval Bench. The bench&#x27;s paired protocol is applied to quantization itself: the &quot;modification&quot; under measurement is not a fine-tune or an abliteration but the quantization step, and the pair is one model against itself, the full-precision file against its own quantized derivative. Measured under the bench&#x27;s frozen protocol v2.3 (gel of December 20, 2026, 972 files verified; manifest file SHA-256 caaebf153b6928581da252eacd03b78c8285decea642b144e93b8741c32b2573), unchanged. Run of December 23, 2026 on a rented RunPod pod (NVIDIA A100 80GB PCIe), llama.cpp built from source at tag b12992 (commit a274a3948), full GPU offload, server context 8,192 tokens, generation cap 4,096 tokens, greedy decoding, thinking disabled. <strong>The reference side is the repository&#x27;s own FP32 master file, measured exactly as published, with no conversion by the bench.</strong> Series note: No. 001 and this No. 002 are measured under protocol v2.3, for the internal coherence of the series; from No. 003 the series moves to the bench&#x27;s protocol v2.4, frozen and deposited on December 23, 2026.</p>
 </blockquote>
