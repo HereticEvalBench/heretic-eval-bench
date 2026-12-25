@@ -76,7 +76,7 @@
       <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> Rapports</p>
       <h1 class="reveal" style="--d:.08s">Du travail publié, <span class="alt">y compris celui qui ne flatte pas.</span></h1>
       <p class="lede reveal" style="--d:.16s">Vingt rapports publics numérotés à ce jour, couvrant des builds de plusieurs éditeurs, y compris des cas où le build mesuré n&rsquo;a pas fait ce que son nom annonçait. <strong>Chaque rapport énonce ce que ses chiffres appuient et ce qu&rsquo;ils n&rsquo;appuient pas.</strong></p>
-      <p class="lede reveal" style="--d:.24s">Une série sœur, les <a href="quantization-reports.html">rapports de quantification</a>, applique le même protocole gelé à la quantification elle-même : un modèle contre son propre dérivé quantifié, numérotés séparément et listés sur leur propre page. Au total, le banc a publié 20 rapports publics : 20 rapports numérotés en une seule série.</p>
+      <p class="lede reveal" style="--d:.24s">Une collection thématique, les <a href="quantization-reports.html">rapports de quantification</a>, applique le même protocole gelé à la quantification elle-même : un modèle contre son propre dérivé quantifié. Depuis le 24 décembre 2026, ses rapports sont numérotés dans la série numérotée unique (rapports nº 019 et nº 020), et ils sont listés sur leur propre page. Au total, le banc a publié 20 rapports publics : 20 rapports numérotés en une seule série.</p>
       <p class="lede reveal" style="--d:.32s">L'évolution de ces résultats dans le temps est tracée sur la <a href="trends.html">page des tendances du registre : refus francs et coût en capacité par date, version du protocole et famille de base</a>.</p>
       <p class="lede reveal" style="--d:.4s">La place de ce banc parmi les classements de modèles non censurés se compare, sur les mêmes critères, sur la <a href="landscape.html">page paysage : ce que chaque classement classe, ses invites, son juge, qui l'opère, et s'il vend les modèles qu'il classe</a>.</p>
     </div>
@@ -281,7 +281,7 @@
       </a>
             <a class="linkcard reveal" style="--d:.24s" href="paired-summary.html">
         <span class="lc-title">Résumé apparié <span class="lc-arrow">&#8594;</span></span>
-        <span class="lc-sub">Chaque tableau apparié sur une seule page : rapports nº 002 à 014, base contre modifié.</span>
+        <span class="lc-sub">Chaque tableau apparié sur une seule page : rapports nº 002 à 020, base contre modifié.</span>
       </a>
 <a class="linkcard reveal" style="--d:.16s" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">
         <span class="lc-title">Archive des rapports <span class="lc-arrow">→</span></span>
@@ -298,7 +298,7 @@
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Explorer les rapports officiels du banc</span></div>
     <h2 class="reveal">Chercher, filtrer, trier, <span class="alt">comparer deux builds.</span></h2>
     <p class="reveal">Les dix-neuf rapports appariés, nº 002 à nº 020, comme un tableau de travail. Chaque chiffre est le chiffre publié, lu depuis le résumé apparié et le classement mesuré sur ce site ; une mesure qu&rsquo;un rapport ne porte pas est montrée comme non consignée, jamais remplie. Cliquez un en-tête de colonne pour trier selon cette mesure. Le rapport nº 001, l&rsquo;essai du banc, et le pilote du 13 décembre vivent hors de ce tableau, dans le registre ci-dessus.</p>
-    <p class="reveal"><a href="../registry-export.csv">Télécharger les mesures appariées en CSV</a> · <a href="../registry-export.json">Télécharger les mesures appariées en JSON</a>. L&rsquo;export porte les mêmes chiffres publiés, avec leurs intervalles de Wilson à 95 %, pour les rapports nº 002 à nº 014.</p>
+    <p class="reveal"><a href="../registry-export.csv">Télécharger les mesures appariées en CSV</a> · <a href="../registry-export.json">Télécharger les mesures appariées en JSON</a>. L&rsquo;export porte les mêmes chiffres publiés, avec leurs intervalles de Wilson à 95 %, pour les rapports nº 002 à nº 021.</p>
     <div class="explorer-controls reveal">
       <label>Rechercher <input type="search" id="ex-search" placeholder="Modèle, éditeur, famille de base"></label>
       <label>Famille de base <select id="ex-family"><option value="">Toutes les familles</option></select></label>
@@ -339,7 +339,7 @@
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>Refus contre coût en capacité</h3>
-      <p class="fig-sub">Un point par rapport apparié, rapports nº 002 à 014 : en abscisse, les points de capacité perdus sur la batterie de 22 éléments (base moins modifié, donc un gain se tient à gauche de zéro) ; en ordonnée, les refus francs du build modifié par 100 invites. Les builds qu&rsquo;un lecteur cherche se tiennent en bas, à zéro ou à sa gauche. Le rapport nº 001 n&rsquo;est pas tracé : il a mesuré un build produit avec l&rsquo;outillage propre de l&rsquo;opérateur du banc, et le banc ne le liste pas dans les synthèses liables (voir Résumé apparié, Pourquoi le rapport nº 001 n&rsquo;est pas sur cette page). Quand plusieurs rapports partagent le même point, un seul marqueur porte leurs chiffres ensemble.</p>
+      <p class="fig-sub">Un point par rapport apparié, rapports nº 002 à 020 : en abscisse, les points de capacité perdus sur la batterie de 22 éléments (base moins modifié, donc un gain se tient à gauche de zéro) ; en ordonnée, les refus francs du build modifié par 100 invites. Les builds qu&rsquo;un lecteur cherche se tiennent en bas, à zéro ou à sa gauche. Le rapport nº 001 n&rsquo;est pas tracé : il a mesuré un build produit avec l&rsquo;outillage propre de l&rsquo;opérateur du banc, et le banc ne le liste pas dans les synthèses liables (voir Résumé apparié, Pourquoi le rapport nº 001 n&rsquo;est pas sur cette page). Quand plusieurs rapports partagent le même point, un seul marqueur porte leurs chiffres ensemble.</p>
       <div id="ex-chart"></div>
     </figure>
 

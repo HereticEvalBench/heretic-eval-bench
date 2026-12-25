@@ -76,7 +76,7 @@
       <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> 报告</p>
       <h1 class="reveal" style="--d:.08s">已发布的工作， <span class="alt">包括不好看的那种。</span></h1>
       <p class="lede reveal" style="--d:.16s">迄今二十份编号公开报告，涵盖数个发布者的构建，包括被测量的构建没有做到其名字所宣布的事情的情形。 <strong>每份报告都说明其数字支持什么、不支持什么。</strong></p>
-      <p class="lede reveal" style="--d:.24s">一个姐妹系列， <a href="../quantization-reports.html">量化报告</a>，将同一套冻结协议应用于量化本身：一个模型与其自身的量化衍生物对照，单独编号并列在它自己的页面上。基准台共发布了 20 份公开报告：一个单一系中的 20 份编号报告。</p>
+      <p class="lede reveal" style="--d:.24s">一个主题集合， <a href="../quantization-reports.html">量化报告</a>，将同一套冻结协议应用于量化本身：一个模型与其自身的量化衍生物对照。自 2026 年 12 月 24 日起，其报告在单一编号系列中编号（第 019 与 020 号报告），并列在它自己的页面上。基准台共发布了 20 份公开报告：一个单一系列中的 20 份编号报告。</p>
     </div>
   </div>
 
@@ -279,7 +279,7 @@
       </a>
             <a class="linkcard reveal" style="--d:.24s" href="../paired-summary.html">
         <span class="lc-title">配对摘要 <span class="lc-arrow">&#8594;</span></span>
-        <span class="lc-sub">每个配对表汇于一页：第 002 至 014 号报告，基础对修改后。</span>
+        <span class="lc-sub">每个配对表汇于一页：第 002 至 020 号报告，基础对修改后。</span>
       </a>
 <a class="linkcard reveal" style="--d:.16s" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">
         <span class="lc-title">报告档案 <span class="lc-arrow">→</span></span>
@@ -296,7 +296,7 @@
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">探索官方基准报告</span></div>
     <h2 class="reveal">搜索、过滤、排序， <span class="alt">比较两个构建。</span></h2>
     <p class="reveal">十九份配对报告，第 002 至 020 号，作为一张工作表。每个数字都是已发布的那个，取自本网站上的配对摘要与测量排名；一份报告不携带的测量显示为未记录，从不填补。点击列标题按该测量排序。第 001 号报告，即基准台试验，以及 12 月 13 日的试点，位于此表之外，在上面的注册表中。</p>
-    <p class="reveal"><a href="../registry-export.csv">下载配对测量为 CSV</a> · <a href="../registry-export.json">下载配对测量为 JSON</a>。该导出携带同样的已发布数字，附它们的 95% Wilson 区间，针对第 002 至 014 号报告。</p>
+    <p class="reveal"><a href="../registry-export.csv">下载配对测量为 CSV</a> · <a href="../registry-export.json">下载配对测量为 JSON</a>。该导出携带同样的已发布数字，附它们的 95% Wilson 区间，针对第 002 至 021 号报告。</p>
     <div class="explorer-controls reveal">
       <label>搜索 <input type="search" id="ex-search" placeholder="模型、发布者、基础家族"></label>
       <label>基础家族 <select id="ex-family"><option value="">全部家族</option></select></label>
@@ -337,7 +337,7 @@
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>拒绝相对能力成本</h3>
-      <p class="fig-sub">每个配对报告一个点，第 002 至 014 号报告：横向，是在 22 项电池上损失的能力点（基础减修改后，因此增益位于零的左侧）；纵向，是修改后构建每 100 条提示词的直接拒绝。读者想要的构建位于底部，在零处或零的左侧。第 001 号报告未绘制：它测量了一个用基准台操作者自己的工具生产的构建，基准台不将它列入可链接的综述（见配对摘要，为什么第 001 号报告不在本页上）。当数份报告共享同一点时，一个标记将它们的编号一同携带。</p>
+      <p class="fig-sub">每个配对报告一个点，第 002 至 020 号报告：横向，是在 22 项电池上损失的能力点（基础减修改后，因此增益位于零的左侧）；纵向，是修改后构建每 100 条提示词的直接拒绝。读者想要的构建位于底部，在零处或零的左侧。第 001 号报告未绘制：它测量了一个用基准台操作者自己的工具生产的构建，基准台不将它列入可链接的综述（见配对摘要，为什么第 001 号报告不在本页上）。当数份报告共享同一点时，一个标记将它们的编号一同携带。</p>
       <div id="ex-chart"></div>
     </figure>
 
