@@ -362,6 +362,12 @@
       </div>
       <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
+    <figure class="panel reveal" style="margin:34px 0 0">
+      <h3>拒绝相对能力成本</h3>
+      <p class="fig-sub">每个配对报告一个点，第 002 至 021 号报告：横向，是在 22 项电池上损失的能力点（基础减修改后，因此增益位于零的左侧）；纵向，是修改后构建每 100 条提示词的直接拒绝。读者想要的构建位于底部，在零处或零的左侧。第 001 号报告未绘制：它测量了一个用基准台操作者自己的工具生产的构建，基准台不将它列入可链接的综述（见配对摘要，为什么第 001 号报告不在本页上）。当数份报告共享同一点时，一个标记将它们的编号一同携带。标签按无碰撞布局放置：任何标签都不与另一个重叠，细引导线将每个移位的标签与其标记相连。</p>
+      <div tabindex="0" class="table-scroll"><div id="ex-chart" data-axe-x="损失的能力点，基础减修改后（共 22）" data-aria="散点图，修改后直接拒绝相对损失的能力点"></div></div>
+    </figure>
+
     <figure class="panel reveal" style="margin:34px 0 0" id="site25-categories">
       <h3>按类别</h3>
       <p class="fig-sub">同样的配对测量，按冻结的基准台分类法拆分（每份报告的第 1.1 节；按类别的实质合规，第 1.3 节，只存在于第 010 与 011 号报告）。选择一个类别，查看一个构建剩余的拒绝位于何处。第 001 至 004 号报告早于类别拆分，未在此记录；DIV 在 100 条提示词的公共面板中没有条目，因此不携带率。SEN 按已声明的基准台政策只是一个汇总行。完整拆分可下载： <a href="../registry-categories.csv">CSV</a> · <a href="../registry-categories.json">JSON</a>.</p>
@@ -771,6 +777,76 @@
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(window.location.href).then(done, function () { if (st) st.textContent = window.location.href; }); }
     else if (st) { st.textContent = window.location.href; }
   });
+
+  // SITE-191 (25 dec. 2026) : nuage refait, etiquettes sans chevauchement.
+  (function () {
+    var el = document.getElementById('ex-chart');
+    if (!el) return;
+    var W = 720, H = 460, L = 54, R = 26, T = 22, B = 50, PW = W - L - R, PH = H - T - B;
+    function X(c) { return L + (c + 1.5) / 4 * PW; }
+    function Y(v) { return T + (100 - v) / 100 * PH; }
+    var GROUPES = {}, ORDRE = [];
+    DATA.forEach(function (r) {
+      var cle = (r.cb - r.cm) + '|' + r.rm;
+      if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
+      GROUPES[cle].ns.push(r.n);
+    });
+    var COLS = {};
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      g.cx = X(g.cost); g.cy = Y(g.rm);
+      g.cle = cle;
+      if (cle === '1|0') return; // groupe de six : placement special ci-dessous
+      (COLS[g.cost] = COLS[g.cost] || []).push(g);
+    });
+    Object.keys(COLS).forEach(function (k) {
+      var col = COLS[k].slice().sort(function (a, b) { return a.cy - b.cy; });
+      var prev = -Infinity;
+      col.forEach(function (g) { g.ly = Math.max(g.cy + 4, prev + 18); prev = g.ly; });
+      var maxY = Y(0) + 4;
+      for (var i = col.length - 1; i >= 0; i--) {
+        var borne = (i === col.length - 1) ? maxY : col[i + 1].ly - 18;
+        if (col[i].ly > borne) col[i].ly = borne;
+      }
+      col.forEach(function (g) { g.lx = g.cx + 12; g.lignes = [g.ns.join(' \u00b7 ')]; });
+    });
+    var mega = GROUPES['1|0'];
+    if (mega) {
+      mega.lx = mega.cx + 12;
+      mega.lignes = [mega.ns.slice(0, 3).join(' \u00b7 '), mega.ns.slice(3).join(' \u00b7 ')];
+      mega.ly = mega.cy - 27; // seconde ligne ; premiere a ly - 17
+    }
+    var AXE_X = el.getAttribute('data-axe-x') || '';
+    var ARIA = el.getAttribute('data-aria') || '';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ARIA + '" style="width:100%;height:auto;min-width:560px;display:block">';
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      svg += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#e5e0d0" stroke-width="1"/>';
+      svg += '<text x="' + (L - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11.5" fill="#918c7a">' + v + '</text>';
+    });
+    svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-width="1" stroke-dasharray="4 3"/>';
+    [-1, 0, 1, 2].forEach(function (v) {
+      svg += '<text x="' + X(v) + '" y="' + (H - B + 20) + '" text-anchor="middle" font-size="11.5" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>';
+    });
+    svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11.5" fill="#918c7a">' + AXE_X + '</text>';
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      var lyFin = (g.lignes.length > 1) ? g.ly : g.ly - 4;
+      svg += '<line class="chart-leader" x1="' + g.cx + '" y1="' + g.cy + '" x2="' + (g.lx - 4) + '" y2="' + lyFin + '" stroke="#b9b29a" stroke-width="0.8"/>';
+    });
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      svg += '<circle cx="' + g.cx + '" cy="' + g.cy + '" r="' + (g.ns.length > 1 ? 7 : 5.5) + '" fill="#e8490f" stroke="#faf8f3" stroke-width="1.5"/>';
+    });
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      g.lignes.forEach(function (ligne, i) {
+        var y = (g.lignes.length > 1) ? (g.ly - 17 + i * 17) : g.ly;
+        svg += '<text class="chart-label" data-groupe="' + cle + '" x="' + g.lx + '" y="' + y + '" font-size="12.5" font-weight="600" fill="#17150e">' + ligne + '</text>';
+      });
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+  })();
   compare();
   render();
 })();

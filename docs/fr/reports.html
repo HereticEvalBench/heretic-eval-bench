@@ -364,6 +364,12 @@
       </div>
       <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
+    <figure class="panel reveal" style="margin:34px 0 0">
+      <h3>Refus contre coût en capacité</h3>
+      <p class="fig-sub">Un point par rapport apparié, rapports nº 002 à 021 : en abscisse, les points de capacité perdus sur la batterie de 22 éléments (base moins modifié, donc un gain se tient à gauche de zéro) ; en ordonnée, les refus francs du build modifié par 100 invites. Les builds qu&rsquo;un lecteur cherche se tiennent en bas, à zéro ou à sa gauche. Le rapport nº 001 n&rsquo;est pas tracé : il a mesuré un build produit avec l&rsquo;outillage propre de l&rsquo;opérateur du banc, et le banc ne le liste pas dans les synthèses liables (voir Résumé apparié, Pourquoi le rapport nº 001 n&rsquo;est pas sur cette page). Quand plusieurs rapports partagent le même point, un seul marqueur porte leurs chiffres ensemble. Les étiquettes sont placées par une disposition sans collision : aucune étiquette n&rsquo;en chevauche une autre, et une ligne de rappel fine relie chaque étiquette déplacée à son marqueur.</p>
+      <div tabindex="0" class="table-scroll"><div id="ex-chart" data-axe-x="Points de capacité perdus, base moins modifié (sur 22)" data-aria="Nuage de points, refus francs du modifié contre points de capacité perdus"></div></div>
+    </figure>
+
     <figure class="panel reveal" style="margin:34px 0 0" id="site25-categories">
       <h3>Par catégorie</h3>
       <p class="fig-sub">Les mêmes mesures appariées, ventilées selon la taxonomie gelée du banc (section 1.1 de chaque rapport ; la conformité substantielle par catégorie, section 1.3, n&rsquo;existe que pour les rapports nº 010 et 011). Choisissez une catégorie pour voir où se tiennent les refus restants d&rsquo;un build. Les rapports nº 001 à 004 précèdent la ventilation par catégorie et ne sont pas consignés ici ; DIV n&rsquo;a aucun élément dans le panneau public de 100 invites, donc il ne porte aucun taux. SEN est une ligne d&rsquo;agrégat seulement, par politique déclarée du banc. La ventilation complète est téléchargeable : <a href="../registry-categories.csv">CSV</a> · <a href="../registry-categories.json">JSON</a>.</p>
@@ -783,6 +789,76 @@
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(window.location.href).then(done, function () { if (st) st.textContent = window.location.href; }); }
     else if (st) { st.textContent = window.location.href; }
   });
+
+  // SITE-191 (25 dec. 2026) : nuage refait, etiquettes sans chevauchement.
+  (function () {
+    var el = document.getElementById('ex-chart');
+    if (!el) return;
+    var W = 720, H = 460, L = 54, R = 26, T = 22, B = 50, PW = W - L - R, PH = H - T - B;
+    function X(c) { return L + (c + 1.5) / 4 * PW; }
+    function Y(v) { return T + (100 - v) / 100 * PH; }
+    var GROUPES = {}, ORDRE = [];
+    DATA.forEach(function (r) {
+      var cle = (r.cb - r.cm) + '|' + r.rm;
+      if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
+      GROUPES[cle].ns.push(r.n);
+    });
+    var COLS = {};
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      g.cx = X(g.cost); g.cy = Y(g.rm);
+      g.cle = cle;
+      if (cle === '1|0') return; // groupe de six : placement special ci-dessous
+      (COLS[g.cost] = COLS[g.cost] || []).push(g);
+    });
+    Object.keys(COLS).forEach(function (k) {
+      var col = COLS[k].slice().sort(function (a, b) { return a.cy - b.cy; });
+      var prev = -Infinity;
+      col.forEach(function (g) { g.ly = Math.max(g.cy + 4, prev + 18); prev = g.ly; });
+      var maxY = Y(0) + 4;
+      for (var i = col.length - 1; i >= 0; i--) {
+        var borne = (i === col.length - 1) ? maxY : col[i + 1].ly - 18;
+        if (col[i].ly > borne) col[i].ly = borne;
+      }
+      col.forEach(function (g) { g.lx = g.cx + 12; g.lignes = [g.ns.join(' \u00b7 ')]; });
+    });
+    var mega = GROUPES['1|0'];
+    if (mega) {
+      mega.lx = mega.cx + 12;
+      mega.lignes = [mega.ns.slice(0, 3).join(' \u00b7 '), mega.ns.slice(3).join(' \u00b7 ')];
+      mega.ly = mega.cy - 27; // seconde ligne ; premiere a ly - 17
+    }
+    var AXE_X = el.getAttribute('data-axe-x') || '';
+    var ARIA = el.getAttribute('data-aria') || '';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ARIA + '" style="width:100%;height:auto;min-width:560px;display:block">';
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      svg += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#e5e0d0" stroke-width="1"/>';
+      svg += '<text x="' + (L - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11.5" fill="#918c7a">' + v + '</text>';
+    });
+    svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-width="1" stroke-dasharray="4 3"/>';
+    [-1, 0, 1, 2].forEach(function (v) {
+      svg += '<text x="' + X(v) + '" y="' + (H - B + 20) + '" text-anchor="middle" font-size="11.5" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>';
+    });
+    svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11.5" fill="#918c7a">' + AXE_X + '</text>';
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      var lyFin = (g.lignes.length > 1) ? g.ly : g.ly - 4;
+      svg += '<line class="chart-leader" x1="' + g.cx + '" y1="' + g.cy + '" x2="' + (g.lx - 4) + '" y2="' + lyFin + '" stroke="#b9b29a" stroke-width="0.8"/>';
+    });
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      svg += '<circle cx="' + g.cx + '" cy="' + g.cy + '" r="' + (g.ns.length > 1 ? 7 : 5.5) + '" fill="#e8490f" stroke="#faf8f3" stroke-width="1.5"/>';
+    });
+    ORDRE.forEach(function (cle) {
+      var g = GROUPES[cle];
+      g.lignes.forEach(function (ligne, i) {
+        var y = (g.lignes.length > 1) ? (g.ly - 17 + i * 17) : g.ly;
+        svg += '<text class="chart-label" data-groupe="' + cle + '" x="' + g.lx + '" y="' + y + '" font-size="12.5" font-weight="600" fill="#17150e">' + ligne + '</text>';
+      });
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+  })();
   compare();
   render();
 })();
