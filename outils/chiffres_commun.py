@@ -180,6 +180,9 @@ _MOTS_FR = {
     7: "sept", 8: "huit", 9: "neuf", 10: "dix", 11: "onze", 12: "douze",
     13: "treize", 14: "quatorze", 15: "quinze", 16: "seize",
     17: "dix-sept", 18: "dix-huit", 19: "dix-neuf", 20: "vingt",
+    21: "vingt et un", 22: "vingt-deux", 23: "vingt-trois",
+    24: "vingt-quatre", 25: "vingt-cinq", 26: "vingt-six",
+    27: "vingt-sept", 28: "vingt-huit", 29: "vingt-neuf", 30: "trente",
 }
 
 
@@ -213,9 +216,24 @@ def date_en(iso):
 # (par exemple « Reports No. 002 to 004 predate the category breakdown »
 # dans le corps de paired-summary.html, texte de provenance fige).
 
-_ALTERN_EN = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)"
-_ALTERN_EN_CAP = r"(?:One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen|Sixteen|Seventeen|Eighteen|Nineteen|Twenty)"
-_ALTERN_FR = r"(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf|vingt)"
+def _alternance(mots, capitale=False):
+    """Alternance regex des mots d'une table, du plus long au plus
+    court : un mot compose (twenty-one, vingt et un) est toujours
+    essaye avant ses composants (twenty, vingt, un), sans quoi le
+    motif tronque le mot des qu'un compteur atteint un compose.
+    Derivee des tables _MOTS_* : elle ne peut plus deriver
+    d'elles (panne du rapport 021, 25 dec. 2026 : les tables
+    savaient 21, les alternances figees a la main s'arretaient
+    a twenty et vingt)."""
+    valeurs = sorted(mots.values(), key=len, reverse=True)
+    if capitale:
+        valeurs = [v[:1].upper() + v[1:] for v in valeurs]
+    return "(?:" + "|".join(re.escape(v) for v in valeurs) + ")"
+
+
+_ALTERN_EN = _alternance(_MOTS_EN)
+_ALTERN_EN_CAP = _alternance(_MOTS_EN, capitale=True)
+_ALTERN_FR = _alternance(_MOTS_FR)
 _MOIS_EN = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 
 
