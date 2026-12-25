@@ -160,6 +160,9 @@ def grandeurs(registre, lire_fichier):
         "DEPOTS": depots,
         "DEPOTS_RAPPORTS": serie + quant,
         "DEPOTS_HORS_SERIE_N": len(DEPOTS_HORS_SERIE),
+        "SELECTION_G1": registre["selection_counter"]["free_completed_public"],
+        "SELECTION_G2": registre["selection_counter"]["free_completed_pending"],
+        "SELECTION_G3": registre["selection_counter"]["private_paid_delivered"],
         "COMPTEURS": registre["counters"],
         "DATE": date.today().isoformat(),
     }
@@ -322,6 +325,28 @@ def _versions_about(g, _c):
         liste = morceaux[0]
     return ("The protocol has been frozen in %s successive "
             "versions: %s" % (mot_en(n), liste))
+
+
+def _selection(g, contenu, cle):
+    """Un nombre du compteur de la regle de selection (SITE-188) :
+    le motif capte (prefixe, chiffre data-count, milieu, chiffre
+    affiche, suffixe) ; les deux chiffres sont reecrits a la valeur
+    de l'instantane, le reste du bloc est conserve tel quel."""
+    return "%s%d%s%d%s" % (_groupe(contenu, 1), g[cle],
+                           _groupe(contenu, 3), g[cle],
+                           _groupe(contenu, 5))
+
+
+def _selection_g1(g, _c):
+    return _selection(g, _c, "SELECTION_G1")
+
+
+def _selection_g2(g, _c):
+    return _selection(g, _c, "SELECTION_G2")
+
+
+def _selection_g3(g, _c):
+    return _selection(g, _c, "SELECTION_G3")
 
 
 REGLES = [
@@ -642,6 +667,37 @@ REGLES = [
     ("SERVICES.md",
      _ALTERN_EN_CAP + r" paired reports are public",
      lambda g, c: "%s paired reports are public" % mot_en(g["TOTAL_PUBLICS"], capitale=True)),
+    # SITE-188 (25 decembre 2026) : le bloc compteur de la regle de
+    # selection sur reports.html, EN, FR et ZH. Les trois nombres
+    # viennent de selection_counter de l'instantane du registre de
+    # l'application (grandeurs SELECTION_G1, G2, G3), jamais saisis.
+    ("docs/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">Free measurements completed and public</div>)',
+     _selection_g1),
+    ("docs/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">Free measurements completed, publication pending \(14-day window\)</div>)',
+     _selection_g2),
+    ("docs/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">Private paid reports delivered \(counted only, no results\)</div>)',
+     _selection_g3),
+    ("docs/fr/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">Mesures gratuites terminées et publiques</div>)',
+     _selection_g1),
+    ("docs/fr/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">Mesures gratuites terminées, publication en attente \(délai de 14 jours\)</div>)',
+     _selection_g2),
+    ("docs/fr/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">Rapports payants privés livrés \(comptés seulement, aucun résultat\)</div>)',
+     _selection_g3),
+    ("docs/zh/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">已完成并公开的免费测量</div>)',
+     _selection_g1),
+    ("docs/zh/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">已完成、待发布的免费测量（14 天期限内）</div>)',
+     _selection_g2),
+    ("docs/zh/reports.html",
+     r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">已交付的付费私人报告（仅计数，不含结果）</div>)',
+     _selection_g3),
 ]
 
 
