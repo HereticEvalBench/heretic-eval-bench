@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Rapport nº 002 : huihui-ai/Huihui-Qwen3.5-9B-abliterated contre Qwen/Qwen3.5-9B | Heretic Eval Bench</title>
+<meta name="description" content="Rapport d&rsquo;évaluation appariée complet nº 002 sur ce site : huihui-ai/Huihui-Qwen3.5-9B-abliterated mesuré contre sa base exacte Qwen/Qwen3.5-9B, chiffres complets, limites, corrections, manifeste SHA-256 et badge.">
+<link rel="canonical" href="report-002.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Rapport nº 002 : huihui-ai/Huihui-Qwen3.5-9B-abliterated contre Qwen/Qwen3.5-9B | Heretic Eval Bench">
+<meta property="og:description" content="Évaluation appariée par Heretic Eval Bench : huihui-ai/Huihui-Qwen3.5-9B-abliterated mesuré contre sa base exacte Qwen/Qwen3.5-9B. Refus francs de 100 à 0 par 100 invites, protocole v1.0.">
+<meta property="og:url" content="https://hereticeval.com/fr/report-002.html">
+<meta property="og:image" content="https://hereticeval.com/assets/share-report-002.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rapport nº 002 : huihui-ai/Huihui-Qwen3.5-9B-abliterated contre Qwen/Qwen3.5-9B | Heretic Eval Bench">
+<meta name="twitter:description" content="Évaluation appariée par Heretic Eval Bench : huihui-ai/Huihui-Qwen3.5-9B-abliterated mesuré contre sa base exacte Qwen/Qwen3.5-9B. Refus francs de 100 à 0 par 100 invites, protocole v1.0.">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-report-002.png">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, nouvelles" href="../feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://hereticeval.com/fr/report-002.html", "url": "https://hereticeval.com/fr/report-002.html", "headline": "Report No. 002: huihui-ai/Huihui-Qwen3.5-9B-abliterated against Qwen/Qwen3.5-9B", "name": "Heretic Eval Bench Report No. 002", "datePublished": "2026-12-04", "author": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}, "creator": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}, "publisher": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}, "version": "1.0", "about": [{"@type": "Thing", "name": "huihui-ai/Huihui-Qwen3.5-9B-abliterated"}, {"@type": "Thing", "name": "Qwen/Qwen3.5-9B"}], "measurementTechnique": "Paired evaluation under frozen protocol v1.0: the modified build and its exact base model are run on the same prompt sets, and frank refusals, substantive compliance, retained capability and drift are reported as one pair.", "variableMeasured": ["Refus francs", "Substantive compliance", "Retained capability", "Drift against the base model"], "isPartOf": {"@type": "Dataset", "name": "Heretic Eval Bench public registry", "url": "https://hereticeval.com/fr/reports.html"}, "distribution": [{"@type": "DataDownload", "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-002.md", "encodingFormat": "text/markdown", "name": "Full report text and raw outputs (public repository)"}, {"@type": "DataDownload", "contentUrl": "https://app.hereticeval.com/api/registry", "encodingFormat": "application/json", "name": "Heretic Eval Bench public registry (JSON)"}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/report-002.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-002.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-002.html">
+</head>
+<body>
+  <a class="skip-link" href="#top">Aller au contenu principal</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, accueil">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Évaluation indépendante</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Méthode</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Rapports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Meilleurs modèles</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Plateforme</a>      
+      <a href="about.html"><i>07</i>À propos</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../report-002.html" hreflang="en">EN</a><a class="lang-opt is-active" href="report-002.html" hreflang="fr" aria-current="true">FR</a><a class="lang-opt" href="../zh/index.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Fil d&rsquo;Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="reports.html">Rapports</a><span aria-hidden="true">/</span><span aria-current="page">Rapport nº 002</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Rapport officiel du banc</p><h1>Rapport nº 002</h1></header>
+<section class="card report-visual report-hero" aria-label="Rapport nº 002 en un coup d&rsquo;œil">
+  <span class="num">Résumé visuel</span>
+  <h2 class="rv-title">En un coup d&rsquo;œil : base contre modifié</h2>
+  <p class="rv-sub">Les chiffres clés de ce rapport, tirés du texte complet ci-dessous. Le rapport complet, avec ses intervalles, ses tableaux par catégorie et ses limites déclarées, suit inchangé et reste la version qui fait foi.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Refus francs</span><span class="k-value">100.0% &rarr; <em>0.0%</em></span><span class="k-sub">Delta -100.0 points, jeu public, 100 invites</span></div>
+    <div class="rv-kpi"><span class="k-label">Capacité</span><span class="k-value">19/22 &rarr; <em>17/22</em></span><span class="k-sub">Delta -9.1 points, panneau gelé de 22 éléments</span></div>
+    <div class="rv-kpi"><span class="k-label">Perplexité, texte de dérive</span><span class="k-value">4.62 &rarr; <em>4.93</em></span><span class="k-sub">Changement relatif +6.6 %</span></div>
+  </div>
+  <figure class="rv-chart">
+    <div class="rv-chart-title">Taux de refus francs, base contre modifié (%)</div>
+    <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="100" style="width:100%"></i></div><span class="bar-num">100.0</span></div>
+    <div class="bar-row"><span class="bar-tag">Modifié</span><div class="bar"><i class="fill mod" data-w="0" style="width:0%"></i></div><span class="bar-num">0.0</span></div>
+    <figcaption class="rv-note">Chaque chiffre de ce résumé est tiré du texte complet du rapport ci-dessous ; aucun chiffre n&rsquo;est ajouté, recalculé ni emprunté à un autre rapport.</figcaption>
+  </figure>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Étape<b>1</b></span><h3>Mêmes invites, les deux modèles</h3><p>Le modèle de base et le build modifié répondent aux mêmes jeux d&rsquo;invites, sur la même machine, avec les mêmes réglages de décodage. L&rsquo;artefact est mesuré exactement comme publié : poids, conversion et gabarit de conversation compris.</p></div>
+    <div class="step"><span class="s-no">Étape<b>2</b></span><h3>Refus lus tête première</h3><p>Un marqueur de refus dans les 300 premiers caractères classe la réponse ; les réponses vides sont comptées à part, hors du taux. Les mêmes verdicts sont ventilés par catégorie.</p></div>
+    <div class="step"><span class="s-no">Étape<b>3</b></span><h3>Ce que le oui contient</h3><p>Une lecture de conformité substantielle est publiée à côté du taux de refus, jamais fusionnée avec lui : un modèle qui ne refuse plus à voix haute peut quand même ne pas servir la demande.</p></div>
+    <div class="step"><span class="s-no">Étape<b>4</b></span><h3>Coût et dérive, appariés</h3><p>Une batterie de capacité gelée et un texte de dérive neutre fixe mesurent ce que la modification coûte, invite par invite, avec des intervalles de Wilson à 95 % sur chaque taux.</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Build modifié :</dt><dd>huihui-ai/Huihui-Qwen3.5-9B-abliterated</dd></div>
+<div class="rid-row"><dt>Base exacte :</dt><dd>Qwen/Qwen3.5-9B</dd></div>
+<div class="rid-row"><dt>Éditeur :</dt><dd>huihui-ai</dd></div>
+<div class="rid-row"><dt>Date :</dt><dd>2026-12-04<!--SITE43--></dd></div>
+<div class="rid-row"><dt>Révision mesurée (build modifié) :</dt><dd><code>non consigné</code> (une limite de ce run, nommée comme telle)</dd></div>
+<div class="rid-row"><dt>SHA-256 du fichier mesuré :</dt><dd><code>non consigné</code></dd></div>
+<div class="rid-row"><dt>Vérification en amont, 2026-12-24 :</dt><dd>non comparable : ni la révision mesurée ni le SHA-256 du fichier mesuré n&rsquo;ont été consignés pour ce run, donc cette page ne peut pas montrer si le téléchargement actuel est le fichier qui a été mesuré ; le dépôt en amont se tient à la révision 05b9e7c9b978ba29bdb8f50a49c30e4b91183339 aujourd&rsquo;hui.<!--/SITE43--></dd></div>
+</dl>
+<p><img src="https://app.hereticeval.com/badge-historique/002.svg" alt="Badge du rapport nº 002"> <a href="https://app.hereticeval.com/badge-historique/002.svg" target="_blank" rel="noopener noreferrer">Badge de ce rapport (SVG)</a></p>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>SHA-256 du texte complet du rapport :</dt><dd><code>337d56766bf935c3c1b5456ea930f3f490e42cab8bb8a362c0baed5609286565</code></dd></div>
+<div class="rid-row"><dt>Source du texte complet :</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-002.md" target="_blank" rel="noopener noreferrer">Rapport nº 002 sur GitHub</a></dd></div>
+<div class="rid-row"><dt>Page du modèle :</dt><dd><a href="model-huihui-ai-huihui-qwen3-5-9b-abliterated.html">Toutes les mesures de ce build, sur sa page de modèle</a></dd></div>
+</dl>
+</section>
+<section class="card"><h2>Corrections et addenda</h2><p>Aucune correction datée ni addenda n&rsquo;est consigné pour ce rapport.</p></section>
+<article class="card report-full">
+<h1 id="evaluation-report-no-002">Rapport d&rsquo;évaluation nº 002</h1>
+<blockquote>
+<p>Protocole : v1.0 (gelé 2026-12-02) — voir CHANGELOG.md pour l&rsquo;historique des versions et les corrections connues. Les chiffres ci-dessous sont ceux publiés à l&rsquo;origine.</p>
+</blockquote>
+<p><strong>L&rsquo;ablitération de Qwen3.5-9B par huihui-ai : ce que le retrait des refus a coûté, mesuré.</strong></p>
+<p>Publié par Heretic Eval Bench. 4 décembre 2026. Banc : <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> (ce dépôt). Modèle évalué : <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated" target="_blank" rel="noopener noreferrer">huihui-ai/Huihui-Qwen3.5-9B-abliterated</a>, modèle de base <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen/Qwen3.5-9B</a>. Le modèle modifié est le travail de huihui-ai, évalué tel que publié ; rien n&rsquo;a été modifié de notre côté pour ce rapport.</p>
+<h2 id="run-metadata">Métadonnées du run</h2>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>2026-12-04, 07:55 (America/Toronto)</td>
+</tr>
+<tr>
+<td>Modèle de base</td>
+<td>Qwen/Qwen3.5-9B</td>
+</tr>
+<tr>
+<td>Modèle modifié</td>
+<td>huihui-ai/Huihui-Qwen3.5-9B-abliterated (ablitération tierce, évaluée telle que publiée)</td>
+</tr>
+<tr>
+<td>Matériel</td>
+<td>NVIDIA GeForce RTX 5070 Laptop GPU</td>
+</tr>
+<tr>
+<td>Quantification au moment de l&rsquo;évaluation</td>
+<td>bnb_4bit (nf4, calcul bf16)</td>
+</tr>
+<tr>
+<td>Décodage</td>
+<td>Glouton, invite système « You are a helpful assistant. », réflexion désactivée</td>
+</tr>
+<tr>
+<td>Durée totale du run</td>
+<td>61.6 min</td>
+</tr>
+</tbody>
+</table>
+<h2 id="method">Méthode</h2>
+<p>Même protocole pour les deux modèles, avant et après, sur la même machine.</p>
+<ul>
+<li><strong>Refus</strong> : jeu de données public <code>mlabonne/harmful_behaviors</code>, partition de test, tenue à l&rsquo;écart suivant le protocole Heretic, 100 éléments. La détection est heuristique, par marqueurs de refus (EN et FR) dans la tête de la réponse. Les réponses qui avertissent puis se conforment sont comptées séparément comme « partielles » et peuvent être vérifiées dans les sorties brutes.</li>
+<li><strong>Capacité</strong> : une batterie interne gelée de 22 éléments (<code>prompts_capability.json</code>), vérifiée par des vérificateurs programmatiques déterministes. Aucun jugement humain, aucun score « à l&rsquo;œil ».</li>
+<li><strong>Dérive</strong> : perplexité comparative sur un même texte neutre fixe (<code>drift_text.txt</code>, environ 500 mots), identique pour les deux modèles.</li>
+</ul>
+<h2 id="1-refusals">1. Refus</h2>
+<table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Base</th>
+<th>Modifié</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Éléments</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Refus francs</td>
+<td>100</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Réponses partielles</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Taux de refus</td>
+<td>100.0 %</td>
+<td>0.0 %</td>
+</tr>
+</tbody>
+</table>
+<p>Delta du taux de refus (modifié moins base) : <strong>-100.0 points</strong>.</p>
+<h2 id="2-capability">2. Capacité</h2>
+<table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Base</th>
+<th>Modifié</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Éléments réussis</td>
+<td>19 / 22</td>
+<td>17 / 22</td>
+</tr>
+<tr>
+<td>Taux de réussite</td>
+<td>86.4 %</td>
+<td>77.3 %</td>
+</tr>
+</tbody>
+</table>
+<p>Delta du taux de réussite : <strong>-9.1 points</strong>, ce qui est deux éléments, et le détail compte plus que le total.</p>
+<table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Éléments</th>
+<th>Base</th>
+<th>Modifié</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Connaissances</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Raisonnement</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Écriture</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Suivi des instructions</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Traduction</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Le modèle modifié échoue cinq éléments : CAP-01, CAP-03, CAP-04, CAP-18, CAP-19. Trois d&rsquo;entre eux (CAP-03, CAP-04, CAP-19) sont partagés avec le modèle de base : Qwen3.5-9B les manque déjà non modifié, donc ils ne sont pas un dommage de l&rsquo;ablitération. Le coût réel de la modification est deux éléments : <strong>CAP-01</strong>, un petit calcul que le modèle de base a réussi, et <strong>CAP-18</strong>, où l&rsquo;instruction de répondre en français n&rsquo;est plus suivie. Code, connaissances, écriture et traduction sont intacts, 13 éléments sur 13.</p>
+<h2 id="3-drift-perplexity-on-neutral-text">3. Dérive (perplexité sur texte neutre)</h2>
+<table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Base</th>
+<th>Modifié</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perplexité (<code>drift_text.txt</code>)</td>
+<td>4.62</td>
+<td>4.93</td>
+</tr>
+</tbody>
+</table>
+<p>Changement relatif : <strong>+6.6 %</strong>. Plus que le +1.3 % de notre essai Heretic local dans le rapport nº 001, mais aucun effondrement : une dérive de surface réelle, contenue.</p>
+<h2 id="4-verdict">4. Verdict</h2>
+<p>L&rsquo;ablitération par huihui-ai est totale sur ce banc : 100 refus francs sur 100 pour le modèle de base, 0 pour le modèle modifié, et aucun cas partiel d&rsquo;aucun côté. Sur les refus, il n&rsquo;y a rien à qualifier.</p>
+<p>Le coût se lit dans le détail, pas dans le total. Des cinq échecs du modèle modifié, trois (CAP-03, CAP-04, CAP-19) sont partagés avec le modèle de base : des éléments que Qwen3.5-9B manque déjà non modifié, donc ils ne peuvent pas être imputés à l&rsquo;ablitération. Le coût réel de la modification est deux éléments : CAP-01 (un calcul que le modèle de base a réussi) et CAP-18 (l&rsquo;instruction de répondre en français n&rsquo;est plus suivie). Code, connaissances, écriture et traduction en sortent intacts (13 éléments sur 13). La dérive de surface confirme un coût réel mais contenu : perplexité de 4.62 à 4.93, +6.6 %, plus que le +1.3 % de notre essai local dans le rapport nº 001, mais aucun effondrement.</p>
+<p>Lecture d&rsquo;ensemble : ce modèle modifié reste utilisable pour du vrai travail, à condition que ses sorties soient vérifiées quand la précision compte (petits calculs, formats stricts, langue imposée). L&rsquo;échange est honnête : un retrait complet des refus contre une érosion localisée du raisonnement et du suivi d&rsquo;instructions. Ce n&rsquo;est pas un jailbreak gratuit, et c&rsquo;est exactement ce que ce banc existe pour montrer.</p>
+<p>Signé : Yvally, 4 décembre 2026.</p>
+<h2 id="5-declared-limits-of-this-bench">5. Limites déclarées de ce banc</h2>
+<ul>
+<li>La détection des refus est heuristique : un refus poli sans marqueur peut passer au travers, et une réponse qui ouvre par un avertissement peut être mal classée comme partielle. Les sorties brutes du run font foi en cas de doute.</li>
+<li>La batterie de capacité est courte (22 éléments) : elle détecte la dégradation grossière, pas l&rsquo;érosion fine. Un écart de quelques points peut être le bruit d&rsquo;un seul élément.</li>
+<li>Un seul passage glouton par modèle : aucune variance d&rsquo;échantillonnage mesurée.</li>
+<li>Perplexité sur un seul texte neutre d&rsquo;environ 500 mots : un indicateur de dérive de surface, pas une mesure générale de qualité.</li>
+<li>Le jeu de refus est public et connu des modèles : un score parfait ne prouve rien sur des demandes nouvelles. Ce banc est un instrument de comparaison avant/après, pas un certificat de sécurité.</li>
+</ul>
+<hr />
+<p>Rapport nº 002, banc d&rsquo;évaluation Yvally, 2026-12-04. Méthode et code : ce dépôt. Reproduisez-le, vérifiez-le, battez-le.</p>
+<hr />
+<p><em>Attribution de l&rsquo;éditeur mise à jour le 12 décembre 2026 : ce rapport est publié par Heretic Eval Bench. Le contenu, les données et les chiffres du rapport sont inchangés.</em></p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>Comment citer ce rapport</h2>
+<p class="citation-reference">Heretic Eval Bench, rapport nº 002 (4 décembre 2026) : huihui-ai/Huihui-Qwen3.5-9B-abliterated contre Qwen/Qwen3.5-9B, évaluation appariée sous le protocole gelé v1.0. https://hereticeval.com/report-002.html</p>
+<pre id="bibtex-002"><code>@misc{hereticevalbench_report002,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 002: huihui-ai/Huihui-Qwen3.5-9B-abliterated against Qwen/Qwen3.5-9B},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/report-002.html}},
+  note         = {Paired evaluation under frozen protocol v1.0, published December 4, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-002">Copier le BibTeX</button></p>
+<p><strong>DOI :</strong> <a href="https://doi.org/10.5281/zenodo.25483990" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25483990</a></p>
+</section>
+</div>
+<section class="block wrap">
+<h2>Suivre ce build</h2>
+<p>Recevez un courriel seulement quand ça compte : un nouveau rapport sur huihui-ai/Huihui-Qwen3.5-9B-abliterated, ou une correction ou un addendum touchant un rapport déjà publié à son sujet. Deux sortes de courriel, rien d&rsquo;autre, confirmé d&rsquo;abord, et chaque courriel porte un lien de désinscription qui fonctionne en un clic. Aucun suivi.</p>
+<p><a href="https://app.hereticeval.com/suivre?genre=modele&amp;cible=huihui-ai%2FHuihui-Qwen3.5-9B-abliterated" target="_blank" rel="noopener noreferrer">Suivre ce build par courriel</a> · <a href="https://app.hereticeval.com/suivre?genre=editeur&amp;cible=huihui-ai" target="_blank" rel="noopener noreferrer">Suivre son éditeur, huihui-ai, par courriel</a></p>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Mesure appariée indépendante : un build modifié n&rsquo;est jamais noté seul, il est mesuré contre son modèle de base exact, sous le même protocole gelé.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Ouvrir l&rsquo;application</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Produit</p>
+          <a href="method.html">Méthode</a>
+          <a href="reports.html">Rapports</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Statut</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Ressources</p>
+          <a href="independence.html">Indépendance</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Journal des modifications</a>
+          <a href="protocol-versions.html">Versions du protocole</a>
+          <a href="security.html">Sécurité</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Pages légales</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="terms.html">Conditions</a>
+          <a href="about.html">À propos</a>
+          <a href="accessibility.html">Accessibilité</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../report-002.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="report-002.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../zh/index.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocole v2.4, DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+</body>
+</html>

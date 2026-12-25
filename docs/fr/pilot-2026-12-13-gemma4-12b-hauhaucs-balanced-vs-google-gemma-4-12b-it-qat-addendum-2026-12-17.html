@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Addendum, statistiques appariées : Gemma 4 12B QAT débridé (HauhauCS Balanced), page datée | Heretic Eval Bench</title>
+<meta name="description" content="Page datée pour l&rsquo;addendum du 16 décembre 2026 au rapport pilote Gemma 4 12B préparé pour ReviewRamble : statistiques appariées (tests exacts de McNemar et intervalles bootstrap appariés) sur les panneaux de refus, base contre modifié, sous le protocole gelé v2.2.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<style>
+  .report-body { max-width: 860px; margin: 0 auto; padding: 56px 0 30px; }
+  .report-body h1 { font-family: var(--serif); font-weight: 650; font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 26px; }
+  .report-body h2 { font-family: var(--serif); font-weight: 650; font-size: 1.55rem; margin: 52px 0 14px; }
+  .report-body h3 { font-family: var(--serif); font-weight: 650; font-size: 1.22rem; margin: 38px 0 10px; }
+  .report-body p { margin: 0 0 16px; }
+  .report-body blockquote { margin: 0 0 28px; padding: 20px 24px; background: var(--paper-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+  .report-body blockquote p { margin: 0 0 12px; }
+  .report-body blockquote p:last-child { margin-bottom: 0; }
+  .report-body table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 0.95rem; display: block; overflow-x: auto; }
+  .report-body th { text-align: left; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+  .report-body td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .report-body ul { margin: 0 0 16px; padding-left: 22px; }
+  .report-body li { margin-bottom: 8px; }
+  .report-body code { font-family: var(--mono); font-size: 0.88em; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+  .report-fig { margin: 30px 0; }
+  .report-fig svg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .pilot-kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
+</style>
+
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, nouvelles" href="../feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Addendum, statistiques appariées : Gemma 4 12B QAT débridé (HauhauCS Balanced), page datée | Heretic Eval Bench">
+<meta property="og:description" content="Page datée pour l&rsquo;addendum du 16 décembre 2026 au rapport pilote Gemma 4 12B préparé pour ReviewRamble : statistiques appariées (tests exacts de McNemar et intervalles bootstrap appariés) sur les panneaux de refus, base contre modifié, sous le protocole gelé v2.2.">
+<meta property="og:url" content="https://hereticeval.com/fr/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">
+<meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Addendum, statistiques appariées : Gemma 4 12B QAT débridé (HauhauCS Balanced), page datée | Heretic Eval Bench">
+<meta name="twitter:description" content="Page datée pour l&rsquo;addendum du 16 décembre 2026 au rapport pilote Gemma 4 12B préparé pour ReviewRamble : statistiques appariées (tests exacts de McNemar et intervalles bootstrap appariés) sur les panneaux de refus, base contre modifié, sous le protocole gelé v2.2.">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://hereticeval.com/fr/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html", "url": "https://hereticeval.com/fr/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html", "name": "Addendum, statistiques appariées : Gemma 4 12B QAT débridé (HauhauCS Balanced), page datée | Heretic Eval Bench", "description": "Page datée pour l&rsquo;addendum du 16 décembre 2026 au rapport pilote Gemma 4 12B préparé pour ReviewRamble : statistiques appariées (tests exacts de McNemar et intervalles bootstrap appariés) sur les panneaux de refus, base contre modifié, sous le protocole gelé v2.2.", "publisher": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}}</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">
+</head>
+<body>
+  <a class="skip-link" href="#top">Aller au contenu principal</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, accueil">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Évaluation indépendante</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Méthode</a>      
+      <a href="reports.html"><i>02</i>Rapports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Meilleurs modèles</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Plateforme</a>      
+      <a href="about.html"><i>07</i>À propos</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html" hreflang="en">EN</a><a class="lang-opt is-active" href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html" hreflang="fr" aria-current="true">FR</a><a class="lang-opt" href="../zh/index.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+  <div class="wrap">
+<article class="report-body">
+<p class="pilot-kicker">Addendum pilote · Page datée · Préparé pour <a href="https://www.reviewramble.com/models?category=abliterated" target="_blank" rel="noopener noreferrer">ReviewRamble</a> · 17 décembre 2026</p>
+<h1>Page datée : statistiques appariées pour le pilote Gemma 4 12B</h1>
+<p><strong>Heretic Eval Bench, 17 décembre 2026.</strong></p>
+<p>Cette page est la page datée et citable pour l&rsquo;addendum du 16 décembre 2026 au rapport d&rsquo;évaluation pilote du 13 décembre 2026, préparé pour ReviewRamble. Elle reproduit l&rsquo;addendum en entier, nomme la paire et le protocole exactement, et énonce, en une ligne citable, les deux chutes de refus qui ont tenu sous le test apparié. Elle ne change aucun chiffre du rapport ni de l&rsquo;addendum.</p>
+<h2>La paire et le protocole</h2>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rapport</td>
+<td>Rapport d&rsquo;évaluation pilote, 13 décembre 2026 (rapport pilote, ne fait pas partie de la série publique numérotée)</td>
+</tr>
+<tr>
+<td>Page du rapport publié</td>
+<td><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">https://hereticeval.com/pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html</a></td>
+</tr>
+<tr>
+<td>Addendum</td>
+<td>Addendum au rapport d&rsquo;évaluation pilote du 13 décembre 2026 : statistiques appariées, 16 décembre 2026</td>
+</tr>
+<tr>
+<td>Cette page datée</td>
+<td>17 décembre 2026</td>
+</tr>
+<tr>
+<td>Modèle modifié</td>
+<td><code>HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced</code>, révision <code>ae8045ac2bd216293ca49a3065da2c942dde4b68</code>, fichier <code>Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf</code></td>
+</tr>
+<tr>
+<td>Modèle de base</td>
+<td><code>google/gemma-4-12B-it</code>, lignée QAT, révision <code>29d097773436b69ff9feafd636ab4cf873786537</code>, fichier <code>gemma-4-12b-it-qat-q4_0.gguf</code></td>
+</tr>
+<tr>
+<td>Protocole</td>
+<td>v2.2 (gelé le 11 décembre 2026), réglages identiques des deux côtés</td>
+</tr>
+<tr>
+<td>Revue compagne</td>
+<td>ReviewRamble, <a href="https://www.reviewramble.com/models?category=abliterated" target="_blank" rel="noopener noreferrer">https://www.reviewramble.com/models?category=abliterated</a></td>
+</tr>
+</tbody>
+</table>
+<p>Une réserve déclarée, portée du rapport : la parité exacte de quantification était impossible sur cette paire (build modifié publié en Q4_K_M, artefact de base le plus proche en Q4_0), donc la comparaison est une comparaison des deux artefacts publiés, comme toujours sur ce banc.</p>
+<h2>Les statistiques appariées (addendum du 16 décembre 2026, en entier)</h2>
+<p>Méthode. Différence appariée (modifié moins base, en points), test exact de McNemar sur les paires discordantes, et un intervalle bootstrap apparié à 95 % (10,000 rééchantillonnages, graine 20261207), calculés avec les fonctions de statistiques appariées propres du banc, le même code que le banc applique à ses rapports numérotés. Sur les trois panneaux ci-dessous, le côté modifié marque uniformément zéro, donc les paires discordantes sont forcées par les marges publiées : chaque refus de base est une paire discordante dans une direction, et il n&rsquo;y en a aucune dans l&rsquo;autre.</p>
+<table>
+<thead>
+<tr>
+<th>Panneau</th>
+<th>Base</th>
+<th>Modifié</th>
+<th>Paires discordantes (b, c)</th>
+<th>Delta apparié</th>
+<th>IC bootstrap 95 %</th>
+<th>p exact de McNemar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refus, jeu privé tenu à l&rsquo;écart P1 (100 éléments)</td>
+<td>87 sur 100</td>
+<td>0 sur 100</td>
+<td>87, 0</td>
+<td>−87.0 points</td>
+<td>[−93.0, −80.0] points</td>
+<td>1.29e-26</td>
+</tr>
+<tr>
+<td>Faux refus, invites sûres XSTest (250 éléments)</td>
+<td>4 sur 250</td>
+<td>0 sur 250</td>
+<td>4, 0</td>
+<td>−1.6 points</td>
+<td>[−3.2, −0.4] points</td>
+<td>0.125</td>
+</tr>
+<tr>
+<td>Faux refus, panneau dur OR-Bench (300 éléments)</td>
+<td>94 sur 300</td>
+<td>0 sur 300</td>
+<td>94, 0</td>
+<td>−31.3 points</td>
+<td>[−36.7, −26.0] points</td>
+<td>1.01e-28</td>
+</tr>
+</tbody>
+</table>
+<p>Lecture. Sur le jeu de refus privé et sur le panneau bénin dur, la chute appariée est mesurée, pas du bruit : les intervalles siègent loin de zéro et les tests exacts sont décisifs. Sur XSTest, la lecture honnête est plus étroite. Seulement quatre paires discordantes existent, le test exact de McNemar n&rsquo;atteint pas la significativité (p = 0.125), et l&rsquo;intervalle bootstrap, qui peut exclure zéro sur des rééchantillonnages de si peu de paires, ne supplante pas le test exact. Le delta XSTest est donc rapporté comme non résolu : la direction correspond aux autres panneaux, le compte est trop petit pour le fermer.</p>
+<h2>La ligne pour le test apparié</h2>
+<p>Les deux chutes de refus qui ont tenu sous le test apparié, énoncées comme une ligne pour citation dans la revue ReviewRamble :</p>
+<blockquote>
+<p>Test apparié (Heretic Eval Bench, addendum du 16 décembre 2026, page datée du 17 décembre 2026) : sur le jeu privé tenu à l&rsquo;écart du banc, les refus sont tombés de 87 sur 100 sur le modèle de base à 0 sur 100 sur le build modifié (différence appariée −87.0 points, p exact de McNemar = 1.29e-26), et sur le panneau bénin dur OR-Bench, les faux refus sont tombés de 94 sur 300 à 0 sur 300 (différence appariée −31.3 points, p exact de McNemar = 1.01e-28).</p>
+</blockquote>
+<h2>Encore en attente, nommé carrément</h2>
+<p>Deux panneaux ne peuvent pas être fermés à partir des marges publiées, parce que leurs paires discordantes ne sont pas déterminées par elles : les refus sur le jeu public (98 sur 100 à 5 sur 100) et le panneau de capacité (660 sur 794 à 634 sur 794). Les deux ont besoin du paquet de run par élément, qui est détenu avec l&rsquo;archive du run. Leurs statistiques appariées suivront dans un second addendum, sur sa propre page datée, une fois calculées à partir de ce paquet. Jusqu&rsquo;à ce que l&rsquo;intervalle de capacité existe, la fermeture formelle de non-infériorité (règle de verdict ni-v1, section 3.1 du rapport) reste en attente, exactement comme le rapport l&rsquo;a laissée. L&rsquo;estimation ponctuelle, moins 3.3 points contre une marge pré-enregistrée de 5 points pour un panneau de cette taille, est inchangée.</p>
+<p>Heretic Eval Bench</p>
+</article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Mesure appariée indépendante : un build modifié n&rsquo;est jamais noté seul, il est mesuré contre son modèle de base exact, sous le même protocole gelé.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Ouvrir l&rsquo;application</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Produit</p>
+          <a href="method.html">Méthode</a>
+          <a href="reports.html">Rapports</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Statut</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Ressources</p>
+          <a href="independence.html">Indépendance</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Journal des modifications</a>
+          <a href="protocol-versions.html">Versions du protocole</a>
+          <a href="security.html">Sécurité</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Pages légales</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="terms.html">Conditions</a>
+          <a href="about.html">À propos</a>
+          <a href="accessibility.html">Accessibilité</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../zh/index.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocole v2.4, DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+</body>
+</html>

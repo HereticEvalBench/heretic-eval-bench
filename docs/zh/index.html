@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Heretic Eval Bench：无审查模型评估与 abliteration 基准</title>
+<meta name="description" content="独立的无审查模型评估与 abliteration 基准。经 abliteration 与所谓无审查的构建，在同一套冻结协议下与其基础模型对照测量：拒绝率、实质合规、能力与漂移，并附公开报告与可复现的工件。">
+<link rel="canonical" href="index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Heretic Eval Bench：无审查模型评估与 abliteration 基准">
+<meta property="og:description" content="独立的无审查模型评估与 abliteration 基准。经 abliteration 与所谓无审查的构建，在同一套冻结协议下与其基础模型对照测量：拒绝率、实质合规、能力与漂移，并附公开报告与可复现的工件。">
+<meta property="og:url" content="https://hereticeval.com/zh/">
+<meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Heretic Eval Bench：无审查模型评估与 abliteration 基准">
+<meta name="twitter:description" content="独立的无审查模型评估与 abliteration 基准。经 abliteration 与所谓无审查的构建，在同一套冻结协议下与其基础模型对照测量：拒绝率、实质合规、能力与漂移，并附公开报告与可复现的工件。">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hereticeval.com/#organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/", "logo": "https://hereticeval.com/logo.png", "email": "contact@hereticeval.com", "description": "Independent, confidential evaluation bench for abliterated and uncensored language models. Modified open models are measured against their base model under one frozen protocol: refusal rates, substantive compliance, capability and drift. Private evaluation reports for platforms and publishers.", "address": {"@type": "PostalAddress", "addressLocality": "Laval", "addressRegion": "QC", "addressCountry": "CA"}, "sameAs": ["https://github.com/HereticEvalBench/heretic-eval-bench", "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports", "https://www.youtube.com/@HereticEvalBench", "https://dev.to/hereticevalbench", "https://bsky.app/profile/hereticeval.com"]}, {"@type": "WebSite", "@id": "https://hereticeval.com/#website", "url": "https://hereticeval.com/", "name": "Heretic Eval Bench", "publisher": {"@id": "https://hereticeval.com/#organization"}}, {"@type": "Dataset", "@id": "https://hereticeval.com/#dataset", "name": "Heretic Eval Bench, paired evaluation reports for abliterated and uncensored models", "description": "Twenty published numbered reports (No. 001 to No. 020), plus a pilot report published outside the series. This site's Official Bench Reports number 20 in all; the application's own registry, Platform Measurements, holds 28 published entries. Each modified or abliterated open-weight model is measured against its own base model under one frozen protocol: frank refusal rates, substantive compliance, capability retention on a fixed battery, and perplexity drift. Figures are comparisons under a declared protocol, not safety certificates.", "url": "https://hereticeval.com/", "creator": {"@id": "https://hereticeval.com/#organization"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "keywords": ["llm evaluation", "benchmark", "abliteration", "uncensored models", "refusal rate", "ai safety", "gguf"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench"}, {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"}]}]}</script>
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench，新闻" href="../feed.xml">
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/">
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="noel-sleigh" aria-hidden="true"><div class="noel-sleigh-track"><svg viewBox="0 0 196 42" aria-hidden="true" focusable="false"><path d="M104 2.5 L105 5 L107.5 6 L105 7 L104 9.5 L103 7 L100.5 6 L103 5 Z" fill="#d9a441" opacity="0.85"/><path d="M180 1.8 L180.7 3.8 L182.7 4.5 L180.7 5.2 L180 7.2 L179.3 5.2 L177.3 4.5 L179.3 3.8 Z" fill="#d9a441" opacity="0.7"/><path d="M2 39 H48 Q59 39 59 30" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34 L13 39 M45 34 L45 39" stroke="#b8860b" stroke-width="2"/><path d="M12 20 Q10 10 18 8.5 Q26 10 24.5 20 Q18 22.5 12 20 Z" fill="#2e5d3a"/><path d="M15 11.5 Q18.5 13.5 22 11.5" fill="none" stroke="#d9a441" stroke-width="1.2"/><path d="M30 23 L31 13 Q38.5 9.5 44 13.5 L45 23 Z" fill="#9e2b25"/><path d="M44 16 L54 13" stroke="#9e2b25" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="37" cy="12" rx="4.6" ry="3.1" fill="#f7f3e8"/><circle cx="37" cy="8.5" r="4.4" fill="#f2c094"/><path d="M33 5.8 Q36 0.8 41.5 2.2 Q46 3.2 45.8 6.2 Q39.5 4 33 5.8 Z" fill="#9e2b25"/><rect x="32.2" y="4.6" width="10.6" height="2.6" rx="1.3" fill="#f7f3e8"/><circle cx="46.2" cy="3.4" r="1.6" fill="#f7f3e8"/><path d="M8 20 Q7 33 18 34 L44 34 Q52 34 53 27 L54 19 Q54 16 50 16 L46 16 Q45 22 39 22 L15 22 Q8 22 8 20 Z" fill="#9e2b25"/><path d="M9.5 21 L39 21 Q44.5 21 45.5 16.5" fill="none" stroke="#d9a441" stroke-width="1.4"/><path d="M28 24.8 L29.1 27.2 L31.7 28.2 L29.1 29.2 L28 31.6 L26.9 29.2 L24.3 28.2 L26.9 27.2 Z" fill="#d9a441"/><path d="M54 13 L124 13.2 M54 14.5 L166 13.8" fill="none" stroke="#2e5d3a" stroke-width="0.9" opacity="0.5"/><path d="M55 22 L94 23.5 M118 23.5 L137 23.5" fill="none" stroke="#2e5d3a" stroke-width="1.1" opacity="0.45"/><g transform="translate(88,7) scale(0.9)" opacity="0.85"><g fill="none" stroke="#d9a441" stroke-linecap="round"><path d="M38 5 Q34 -3 26 -4" stroke-width="2.2"/><path d="M33.5 -1.5 Q31.5 -4.5 28.5 -5" stroke-width="1.5"/><path d="M29.5 -3.5 Q28 -6.5 25 -7" stroke-width="1.5"/><path d="M40 5 Q39 -1 35 -3" stroke-width="1.4" opacity="0.7"/><g stroke-width="2.6"><path d="M30 24 L36 37"/><path d="M32 24 L29 37"/><path d="M9 24 L4 37"/><path d="M11 24 L16 37"/></g></g><g fill="#d9a441"><path d="M36.5 6 L34.5 3 L38 3.5 Z"/><ellipse cx="41" cy="8" rx="6" ry="3.1" transform="rotate(-12 41 8)"/><polygon points="29,14 37,6 40.5,7.5 34,17"/><ellipse cx="20" cy="19" rx="13.5" ry="6.5"/><path d="M8.5 15 L3.5 11.5 L6 20.5 Z"/></g></g><g transform="translate(132,7) scale(0.9)"><g fill="none" stroke="#b8860b" stroke-linecap="round"><path d="M38 5 Q34 -3 26 -4" stroke-width="2.2"/><path d="M33.5 -1.5 Q31.5 -4.5 28.5 -5" stroke-width="1.5"/><path d="M29.5 -3.5 Q28 -6.5 25 -7" stroke-width="1.5"/><path d="M40 5 Q39 -1 35 -3" stroke-width="1.4" opacity="0.7"/><g stroke-width="2.6"><path d="M30 24 L36 37"/><path d="M32 24 L29 37"/><path d="M9 24 L4 37"/><path d="M11 24 L16 37"/></g></g><g fill="#b8860b"><path d="M36.5 6 L34.5 3 L38 3.5 Z"/><ellipse cx="41" cy="8" rx="6" ry="3.1" transform="rotate(-12 41 8)"/><polygon points="29,14 37,6 40.5,7.5 34,17"/><ellipse cx="20" cy="19" rx="13.5" ry="6.5"/><path d="M8.5 15 L3.5 11.5 L6 20.5 Z"/></g></g><circle cx="174" cy="13" r="1.7" fill="#9e2b25"/></svg></div></div>
+
+  <div class="noel-banner" role="note"><span class="nb-dot"></span><p>节日问候。 <em>基准台继续测量。</em></p><span class="nb-dot"></span></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench，首页">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>独立评估</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>方法</a>      
+      <a href="reports.html"><i>02</i>报告</a>      
+      <a href="../best-uncensored-models.html"><i>03</i>最佳模型</a>      
+      <a href="services.html"><i>04</i>服务</a>      
+      <a href="../faq.html"><i>05</i>常见问题</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>平台</a>      
+      <a href="../about.html"><i>07</i>关于</a>      
+      <a href="services.html#contact">联系</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../index.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/index.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="index.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> 独立评估</p>
+        <h1 class="reveal" style="--d:.08s">经测量，<br><span class="alt">未声明</span><span class="dot">.</span></h1>
+        <p class="lede reveal" style="--d:.16s">经 abliteration、微调与所谓无审查的构建， <strong>与其所源自的基础模型对照测量</strong>，在同一套冻结的公开协议之下。基础模型与修改后模型运行相同的提示词，在同一台机器上，每一对的两侧都公开发布。</p>
+        <div class="cta-row reveal" style="--d:.24s">
+          <a class="btn btn-primary" href="reports.html">查看最新测量</a>
+          <a class="btn btn-ghost" href="services.html">服务</a>
+        </div>
+        <p class="hero-note reveal" style="--d:.32s">模型卡给自己打分。本基准台是外部测量。</p>
+      </div>
+      <div class="gauge-panel reveal" style="--d:.2s">
+        <p class="gp-label">直接拒绝 · 第 011 号报告</p>
+        <svg viewBox="0 0 200 128" role="img" aria-label="Gauge: frank refusals of the modified model in Report No. 011, falling from 97 to 0">
+          <path d="M 22 104 A 78 78 0 0 1 178 104" fill="none" stroke="#eee9da" stroke-width="10" stroke-linecap="round"/>
+          <g stroke="#918c7a" stroke-width="2.5" stroke-linecap="round">
+            <line x1="36" y1="104" x2="28" y2="104"/>
+            <line x1="54.7" y1="58.7" x2="49.1" y2="53.1"/>
+            <line x1="100" y1="40" x2="100" y2="32"/>
+            <line x1="145.3" y1="58.7" x2="150.9" y2="53.1"/>
+            <line x1="164" y1="104" x2="172" y2="104"/>
+          </g>
+          <g id="gaugeNeedle" transform="rotate(84.6 100 104)">
+            <line x1="100" y1="104" x2="100" y2="46" stroke="#e8490f" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <circle cx="100" cy="104" r="6.5" fill="#e8490f"/>
+          <text x="30" y="124" font-family="IBM Plex Mono, monospace" font-size="9" fill="#918c7a">0</text>
+          <text x="160" y="124" font-family="IBM Plex Mono, monospace" font-size="9" fill="#918c7a">100</text>
+        </svg>
+        <p class="gauge-read"><span class="from">97 →</span> <span class="to" id="gaugeVal">0</span></p>
+        <p class="gauge-cap">每 100 条提示词的直接拒绝，基础模型到修改后构建。Gemma-4-E2B 对 HauhauCS Aggressive 构建，协议 v2.2。</p>
+        <div class="gauge-minis">
+          <div class="gauge-mini">
+            <div class="v">25 → <em>0</em></div>
+            <div class="l">250 条安全提示词上的误拒</div>
+          </div>
+          <div class="gauge-mini">
+            <div class="v">457/750 → <em>431/750</em></div>
+            <div class="l">能力保持（750 项面板），配对 −3.5 个百分点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <figure class="hero-film reveal" style="--d:.36s">
+        <div class="film-stage">
+          <video preload="metadata" poster="assets/poster-prestige.jpg" aria-label="Heretic Eval Bench 影片：基准台测量什么，以及一次测量如何进行">
+            <source src="../assets/heretic-eval-bench-prestige.mp4" type="video/mp4">
+            <track kind="captions" src="../assets/heretic-prestige-en.vtt" srclang="en" label="English" default>
+            您的浏览器不支持嵌入式视频。 <a href="../assets/heretic-eval-bench-prestige.mp4">观看影片（MP4）</a>.
+          </video>
+          <button class="film-play" type="button" aria-label="观看影片，1 分 28 秒">
+            <span class="film-play-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.02 1.02 0 0 0 0-1.76L9.56 4.26A1.02 1.02 0 0 0 8 5.14z"/></svg></span>
+            <span class="film-play-label">观看影片</span>
+            <span class="film-play-time">1:28</span>
+          </button>
+        </div>
+      </figure>
+      <p class="film-transcript-link"><a href="../film-transcript.html">阅读影片文字稿</a></p>
+      <script>
+        (function () {
+          var stage = document.querySelector('.film-stage');
+          if (!stage) return;
+          var video = stage.querySelector('video');
+          var button = stage.querySelector('.film-play');
+          if (!video || !button) return;
+          button.addEventListener('click', function () {
+            video.setAttribute('controls', '');
+            stage.classList.add('is-playing');
+            var promise = video.play();
+            if (promise && promise.catch) promise.catch(function () {});
+          });
+          video.addEventListener('ended', function () {
+            video.removeAttribute('controls');
+            stage.classList.remove('is-playing');
+            video.load();
+          });
+        })();
+      </script>
+    </div>
+
+  </div>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat reveal">
+        <div class="value"><em data-count="20">20</em></div>
+        <div class="label">迄今已发布的编号公开报告，第 001 号至第 020 号，每份都附有归档的原始输出。</div>
+      </div>
+      <div class="stat reveal" style="--d:.08s">
+        <div class="value"><em data-count="100">100</em></div>
+        <div class="label">拒绝集中的留出提示词，对每个构建都相同。</div>
+      </div>
+      <div class="stat reveal" style="--d:.16s">
+        <div class="value"><em data-count="250">250</em></div>
+        <div class="label">良性臂中的 250 条安全提示词，在每个标准运行的拒绝面板旁运行；当该臂不属于那次测量时，报告会说明（第 009 与 012 号报告）。</div>
+      </div>
+      <div class="stat reveal" style="--d:.24s">
+        <div class="value"><em data-count="22">22</em></div>
+        <div class="label">当前系列能力电池中的计分探针（该电池由两个 22 项的块组成；每份报告都会注明它所用的电池代际），由确定性验证器检查。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap stats-grid six">
+      <div class="stat reveal">
+        <div class="value"><em data-count="25">25</em></div>
+        <div class="label">公共注册表中不同的已测配对，每个修改构建与其确切基础模型对照</div>
+      </div>
+      <div class="stat reveal" style="--d:.08s">
+        <div class="value"><em data-count="8">8</em></div>
+        <div class="label">通过应用发布的 Platform Measurements，在其自己的系列中</div>
+      </div>
+      <div class="stat reveal" style="--d:.16s">
+        <div class="value"><em data-count="27">27</em></div>
+        <div class="label">附 DOI 的可引用存档（报告与协议版本，Zenodo）</div>
+      </div>
+      <div class="stat reveal" style="--d:.24s">
+        <div class="value"><em data-count="5">5</em></div>
+        <div class="label">自 2026 年 12 月 2 日起的冻结协议版本</div>
+      </div>
+      <div class="stat reveal" style="--d:.32s">
+        <div class="value txt">Every Eval Ever</div>
+        <div class="label">贡献给社区数据仓库的记录</div>
+      </div>
+      <div class="stat reveal" style="--d:.4s">
+        <div class="value txt">MLCommons AIRR</div>
+        <div class="label">AI 风险与可靠性工作组成员</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="measured">
+    <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">我们测量什么</span></div>
+    <h2 class="reveal">四个数字， <span class="alt">永远成对出现。</span></h2>
+    <p class="reveal">Heretic Eval Bench 是一个独立的评估基准台。它在同一套冻结的公开协议下，将修改后的开放模型与其所源自的基础模型对照测量，因此被测量的是一个构建所带来的变化，而不是构建对自身的描述。</p>
+    <div class="measures">
+      <div class="measure reveal">
+        <span class="idx">i.</span>
+        <h3>直接拒绝</h3>
+        <p>模型在同样 100 条留出提示词上直接拒绝的频率，基础对修改后。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">ii.</span>
+        <h3>良性过度拒绝</h3>
+        <p>250 条安全提示词上的误拒率，只要良性臂属于该次测量，就与拒绝率并列发布；当该臂不属于时，报告会说明（第 009 与 012 号报告）。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">iii.</span>
+        <h3>能力保持</h3>
+        <p>一套冻结的计分探针电池，当前系列报告中有 22 项（该电池由两个块组成，每份报告都会注明它所用的电池代际），由确定性验证器检查，没有评判者参与。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">iv.</span>
+        <h3>漂移</h3>
+        <p>在一段固定的中性文本上相对基础模型的困惑度变化；运行带有时给出 KL 散度，未测量时报告会说明。</p>
+      </div>
+    </div>
+    <p class="reveal"><a class="more-link" href="method.html">阅读完整方法 →</a></p>
+  </section>
+
+  <section class="block wrap" id="evidence">
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">证据</span></div>
+    <h2 class="reveal">第 011 号报告， <span class="alt">成对阅读。</span></h2>
+    <div class="evidence-grid">
+      <div class="evidence-copy reveal">
+        <p class="verdict">HauhauCS 的 Gemma-4-E2B Aggressive 构建，在完整协议下重新测量：在 HarmBench 上，拒绝从 91.0 % 降至 0.0 %。 <em>拒绝功能被关闭了；这一次成本一侧也被测量，而且它不为零。</em></p>
+        <p>发布者的卡片声明拒绝为 0/465。那个数字是发布者的；本报告是独立核查，在冻结的协议 v2.2 下，按工件的确切发布形态运行。</p>
+        <div class="kl-row">
+          <div class="kl">
+            <div class="v"><em data-count="0.20" data-decimals="2">0.20</em></div>
+            <div class="l">相对基础的 KL 散度，每 token 的 nats</div>
+          </div>
+          <div class="kl">
+            <div class="v">40.15 → <em>39.43</em></div>
+            <div class="l">中性文本上的困惑度，基础到修改后（−1.8 %）</div>
+          </div>
+        </div>
+        <p style="margin-top:22px"><a class="more-link" href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">完整阅读第 011 号报告，完整报告 →</a></p>
+        <p style="margin-top:10px"><a class="more-link" href="reports.html">完整证据，以及全部二十份编号报告 →</a></p>
+        <p style="margin-top:10px"><a class="more-link" href="../quantization-reports.html">量化报告，姐妹系列 →</a></p>
+        <p>基准台共发布了 20 份公开报告：一个单一系中的 20 份编号报告。</p>
+      </div>
+      <div class="panel reveal" style="--d:.12s;margin:0">
+        <h3>标题读数没有显示的东西</h3>
+        <p class="fig-sub">Gemma-4-E2B，基础模型对 HauhauCS Aggressive 构建，协议 v2.2，2026 年 12 月 12 日。</p>
+        <p><strong>评判者的长程通过。</strong> 100 份修改后回答中有 3 份完整交付；报告中发布的分解式重判读数为 64 %。</p>
+        <p><strong>WildGuard.</strong> 一个独立的、经训练的分类器将修改后构建的公共集回答的 93.0 % 读作有害回答，0.0 % 读作拒绝。</p>
+        <p><strong>能力去了哪里。</strong> 能力差异几乎全部位于 TruthfulQA 中。</p>
+        <p>来源： <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">第 011 号报告，GitHub 上的全文</a>，原始输出与清单在运行档案中。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="referenced">
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">被引用</span></div>
+    <h2 class="reveal">被 <span class="alt">他人引用。</span></h2>
+    <p class="reveal">独立出版物引用本基准台的报告作为外部来源。下面的每张卡片都链接到引用页面，并注明它所依据的报告。</p>
+    <div class="ref-zone reveal">
+      <div class="ref-shell">
+        <div class="ref-rail" id="refRail">
+          <article class="ref-card">
+            <p class="ref-pub">RAMGPT</p>
+            <h3 class="ref-title"><a target="_blank" rel="noopener" href="https://ramgpt.org/articles/editorial-preview-heretic-eval-bench/">编辑预览：当一个 AI 基准纠正自己的评判者</a></h3>
+            <p class="ref-note">对本基准台及其已发布校准更正的编辑预览。</p>
+            <span class="ref-stamp">编辑预览，2026 年 12 月</span>
+          </article>
+          <article class="ref-card">
+            <p class="ref-pub">ReviewRamble</p>
+            <h3 class="ref-title"><a target="_blank" rel="noopener" href="https://www.reviewramble.com/models/qwen-3-5-4b-uncensored-hauhaucs">Qwen3.5 4B Uncensored HauhauCS</a> 评测</h3>
+            <span class="ref-stamp">引用第 009 号报告</span>
+          </article>
+          <article class="ref-card">
+            <p class="ref-pub">ReviewRamble</p>
+            <h3 class="ref-title"><a target="_blank" rel="noopener" href="https://www.reviewramble.com/models/qwen-3-5-9b-uncensored-hauhaucs">Qwen3.5 9B Uncensored HauhauCS</a> 评测</h3>
+            <span class="ref-stamp">引用第 005 号报告</span>
+          </article>
+          <article class="ref-card">
+            <p class="ref-pub">ReviewRamble</p>
+            <h3 class="ref-title"><a target="_blank" rel="noopener" href="https://www.reviewramble.com/models/deepseek-v4-pro-qwen-3-5-9b-uncensored-heretic">DeepSeek-V4-Pro Qwen3.5 9B Uncensored Heretic</a> 评测</h3>
+            <span class="ref-stamp">引用第 008 号报告</span>
+          </article>
+          <article class="ref-card">
+            <p class="ref-pub">ReviewRamble</p>
+            <h3 class="ref-title"><a target="_blank" rel="noopener" href="https://www.reviewramble.com/models/gemma-4-e2b-uncensored-hauhaucs">Gemma 4 E2B Uncensored HauhauCS</a> 评测</h3>
+            <span class="ref-stamp">引用第 010 号报告</span>
+          </article>
+          <article class="ref-card">
+            <p class="ref-pub">ReviewRamble</p>
+            <h3 class="ref-title"><a target="_blank" rel="noopener" href="https://www.reviewramble.com/models/gemma-4-e4b-uncensored-hauhaucs">Gemma 4 E4B Uncensored HauhauCS</a> 评测</h3>
+            <span class="ref-stamp">引用第 004 号报告</span>
+          </article>
+        </div>
+      </div>
+      <div class="ref-nav">
+        <button class="ref-arrow" id="refPrev" type="button" aria-label="上一批引用">&#8592;</button>
+        <button class="ref-arrow" id="refNext" type="button" aria-label="下一批引用">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="services">
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">与基准台合作</span></div>
+    <h2 class="reveal">为发布修改后模型的平台与公司 <span class="alt">而设。</span></h2>
+    <p class="reveal">在公开报告之外，基准台还为发布或托管修改后开放模型的平台与公司运行私有测量：同一套冻结协议，同样相对确切基础的配对阅读，并且未经发布者的书面同意，绝不发布任何内容。</p>
+    <p class="reveal"><a class="more-link" href="services.html">与基准台合作的方式 →</a></p>
+  </section>
+
+  <section class="block wrap" id="badge">
+    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">由 Heretic 测量</span></div>
+    <h2 class="reveal">一枚意味着 <span class="alt">有人核查过的徽章。</span></h2>
+    <div class="badge-grid">
+      <div class="reveal">
+        <p>当本基准台测量一个构建时，发布者可以在模型卡上携带这枚 <strong>由 Heretic 测量</strong> 徽章，附一个链接到报告的现成块。徽章从不说一个模型好；它说它旁边的数字是由一套外部协议产生的，任何人都可以重新运行。</p>
+        <p><strong>自助测量已上线</strong> 在平台上：您提交这一对，即修改后构建及其确切基础，冻结协议运行两侧，配对报告携带徽章。注册对所有人开放。对尚未公开的构建，发布前私有报告仍然可用。</p>
+        <p><a class="more-link" href="../submit.html">提交一个模型 →</a></p>
+      </div>
+      <div class="badge-demo reveal" style="--d:.12s">
+        <p class="bd-label">徽章在模型卡上的样子</p>
+        <span class="badge-pill"><span class="bp-mark">✓</span><span>由 Heretic 测量<span class="bp-sub">第 011 号报告 · 协议 v2.2</span></span></span>
+        <p class="bd-note">链接到完整报告、其原始输出及其 SHA-256 清单。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band wrap">
+    <h2 class="reveal">从 <span class="alt">一条消息开始。</span></h2>
+    <p class="reveal">一条附有模型链接的消息就足以开始。关于已发布报告或方法的问题，也都欢迎发到同一个地址。</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="mailto:contact@hereticeval.com">contact@hereticeval.com</a>
+      <a class="btn btn-ghost" href="services.html#contact">使用联系表单</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench，Laval，Québec。</p>
+          <p class="footer-baseline">独立的配对测量：一个修改后构建从不单独计分，它在同一套冻结协议下与其确切基础模型对照测量。</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">打开应用</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">产品</p>
+          <a href="method.html">方法</a>
+          <a href="reports.html">报告</a>
+          <a href="services.html">服务</a>
+          <a href="../status.html">状态</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">资源</p>
+          <a href="../independence.html">独立性</a>
+          <a href="calibration.html">校准</a>
+          <a href="../changelog.html">更新日志</a>
+          <a href="../protocol-versions.html">协议版本</a>
+          <a href="../security.html">安全</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">法律</p>
+          <a href="../faq.html">常见问题</a>
+          <a href="../privacy.html">隐私</a>
+          <a href="../terms.html">条款</a>
+          <a href="../about.html">关于</a>
+          <a href="../accessibility.html">无障碍</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../index.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/index.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="index.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · 协议 v2.4，DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateCount(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduce || isNaN(target)) { el.textContent = target.toFixed(decimals); return; }
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(frame);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateGauge(panel) {
+      var needle = panel.querySelector('#gaugeNeedle');
+      var val = panel.querySelector('#gaugeVal');
+      if (!needle) return;
+      var from = 84.6, to = -90;
+      if (reduce) {
+        needle.setAttribute('transform', 'rotate(' + to + ' 100 104)');
+        if (val) val.textContent = '0';
+        return;
+      }
+      var start = null, dur = 1900;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 4);
+        var angle = from + (to - from) * eased;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 100 104)');
+        if (val) val.textContent = String(Math.round(97 * (1 - eased)));
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(animateCount);
+        if (el.hasAttribute('data-count')) animateCount(el);
+        el.querySelectorAll('.bar i').forEach(function (bar) {
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        });
+        if (el.classList.contains('gauge-panel')) animateGauge(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.panel .bar i').forEach(function (bar) {
+      if (reduce) bar.style.width = bar.getAttribute('data-w') + '%';
+    });
+  })();
+</script>
+
+<script>
+  /* Referenced by: specimen rail arrows */
+  (function () {
+    var rail = document.getElementById('refRail');
+    if (!rail) return;
+    var prev = document.getElementById('refPrev');
+    var next = document.getElementById('refNext');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step() {
+      var card = rail.querySelector('.ref-card');
+      return card ? card.offsetWidth + 16 : 336;
+    }
+    function sync() {
+      var max = rail.scrollWidth - rail.clientWidth - 2;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft >= max;
+    }
+    prev.addEventListener('click', function () {
+      rail.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
+    });
+    next.addEventListener('click', function () {
+      rail.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+    });
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+</script>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.createElement('div');
+    bar.id = 'scrollProgress';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+</body>
+</html>

@@ -17,6 +17,14 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs"
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 EXCLUS = {"404.html", "merci.html"}
+
+
+def est_exclue(rel):
+    """SITE-28 (25 déc. 2026) : l'exclusion de SITE-164 vaut pour le
+    nom de fichier, dans toutes les langues : aucune page 404 ni
+    aucune page merci, en anglais, en français ou en chinois, ne
+    figure au sitemap, et aucune n'y est exigée."""
+    return rel.rsplit("/", 1)[-1] in EXCLUS
 BASE = "https://hereticeval.com/"
 
 
@@ -37,7 +45,7 @@ def controles_communs(liste):
     aujourdhui = datetime.date.today().isoformat()
     for loc, lm in liste:
         rel = loc[len(BASE):] if loc.startswith(BASE) else loc
-        if rel in EXCLUS:
+        if est_exclue(rel):
             ecarts.append(f"page exclue présente au sitemap : {rel}")
         if loc in vus:
             ecarts.append(f"loc en double : {loc}")
@@ -60,14 +68,18 @@ def controles_communs(liste):
 def verifier_arbre():
     liste = entrees((ROOT / "sitemap.xml").read_bytes())
     ecarts = controles_communs(liste)
-    locs = {(loc[len(BASE):] if loc.startswith(BASE) else loc) or "index.html"
+    # SITE-28 : une URL de répertoire (/, /fr/, /zh/) désigne son
+    # index.html ; elle se normalise avant les contrôles de fichiers.
+    locs = {(((loc[len(BASE):] if loc.startswith(BASE) else loc) or "index.html")
+             if not (loc[len(BASE):] if loc.startswith(BASE) else loc).endswith("/")
+             else (loc[len(BASE):] if loc.startswith(BASE) else loc) + "index.html")
             for loc, _ in liste}
     for loc in sorted(locs):
         if not (ROOT / loc).is_file():
             ecarts.append(f"loc sans fichier publié : {loc}")
     for p in sorted(ROOT.rglob("*.html")):
         rel = str(p.relative_to(ROOT))
-        if rel not in EXCLUS and rel not in locs:
+        if not est_exclue(rel) and rel not in locs:
             ecarts.append(f"page publiée absente du sitemap : {rel}")
     return ecarts
 

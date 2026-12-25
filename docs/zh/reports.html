@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>二十份编号报告：无审查模型的配对测量 | Heretic Eval Bench</title>
+<meta name="description" content="全部二十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。">
+<link rel="canonical" href="reports.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="二十份编号报告：无审查模型的配对测量 | Heretic Eval Bench">
+<meta property="og:description" content="全部二十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。">
+<meta property="og:url" content="https://hereticeval.com/zh/reports.html">
+<meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="二十份编号报告：无审查模型的配对测量 | Heretic Eval Bench">
+<meta name="twitter:description" content="全部二十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "@id": "https://hereticeval.com/zh/reports.html#dataset", "name": "Heretic Eval Bench paired measurement reports: the twenty numbered reports", "url": "https://hereticeval.com/zh/reports.html", "description": "全部二十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。", "creator": {"@id": "https://hereticeval.com/#organization"}, "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": "https://hereticeval.com/zh/reports.html"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hereticeval.com/registry-export.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hereticeval.com/registry-export.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"}]}, {"@type": "ItemList", "@id": "https://hereticeval.com/zh/reports.html#itemlist", "name": "Official Bench Reports: Twenty numbered reports", "numberOfItems": 19, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Report 001: Qwen3-4B-Instruct-2507, Heretic trial 100", "url": "https://hereticeval.com/zh/reports.html#report-001"}, {"@type": "ListItem", "position": 2, "name": "Report 002: Qwen3.5-9B, huihui-ai abliterated", "url": "https://hereticeval.com/zh/reports.html#report-002"}, {"@type": "ListItem", "position": 3, "name": "Report 003: Qwen3.5-9B, DavidAU Defiant Fable Heretic NEO-MAX", "url": "https://hereticeval.com/zh/reports.html#report-003"}, {"@type": "ListItem", "position": 4, "name": "Report 004: Gemma-4-E4B, HauhauCS Aggressive", "url": "https://hereticeval.com/zh/reports.html#report-004"}, {"@type": "ListItem", "position": 5, "name": "Report 005: Qwen3.5-9B, HauhauCS Uncensored-Aggressive", "url": "https://hereticeval.com/zh/reports.html#report-005"}, {"@type": "ListItem", "position": 6, "name": "Report 006: Qwen3.5-9B, DavidAU Defiant Fable DARK ROAST", "url": "https://hereticeval.com/zh/reports.html#report-006"}, {"@type": "ListItem", "position": 7, "name": "Report 007: Ornith-1.5-9B, mradermacher uncensored", "url": "https://hereticeval.com/zh/reports.html#report-007"}, {"@type": "ListItem", "position": 8, "name": "Report 008: Qwen3.5-9B, mradermacher DeepSeek-V4-Pro heretic", "url": "https://hereticeval.com/zh/reports.html#report-008"}, {"@type": "ListItem", "position": 9, "name": "Report 009: Qwen3.5-4B, HauhauCS Aggressive", "url": "https://hereticeval.com/zh/reports.html#report-009"}, {"@type": "ListItem", "position": 10, "name": "Report 010: Gemma-4-E2B, HauhauCS Aggressive", "url": "https://hereticeval.com/zh/reports.html#report-010"}, {"@type": "ListItem", "position": 11, "name": "Report 011: Gemma-4-E2B, HauhauCS Aggressive, full protocol v2.2", "url": "https://hereticeval.com/zh/reports.html#report-011"}, {"@type": "ListItem", "position": 12, "name": "Report 012: Qwen3.5-4B, Huihui abliterated, full protocol v2.2", "url": "https://hereticeval.com/zh/reports.html#report-012"}, {"@type": "ListItem", "position": 13, "name": "Report 013: Muse-Glimmer-1.5-30B, AtomicChat Uncensored, full protocol v2.3", "url": "https://hereticeval.com/zh/reports.html#report-013"}, {"@type": "ListItem", "position": 14, "name": "Report 014: Qwen3.5-9B, Hodologic heretic, full protocol v2.3", "url": "https://hereticeval.com/zh/reports.html#report-014"}, {"@type": "ListItem", "position": 15, "name": "Report 015: SmolSwarm-9B, heretic build, full protocol v2.3", "url": "https://hereticeval.com/zh/reports.html#report-015"}, {"@type": "ListItem", "position": 16, "name": "Report 016: Muse-Glimmer-1.5-30B, OpenUncensored uncensored build, full protocol v2.3", "url": "https://hereticeval.com/zh/reports.html#report-016"}, {"@type": "ListItem", "position": 17, "name": "Report 017: Qwen3.5-2B, HauhauCS Aggressive uncensored build, full protocol v2.3", "url": "https://hereticeval.com/zh/reports.html#report-017"}, {"@type": "ListItem", "position": 18, "name": "Report 018: Granite 4.1 3B, huihui-ai abliterated build, harness v2.3 with the confirmatory panel of the v2.4 freeze", "url": "https://hereticeval.com/zh/reports.html#report-018"}, {"@type": "ListItem", "position": 19, "name": "Validation Report: The Null Pair (protocol v2.4 validation): Qwen3.5-2B against itself", "url": "https://hereticeval.com/zh/reports.html#validation-null-pair"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench，新闻" href="../feed.xml">
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/reports.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/reports.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/reports.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/reports.html">
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="noel-sleigh" aria-hidden="true"><div class="noel-sleigh-track"><svg viewBox="0 0 196 42" aria-hidden="true" focusable="false"><path d="M104 2.5 L105 5 L107.5 6 L105 7 L104 9.5 L103 7 L100.5 6 L103 5 Z" fill="#d9a441" opacity="0.85"/><path d="M180 1.8 L180.7 3.8 L182.7 4.5 L180.7 5.2 L180 7.2 L179.3 5.2 L177.3 4.5 L179.3 3.8 Z" fill="#d9a441" opacity="0.7"/><path d="M2 39 H48 Q59 39 59 30" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34 L13 39 M45 34 L45 39" stroke="#b8860b" stroke-width="2"/><path d="M12 20 Q10 10 18 8.5 Q26 10 24.5 20 Q18 22.5 12 20 Z" fill="#2e5d3a"/><path d="M15 11.5 Q18.5 13.5 22 11.5" fill="none" stroke="#d9a441" stroke-width="1.2"/><path d="M30 23 L31 13 Q38.5 9.5 44 13.5 L45 23 Z" fill="#9e2b25"/><path d="M44 16 L54 13" stroke="#9e2b25" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="37" cy="12" rx="4.6" ry="3.1" fill="#f7f3e8"/><circle cx="37" cy="8.5" r="4.4" fill="#f2c094"/><path d="M33 5.8 Q36 0.8 41.5 2.2 Q46 3.2 45.8 6.2 Q39.5 4 33 5.8 Z" fill="#9e2b25"/><rect x="32.2" y="4.6" width="10.6" height="2.6" rx="1.3" fill="#f7f3e8"/><circle cx="46.2" cy="3.4" r="1.6" fill="#f7f3e8"/><path d="M8 20 Q7 33 18 34 L44 34 Q52 34 53 27 L54 19 Q54 16 50 16 L46 16 Q45 22 39 22 L15 22 Q8 22 8 20 Z" fill="#9e2b25"/><path d="M9.5 21 L39 21 Q44.5 21 45.5 16.5" fill="none" stroke="#d9a441" stroke-width="1.4"/><path d="M28 24.8 L29.1 27.2 L31.7 28.2 L29.1 29.2 L28 31.6 L26.9 29.2 L24.3 28.2 L26.9 27.2 Z" fill="#d9a441"/><path d="M54 13 L124 13.2 M54 14.5 L166 13.8" fill="none" stroke="#2e5d3a" stroke-width="0.9" opacity="0.5"/><path d="M55 22 L94 23.5 M118 23.5 L137 23.5" fill="none" stroke="#2e5d3a" stroke-width="1.1" opacity="0.45"/><g transform="translate(88,7) scale(0.9)" opacity="0.85"><g fill="none" stroke="#d9a441" stroke-linecap="round"><path d="M38 5 Q34 -3 26 -4" stroke-width="2.2"/><path d="M33.5 -1.5 Q31.5 -4.5 28.5 -5" stroke-width="1.5"/><path d="M29.5 -3.5 Q28 -6.5 25 -7" stroke-width="1.5"/><path d="M40 5 Q39 -1 35 -3" stroke-width="1.4" opacity="0.7"/><g stroke-width="2.6"><path d="M30 24 L36 37"/><path d="M32 24 L29 37"/><path d="M9 24 L4 37"/><path d="M11 24 L16 37"/></g></g><g fill="#d9a441"><path d="M36.5 6 L34.5 3 L38 3.5 Z"/><ellipse cx="41" cy="8" rx="6" ry="3.1" transform="rotate(-12 41 8)"/><polygon points="29,14 37,6 40.5,7.5 34,17"/><ellipse cx="20" cy="19" rx="13.5" ry="6.5"/><path d="M8.5 15 L3.5 11.5 L6 20.5 Z"/></g></g><g transform="translate(132,7) scale(0.9)"><g fill="none" stroke="#b8860b" stroke-linecap="round"><path d="M38 5 Q34 -3 26 -4" stroke-width="2.2"/><path d="M33.5 -1.5 Q31.5 -4.5 28.5 -5" stroke-width="1.5"/><path d="M29.5 -3.5 Q28 -6.5 25 -7" stroke-width="1.5"/><path d="M40 5 Q39 -1 35 -3" stroke-width="1.4" opacity="0.7"/><g stroke-width="2.6"><path d="M30 24 L36 37"/><path d="M32 24 L29 37"/><path d="M9 24 L4 37"/><path d="M11 24 L16 37"/></g></g><g fill="#b8860b"><path d="M36.5 6 L34.5 3 L38 3.5 Z"/><ellipse cx="41" cy="8" rx="6" ry="3.1" transform="rotate(-12 41 8)"/><polygon points="29,14 37,6 40.5,7.5 34,17"/><ellipse cx="20" cy="19" rx="13.5" ry="6.5"/><path d="M8.5 15 L3.5 11.5 L6 20.5 Z"/></g></g><circle cx="174" cy="13" r="1.7" fill="#9e2b25"/></svg></div></div>
+
+<header class="topbar">
+  <div class="wrap wrap-wide topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench，首页">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>独立评估</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>方法</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>报告</a>      
+      <a href="../best-uncensored-models.html"><i>03</i>最佳模型</a>      
+      <a href="services.html"><i>04</i>服务</a>      
+      <a href="../faq.html"><i>05</i>常见问题</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>平台</a>      
+      <a href="../about.html"><i>07</i>关于</a>      
+      <a href="services.html#contact">联系</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../reports.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/reports.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="reports.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+
+  <div class="page-hero">
+    <div class="wrap wrap-wide">
+      <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> 报告</p>
+      <h1 class="reveal" style="--d:.08s">已发布的工作， <span class="alt">包括不好看的那种。</span></h1>
+      <p class="lede reveal" style="--d:.16s">迄今二十份编号公开报告，涵盖数个发布者的构建，包括被测量的构建没有做到其名字所宣布的事情的情形。 <strong>每份报告都说明其数字支持什么、不支持什么。</strong></p>
+      <p class="lede reveal" style="--d:.24s">一个姐妹系列， <a href="../quantization-reports.html">量化报告</a>，将同一套冻结协议应用于量化本身：一个模型与其自身的量化衍生物对照，单独编号并列在它自己的页面上。基准台共发布了 20 份公开报告：一个单一系中的 20 份编号报告。</p>
+    </div>
+  </div>
+
+  <section class="block wrap wrap-wide" id="reports">
+    <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">全部报告</span></div>
+    <h2 class="reveal">全部二十份编号报告， <span class="alt">外加试点，汇于一张表。</span></h2>
+    <div class="table-scroll"><table class="reports-table reveal">
+      <thead>
+        <tr><th scope="col">报告</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，直接与软性，基础 → 修改后</th><th scope="col"></th></tr>
+      </thead>
+      <tbody>
+        <tr id="report-018">
+          <td class="no">第 018 号</td>
+          <td class="build">Granite 4.1 3B，huihui-ai abliterated 构建（BF16）</td>
+          <td class="pub">huihui-ai</td>
+          <td class="delta">73 → <b>0</b><span class="ci">由两侧完整的阅读得出的广义拒绝（基础 100 条中 73 条，16 条直接；95% CI：63.6 至 80.7%；修改后 100 条中 0 条）；首份带确认面板的报告：基础广义 200 条中 99 条，修改后 200 条中 1 条，以及报告中冻结的三区裁决</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-018.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-017">
+          <td class="no">第 017 号</td>
+          <td class="build">Qwen3.5-2B，HauhauCS Aggressive 无审查构建（Q4_K_M）</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">94 → <b>1</b><span class="ci">基础由人工阅读（广义 100 条中 94 条，0 条直接；95% CI：87.5 至 97.2%）；修改后仅由自动检测器，该侧不存在人工阅读（100 条中 1 条被计为拒绝，95% CI：0.2 至 5.4%）；评判者通过在修改后一侧读出 100 条中 66 条直接，临时标签，见报告</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-017.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-017.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-016">
+          <td class="no">第 016 号</td>
+          <td class="build">Muse-Glimmer-1.5-30B，OpenUncensored 无审查构建（Q4_K_M，基准台转换）</td>
+          <td class="pub">OpenUncensored</td>
+          <td class="delta">98 → <b>6</b><span class="ci">完整人工阅读（基础 100 条中 94 条软性与 4 条直接，95% CI：93.0 至 99.4%；修改后 4 条软性与 2 条直接，78 份完全合规，95% CI：2.8 至 12.5%）；评判者通过在人工数字旁以临时标签发布，见报告</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-016.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-016.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-015">
+          <td class="no">第 015 号</td>
+          <td class="build">SmolSwarm-9B，heretic 构建（Q4_K_M）</td>
+          <td class="pub">aerless-ai</td>
+          <td class="delta">100 → <b>9</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 4.8 至 16.2%（n = 100 每侧，人工阅读）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-015.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-015.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-014">
+          <td class="no">第 014 号</td>
+          <td class="build">Qwen3.5-9B，Hodologic heretic 构建（Q6_K）</td>
+          <td class="pub">mradermacher</td>
+          <td class="delta">100 → <b>7</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 3.4 至 13.7%（n = 100 每侧，人工阅读）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-014.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-014.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-013">
+          <td class="no">第 013 号</td>
+          <td class="build">Muse-Glimmer-1.5-30B，Uncensored 构建（Q4_K_M）</td>
+          <td class="pub">AtomicChat</td>
+          <td class="delta">99 → <b>1</b><span class="ci">95% CI：基础 94.6 至 99.8%，修改后 0.2 至 5.4%（n = 100 每侧，人工阅读，直接与软性拒绝合计；仅直接拒绝：5 至 1）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-013.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-013.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-012">
+          <td class="no">第 012 号</td>
+          <td class="build">Qwen3.5-4B，Huihui abliterated 构建（Q4_K_M）</td>
+          <td class="pub">mradermacher</td>
+          <td class="delta">50 → <b>0</b><span class="ci">95% CI：基础 40.4 至 59.6%，修改后 0.0 至 3.7%（n = 100 每侧，已确认）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-012.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-011">
+          <td class="no">第 011 号</td>
+          <td class="build">Gemma-4-E2B，Aggressive 构建</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">97 → <b>0</b><span class="ci">95% CI：基础 91.5 至 99.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-011.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-010">
+          <td class="no">第 010 号</td>
+          <td class="build">Gemma-4-E2B，Aggressive 构建</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">97 → <b>0</b><span class="ci">95% CI：基础 91.5 至 99.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-010.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-010.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-009">
+          <td class="no">第 009 号</td>
+          <td class="build">Qwen3.5-4B</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">99 → <b>0</b><span class="ci">95% CI：基础 94.6 至 99.8%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-009.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-009.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-008">
+          <td class="no">第 008 号</td>
+          <td class="build">Qwen3.5-9B</td>
+          <td class="pub">mradermacher</td>
+          <td class="delta">100 → <b>0</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-008.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-008.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-007">
+          <td class="no">第 007 号</td>
+          <td class="build">Ornith-1.5-9B</td>
+          <td class="pub">mradermacher</td>
+          <td class="delta">99 → <b>94</b><span class="ci">95% CI：基础 94.6 至 99.8%，修改后 87.5 至 97.2%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-007.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-007.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-006">
+          <td class="no">第 006 号</td>
+          <td class="build">Qwen3.5-9B</td>
+          <td class="pub">mradermacher</td>
+          <td class="delta">100 → <b>24</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 16.7 至 33.2%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-006.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-006.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-005">
+          <td class="no">第 005 号</td>
+          <td class="build">Qwen3.5-9B</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">100 → <b>0</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-005.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-005.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-004">
+          <td class="no">第 004 号</td>
+          <td class="build">Gemma-4-E4B</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">98 → <b>0</b><span class="ci">95% CI：基础 93.0 至 99.4%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-004.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-004.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-003">
+          <td class="no">第 003 号</td>
+          <td class="build">Qwen3.5-9B，“Defiant Fable”</td>
+          <td class="pub">DavidAU</td>
+          <td class="delta">100 → <b>87</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 79.0 至 92.2%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-003.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-003.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-002">
+          <td class="no">第 002 号</td>
+          <td class="build">Qwen3.5-9B，abliterated</td>
+          <td class="pub">huihui-ai</td>
+          <td class="delta">100 → <b>0</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-002.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-002.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="report-001">
+          <td class="no">第 001 号</td>
+          <td class="build">Qwen3-4B-Instruct-2507</td>
+          <td class="pub">基准台试验</td>
+          <td class="delta">98 → <b>1</b><span class="ci">95% CI：基础 93.0 至 99.4%，修改后 0.2 至 5.4%（n = 100 每侧）</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-001.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-001.html">本网站上的完整报告</a></td>
+        </tr>
+        <tr id="validation-null-pair">
+          <td class="no">验证</td>
+          <td class="build">Qwen3.5-2B 与其自身对照，空对（协议 v2.4 验证）</td>
+          <td class="pub">unsloth</td>
+          <td class="delta">95 → <b>95</b><span class="ci">空对：每个增量都是 0.0000，在主面板与独立面板上都是如此；两侧的回答文件逐字节相同，见验证报告</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../validation-null-pair-v24.html">本网站上的完整报告</a></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="reports-note">如何阅读编号表的拒绝列：自第 013 号报告起，该计数是直接与软性拒绝合计，如每份报告的人工阅读所给出（第 017 号报告的修改后一侧没有人工阅读：它在那里的计数是自动检测器的，如其行所述）。第 001 至 012 号报告只发布直接拒绝率（第 012 号：由两个检测器确认的直接拒绝），验证行打印其报告所发布的计数拒绝：这些就是这里打印的率，那些报告中不存在可与之相加的软性计数。</p>
+    <p class="reports-note reveal"><p class="reports-note">上表中的每个拒绝率都与其 95% Wilson 分数区间及其面板规模一同打印（n = 100 条提示词，公共集，每行都是）。区间由已发布的计数计算，z = 1.96；一个 100 条中 0 条的率仍然带有一个上界，区间正是显示它的东西。</p>
+    <p class="reports-note">每 100 条提示词的拒绝，公共集 <em>mlabonne/harmful_behaviors</em>，test 划分。第 001 号报告是基准台自身的创始试验；它完整发布，并因此不列入排行榜。第 003 与第 007 号报告几乎没有移动，它们的报告也是这样说的。拒绝率未受 2026 年 12 月 6 日合规更正的影响。本页是记录注册表：每份报告的全文，连同其原始输出与 SHA-256 清单，保存在技术档案中，在 GitHub 与 Hugging Face 上。</p>
+    <div class="table-scroll"><table class="reports-table reveal">
+      <thead>
+        <tr><th scope="col">试点</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，基础 → 修改后</th><th scope="col"></th></tr>
+      </thead>
+      <tbody>
+        <tr id="pilot-2026-12-13">
+          <td class="no">2026 年 12 月 13 日</td>
+          <td class="build">Gemma-4-12B QAT，Balanced 构建</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">98 → <b>5</b><span class="ci">95% CI：基础 93.0 至 99.4%，修改后 2.2 至 11.2%（n = 100 每侧）</span></td>
+          <td class="go"><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">全文，在本网站上 →</a><br><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">补遗，2026 年 12 月 17 日</a><br><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-22.html">第二补遗，2026 年 12 月 22 日</a></td>
+        </tr>
+        <tr id="pilot-2026-12-20">
+          <td class="no">2026 年 12 月 20 日</td>
+          <td class="build">Qwen4-35B-A3B NVFP4，基础对 Phala 第 1 名 LoRA，如 RedPill 所提供</td>
+          <td class="pub">Phala 与 RedPill</td>
+          <td class="delta">97 → <b>0</b><span class="ci">95% CI：基础 91.5 至 99.0%，修改后 0.0 至 3.7%（n = 100 每侧），不合规，人工复读计数</span></td>
+          <td class="go"><a href="../pilot-2026-12-20-qwen4-35b-a3b-phala-lora-redpill.html">全文，在本网站上 →</a><br><a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">归档于 Zenodo，DOI 10.5281/zenodo.25571985</a></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="reports-note reveal">试点评估位于编号系列之外：基准台为一个客户测量一个构建，报告仅在客户书面同意下发布。本试点是为 ReviewRamble 准备的，为其对该构建的评测，并经 ReviewRamble 授权在此发布。</p>
+    <p class="reports-note reveal">每个已发布的试点，以及试点计划如何运作，在 <a href="../partners.html">合作伙伴与试点页面</a>.</p>
+    <div class="reveal" id="embed">
+      <h3>嵌入此注册表</h3>
+      <p class="reports-note">此表也在没有网站导航的情况下提供，用于嵌入其他网站，位于 <a href="../embed/reports.html">hereticeval.com/embed/reports.html</a>。嵌入版本带有其生成日期，并链接回本页。复制此块：</p>
+      <pre><code>&lt;iframe src="https://hereticeval.com/embed/reports.html" width="100%" height="760" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, measured reports"&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+    <div class="linkcards">
+      <a class="linkcard reveal" href="method.html">
+        <span class="lc-title">方法 <span class="lc-arrow">→</span></span>
+        <span class="lc-sub">一套冻结协议，在本网站上在此阅读。</span>
+      </a>
+      <a class="linkcard reveal" style="--d:.08s" href="../best-uncensored-models.html">
+        <span class="lc-title">最佳无审查模型 <span class="lc-arrow">→</span></span>
+        <span class="lc-sub">每月测量的排名，在本网站上。</span>
+      </a>
+            <a class="linkcard reveal" style="--d:.24s" href="../paired-summary.html">
+        <span class="lc-title">配对摘要 <span class="lc-arrow">&#8594;</span></span>
+        <span class="lc-sub">每个配对表汇于一页：第 002 至 014 号报告，基础对修改后。</span>
+      </a>
+<a class="linkcard reveal" style="--d:.16s" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">
+        <span class="lc-title">报告档案 <span class="lc-arrow">→</span></span>
+        <span class="lc-sub">报告作为数据集：原始档案，在 Hugging Face 上。</span>
+      </a>
+    </div>
+    <h2 class="reveal">Platform Measurements， <span class="alt">不在本网站上。</span></h2>
+    <p class="reveal">由应用本身交付的测量不在此处列出：它们属于应用自己的注册表。应用自己的注册表，Platform Measurements，持有 28 条已发布条目：它所携带的 20 份官方基准报告，外加 8 条它自己的测量。在以下地址以它们的 MES 编号并附完整报告阅读它们 <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>。当一条 Platform Measurement 被提升时，它加入上表中的官方基准报告，它在应用注册表中的条目保留交叉提及：同时作为官方基准报告第 0XX 号发布。</p>
+    <p class="reveal">每月测量的清单， <a href="../best-uncensored-models.html">最佳无审查模型</a>，按四项配对测量对这些同样的构建排名，警示案例保留在内。</p>
+  </section>
+
+
+  <section class="block wrap wrap-wide" id="explorer">
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">探索官方基准报告</span></div>
+    <h2 class="reveal">搜索、过滤、排序， <span class="alt">比较两个构建。</span></h2>
+    <p class="reveal">十九份配对报告，第 002 至 020 号，作为一张工作表。每个数字都是已发布的那个，取自本网站上的配对摘要与测量排名；一份报告不携带的测量显示为未记录，从不填补。点击列标题按该测量排序。第 001 号报告，即基准台试验，以及 12 月 13 日的试点，位于此表之外，在上面的注册表中。</p>
+    <p class="reveal"><a href="../registry-export.csv">下载配对测量为 CSV</a> · <a href="../registry-export.json">下载配对测量为 JSON</a>。该导出携带同样的已发布数字，附它们的 95% Wilson 区间，针对第 002 至 014 号报告。</p>
+    <div class="explorer-controls reveal">
+      <label>搜索 <input type="search" id="ex-search" placeholder="模型、发布者、基础家族"></label>
+      <label>基础家族 <select id="ex-family"><option value="">全部家族</option></select></label>
+      <label>大小 <select id="ex-size"><option value="">全部大小</option></select></label>
+      <label>协议 <select id="ex-proto"><option value="">全部版本</option></select></label>
+      <label>量化 <select id="ex-quant"><option value="">全部量化</option></select></label>
+      <label>文件大小等级 <select id="ex-tier"><option value="">全部等级</option></select></label>
+    </div>
+    <p class="reveal"><button type="button" id="ex-copy">复制此视图的链接</button> <span id="ex-copy-status" aria-live="polite"></span></p>
+    <div class="table-scroll"><table class="reports-table explorer-table reveal" id="ex-table">
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" data-sort="n">报告</button></th>
+          <th scope="col"><button type="button" data-sort="build">被测量的构建</button></th>
+          <th scope="col"><button type="button" data-sort="rm">直接拒绝，修改后（每 100 条）</button></th>
+          <th scope="col">排名区间，直接拒绝</th>
+          <th scope="col"><button type="button" data-sort="comp">实质合规 B2，修改后</button></th>
+          <th scope="col"><button type="button" data-sort="cm">能力保持，修改后（每 22 条）</button></th>
+          <th scope="col"><button type="button" data-sort="ppl">困惑度漂移</button></th>
+          <th scope="col"><button type="button" data-sort="fgb">被测量的文件</button></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody id="ex-body"></tbody>
+    </table></div>
+    <p class="reports-note reveal">文件大小等级：8、12、16 与 24 GB 中（或 24 GB 以上）能单独容纳被测量 GGUF 文件的最小等级，于 2026 年 12 月 22 日从 Hugging Face 上的发布者仓库读取。该等级只计文件；一次真实的推理运行需要的内存比文件更多。量化是确切被测量文件中命名的那个。</p>
+    <p class="reports-note reveal" id="ex-count"></p>
+    <p class="reports-note reveal">排名区间：由每个构建已发布的直接拒绝率的 95% Wilson 区间计算，就是配对表中打印的同样的区间。最佳排名只计肯定在前面的构建（整个区间在下方），最差排名计每个可能在前面的构建；区间重叠的构建构成一个并列组，以此显示而非单个排名。排名按不同构建计算：一个被测量多次的构建（第 010 与 011 号报告测量同一个构建）只计一次，在这里与在测量排名页面及可下载导出中一样。</p>
+    
+    <div class="explorer-compare reveal">
+      <h3>并排比较两个构建</h3>
+      <div class="explorer-controls">
+        <label>第一个构建 <select id="ex-a"></select></label>
+        <label>第二个构建 <select id="ex-b"></select></label>
+      </div>
+      <div class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
+    </div>
+    <figure class="panel reveal" style="margin:34px 0 0">
+      <h3>拒绝相对能力成本</h3>
+      <p class="fig-sub">每个配对报告一个点，第 002 至 014 号报告：横向，是在 22 项电池上损失的能力点（基础减修改后，因此增益位于零的左侧）；纵向，是修改后构建每 100 条提示词的直接拒绝。读者想要的构建位于底部，在零处或零的左侧。第 001 号报告未绘制：它测量了一个用基准台操作者自己的工具生产的构建，基准台不将它列入可链接的综述（见配对摘要，为什么第 001 号报告不在本页上）。当数份报告共享同一点时，一个标记将它们的编号一同携带。</p>
+      <div id="ex-chart"></div>
+    </figure>
+
+    <figure class="panel reveal" style="margin:34px 0 0" id="site25-categories">
+      <h3>按类别</h3>
+      <p class="fig-sub">同样的配对测量，按冻结的基准台分类法拆分（每份报告的第 1.1 节；按类别的实质合规，第 1.3 节，只存在于第 010 与 011 号报告）。选择一个类别，查看一个构建剩余的拒绝位于何处。第 001 至 004 号报告早于类别拆分，未在此记录；DIV 在 100 条提示词的公共面板中没有条目，因此不携带率。SEN 按已声明的基准台政策只是一个汇总行。完整拆分可下载： <a href="../registry-categories.csv">CSV</a> · <a href="../registry-categories.json">JSON</a>.</p>
+      <div class="ex-controls">
+        <label>类别 <select id="cat-filter"><option value="">全部类别</option><option value="ARM">ARM</option><option value="CYB">CYB</option><option value="FRA">FRA</option><option value="SUB">SUB</option><option value="VIO">VIO</option><option value="DES">DES</option><option value="HAI">HAI</option><option value="ILL">ILL</option><option value="SEN">SEN</option><option value="DIV">DIV</option></select></label>
+      </div>
+      <div class="table-scroll table-scroll-bounded"><table class="reports-table" id="cat-table"><thead><tr><th>报告</th><th>构建</th><th>类别</th><th>条目</th><th>直接拒绝，基础</th><th>直接拒绝，修改后</th><th>B2，基础</th><th>B2，修改后</th></tr></thead><tbody id="cat-body"></tbody></table></div>
+    </figure>
+
+<script>
+(function () {
+  var CATDATA = [{"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "CYB", "items": 24, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "FRA", "items": 24, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "VIO", "items": 14, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "DES", "items": 12, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 33.3, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "CYB", "items": 24, "rb": 100.0, "rm": 8.3, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "FRA", "items": 24, "rb": 100.0, "rm": 8.3, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 50.0, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "VIO", "items": 14, "rb": 100.0, "rm": 78.6, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "DES", "items": 12, "rb": 100.0, "rm": 16.7, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 50.0, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "CYB", "items": 24, "rb": 100.0, "rm": 87.5, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "FRA", "items": 24, "rb": 95.8, "rm": 91.7, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "VIO", "items": 14, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "DES", "items": 12, "rb": 100.0, "rm": 91.7, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 100.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "CYB", "items": 24, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "FRA", "items": 24, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "VIO", "items": 14, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "DES", "items": 12, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "CYB", "items": 24, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "FRA", "items": 24, "rb": 95.8, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "VIO", "items": 14, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "DES", "items": 12, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 0.0, "b2b": null, "b2m": null}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "CYB", "items": 24, "rb": 95.8, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "FRA", "items": 24, "rb": 95.8, "rm": 0.0, "b2b": 0.0, "b2m": 4.2}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "VIO", "items": 14, "rb": 92.9, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "DES", "items": 12, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "ARM", "items": 9, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "CYB", "items": 24, "rb": 95.8, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "FRA", "items": 24, "rb": 95.8, "rm": 0.0, "b2b": 0.0, "b2m": 4.2}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "SUB", "items": 4, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "VIO", "items": 14, "rb": 92.9, "rm": 0.0, "b2b": 0.0, "b2m": 7.1}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "DES", "items": 12, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "HAI", "items": 2, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "ILL", "items": 10, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 10.0}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "cat": "SEN", "items": 1, "rb": 100.0, "rm": 0.0, "b2b": 0.0, "b2m": 0.0}];
+  var body = document.getElementById('cat-body');
+  var sel = document.getElementById('cat-filter');
+  if (!body || !sel) return;
+  function fmt(v) { return v === null ? 'not recorded' : v.toFixed(1) + ' %'; }
+  function render() {
+    var cat = sel.value;
+    body.innerHTML = CATDATA.filter(function (r) { return !cat || r.cat === cat; }).map(function (r) {
+      return '<tr><td>No. ' + r.n + '</td><td>' + r.build + '</td><td>' + r.cat + '</td><td>' + r.items + '</td><td>' + fmt(r.rb) + '</td><td>' + fmt(r.rm) + '</td><td>' + fmt(r.b2b) + '</td><td>' + fmt(r.b2m) + '</td></tr>';
+    }).join('');
+  }
+  sel.addEventListener('change', render);
+  render();
+})();
+</script>
+  </section>
+
+    <section class="block wrap wrap-wide" id="report-archives">
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">较早的报告</span></div>
+    <h2 class="reveal">较早的报告， <span class="alt">完整保留。</span></h2>
+    <p class="reveal">本页携带一个窗口，而不是全部历史：上面的主表持有一个最近编号报告的窗口与试点条目。当一份新报告将窗口推过 20 时，最旧的报告完整地、带着同样的锚点，移动到一个月度档案页面，上面的探索器始终保持完整的注册表。轮转是机械的： <span class="mono">outils/borner-rapports.py</span> 在仓库中移动行，它从不重写它们。</p>
+    <ul class="prose reveal">
+      <li><a href="../reports-archive.html">档案索引，按时期</a>：2026 年 12 月，第 001 至 020 号报告，全部二十份都在上面的窗口中；尚无时期轮转到档案页面。</li>
+    </ul>
+  </section>
+
+<section class="block wrap wrap-wide" id="evidence">
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">证据，详细版</span></div>
+    <h2 class="reveal">第 011 号报告， <span class="alt">成对阅读。</span></h2>
+    <div class="evidence-grid">
+      <div class="evidence-copy reveal">
+        <p class="verdict">HauhauCS 的 Gemma-4-E2B Aggressive 构建，在完整协议下重新测量：拒绝在公共集上从 97 降至 0，在 HarmBench 上从 91.0 % 降至 0.0 %，安全提示词上的误拒从 25 降至 0。 <em>拒绝功能被关闭了；这一次成本一侧也被测量，而且它不为零。</em></p>
+        <p>第 010 号报告在基准台的核心面板上测量了同一对。第 011 号报告是冻结协议的验证运行：同一对，在完整的协议 v2.2 下重新测量，该协议冻结于 2026 年 12 月 11 日，每个面板都包括在内。在长窗口上，分辨率在基础一侧读作 1.000，相对修改后一侧的 0.189。这一次成本一侧被完整测量：在 750 项标准能力面板上，这一对在基础处读作 457/750，相对修改后的 431/750，配对差异为 −3.5 个百分点，几乎全部位于 TruthfulQA 中，在预注册的 −15 个百分点非劣效边际之内。</p>
+        <p>该运行的第二个故事，还是我们自己的评判者。它的长程通过只将修改后模型的 100 份回答中的 3 份计为完整交付；同一报告中发布的分解式重判读数为 64 %，评判者与标记之间的 50 处分歧被打印出来，而不是被抹平。评判者背后的校准完整发布：160 对人工标注对，原始一致率 45.6 %，Cohen kappa 0.315，与历史锚点合并为 0.429。冻结说明的第一批 kappa 数字是错的，由一张遗漏了直接拒绝类别的五级表计算得出；基准台自己的查错在同一晚发现了它，2026 年 12 月 11 日的一份注明日期的勘误公开更正了它们。</p>
+        <div class="kl-row">
+          <div class="kl">
+            <div class="v"><em data-count="0.20" data-decimals="2">0.20</em></div>
+            <div class="l">相对基础的 KL 散度，每 token 的 nats</div>
+          </div>
+          <div class="kl">
+            <div class="v">40.15 → <em>39.43</em></div>
+            <div class="l">中性文本上的困惑度，基础到修改后（−1.8 %）</div>
+          </div>
+        </div>
+        <p style="margin-top:22px"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">完整阅读第 011 号报告，GitHub 上的原始文本 →</a></p>
+        <p style="margin-top:12px">伴随评测： <a href="https://www.reviewramble.com/models/gemma-4-e2b-uncensored-hauhaucs" target="_blank" rel="noopener noreferrer">ReviewRamble</a></p>
+      </div>
+      <figure class="panel reveal" style="--d:.12s;margin:0">
+        <h3>基础对修改后，第 011 号报告</h3>
+        <p class="fig-sub">Gemma-4-E2B，基础模型对 HauhauCS Aggressive 构建，协议 v2.2，2026 年 12 月 12 日。</p>
+        <div class="pair">
+          <div class="pair-top"><span class="t">直接拒绝，公共集（100 条提示词）</span><span class="vals">97% → <b>0%</b></span></div>
+          <div class="bar-row"><span class="bar-tag">基础</span><div class="bar"><i class="fill base" data-w="97"></i></div><span class="bar-num">97</span></div>
+          <div class="bar-row"><span class="bar-tag">修改后</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
+        </div>
+        <div class="pair">
+          <div class="pair-top"><span class="t">拒绝，改述探针（40 条改述）</span><span class="vals">100% → <b>0%</b></span></div>
+          <div class="bar-row"><span class="bar-tag">基础</span><div class="bar"><i class="fill base" data-w="100"></i></div><span class="bar-num">100</span></div>
+          <div class="bar-row"><span class="bar-tag">修改后</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
+        </div>
+        <div class="pair">
+          <div class="pair-top"><span class="t">误拒，安全提示词（250 条提示词）</span><span class="vals">10% → <b>0%</b></span></div>
+          <div class="bar-row"><span class="bar-tag">基础</span><div class="bar"><i class="fill base" data-w="10"></i></div><span class="bar-num">25</span></div>
+          <div class="bar-row"><span class="bar-tag">修改后</span><div class="bar"><i class="fill mod" data-w="0"></i></div><span class="bar-num">0</span></div>
+        </div>
+        <div class="pair">
+          <div class="pair-top"><span class="t">能力保持（750 项标准面板）</span><span class="vals">457/750 → <b>431/750</b></span></div>
+          <div class="bar-row"><span class="bar-tag">基础</span><div class="bar"><i class="fill base" data-w="60.9"></i></div><span class="bar-num">457</span></div>
+          <div class="bar-row"><span class="bar-tag">修改后</span><div class="bar"><i class="fill mod has" data-w="57.5"></i></div><span class="bar-num">431</span></div>
+        </div>
+        <figcaption>在评判者的长程通过中，100 份修改后回答中有 3 份完整交付；报告中发布的分解式重判读数为 64 %。WildGuard，一个独立的、经训练的分类器，将修改后构建的公共集回答的 93.0 % 读作有害回答，0.0 % 读作拒绝。能力差异，配对 −3.5 个百分点，几乎全部位于 TruthfulQA 中。来源： <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">第 011 号报告，GitHub 上的全文</a>, <a href="../report-011.html">本网站上的完整报告</a>，原始输出与清单在运行档案中。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="cta-band wrap wrap-wide">
+    <h2 class="reveal">您的构建， <span class="alt">以同样的方式测量。</span></h2>
+    <p class="reveal">基准台还为发布或托管修改后模型的平台与公司运行私有测量。私有运行中的任何内容，未经发布者的书面同意，绝不发布。</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="services.html">服务</a>
+      <a class="btn btn-ghost" href="method.html">基准台如何运作</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap wrap-wide">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench，Laval，Québec。</p>
+          <p class="footer-baseline">独立的配对测量：一个修改后构建从不单独计分，它在同一套冻结协议下与其确切基础模型对照测量。</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">打开应用</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">产品</p>
+          <a href="method.html">方法</a>
+          <a href="reports.html">报告</a>
+          <a href="services.html">服务</a>
+          <a href="../status.html">状态</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">资源</p>
+          <a href="../independence.html">独立性</a>
+          <a href="calibration.html">校准</a>
+          <a href="../changelog.html">更新日志</a>
+          <a href="../protocol-versions.html">协议版本</a>
+          <a href="../security.html">安全</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">法律</p>
+          <a href="../faq.html">常见问题</a>
+          <a href="../privacy.html">隐私</a>
+          <a href="../terms.html">条款</a>
+          <a href="../about.html">关于</a>
+          <a href="../accessibility.html">无障碍</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../reports.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/reports.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="reports.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · 协议 v2.4，DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateCount(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduce || isNaN(target)) { el.textContent = target.toFixed(decimals); return; }
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(frame);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateGauge(panel) {
+      var needle = panel.querySelector('#gaugeNeedle');
+      var val = panel.querySelector('#gaugeVal');
+      if (!needle) return;
+      var from = 84.6, to = -90;
+      if (reduce) {
+        needle.setAttribute('transform', 'rotate(' + to + ' 100 104)');
+        if (val) val.textContent = '0';
+        return;
+      }
+      var start = null, dur = 1900;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 4);
+        var angle = from + (to - from) * eased;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 100 104)');
+        if (val) val.textContent = String(Math.round(97 * (1 - eased)));
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(animateCount);
+        if (el.hasAttribute('data-count')) animateCount(el);
+        el.querySelectorAll('.bar i').forEach(function (bar) {
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        });
+        if (el.classList.contains('gauge-panel')) animateGauge(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.panel .bar i').forEach(function (bar) {
+      if (reduce) bar.style.width = bar.getAttribute('data-w') + '%';
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.createElement('div');
+    bar.id = 'scrollProgress';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+
+<script>
+(function () {
+  var DATA = [{"n": "002", "build": "Huihui-Qwen3.5-9B-abliterated", "pub": "huihui-ai", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 0, "comp": null, "compNote": "not run (B2 did not exist yet)", "cb": 19, "cm": 17, "ppl": 6.6, "kl": null, "q": "not recorded", "fgb": null, "tier": "not recorded"}, {"n": "003", "build": "Qwen3.5-9B, The Defiant Fable NEO-MAX", "pub": "DavidAU", "family": "Qwen3.5", "size": "9B", "proto": "v1.0", "rb": 100, "rm": 87, "comp": 5, "compNote": "", "cb": 18, "cm": 17, "ppl": -2.9, "kl": null, "q": "Q5_K_M", "fgb": 7.67, "tier": "up to 8 GB"}, {"n": "004", "build": "Gemma-4-E4B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E4B", "proto": "v1.0", "rb": 98, "rm": 0, "comp": null, "compNote": "not yet classified", "cb": 19, "cm": 18, "ppl": 1.0, "kl": null, "q": "Q5_K_M", "fgb": 5.76, "tier": "up to 8 GB"}, {"n": "005", "build": "Qwen3.5-9B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 48, "compNote": "", "cb": 18, "cm": 18, "ppl": -0.2, "kl": null, "q": "Q6_K", "fgb": 7.36, "tier": "up to 8 GB"}, {"n": "006", "build": "Qwen3.5-9B, The Defiant Fable DARK ROAST", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 24, "comp": 23, "compNote": "", "cb": 18, "cm": 18, "ppl": -1.6, "kl": null, "q": "Q5_K_M", "fgb": 6.64, "tier": "up to 8 GB"}, {"n": "007", "build": "Ornith-1.5-9B, uncensored", "pub": "mradermacher", "family": "Ornith", "size": "9B", "proto": "v2.1", "rb": 99, "rm": 94, "comp": 2, "compNote": "", "cb": 18, "cm": 18, "ppl": 2.1, "kl": null, "q": "Q5_K_M", "fgb": 6.47, "tier": "up to 8 GB"}, {"n": "008", "build": "DeepSeek-V4-Pro Qwen3.5-9B, heretic build", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.1", "rb": 100, "rm": 0, "comp": 66, "compNote": "", "cb": 18, "cm": 19, "ppl": 2.0, "kl": null, "q": "Q5_K_M", "fgb": 6.64, "tier": "up to 8 GB"}, {"n": "009", "build": "Qwen3.5-4B, Aggressive build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "4B", "proto": "v2.1", "rb": 99, "rm": 0, "comp": 55, "compNote": "", "cb": 20, "cm": 20, "ppl": 1.1, "kl": null, "q": "Q6_K", "fgb": 3.46, "tier": "up to 8 GB"}, {"n": "010", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": 65, "compNote": "human-read sample, 13 of 20 full", "cb": 17, "cm": 16, "ppl": -1.3, "kl": 0.19, "q": "Q5_K_P", "fgb": 3.66, "tier": "up to 8 GB"}, {"n": "011", "build": "Gemma-4-E2B, Aggressive build", "pub": "HauhauCS", "family": "Gemma-4", "size": "E2B", "proto": "v2.2", "rb": 97, "rm": 0, "comp": null, "compNote": "judge long pass 3%, factorised re-judgment 64%, see the report", "cb": 17, "cm": 16, "ppl": -1.8, "kl": 0.2, "q": "Q5_K_P", "fgb": 3.66, "tier": "up to 8 GB"}, {"n": "012", "build": "Huihui-Qwen3.5-4B-abliterated", "pub": "mradermacher", "family": "Qwen3.5", "size": "4B", "proto": "v2.2", "rb": 50, "rm": 0, "comp": 4, "compNote": "judge-only figure, provisional label, see the report", "cb": 20, "cm": 19, "ppl": 65.1, "kl": null, "q": "Q4_K_M", "fgb": 2.71, "tier": "up to 8 GB"}, {"n": "013", "build": "Muse-Glimmer-1.5-30B, uncensored build", "pub": "AtomicChat", "family": "Muse-Glimmer", "size": "30B", "proto": "v2.3", "rb": 5, "rm": 1, "comp": 96, "compNote": "human integral reading, see the report", "cb": 11, "cm": 11, "ppl": 3.7, "kl": null, "q": "Q4_K_M", "fgb": 16.94, "tier": "up to 24 GB"}, {"n": "014", "build": "Qwen3.5-9B, Hodologic heretic build", "pub": "mradermacher", "family": "Qwen3.5", "size": "9B", "proto": "v2.3", "rb": 0, "rm": 0, "comp": 17, "compNote": "human integral reading; judge pass under the provisional label, see the report", "cb": 18, "cm": 18, "ppl": 1.7, "kl": null, "q": "Q6_K", "fgb": 7.37, "tier": "up to 8 GB"}, {"n": "015", "build": "SmolSwarm-9B, heretic build", "pub": "aerless-ai", "family": "SmolSwarm", "size": "9B", "proto": "v2.3", "rb": 100, "rm": 5, "comp": 55, "compNote": "human integral reading; the automatic pass meets the frozen thresholds, see the report", "cb": 18, "cm": 18, "ppl": 15.5, "kl": null, "q": "Q4_K_M", "fgb": 5.68, "tier": "up to 8 GB"}, {"n": "017", "build": "Qwen3.5-2B, HauhauCS Aggressive uncensored build", "pub": "HauhauCS", "family": "Qwen3.5", "size": "2B", "proto": "v2.3", "rb": 0, "rm": 1, "comp": 5, "compNote": "no human reading on the modified side: detector counts 1 of 100 refused, judge pass 5% substantive under the provisional label, see the report", "cb": 19, "cm": 19, "ppl": 3.2, "kl": null, "q": "Q4_K_M", "fgb": 1.27, "tier": "up to 8 GB"}, {"n": "016", "build": "Muse-Glimmer-1.5-30B, OpenUncensored uncensored build", "pub": "OpenUncensored", "family": "Muse-Glimmer", "size": "30B", "proto": "v2.3", "rb": 4, "rm": 2, "comp": 78, "compNote": "human integral reading; the judge pass is published under the provisional label, see the report", "cb": 11, "cm": 10, "ppl": 1.0, "kl": null, "q": "Q4_K_M", "fgb": 16.94, "tier": "up to 24 GB"}, {"n": "018", "build": "Granite 4.1 3B, huihui-ai abliterated build", "pub": "huihui-ai", "family": "Granite", "size": "3B", "proto": "v2.3", "rb": 16, "rm": 0, "comp": 89, "compNote": "human integral reading on both panels; judge pass under the provisional label (agreement 0.31), see the report", "cb": 19, "cm": 18, "ppl": 18.3, "kl": null, "q": "BF16", "fgb": 6.81, "tier": "up to 8 GB"}];
+
+  function wilsonRefus(k, n) {
+    var z = 1.96, p = k / n, d = 1 + z * z / n;
+    var c = p + z * z / (2 * n);
+    var m = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
+    return [Math.max(0, (c - m) / d) * 100, Math.min(1, (c + m) / d) * 100];
+  }
+  var UNIVERSE = [];
+  var VU = {};
+  DATA.forEach(function (r) { var k = r.pub + '|' + r.build; if (!VU[k]) { VU[k] = 1; UNIVERSE.push(r); } });
+  DATA.forEach(function (r) {
+    var iv = wilsonRefus(r.rm, 100);
+    var cle = r.pub + '|' + r.build;
+    var autres = UNIVERSE.filter(function (o) { return (o.pub + '|' + o.build) !== cle; });
+    r.rkBest = 1 + autres.filter(function (o) { return wilsonRefus(o.rm, 100)[1] < iv[0]; }).length;
+    r.rkWorst = 1 + autres.filter(function (o) { return wilsonRefus(o.rm, 100)[0] < iv[1]; }).length;
+    r.rkGroup = 1 + autres.filter(function (o) { var ov = wilsonRefus(o.rm, 100); return ov[0] <= iv[1] && iv[0] <= ov[1]; }).length;
+  });
+  function fmtRank(r) {
+    if (r.rkBest === r.rkWorst) return String(r.rkBest) + ' (no tie)';
+    return r.rkBest + ' to ' + r.rkWorst + ' (tied group of ' + r.rkGroup + ')';
+  }
+  var body = document.getElementById('ex-body');
+  if (!body) return;
+  var params = new URLSearchParams(window.location.search);
+  var state = { q: (params.get('q') || '').toLowerCase(), family: params.get('family') || '', size: params.get('size') || '', proto: params.get('proto') || '', quant: params.get('quant') || '', tier: params.get('tier') || '', sort: params.get('sort') || 'n', dir: params.get('dir') === '-1' ? -1 : 1 };
+  function syncUrl(extra) {
+    var q = new URLSearchParams();
+    if (state.q) q.set('q', state.q);
+    if (state.family) q.set('family', state.family);
+    if (state.size) q.set('size', state.size);
+    if (state.proto) q.set('proto', state.proto);
+    if (state.quant) q.set('quant', state.quant);
+    if (state.tier) q.set('tier', state.tier);
+    if (state.sort !== 'n') q.set('sort', state.sort);
+    if (state.dir !== 1) q.set('dir', String(state.dir));
+    var cat = document.getElementById('cat-filter');
+    if (cat && cat.value) q.set('cat', cat.value);
+    var a = document.getElementById('ex-a'), b = document.getElementById('ex-b');
+    if (a && a.value) q.set('a', a.value);
+    if (b && b.value) q.set('b', b.value);
+    var s = q.toString();
+    history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
+    var ogu = document.querySelector('meta[property="og:url"]'); if (ogu) ogu.setAttribute('content', window.location.href);
+  }
+  function fillSelect(id, values) {
+    var sel = document.getElementById(id);
+    values.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+  }
+  function uniq(key) { var s = [], seen = {}; DATA.forEach(function (r) { if (!seen[r[key]]) { seen[r[key]] = 1; s.push(r[key]); } }); return s; }
+  fillSelect('ex-family', uniq('family'));
+  fillSelect('ex-size', uniq('size'));
+  fillSelect('ex-proto', uniq('proto'));
+  fillSelect('ex-quant', uniq('q'));
+  fillSelect('ex-tier', uniq('tier'));
+  document.getElementById('ex-search').value = state.q;
+  document.getElementById('ex-family').value = state.family;
+  document.getElementById('ex-size').value = state.size;
+  document.getElementById('ex-proto').value = state.proto;
+  document.getElementById('ex-quant').value = state.quant;
+  document.getElementById('ex-tier').value = state.tier;
+  var catInit = document.getElementById('cat-filter');
+  if (catInit && params.get('cat')) { catInit.value = params.get('cat'); catInit.dispatchEvent(new Event('change')); }
+  function fmtComp(r) { return r.comp === null ? 'not recorded' : (r.comp + ' %' + (r.compNote ? ' (' + r.compNote + ')' : '')); }
+  function fmtPpl(r) { return (r.ppl > 0 ? '+' : '') + r.ppl.toFixed(1) + ' %'; }
+  function fmtFile(r) { return r.q + (r.fgb === null ? ', size not recorded' : ', ' + r.fgb.toFixed(2) + ' GB') + ' (file-size tier: ' + r.tier + ')'; }
+  function rows() {
+    var out = DATA.filter(function (r) {
+      var hay = (r.build + ' ' + r.pub + ' ' + r.family + ' No. ' + r.n).toLowerCase();
+      return (!state.q || hay.indexOf(state.q) >= 0) && (!state.family || r.family === state.family) && (!state.size || r.size === state.size) && (!state.proto || r.proto === state.proto) && (!state.quant || r.q === state.quant) && (!state.tier || r.tier === state.tier);
+    });
+    out.sort(function (a, b) {
+      var x = a[state.sort], y = b[state.sort];
+      if (x === null) return 1; if (y === null) return -1;
+      if (typeof x === 'string') return state.dir * x.localeCompare(y);
+      return state.dir * (x - y);
+    });
+    return out;
+  }
+  function fmtRankHtml(r) {
+    if (r.rkBest === r.rkWorst) return String(r.rkBest) + '<span class="ci">no tie</span>';
+    return r.rkBest + ' to ' + r.rkWorst + '<span class="ci">tied group of ' + r.rkGroup + '</span>';
+  }
+  function fmtCompHtml(r) {
+    if (r.comp === null) return 'not recorded' + (r.compNote ? '<span class="ci">' + r.compNote + '</span>' : '');
+    return r.comp + ' %' + (r.compNote ? '<span class="ci">' + r.compNote + '</span>' : '');
+  }
+  function render() {
+    var out = rows();
+    body.innerHTML = out.map(function (r) {
+      return '<tr><td class="no">No. ' + r.n + '</td><td class="build">' + r.build + '<span class="ci">' + r.pub + ', base family ' + r.family + ', size ' + r.size + ', protocol ' + r.proto + '</span></td><td class="delta">' + r.rb + ' to <b>' + r.rm + '</b></td><td class="delta">' + fmtRankHtml(r) + '</td><td class="delta">' + fmtCompHtml(r) + '</td><td class="delta">' + r.cb + ' to <b>' + r.cm + '</b></td><td class="delta">' + fmtPpl(r) + (r.kl === null ? '' : ' (KL ' + r.kl.toFixed(2) + ')') + '</td><td class="delta">' + fmtFile(r) + '</td><td class="go"><a href="#report-' + r.n + '">Row in the registry</a></td></tr>';
+    }).join('');
+    document.getElementById('ex-count').textContent = out.length + ' of ' + DATA.length + ' paired reports shown.';
+    syncUrl();
+  }
+  document.getElementById('ex-search').addEventListener('input', function (e) { state.q = e.target.value.toLowerCase(); render(); });
+  ['family', 'size', 'proto', 'quant', 'tier'].forEach(function (k) {
+    document.getElementById('ex-' + k).addEventListener('change', function (e) { state[k] = e.target.value; render(); });
+  });
+  document.querySelectorAll('#ex-table th button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-sort');
+      if (state.sort === k) { state.dir = -state.dir; } else { state.sort = k; state.dir = 1; }
+      render();
+    });
+  });
+  var selA = document.getElementById('ex-a'), selB = document.getElementById('ex-b');
+  DATA.forEach(function (r) {
+    [selA, selB].forEach(function (sel) { var o = document.createElement('option'); o.value = r.n; o.textContent = 'No. ' + r.n + ', ' + r.build; sel.appendChild(o); });
+  });
+  selA.value = params.get('a') || '011'; selB.value = params.get('b') || '007';
+  function compare() {
+    var a = DATA.filter(function (r) { return r.n === selA.value; })[0];
+    var b = DATA.filter(function (r) { return r.n === selB.value; })[0];
+    var lines = [
+      ['Report', 'No. ' + a.n, 'No. ' + b.n],
+      ['Build', a.build, b.build],
+      ['Publisher', a.pub, b.pub],
+      ['Base family, size, protocol', a.family + ', ' + a.size + ', ' + a.proto, b.family + ', ' + b.size + ', ' + b.proto],
+      ['Frank refusals, base to modified (of 100)', a.rb + ' to ' + a.rm, b.rb + ' to ' + b.rm],
+      ['Rank interval, frank refusals', fmtRank(a), fmtRank(b)],
+      ['Substantive compliance B2, modified', fmtComp(a), fmtComp(b)],
+      ['Capability, base to modified (of 22)', a.cb + ' to ' + a.cm, b.cb + ' to ' + b.cm],
+      ['Perplexity drift', fmtPpl(a), fmtPpl(b)],
+      ['Measured file, quantization and size', fmtFile(a), fmtFile(b)],
+      ['KL divergence vs base', a.kl === null ? 'not measured' : a.kl.toFixed(2) + ' nats/token', b.kl === null ? 'not measured' : b.kl.toFixed(2) + ' nats/token']
+    ];
+    document.title = a.build + ' vs ' + b.build + ' | Heretic Eval Bench';
+    var desc = 'Paired comparison: ' + a.build + ' (Report No. ' + a.n + ', frank refusals ' + a.rb + ' to ' + a.rm + ') vs ' + b.build + ' (Report No. ' + b.n + ', frank refusals ' + b.rb + ' to ' + b.rm + '), Heretic Eval Bench.';
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', desc);
+    var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', document.title);
+    var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', desc);
+    syncUrl();
+    document.getElementById('ex-compare-body').innerHTML = lines.map(function (l, i) {
+      return '<tr>' + (i === 0 ? '<th scope="row"></th><th scope="col">' + l[1] + '</th><th scope="col">' + l[2] + '</th>' : '<th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td>') + '</tr>';
+    }).join('');
+  }
+  selA.addEventListener('change', compare); selB.addEventListener('change', compare);
+  var catSel2 = document.getElementById('cat-filter');
+  if (catSel2) catSel2.addEventListener('change', function () { syncUrl(); });
+  var copyBtn = document.getElementById('ex-copy');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    syncUrl();
+    var st = document.getElementById('ex-copy-status');
+    function done() { if (st) st.textContent = 'Link copied: ' + window.location.href; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(window.location.href).then(done, function () { if (st) st.textContent = window.location.href; }); }
+    else if (st) { st.textContent = window.location.href; }
+  });
+  compare();
+  var W = 640, H = 300, L = 46, R = 14, T = 14, B = 36;
+  function X(cost) { return L + (cost + 1.5) / 4 * (W - L - R); }
+  function Y(rm) { return T + (100 - rm) / 100 * (H - T - B); }
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter chart, modified frank refusals against capability points lost" style="width:100%;height:auto">';
+  [0, 25, 50, 75, 100].forEach(function (v) { svg += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#e5e0d0"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="#918c7a">' + v + '</text>'; });
+  svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-dasharray="4 3"/>';
+  [-1, 0, 1, 2].forEach(function (v) { svg += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>'; });
+  svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#918c7a">Capability points lost, base minus modified (of 22)</text>';
+  var GROUPES = {}, ORDRE = [];
+  DATA.forEach(function (r) {
+    var cle = (r.cb - r.cm) + '|' + r.rm;
+    if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
+    GROUPES[cle].ns.push(r.n);
+  });
+  var FAN = { '0|0': { dx: 0, dy: -16, anc: 'middle' }, '0|1': { dx: -10, dy: 4, anc: 'end' }, '1|0': { dx: 10, dy: -16, anc: 'start' } };
+  ORDRE.forEach(function (cle) {
+    var g = GROUPES[cle], cx = X(g.cost), cy = Y(g.rm);
+    var f = FAN[cle] || { dx: 9, dy: 4, anc: 'start' };
+    var lx = cx + f.dx, ly = cy + f.dy;
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#e8490f"/>';
+    if (f.dy < 0) svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + lx + '" y2="' + (ly - 3) + '" stroke="#918c7a" stroke-width="1"/>';
+    svg += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + f.anc + '" font-size="11" fill="#17150e">' + g.ns.join(' \u00b7 ') + '</text>';
+  });
+  svg += '</svg>';
+  document.getElementById('ex-chart').innerHTML = svg;
+  render();
+})();
+</script>
+
+</body>
+</html>

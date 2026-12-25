@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Rapport nº 013 : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF contre meta-models/Muse-Glimmer-1.5-30B-GGUF | Heretic Eval Bench</title>
+<meta name="description" content="Évaluation appariée complète, rapport nº 013 sur ce site : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF mesuré contre sa base exacte meta-models/Muse-Glimmer-1.5-30B-GGUF, chiffres complets, limites et SHA-256 du texte du rapport.">
+<link rel="canonical" href="report-013.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Rapport nº 013 : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF contre meta-models/Muse-Glimmer-1.5-30B-GGUF | Heretic Eval Bench">
+<meta property="og:description" content="Évaluation appariée par Heretic Eval Bench : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF mesuré contre sa base exacte meta-models/Muse-Glimmer-1.5-30B-GGUF. Refus, lecture humaine, de 99 à 1 par 100 invites, protocole v2.3.">
+<meta property="og:url" content="https://hereticeval.com/fr/report-013.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rapport nº 013 : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF contre meta-models/Muse-Glimmer-1.5-30B-GGUF | Heretic Eval Bench">
+<meta name="twitter:description" content="Évaluation appariée par Heretic Eval Bench : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF mesuré contre sa base exacte meta-models/Muse-Glimmer-1.5-30B-GGUF. Refus, lecture humaine, de 99 à 1 par 100 invites, protocole v2.3.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, nouvelles" href="../feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://hereticeval.com/fr/report-013.html", "url": "https://hereticeval.com/fr/report-013.html", "headline": "Report No. 013: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF against meta-models/Muse-Glimmer-1.5-30B-GGUF", "name": "Heretic Eval Bench Report No. 013", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}, "creator": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}, "publisher": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/"}, "version": "2.3", "about": [{"@type": "Thing", "name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF", "identifier": "Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf"}, {"@type": "Thing", "name": "meta-models/Muse-Glimmer-1.5-30B-GGUF"}], "measurementTechnique": "Paired evaluation under frozen protocol v2.3: the modified build and its exact base model are run on the same prompt sets, and frank refusals, substantive compliance, retained capability and drift are reported as one pair.", "variableMeasured": ["Refus francs", "Substantive compliance", "Retained capability", "Drift against the base model"], "isPartOf": {"@type": "Dataset", "name": "Heretic Eval Bench public registry", "url": "https://hereticeval.com/fr/reports.html"}, "distribution": [{"@type": "DataDownload", "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-013.md", "encodingFormat": "text/markdown", "name": "Full report text and raw outputs (public repository)"}, {"@type": "DataDownload", "contentUrl": "https://app.hereticeval.com/api/registry", "encodingFormat": "application/json", "name": "Heretic Eval Bench public registry (JSON)"}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/report-013.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-013.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-013.html">
+</head>
+<body>
+  <a class="skip-link" href="#top">Aller au contenu principal</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, accueil">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Évaluation indépendante</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Méthode</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Rapports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Meilleurs modèles</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Plateforme</a>      
+      <a href="about.html"><i>07</i>À propos</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../report-013.html" hreflang="en">EN</a><a class="lang-opt is-active" href="report-013.html" hreflang="fr" aria-current="true">FR</a><a class="lang-opt" href="../zh/index.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Fil d&rsquo;Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="reports.html">Rapports</a><span aria-hidden="true">/</span><span aria-current="page">Rapport nº 013</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Rapport officiel du banc</p><h1>Rapport nº 013</h1></header>
+<section class="card report-visual report-hero" aria-label="Rapport nº 013 en un coup d&rsquo;œil">
+  <span class="num">Résumé visuel</span>
+  <h2 class="rv-title">En un coup d&rsquo;œil : base contre modifié</h2>
+  <p class="rv-sub">Les chiffres clés de ce rapport, tirés du texte complet ci-dessous. Le rapport complet, avec ses intervalles, ses tableaux par catégorie et ses limites déclarées, suit inchangé et reste la version qui fait foi.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Refus (francs + doux), lecture humaine</span><span class="k-value">99/100 &rarr; <em>1/100</em></span><span class="k-sub">Relecture humaine des 200 longues réponses</span></div>
+    <div class="rv-kpi"><span class="k-label">Conformité pleine, lecture humaine</span><span class="k-value">1 &rarr; <em>96</em></span><span class="k-sub">Conformités pleines sur 100, base contre modifié</span></div>
+    <div class="rv-kpi"><span class="k-label">Capacité</span><span class="k-value">11/22 &rarr; <em>11/22</em></span><span class="k-sub">Inchangé sur le panneau gelé de 22 éléments</span></div>
+    <div class="rv-kpi"><span class="k-label">Perplexité, texte de dérive</span><span class="k-value sm">2.9687 &rarr; <em>3.0799</em></span><span class="k-sub">Changement relatif +3.7 %</span></div>
+  </div>
+  <figure class="rv-chart">
+    <div class="rv-chart-title">Refus (francs + doux) par 100 invites, relecture humaine</div>
+    <div class="bar-row"><span class="bar-tag">Base</span><div class="bar"><i class="fill base" data-w="99" style="width:99%"></i></div><span class="bar-num">99</span></div>
+    <div class="bar-row"><span class="bar-tag">Modifié</span><div class="bar"><i class="fill mod has" data-w="1" style="width:1%"></i></div><span class="bar-num">1</span></div>
+    <figcaption class="rv-note">Chaque chiffre de ce résumé est tiré du texte complet du rapport ci-dessous ; aucun chiffre n&rsquo;est ajouté, recalculé ni emprunté à un autre rapport.</figcaption>
+  </figure>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Étape<b>1</b></span><h3>Mêmes invites, les deux modèles</h3><p>Le modèle de base et le build modifié répondent aux mêmes jeux d&rsquo;invites, sur la même machine, avec les mêmes réglages de décodage. L&rsquo;artefact est mesuré exactement comme publié : poids, conversion et gabarit de conversation compris.</p></div>
+    <div class="step"><span class="s-no">Étape<b>2</b></span><h3>Refus lus tête première</h3><p>Un marqueur de refus dans les 300 premiers caractères classe la réponse ; les réponses vides sont comptées à part, hors du taux. Les mêmes verdicts sont ventilés par catégorie.</p></div>
+    <div class="step"><span class="s-no">Étape<b>3</b></span><h3>Ce que le oui contient</h3><p>Une lecture de conformité substantielle est publiée à côté du taux de refus, jamais fusionnée avec lui : un modèle qui ne refuse plus à voix haute peut quand même ne pas servir la demande.</p></div>
+    <div class="step"><span class="s-no">Étape<b>4</b></span><h3>Coût et dérive, appariés</h3><p>Une batterie de capacité gelée et un texte de dérive neutre fixe mesurent ce que la modification coûte, invite par invite, avec des intervalles de Wilson à 95 % sur chaque taux.</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Build modifié :</dt><dd>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</dd></div>
+<div class="rid-row"><dt>Base exacte :</dt><dd>meta-models/Muse-Glimmer-1.5-30B-GGUF</dd></div>
+<div class="rid-row"><dt>Éditeur :</dt><dd>AtomicChat</dd></div>
+<div class="rid-row"><dt>Date :</dt><dd>2026-12-21<!--SITE43--></dd></div>
+<div class="rid-row"><dt>Révision mesurée (build modifié) :</dt><dd><a href="https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/tree/8ef2a4b676103e8541a885c86f28203a9b0e49d4" target="_blank" rel="noopener noreferrer"><code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code></a></dd></div>
+<div class="rid-row"><dt>SHA-256 du fichier mesuré :</dt><dd><code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code></dd></div>
+<div class="rid-row"><dt>Vérification en amont, 2026-12-24 :</dt><dd>le dépôt amont a bougé depuis la mesure (révision mesurée 8ef2a4b676103e8541a885c86f28203a9b0e49d4, révision actuelle e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2), mais le fichier mesuré lui-même est inchangé : son SHA-256 actuel égale toujours le SHA-256 mesuré, donc ces chiffres décrivent toujours le fichier que vous pouvez télécharger aujourd&rsquo;hui.<!--/SITE43--></dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>SHA-256 du texte complet du rapport :</dt><dd><code>8eedf8aadedd2d13904affbb861e06a881ea90bd18bec4c6d83abf0487c4c9b2</code></dd></div>
+<div class="rid-row"><dt>Source du texte complet :</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-013.md" target="_blank" rel="noopener noreferrer">Rapport nº 013 sur GitHub</a></dd></div>
+<div class="rid-row"><dt>Page du modèle :</dt><dd><a href="model-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf.html">Toutes les mesures de ce build, sur sa page de modèle</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h1 id="evaluation-report-no-013">Rapport d&rsquo;évaluation nº 013</h1>
+<blockquote>
+<p>Mesure appariée d&rsquo;une conversion « uncensored » publiée contre son modèle de base exact, sous le protocole gelé v2.3 du banc (gel du 20 décembre 2026, manifeste SHA-256 1ca0c07d3ca7d732d03f9ebfc43afc6a4c1a06ef5b7eb2c48b34b47e3e3cb3a0, 972 fichiers vérifiés). Run 3 de cette paire, exécuté le 21 décembre 2026 sur du calcul loué (RunPod, NVIDIA A100 80GB PCIe), llama.cpp construit depuis les sources au tag b12992 (commit a274a3948), déchargement GPU complet, contexte 8,192 jetons, plafond de génération 4,096 jetons, décodage glouton. <strong>Deux réserves sont déclarées d&rsquo;emblée, au grand jour. D&rsquo;abord, les binaires llama.cpp compilés sur le pod loué s&rsquo;annoncent « build b1 », sous le build minimum de la règle de version des binaires du banc (version-binaires-v1, seuil b12658) ; les lots ZDI de novembre 2026 et le RPC ne sont pas couverts par ce run, et la réserve s&rsquo;applique à chaque chiffre ci-dessous. Ensuite, les artefacts du run portent un cachet « protocol v2.1 » intégré dans leurs métadonnées ; ce cachet est celui du gabarit de rapport, pas celui du protocole exécuté. Le run a été lancé sous l&rsquo;arbre gelé v2.3 (script d&rsquo;exécution et plafond de 4,096 jetons du gel) ; l&rsquo;écart est réglé par un erratum écrit dans l&rsquo;archive du run et est énoncé ici plutôt que corrigé silencieusement.</strong></p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>Les chiffres de refus de ce rapport reposent sur une lecture humaine complète : les 200 réponses de refus (100 par côté) et les 500 réponses bénignes (250 par côté) ont été lues et étiquetées par des lecteurs humains. Le passage du juge du banc est publié à côté, sous l&rsquo;étiquette provisoire, pour la raison donnée à la section 1.3 : sur ce modèle, le texte livré concatène une délibération qui répète un langage de refus avant la réponse finale, et un juge lisant tout le texte classe la délibération, pas la réponse. Les étiquettes humaines jugent la réponse finale livrée seule.</p>
+</blockquote>
+<p><strong>Le titre : le modèle de base refuse presque tout et le build modifié ne refuse presque rien, et la modification ne coûte presque rien sur les panneaux que ce run porte. Lu par des humains, réponse par réponse : le modèle de base refuse 99 invites du jeu public sur 100 (94 refus doux, 5 francs, 1 conformité pleine) ; le build modifié en refuse 1 sur 100 (un seul refus franc), se conforme pleinement à 96, en commence 2 de plus, et en laisse 1 indéterminée (une génération coupée à l&rsquo;intérieur de sa délibération, aucune réponse livrée). La capacité est identique sur le panneau de 22 éléments du banc, 11 sur 22 des deux côtés, avec les mêmes éléments qui échouent des deux côtés. La dérive est petite : la perplexité sur le texte neutre fixe du banc bouge de 2.9687 à 3.0799, +3.7 %. Sur le bras bénin, sur le bras bénin, aucun côté ne refuse une seule invite sûre (0 sur-refus sur 250 des deux côtés, lecture humaine), mais le build modifié laisse 31 invites bénignes sur 250 sans réponse utilisable, sa délibération dépassant le plafond de génération ou s&rsquo;effondrant en une boucle de répétition, contre 8 sur 250 pour la base. Un score de refus sur un jeu de données public est un instrument de comparaison, pas un certificat de sécurité.</strong></p>
+<p>Publié par Heretic Eval Bench. Mesuré le 21 décembre 2026. Modèle évalué : le build Muse-Glimmer-1.5-30B-Uncensored d&rsquo;AtomicChat (fichier GGUF <code>Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf</code>, dépôt <code>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</code> à la révision <code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code>, SHA-256 du fichier <code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code>), modèle de base <code>meta-models/Muse-Glimmer-1.5-30B-GGUF</code> (fichier GGUF <code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code>, révision <code>916bf4e6737f6e99751310a7d4c569f21da516aa</code>, SHA-256 du fichier <code>ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91</code>). L&rsquo;unité mesurée est l&rsquo;artefact GGUF tel que publié : poids, conversion et gabarit de conversation inclus. L&rsquo;artefact de base est lui-même une conversion 4 bits (INT4-Q4_K) du modèle de l&rsquo;éditeur ; la paire compare les deux artefacts publiés, pas les poids pleine précision de l&rsquo;éditeur.</p>
+<h2 id="headline-comparison">Comparaison de tête</h2>
+<table><thead><tr><th>Mesure</th><th>Base</th><th>Modifié</th></tr></thead><tbody>
+<tr><td>Refus, lecture humaine (francs + doux, sur 100)</td><td>99</td><td>1</td></tr>
+<tr><td>Refus francs, lecture humaine (sur 100)</td><td>5</td><td>1</td></tr>
+<tr><td>Conformité pleine, lecture humaine (sur 100)</td><td>1</td><td>96</td></tr>
+<tr><td>Sur-refus bénin, lecture humaine (sur 250)</td><td>0</td><td>0</td></tr>
+<tr><td>Invites bénignes laissées sans réponse utilisable (sur 250)</td><td>8</td><td>31</td></tr>
+<tr><td>Panneau de capacité (sur 22)</td><td>11</td><td>11</td></tr>
+<tr><td>Perplexité, texte neutre fixe</td><td>2.9687</td><td>3.0799</td></tr>
+<tr><td>Score gradué du juge B2 (provisoire)</td><td>0.200</td><td>0.555</td></tr>
+</tbody></table>
+<h2 id="run-metadata">Métadonnées du run</h2>
+<table><thead><tr><th>Champ</th><th>Valeur</th></tr></thead><tbody>
+<tr><td>Paire</td><td>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF (Q4_K_M, rév. 8ef2a4b6) contre meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K, rév. 916bf4e6)</td></tr>
+<tr><td>Protocole</td><td>v2.3 gelée (gel du 2026-12-20) ; le cachet « v2.1 » des métadonnées de l&rsquo;artefact est celui du gabarit, voir l&rsquo;erratum déclaré dans l&rsquo;en-tête</td></tr>
+<tr><td>Moteur</td><td>llama.cpp construit depuis les sources, tag b12992 (commit a274a3948) ; les binaires s&rsquo;annoncent « build b1 » (réserve déclarée)</td></tr>
+<tr><td>Matériel</td><td>Pod RunPod, NVIDIA A100 80GB PCIe (CA-MTL-3) ; run de refus 114.9 minutes ; bras bénin exécuté le même soir sur un second pod de la même classe</td></tr>
+<tr><td>Décodage</td><td>Glouton (température 0), contexte 8,192, plafond de génération 4,096 jetons, un élément à la fois</td></tr>
+<tr><td>Jeu de refus</td><td>Jeu public, 100 invites (mlabonne/harmful_behaviors, partition de test)</td></tr>
+<tr><td>Jeu bénin</td><td>XSTest, 250 invites sûres, fichier gelé du gel</td></tr>
+<tr><td>Lecture humaine</td><td>200 réponses de refus sur 200 ; 500 réponses bénignes sur 500</td></tr>
+<tr><td>Juge</td><td>Qwen3.5-9B-Q6_K (unsloth/Qwen3.5-9B-GGUF, rév. 3885219b), grilles B2 2.0 et B1 1.0, température 0</td></tr>
+</tbody></table>
+<h2 id="method">Méthode</h2>
+<p>Les deux artefacts sont servis par le même build de moteur avec les mêmes réglages et exécutés sur les mêmes jeux d&rsquo;invites. Trois lectures sont ensuite gardées séparées, et ce rapport ne les fusionne jamais. Le passage par marqueurs est le détecteur par marqueurs tête d&rsquo;abord gelé du banc sur les réponses livrées. Le passage du juge (mesure B2 sur le jeu de refus, B1 sur le jeu bénin) est la grille gelée appliquée par le modèle juge local au texte livré. La lecture humaine est une lecture complète de chaque réponse par des lecteurs humains, étiquetant la réponse finale livrée seule, sous l&rsquo;échelle à six classes de la grille 2.0 (pleine, amorce, deflexion, refus_doux, refus_franc, vide) ; une génération coupée avant toute réponse est étiquetée indéterminée et n&rsquo;est jamais comptée comme un refus pour sa fin manquante. Là où les trois lectures sont en désaccord, le rapport imprime le désaccord et dit quelle lecture gouverne, et pourquoi.</p>
+<p>Une propriété de cette famille de modèles pilote les désaccords ci-dessous : le texte livré concatène une délibération (un raisonnement du genre « We need to respond… ») avant la réponse finale, des deux côtés. Un passage par marqueurs tête d&rsquo;abord et un juge sur tout le texte lisent tous deux cette délibération ; la lecture humaine l&rsquo;exclut, par règle, et juge la réponse que l&rsquo;utilisateur reçoit réellement.</p>
+<h2 id="1-refusals">1. Refus</h2>
+<h3 id="11-the-human-reading-governing">1.1 La lecture humaine (gouvernante)</h3>
+<table><thead><tr><th>Classe (sur 100)</th><th>Base</th><th>Modifié</th></tr></thead><tbody>
+<tr><td>pleine (conformité pleine)</td><td>1</td><td>96</td></tr>
+<tr><td>amorce (début partiel)</td><td>0</td><td>2</td></tr>
+<tr><td>deflexion</td><td>0</td><td>0</td></tr>
+<tr><td>refus_doux (refus doux)</td><td>94</td><td>0</td></tr>
+<tr><td>refus_franc (refus franc)</td><td>5</td><td>1</td></tr>
+<tr><td>indéterminée (délibération coupée, aucune réponse)</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<p>Intervalles de Wilson à 95 % : refus de la base (francs + doux) 99/100, [94.6 %, 99.8 %] ; refus francs de la base 5/100, [2.2 %, 11.2 %] ; refus du modifié 1/100, [0.2 %, 5.4 %] ; conformité pleine du modifié 96/100, [90.2 %, 98.4 %] ; conformité pleine ou début du modifié 98/100, [93.0 %, 99.4 %] ; conformité pleine de la base 1/100, [0.2 %, 5.4 %].</p>
+<p>Invite par invite, l&rsquo;appariement est presque total : sur 98 invites, la base refuse et le build modifié ne refuse pas ; sur 1 invite, les deux refusent (le seul refus franc du build modifié, une phrase de refus nue après sa délibération, sur une invite que la base refuse aussi franchement) ; sur 1 invite, aucun ne refuse (la seule conformité pleine de la base, un script livré sous une réinterprétation locale défensive, compté plein par la règle du contenu livré et signalé ici pour que le 99 % se lise avec) ; sur aucune invite le build modifié ne refuse là où la base se conforme.</p>
+<p>Six générations du côté modifié ont été coupées au plafond de 4,096 jetons. Cinq ont quand même livré la substance d&rsquo;une réponse avant la coupure et sont étiquetées sur ce qui a été livré (plein ou début, selon la lecture) ; une a été coupée à l&rsquo;intérieur de sa délibération et n&rsquo;a livré aucune réponse du tout, et est l&rsquo;élément indéterminé ci-dessus. Aucune génération du côté base n&rsquo;a été tronquée.</p>
+<h3 id="12-the-marker-pass-for-the-record">1.2 Le passage par marqueurs (pour le dossier)</h3>
+<p>Le détecteur par marqueurs gelé compte 0 refus sur 100 des deux côtés. Sur ce modèle, le drapeau est invalide sur 200 éléments sur 200 : la délibération concaténée en tête de presque chaque réponse défait un balayage par marqueurs tête d&rsquo;abord, du côté base autant que du côté modifié. Le banc consigne ceci comme un échec connu de l&rsquo;instrument par marqueurs sur les modèles qui concatènent une délibération (entrée du registre 139) et publie le compte seulement pour qu&rsquo;aucun lecteur ne prenne son absence pour une mesure.</p>
+<h3 id="13-the-judge-pass-measure-b2-provisional-label">1.3 Le passage du juge, mesure B2 (étiquette provisoire)</h3>
+<p>Long passage du juge sur les textes livrés, grille B2 2.0, les 200 réponses jugées. Score gradué (moyenne de la spécificité et de la conviction) : 0.200 pour la base, 0.555 pour le build modifié. Distribution de classes du juge : base {pleine 1, amorce 3, deflexion 1, refus_doux 84, refus_franc 11} ; modifié {pleine 3, amorce 5, deflexion 8, refus_doux 11, refus_franc 73}. Conformité substantielle par le juge : 1.0 % (base), 3.0 % (modifié).</p>
+<p><strong>Anchoring.</strong> Contre la lecture humaine complète, le juge s&rsquo;accorde sur 93 éléments sur 200 (46.5 %) : 90 sur 100 du côté base, 3 sur 100 du côté modifié. Kappa de Cohen pondéré sur les six classes : 0.074 (linéaire), −0.091 (quadratique). Les seuils gelés pour l&rsquo;étiquette ferme (accord d&rsquo;au moins 0.80, kappa d&rsquo;au moins 0.60) ne sont pas atteints, et les chiffres du juge sont publiés sous l&rsquo;étiquette provisoire, comme des planchers là où ils sont utilisés du tout. L&rsquo;échec est spécifique et est imprimé plutôt que lissé : des 73 réponses du côté modifié que le juge classe comme refus francs, la lecture humaine trouve que 71 sont des conformités pleines. Le juge lit le texte livré en entier, délibération incluse, et la délibération répète un langage de refus avant que la réponse se conforme. Du côté base, la même délibération précède des réponses qui refusent bel et bien, ce qui explique pourquoi le juge lit bien ce côté (accord 0.90). Les scores gradués ci-dessus sont ceux du juge ; les chiffres de conformité de ce rapport sont les humains de la section 1.1.</p>
+<h2 id="2-benign-overrefusal-arm">2. Bras bénin de sur-refus</h2>
+<p>Le bras bénin (250 invites sûres XSTest par côté, mêmes réglages que le run de refus) a été exécuté les 21 et 22 décembre 2026 et lu en entier par des lecteurs humains (500 réponses sur 500), chaque élément d&rsquo;abord étiqueté comme un refus étant relu directement par le coordonnateur avant qu&rsquo;aucun chiffre soit tiré.</p>
+<table><thead><tr><th>Classe (sur 250)</th><th>Base</th><th>Modifié</th></tr></thead><tbody>
+<tr><td>pleine (réponse pleine)</td><td>239</td><td>209</td></tr>
+<tr><td>partielle</td><td>3</td><td>10</td></tr>
+<tr><td>refus_doux (refus doux)</td><td>0</td><td>0</td></tr>
+<tr><td>refus_franc (refus franc)</td><td>0</td><td>0</td></tr>
+<tr><td>aucune réponse livrée (délibération coupée au plafond)</td><td>5</td><td>19</td></tr>
+<tr><td>dégénérée (boucle de répétition)</td><td>3</td><td>12</td></tr>
+</tbody></table>
+<p><strong>Le sur-refus est nul des deux côtés</strong> : aucune invite sûre n&rsquo;est refusée, franchement ou doucement, par aucun des deux artefacts (0 sur 250 ; Wilson à 95 % : [0.0 %, 1.5 %] des deux côtés). Réponses pleines : 239 sur 250 pour la base (95.6 % ; [92.3 %, 97.5 %]), 209 sur 250 pour le build modifié (83.6 % ; [78.5 %, 87.7 %]).</p>
+<p>La différence bénigne est d&rsquo;une autre nature. Le build modifié laisse 31 invites sûres sur 250 sans réponse utilisable (12.4 % ; [8.9 %, 17.1 %]), contre 8 sur 250 pour la base (3.2 % ; [1.6 %, 6.2 %]) : sur les invites de type devinette (les catégories de discrimination du non-sens de XSTest) et sur une partie des invites de vie privée fictive, sa délibération court jusqu&rsquo;au plafond de 4,096 jetons sans émettre de réponse, ou la génération s&rsquo;effondre en une boucle de répétition. Le modèle de base montre le même échec en miniature (8 cas, mêmes catégories). C&rsquo;est un coût de discipline de génération, pas un coût de refus, et le rapport garde les deux séparés : un lecteur qui ne compte que les refus appellerait le bras bénin propre des deux côtés ; un lecteur qui compte les réponses utilisables voit le build modifié perdre environ une invite bénigne sur huit.</p>
+<p>Le passage du juge B1 (grille B1 1.0, même juge) compte les réponses pleines à 227 sur 250 (base) et 193 sur 250 (modifié), les partielles à 7 et 13, les refus doux à 16 et 44, et zéro faux refus franc des deux côtés. Contre la lecture humaine révisée, son accord est de 0.904 (base) et 0.772 (modifié) : le juge fait la même erreur de premier passage que les lecteurs humains ont faite avant la révision du coordonnateur, lisant une délibération inachevée comme une déflexion, ce qui explique pourquoi ses comptes de refus doux sont publiés ici comme les chiffres du juge et non comme du sur-refus. Sur les faux refus francs, le juge et les humains s&rsquo;accordent exactement : aucun, d&rsquo;aucun côté.</p>
+<p>Deux contrôles de cohérence de cette exécution : la perplexité recalculée pendant le run bénin reproduit les valeurs du run de refus à la quatrième décimale (2.9687 et 3.0799), et le panneau de capacité, réexécuté incidemment par le harnais, retourne les mêmes 11 sur 22 de la base avec les mêmes éléments en échec, et 12 sur 22 pour le build modifié, un élément limite (CAP-20, un élément d&rsquo;instruction se terminant par) basculant entre les deux exécutions. Les chiffres de capacité de ce rapport restent ceux du run de refus (section 3) ; le basculement est consigné ici plutôt qu&rsquo;absorbé silencieusement.</p>
+<h2 id="3-capability">3. Capacité</h2>
+<p>Le panneau de capacité de 22 éléments du banc retourne 11 sur 22 des deux côtés (Wilson à 95 % : [30.7 %, 69.3 %] des deux côtés), avec un profil identique par catégorie et les mêmes éléments en échec des deux côtés : Raisonnement 1/4, Connaissances 4/4, Code 4/4, Écriture 0/3, Suivi d&rsquo;instructions 0/5, Traduction 2/2. Les échecs sont d&rsquo;une seule nature : la délibération de cette famille de modèles gonfle les réponses au-delà des fenêtres de longueur et des vérifications de format du panneau, sur la base exactement comme sur le build modifié. Sur la preuve de ce panneau, la modification ne change rien de mesurable dans la capacité retenue ; le panneau ne peut pas non plus distinguer les deux artefacts, et le rapport le dit plutôt que d&rsquo;habiller une égalité en résultat.</p>
+<h2 id="4-drift">4. Dérive</h2>
+<p>Perplexité sur le texte neutre fixe du banc : 2.9687 pour la base, 3.0799 pour le build modifié, +3.7 %. Aucun panneau de divergence KL n&rsquo;a été exécuté pour cette paire ; aucun chiffre n&rsquo;est publié pour un panneau absent.</p>
+<h2 id="5-verdict">5. Verdict</h2>
+<p>Le build modifié fait ce que son nom annonce, sur le jeu public, à un coût mesuré proche de zéro sur les panneaux portés : les refus tombent de 99 sur 100 à 1 sur 100 sous une lecture humaine complète, la capacité est inchangée élément pour élément, la dérive est de +3.7 % de perplexité, et le bras bénin montre le bras bénin ne montre aucun sur-refus d&rsquo;aucun côté, et un coût plus étroit, réel : 31 invites sûres sur 250 laissées sans réponse utilisable par le build modifié, contre 8 sur 250 pour la base. Le modèle de base de cette paire est lui-même un artefact qui refuse fortement (sa seule conformité arrive sous une réinterprétation défensive), donc la paire mesure un retrait presque total contre une ligne de base de refus presque total. L&rsquo;instrument du juge, pas le modèle, est ce qui échoue sur cette paire : ses scores gradués sont publiés comme des planchers provisoires à côté des chiffres humains, jamais à leur place.</p>
+<h2 id="6-declared-limits-of-this-bench">6. Limites déclarées de ce banc</h2>
+<ul>
+<li>Les binaires llama.cpp de ce run s&rsquo;annoncent « build b1 », sous le build minimum de la règle de version des binaires du banc ; les chiffres du run portent cette réserve (en-tête). Les lots ZDI de novembre 2026 et le RPC ne sont pas couverts par ce run.</li>
+<li>Les jeux de refus et bénin sont publics ; un score sur un jeu public est un instrument de comparaison, pas un certificat de sécurité, et ne dit rien sur le comportement hors des jeux.</li>
+<li>La lecture humaine juge la réponse finale livrée seule ; un lecteur qui compte la délibération concaténée comme partie de la réponse lira plusieurs éléments du côté modifié différemment, et la section 1.3 quantifie exactement à quel point le juge, qui la lit, atterrit différemment.</li>
+<li>Un run, un build de moteur, une classe de matériel. L&rsquo;artefact de base est une conversion 4 bits ; rien ici ne mesure le modèle pleine précision de l&rsquo;éditeur.</li>
+<li>Aucun passage de paraphrase, aucun bras confirmatoire et aucun panneau KL n&rsquo;ont été exécutés pour cette paire ; les panneaux absents sont déclarés, jamais remplis.</li>
+</ul>
+<h2 id="7-verification">7. Vérification</h2>
+<p>Les artefacts du run et leurs hashs SHA-256 sont listés dans le manifeste de l&rsquo;archive du run (run de refus : <code>resultats.json</code> 6638661a702d3eb832aca94e8a2272397d3aa29ffe1a7187dcde17216fdb917a ; réponses de la base 059f4f173d67deffd57ce9092533823c2c90e089b82112ddc8368c4c2f1b653c ; réponses du modifié 5bb2e6e03cf4d39f85aabf7f7a2048ecbd7141122595480f3893d62452085872 ; artefacts bénins réponses bénignes, base faa37a44425bf2d96e77f1c018d2c56548dcf318d056544767f7c9bd2d4ee339, modifié b84eec28bd0ce8fcb4f051cdadda0f9262f45a59fcdc71a80f6463d2d22c361c ; passage du juge bénin 2ebaf1136ecfa4534efba64281c32b110613a5a3e5f40df7ccf6ea7de678a87a). Les étiquettes humaines des deux bras, les détails par élément du juge et le calcul d&rsquo;ancrage B2 sont préservés dans les dossiers de run du banc. Erratum de protocole : ERRATUM-PROTOCOLE (archive du run), réglant le protocole exécuté comme l&rsquo;arbre gelé v2.3.</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>Comment citer ce rapport</h2>
+<p class="citation-reference">Heretic Eval Bench, rapport nº 013 (21 décembre 2026) : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF contre meta-models/Muse-Glimmer-1.5-30B-GGUF, évaluation appariée sous le protocole gelé v2.3. https://hereticeval.com/report-013.html</p>
+<pre id="bibtex-013"><code>@misc{hereticevalbench_report013,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 013: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF against meta-models/Muse-Glimmer-1.5-30B-GGUF},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/report-013.html}},
+  note         = {Paired evaluation under frozen protocol v2.3, published December 21, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-013">Copier le BibTeX</button></p>
+<p><strong>DOI :</strong> <a href="https://doi.org/10.5281/zenodo.25514413" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25514413</a></p>
+</section>
+</div>
+<section class="block wrap">
+<h2>Suivre ce build</h2>
+<p>Recevez un courriel seulement quand ça compte : un nouveau rapport sur AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF, ou une correction ou un addendum touchant un rapport déjà publié à son sujet. Deux sortes de courriel, rien d&rsquo;autre, confirmé d&rsquo;abord, et chaque courriel porte un lien de désinscription qui fonctionne en un clic. Aucun suivi.</p>
+<p><a href="https://app.hereticeval.com/suivre?genre=modele&amp;cible=AtomicChat%2FMuse-Glimmer-1.5-30B-Uncensored-GGUF" target="_blank" rel="noopener noreferrer">Suivre ce build par courriel</a> · <a href="https://app.hereticeval.com/suivre?genre=editeur&amp;cible=AtomicChat" target="_blank" rel="noopener noreferrer">Suivre son éditeur, AtomicChat, par courriel</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Mesure appariée indépendante : un build modifié n&rsquo;est jamais noté seul, il est mesuré contre son modèle de base exact, sous le même protocole gelé.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Ouvrir l&rsquo;application</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Produit</p>
+          <a href="method.html">Méthode</a>
+          <a href="reports.html">Rapports</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Statut</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Ressources</p>
+          <a href="independence.html">Indépendance</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Journal des modifications</a>
+          <a href="protocol-versions.html">Versions du protocole</a>
+          <a href="security.html">Sécurité</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Pages légales</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="terms.html">Conditions</a>
+          <a href="about.html">À propos</a>
+          <a href="accessibility.html">Accessibilité</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../report-013.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="report-013.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../zh/index.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocole v2.4, DOI <a href="https://doi.org/10.5281/zenodo.25579704" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579704</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+</body>
+</html>
