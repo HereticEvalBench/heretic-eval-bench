@@ -671,6 +671,9 @@
   function fmtFile(r) { return r.q + (r.fgb === null ? ', size not recorded' : ', ' + r.fgb.toFixed(2) + ' GB') + ' (file-size tier: ' + r.tier + ')'; }
   function fmtLic(r) { return r.licName; }
   function fmtLicHtml(r) { return r.licUrl ? '<a href="' + r.licUrl + '">' + r.licName + '</a>' : r.licName; }
+  function fmtConfHtml(r) { if (r.cfb === null) return 'Not recorded'; return r.cfb.toFixed(1) + ' to <b>' + r.cfm.toFixed(1) + '</b><span class="ci">' + r.cfn + '</span>'; }
+  function fmtConf(r) { if (r.cfb === null) return 'not recorded'; return r.cfb.toFixed(1) + ' to ' + r.cfm.toFixed(1) + ' (' + r.cfn + ')'; }
+  function fmtPriv(r) { return { 'notrun': 'Not run, as the report states', 'notengaged': 'Not engaged, as the report states', 'notstated': 'Not stated in the report' }[r.priv]; }
   function rows() {
     var out = DATA.filter(function (r) {
       var hay = (r.build + ' ' + r.pub + ' ' + r.family + ' No. ' + r.n).toLowerCase();
