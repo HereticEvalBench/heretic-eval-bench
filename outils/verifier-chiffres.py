@@ -129,6 +129,22 @@ def main():
         ecart("docs/registry-export.json",
               "count=%s, mesures=%d" % (export.get("count"), len(export.get("measurements", []))),
               "count=%d" % g["APPAIRES"])
+    # 2a. SITE-131 : les nombres enonces dans les notes de l'export
+    # (builds distincts, mesures) doivent egaler ceux du contenu meme
+    # du fichier, jamais un export anterieur.
+    mesures_export = export.get("measurements", [])
+    builds_distincts = len({m.get("modified_build") for m in mesures_export})
+    m_notes = re.search(r"(\d+) builds for the (\d+) measurements of this export",
+                        export.get("notes", ""))
+    if not m_notes:
+        ecart("docs/registry-export.json", "phrase des notes introuvable",
+              "« %d builds for the %d measurements of this export »"
+              % (builds_distincts, len(mesures_export)))
+    elif (int(m_notes.group(1)), int(m_notes.group(2))) != (builds_distincts, len(mesures_export)):
+        ecart("docs/registry-export.json",
+              "notes : %s builds, %s mesures" % (m_notes.group(1), m_notes.group(2)),
+              "notes : %d builds, %d mesures (contenu du fichier)"
+              % (builds_distincts, len(mesures_export)))
     lignes_csv = lire("docs/registry-export.csv").strip().split("\n")[1:]
     numeros_csv = sorted({l.split(",", 1)[0] for l in lignes_csv if l})
     if len(lignes_csv) != g["APPAIRES"] or numeros_csv[-1] != g["SERIE_MAX"]:

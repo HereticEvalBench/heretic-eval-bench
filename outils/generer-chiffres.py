@@ -22,6 +22,7 @@ zero ecart avant toute poussee (voir plateforme/ETAT-BRANCHEMENT.md).
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -70,6 +71,25 @@ def main():
         if nouveau != contenu:
             with open(os.path.join(racine, fichier), "w", encoding="utf-8") as f:
                 f.write(nouveau)
+    # SITE-131 : la phrase des notes de registry-export.json enonce
+    # l'univers de l'export ; elle se regenere depuis le contenu meme
+    # du fichier (mesures et builds distincts), jamais a la main.
+    chemin_export = os.path.join(racine, "docs/registry-export.json")
+    export = json.loads(lire("docs/registry-export.json"))
+    mesures_export = export.get("measurements", [])
+    phrase_vraie = "%d builds for the %d measurements of this export" % (
+        len({m.get("modified_build") for m in mesures_export}), len(mesures_export))
+    notes_nouvelles, n_notes = re.subn(
+        r"\d+ builds for the \d+ measurements of this export",
+        phrase_vraie, export.get("notes", ""))
+    if n_notes and notes_nouvelles != export.get("notes", ""):
+        export["notes"] = notes_nouvelles
+        with open(chemin_export, "w", encoding="utf-8") as f:
+            json.dump(export, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print("  docs/registry-export.json\n    + notes : %s" % phrase_vraie)
+        total += 1
+
     print("Generation terminee : %d emplacement(s) reecrit(s)." % total)
 
 
