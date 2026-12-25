@@ -52,6 +52,17 @@ def faits_mesures(num, repo):
         )
         if m:
             rev, sha = m.group(1), m.group(2)
+    if not m:
+        # Forme du rapport 021 : la phrase d'identité nomme le build,
+        # le fichier, sa taille et son empreinte, puis la révision.
+        m = re.search(
+            r"The modified build is `" + re.escape(repo)
+            + r"`, file `[^`]+` \([0-9,]+ bytes, SHA-256 `([0-9a-f]{64})`\), "
+              r"revision `([0-9a-f]{40})`",
+            texte,
+        )
+        if m:
+            sha, rev = m.group(1), m.group(2)
     m2 = re.search(r"SHA-256 of the modified GGUF \| ([0-9a-f]{64})", texte)
     if m2:
         sha = m2.group(1)

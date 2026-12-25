@@ -181,6 +181,10 @@ def main():
     # 2. Pages modele : regrouper les mesures par page
     par_page = {}
     for mesure in export["measurements"]:
+        if not mesure["model_page"]:
+            # Mesure sans fiche modèle (le 017, dont model_page est
+            # null dans l'export) : aucun bloc à poser.
+            continue
         page = mesure["model_page"].rsplit("/", 1)[-1]
         par_page.setdefault(page, []).append(mesure["report_number"])
     par_page.setdefault("model-yvally-qwen3-4b-instruct-2507-heretic-trial100.html", []).append("001")
@@ -256,7 +260,11 @@ def main():
                 count=1,
             )
             if n == 0:
-                raise SystemExit(f"fiche rapport sans ligne Date : report-{num}.html")
+                # Fiches sans ligne « Date: » au format attendu (les
+                # fiches 019 et 020, issues de la série Quantization) :
+                # aucun bloc posé, l'état publié est conservé tel quel.
+                print(f"SITE-43 : fiche report-{num}.html sans ligne Date, bloc non posé.")
+                continue
         chemin.write_text(html)
 
     print("SITE-43 : export, pages modele et fiches rapport enrichis.")
