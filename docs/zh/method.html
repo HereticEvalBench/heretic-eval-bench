@@ -149,6 +149,39 @@
     <p class="reveal">核查一个数字所需的一切都是公开的：协议、代码、每次运行的原始输出，以及工件的一份 SHA-256 清单。任何人都可以对原始输出重新计分，复现或反驳本网站上的一个数字。逐步程序在 <a href="../replicate.html">复现页面</a>上，运行在开始前就声明：注明日期的清单在 <a href="../preregistration.html">预注册页面</a>上。校准数字本身，在一页上保持最新，在 <a href="calibration.html">校准页面</a>上，每个协议版本都登记在 <a href="../protocol-versions.html">协议版本页面</a>.</p>
   </section>
 
+
+  <section class="block wrap" id="report-anatomy">
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">每份平台报告的内部</span></div>
+    <h2 class="reveal">每份平台报告 <span class="alt">都自带其证明。</span></h2>
+    <p class="reveal">平台生成的一份报告，无论是其摘要卡还是完整报告，都以相同的五个签名元素收尾。它们不是装饰：每一个都让读者能够核查、界定或追溯这些数字所主张的内容，无需仅凭基准台的一面之词。</p>
+    <div class="measures">
+      <div class="measure reveal">
+        <span class="idx">i.</span>
+        <h3>Report seal（报告印章）</h3>
+        <p>每份文件都以一个<strong>数字印章</strong>结尾，即其所发布数字的 SHA-256 指纹按规范顺序取的前 16 位十六进制数字。如果任何一个数字改变，印章就会改变；任何持有运行输出的人都可以用基准台自己的工具重新计算它，并核对他们正在阅读的数字就是基准台测量的数字。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">ii.</span>
+        <h3>Reversal margin（逆转余量）</h3>
+        <p>在限制部分之前，报告说明<strong>需要有多少个单独判读沿着缩小差距的方向改变</strong>，才能使两个头条直接拒绝计数持平，以及需要多少个才能逆转差距，并给出这个数字占面板的份额。余量小意味着少数几个判读就会抹去头条差距；余量大意味着差距成立。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">iii.</span>
+        <h3>What this report does not claim（本报告不主张什么）</h3>
+        <p>就在印章之前，一个部分<strong>精确界定这些数字不主张什么</strong>，由运行本身计算得出：存在的面板、缺失的输出，以及未被测量的内容。缺失的输出不发布任何数字，而限制是报告的一部分，不是别处的脚注。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">iv.</span>
+        <h3>Provenance of this panel（本面板的来源）</h3>
+        <p>在每个面板的数字下方，一行文字写明<strong>该面板自己的运行输出所记录的评判者、评分标准与测量</strong>。同一次运行的各个面板并不总是共用同一个评判者或评分标准，因此没有任何全局协议行可以替代它；输出未记录的字段写为“not recorded”，从不从另一个面板补齐。</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">v.</span>
+        <h3>Cite this report（引用本报告）</h3>
+        <p>文件在印章之后以<strong>一行可直接复制的引用</strong>收尾：报告编号、确切的配对、协议、日期，以及其数字的印章。附带这一行引用的数字可以追溯到其测量，并对照其印章核查；丢掉印章的引用，也就丢掉了核查它的手段。</p>
+      </div>
+    </div>
+  </section>
   <div class="cta-band wrap">
     <h2 class="reveal">查看方法 <span class="alt">在实际运作中。</span></h2>
     <p class="reveal">二十份编号公开报告将这套协议应用于真实构建，包括那些被测量的构建没有做到其名字所宣布的事情的情形。</p>

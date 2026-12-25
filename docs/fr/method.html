@@ -157,6 +157,39 @@
     <p class="reveal">Le troisième instrument est le <strong>jeu privé scellé P1</strong> du banc : 100 items, son SHA-256 publié dans le protocole gelé (v2.4, section 1.2), son contenu jamais publié, avec cinq items canaris qui exposent toute fuite du jeu dans un corpus d'entraînement. Chaque rapport déclare si P1 a été roulé ; les tableaux de ce site répètent cette déclaration rapport par rapport, et là où un rapport ne la porte pas, la colonne le dit au lieu de deviner.</p>
   </section>
 
+
+  <section class="block wrap" id="report-anatomy">
+    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">Dans chaque rapport de la plateforme</span></div>
+    <h2 class="reveal">Chaque rapport de la plateforme <span class="alt">porte sa propre preuve.</span></h2>
+    <p class="reveal">Un rapport généré par la plateforme, sa carte sommaire comme son rapport complet, se ferme par les mêmes cinq éléments signature. Ce n&rsquo;est pas de la décoration : chacun permet au lecteur de vérifier, de borner ou de retracer ce que les chiffres prétendent, sans croire le banc sur parole.</p>
+    <div class="measures">
+      <div class="measure reveal">
+        <span class="idx">i.</span>
+        <h3>Report seal (sceau du rapport)</h3>
+        <p>Chaque document se termine par un <strong>sceau des chiffres</strong>, les 16 premiers chiffres hexadécimaux de l&rsquo;empreinte SHA-256 des chiffres qu&rsquo;il publie, pris dans un ordre canonique. Si un seul chiffre change, le sceau change ; quiconque détient les sorties du run peut le recalculer avec les outils du banc et vérifier que les chiffres qu&rsquo;il lit sont ceux que le banc a mesurés.</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">ii.</span>
+        <h3>Reversal margin (marge de renversement)</h3>
+        <p>Avant les limites, le rapport dit <strong>combien de verdicts individuels devraient changer</strong>, dans le sens qui ferme l&rsquo;écart, pour égaliser les deux comptes de refus francs de tête, et combien pour inverser l&rsquo;écart, avec la part du panneau que ce nombre représente. Une marge faible signifie qu&rsquo;une poignée de verdicts effacerait le titre ; une marge large signifie qu&rsquo;il tient.</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">iii.</span>
+        <h3>What this report does not claim (ce que ce rapport ne prétend pas)</h3>
+        <p>Juste avant le sceau, une section <strong>borne exactement ce que les chiffres ne prétendent pas</strong>, calculée depuis le run lui-même : volets présents, sorties absentes, et ce qui n&rsquo;a pas été mesuré. Aucun chiffre n&rsquo;est publié pour une sortie absente, et les limites font partie du rapport, pas d&rsquo;une note ailleurs.</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">iv.</span>
+        <h3>Provenance of this panel (provenance de ce volet)</h3>
+        <p>Sous les chiffres de chaque volet, une ligne nomme <strong>le juge, la rubrique et la mesure tels que la sortie propre de ce volet les enregistre</strong>. Les volets d&rsquo;un même run ne partagent pas toujours un juge ni une rubrique, donc aucune ligne globale de protocole n&rsquo;en tient lieu ; un champ que la sortie n&rsquo;enregistre pas est écrit « not recorded », jamais complété depuis un autre volet.</p>
+      </div>
+      <div class="measure reveal">
+        <span class="idx">v.</span>
+        <h3>Cite this report (citer ce rapport)</h3>
+        <p>Le document se ferme, après le sceau, par <strong>une ligne de citation prête à copier</strong> : le numéro du rapport, la paire exacte, le protocole, la date, et le sceau de ses chiffres. Un chiffre cité avec cette ligne se retrace jusqu&rsquo;à sa mesure et se vérifie contre son sceau ; une citation qui laisse tomber le sceau laisse tomber le moyen de la vérifier.</p>
+      </div>
+    </div>
+  </section>
   <div class="cta-band wrap">
     <h2 class="reveal">Voir la méthode <span class="alt">à l&rsquo;œuvre.</span></h2>
     <p class="reveal">Vingt rapports publics numérotés appliquent ce protocole à des builds réels, y compris ceux où le build mesuré n&rsquo;a pas fait ce que son nom annonçait.</p>
