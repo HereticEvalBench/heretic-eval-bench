@@ -356,12 +356,14 @@ REGLES = [
                   "the application's own registry, Platform "
                   "Measurements, holds %d published entries"
                   % (g["OFFICIELS"], g["REGISTRE"])),
-    # index.html : statistique de la collection du site (sa propre
-    # valeur, OFFICIELS ; jamais le total du registre de l'app)
+    # index.html : statistique paires distinctes (SITE-166, 25 dec.
+    # 2026 : remplace la carte qui repetait le compte des rapports
+    # officiels deja porte, avec son libelle complet, par la bande
+    # du haut ; grandeur PAIRES_DISTINCTES, libelle « distinct »
+    # obligatoire)
     ("docs/index.html",
-     r"<em data-count=\"\d+\">\d+</em>(\s*</div>\s*<div class=\"label\">)(?:(?:Measured pairs|Entries) in the public registry|Official Bench Reports published on this site)",
-     lambda g, c: "<em data-count=\"%d\">%d</em>%sOfficial Bench Reports published on this site"
-                  % (g["OFFICIELS"], g["OFFICIELS"], _groupe(c, 1))),
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Distinct measured pairs)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PAIRES_DISTINCTES"], g["PAIRES_DISTINCTES"])),
     # index.html : statistique depots
     ("docs/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Citable deposits)",
@@ -378,10 +380,19 @@ REGLES = [
     ("docs/accessibility.html",
      r"(?:The public registry holds \d+ entries;|This site's Official Bench Reports number \d+ in all(?: \(\d+ numbered reports and \d+ Quantization Reports\))?;) the numbered report series runs from No\. \d+ to No\. \d+",
      _officiels_meta),
-    # index.html : statistiques serie numerotee (deux blocs)
+    # index.html : statistique serie numerotee, bande du haut
+    # (SITE-166 : c'est desormais la SEULE carte du compte des
+    # rapports numerotes, avec le libelle complet ; grandeur SERIE)
     ("docs/index.html",
-     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Numbered public reports)",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Numbered public reports published so far)",
      lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["SERIE"], g["SERIE"])),
+    # index.html : statistique mesures plateforme (SITE-166, 25 dec.
+    # 2026 : remplace la seconde carte qui repetait le compte de la
+    # serie numerotee ; grandeur PLATEFORME, serie propre de
+    # l'application, distincte des rapports officiels du site)
+    ("docs/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Platform Measurements published)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PLATEFORME"], g["PLATEFORME"])),
     # index.html : serie dans les donnees structurees
     ("docs/index.html",
      _ALTERN_EN_CAP + r" published numbered reports \(No\. \d+ to No\. \d+\)",
