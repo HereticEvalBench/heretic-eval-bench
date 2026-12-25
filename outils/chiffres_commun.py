@@ -347,6 +347,20 @@ REGLES = [
     ("docs/about.html",
      r"\d+ citable deposits in total",
      lambda g, c: "%d citable deposits in total" % g["DEPOTS"]),
+    # protocol-versions.html : etat de la borne (SITE-128, 25 dec. 2026) :
+    # le nombre de versions portees par la page vient de PROTOCOLES_GELES,
+    # compte sur les en-tetes « (frozen <date>) » de la page elle-meme ;
+    # jamais une retouche a la main a chaque version nouvelle.
+    ("docs/protocol-versions.html",
+     r"Today the page carries \d+ versions, all in full, under the bound\.",
+     lambda g, c: "Today the page carries %d versions, all in full, "
+                  "under the bound." % g["PROTOCOLES_GELES"]),
+    # fr/protocol-versions.html : meme etat de la borne, miroir francais
+    # (SITE-128 etendu au miroir par SITE-28, 25 dec. 2026).
+    ("docs/fr/protocol-versions.html",
+     r"Aujourd&rsquo;hui la page porte \d+ versions, toutes en entier, sous la borne\.",
+     lambda g, c: "Aujourd&rsquo;hui la page porte %d versions, toutes "
+                  "en entier, sous la borne." % g["PROTOCOLES_GELES"]),
     # index.html : donnees structurees, enonce separe (le pilote
     # hors serie, puis chaque collection sous son nom)
     ("docs/index.html",
