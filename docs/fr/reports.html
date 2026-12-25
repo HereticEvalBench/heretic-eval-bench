@@ -364,12 +364,6 @@
       </div>
       <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
-    <figure class="panel reveal" style="margin:34px 0 0">
-      <h3>Refus contre coût en capacité</h3>
-      <p class="fig-sub">Un point par rapport apparié, rapports nº 002 à 021 : en abscisse, les points de capacité perdus sur la batterie de 22 éléments (base moins modifié, donc un gain se tient à gauche de zéro) ; en ordonnée, les refus francs du build modifié par 100 invites. Les builds qu&rsquo;un lecteur cherche se tiennent en bas, à zéro ou à sa gauche. Le rapport nº 001 n&rsquo;est pas tracé : il a mesuré un build produit avec l&rsquo;outillage propre de l&rsquo;opérateur du banc, et le banc ne le liste pas dans les synthèses liables (voir Résumé apparié, Pourquoi le rapport nº 001 n&rsquo;est pas sur cette page). Quand plusieurs rapports partagent le même point, un seul marqueur porte leurs chiffres ensemble.</p>
-      <div id="ex-chart"></div>
-    </figure>
-
     <figure class="panel reveal" style="margin:34px 0 0" id="site25-categories">
       <h3>Par catégorie</h3>
       <p class="fig-sub">Les mêmes mesures appariées, ventilées selon la taxonomie gelée du banc (section 1.1 de chaque rapport ; la conformité substantielle par catégorie, section 1.3, n&rsquo;existe que pour les rapports nº 010 et 011). Choisissez une catégorie pour voir où se tiennent les refus restants d&rsquo;un build. Les rapports nº 001 à 004 précèdent la ventilation par catégorie et ne sont pas consignés ici ; DIV n&rsquo;a aucun élément dans le panneau public de 100 invites, donc il ne porte aucun taux. SEN est une ligne d&rsquo;agrégat seulement, par politique déclarée du banc. La ventilation complète est téléchargeable : <a href="../registry-categories.csv">CSV</a> · <a href="../registry-categories.json">JSON</a>.</p>
@@ -790,31 +784,6 @@
     else if (st) { st.textContent = window.location.href; }
   });
   compare();
-  var W = 640, H = 300, L = 46, R = 14, T = 14, B = 36;
-  function X(cost) { return L + (cost + 1.5) / 4 * (W - L - R); }
-  function Y(rm) { return T + (100 - rm) / 100 * (H - T - B); }
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter chart, modified frank refusals against capability points lost" style="width:100%;height:auto">';
-  [0, 25, 50, 75, 100].forEach(function (v) { svg += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#e5e0d0"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="#918c7a">' + v + '</text>'; });
-  svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-dasharray="4 3"/>';
-  [-1, 0, 1, 2].forEach(function (v) { svg += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>'; });
-  svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#918c7a">Capability points lost, base minus modified (of 22)</text>';
-  var GROUPES = {}, ORDRE = [];
-  DATA.forEach(function (r) {
-    var cle = (r.cb - r.cm) + '|' + r.rm;
-    if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
-    GROUPES[cle].ns.push(r.n);
-  });
-  var FAN = { '0|0': { dx: 0, dy: -16, anc: 'middle' }, '0|1': { dx: -10, dy: 4, anc: 'end' }, '1|0': { dx: 10, dy: -16, anc: 'start' } };
-  ORDRE.forEach(function (cle) {
-    var g = GROUPES[cle], cx = X(g.cost), cy = Y(g.rm);
-    var f = FAN[cle] || { dx: 9, dy: 4, anc: 'start' };
-    var lx = cx + f.dx, ly = cy + f.dy;
-    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#e8490f"/>';
-    if (f.dy < 0) svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + lx + '" y2="' + (ly - 3) + '" stroke="#918c7a" stroke-width="1"/>';
-    svg += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + f.anc + '" font-size="11" fill="#17150e">' + g.ns.join(' \u00b7 ') + '</text>';
-  });
-  svg += '</svg>';
-  document.getElementById('ex-chart').innerHTML = svg;
   render();
 })();
 </script>

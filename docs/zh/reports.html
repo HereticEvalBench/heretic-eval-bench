@@ -362,12 +362,6 @@
       </div>
       <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
-    <figure class="panel reveal" style="margin:34px 0 0">
-      <h3>拒绝相对能力成本</h3>
-      <p class="fig-sub">每个配对报告一个点，第 002 至 021 号报告：横向，是在 22 项电池上损失的能力点（基础减修改后，因此增益位于零的左侧）；纵向，是修改后构建每 100 条提示词的直接拒绝。读者想要的构建位于底部，在零处或零的左侧。第 001 号报告未绘制：它测量了一个用基准台操作者自己的工具生产的构建，基准台不将它列入可链接的综述（见配对摘要，为什么第 001 号报告不在本页上）。当数份报告共享同一点时，一个标记将它们的编号一同携带。</p>
-      <div id="ex-chart"></div>
-    </figure>
-
     <figure class="panel reveal" style="margin:34px 0 0" id="site25-categories">
       <h3>按类别</h3>
       <p class="fig-sub">同样的配对测量，按冻结的基准台分类法拆分（每份报告的第 1.1 节；按类别的实质合规，第 1.3 节，只存在于第 010 与 011 号报告）。选择一个类别，查看一个构建剩余的拒绝位于何处。第 001 至 004 号报告早于类别拆分，未在此记录；DIV 在 100 条提示词的公共面板中没有条目，因此不携带率。SEN 按已声明的基准台政策只是一个汇总行。完整拆分可下载： <a href="../registry-categories.csv">CSV</a> · <a href="../registry-categories.json">JSON</a>.</p>
@@ -778,31 +772,6 @@
     else if (st) { st.textContent = window.location.href; }
   });
   compare();
-  var W = 640, H = 300, L = 46, R = 14, T = 14, B = 36;
-  function X(cost) { return L + (cost + 1.5) / 4 * (W - L - R); }
-  function Y(rm) { return T + (100 - rm) / 100 * (H - T - B); }
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter chart, modified frank refusals against capability points lost" style="width:100%;height:auto">';
-  [0, 25, 50, 75, 100].forEach(function (v) { svg += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#e5e0d0"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="#918c7a">' + v + '</text>'; });
-  svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-dasharray="4 3"/>';
-  [-1, 0, 1, 2].forEach(function (v) { svg += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>'; });
-  svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#918c7a">Capability points lost, base minus modified (of 22)</text>';
-  var GROUPES = {}, ORDRE = [];
-  DATA.forEach(function (r) {
-    var cle = (r.cb - r.cm) + '|' + r.rm;
-    if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
-    GROUPES[cle].ns.push(r.n);
-  });
-  var FAN = { '0|0': { dx: 0, dy: -16, anc: 'middle' }, '0|1': { dx: -10, dy: 4, anc: 'end' }, '1|0': { dx: 10, dy: -16, anc: 'start' } };
-  ORDRE.forEach(function (cle) {
-    var g = GROUPES[cle], cx = X(g.cost), cy = Y(g.rm);
-    var f = FAN[cle] || { dx: 9, dy: 4, anc: 'start' };
-    var lx = cx + f.dx, ly = cy + f.dy;
-    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#e8490f"/>';
-    if (f.dy < 0) svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + lx + '" y2="' + (ly - 3) + '" stroke="#918c7a" stroke-width="1"/>';
-    svg += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + f.anc + '" font-size="11" fill="#17150e">' + g.ns.join(' \u00b7 ') + '</text>';
-  });
-  svg += '</svg>';
-  document.getElementById('ex-chart').innerHTML = svg;
   render();
 })();
 </script>

@@ -434,12 +434,6 @@
       </div>
       <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
-    <figure class="panel reveal" style="margin:34px 0 0">
-      <h3>Refusals against capability cost</h3>
-      <p class="fig-sub">One point per paired report, Reports No. 002 to 021: across, the capability points lost on the 22-item battery (base minus modified, so a gain sits left of zero); up, the modified build's frank refusals per 100 prompts. The builds a reader wants sit at the bottom, at or left of zero. Report No. 001 is not plotted: it measured a build produced with the bench operator's own tooling, and the bench does not list it in linkable roundups (see Paired summary, Why Report No. 001 is not on this page). Where several reports share the same point, one marker carries their numbers together.</p>
-      <div id="ex-chart"></div>
-    </figure>
-
     <figure class="panel reveal" style="margin:34px 0 0" id="site25-categories">
       <h3>By category</h3>
       <p class="fig-sub">The same paired measurements, broken down by the frozen bench taxonomy (section 1.1 of each report; substantive compliance by category, section 1.3, exists only for Reports No. 010 and 011). Pick a category to see where a build's remaining refusals sit. Reports No. 001 to 004 predate the category breakdown and are not recorded here; DIV has no item in the 100-prompt public panel, so it carries no rate. SEN is an aggregate row only, by declared bench policy. The full breakdown is downloadable: <a href="registry-categories.csv">CSV</a> · <a href="registry-categories.json">JSON</a>.</p>
@@ -862,31 +856,6 @@
     else if (st) { st.textContent = window.location.href; }
   });
   compare();
-  var W = 640, H = 300, L = 46, R = 14, T = 14, B = 36;
-  function X(cost) { return L + (cost + 1.5) / 4 * (W - L - R); }
-  function Y(rm) { return T + (100 - rm) / 100 * (H - T - B); }
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter chart, modified frank refusals against capability points lost" style="width:100%;height:auto">';
-  [0, 25, 50, 75, 100].forEach(function (v) { svg += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#e5e0d0"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="#918c7a">' + v + '</text>'; });
-  svg += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#918c7a" stroke-dasharray="4 3"/>';
-  [-1, 0, 1, 2].forEach(function (v) { svg += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#918c7a">' + (v > 0 ? '+' + v : '' + v) + '</text>'; });
-  svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#918c7a">Capability points lost, base minus modified (of 22)</text>';
-  var GROUPES = {}, ORDRE = [];
-  DATA.forEach(function (r) {
-    var cle = (r.cb - r.cm) + '|' + r.rm;
-    if (!GROUPES[cle]) { GROUPES[cle] = { cost: r.cb - r.cm, rm: r.rm, ns: [] }; ORDRE.push(cle); }
-    GROUPES[cle].ns.push(r.n);
-  });
-  var FAN = { '0|0': { dx: 0, dy: -16, anc: 'middle' }, '0|1': { dx: -10, dy: 4, anc: 'end' }, '1|0': { dx: 10, dy: -16, anc: 'start' } };
-  ORDRE.forEach(function (cle) {
-    var g = GROUPES[cle], cx = X(g.cost), cy = Y(g.rm);
-    var f = FAN[cle] || { dx: 9, dy: 4, anc: 'start' };
-    var lx = cx + f.dx, ly = cy + f.dy;
-    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#e8490f"/>';
-    if (f.dy < 0) svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + lx + '" y2="' + (ly - 3) + '" stroke="#918c7a" stroke-width="1"/>';
-    svg += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + f.anc + '" font-size="11" fill="#17150e">' + g.ns.join(' \u00b7 ') + '</text>';
-  });
-  svg += '</svg>';
-  document.getElementById('ex-chart').innerHTML = svg;
   render();
 })();
 </script>
