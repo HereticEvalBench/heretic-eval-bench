@@ -74,17 +74,17 @@
 <p class="lede reveal" style="--d:.16s">应用的注册表，即平台测量连同它所承载的官方基准报告，以一份 JSON 文档的形式提供，任何工具都可读取，无需账户也无需密钥。本页记录该端点、它返回的每个字段、它的速率限制以及再使用的条款。</p></div></div>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">端点</span></div>
 <h2 class="reveal">一个地址， <span class="alt">一份文档。</span></h2>
-<ul class="prose reveal"><li>Address: <code>GET https://app.hereticeval.com/api/registry</code></li><li>身份验证：无。该端点是公开的，只返回公开数据：官方基准报告与公开的平台测量。私有与排队中的测量从不出现。</li><li>响应：一份 JSON 文档，在读取时由它的两个命名集合组装而成（官方基准报告，即已发布的报告系列；以及平台测量，即平台自身的测量）。截至 2026 年 12 月 25 日，它在两个命名集合中承载 28 个条目：20 份官方基准报告与 8 项平台测量，覆盖 25 个不同的被测配对。</li><li>Example call: <code>curl https://app.hereticeval.com/api/registry</code></li><li>面向机器的正式描述： <a href="../registry-schema.json">注册表文档的 JSON Schema</a> （模式版本 1.1.0）与 <a href="../registry-openapi.json">本端点的 OpenAPI 3 描述</a>。任何消费者都可以对照该模式验证一份响应。</li></ul></section>
+<ul class="prose reveal"><li>地址： <code>GET https://app.hereticeval.com/api/registry</code></li><li>身份验证：无。该端点是公开的，只返回公开数据：官方基准报告与公开的平台测量。私有与排队中的测量从不出现。</li><li>响应：一份 JSON 文档，在读取时由它的两个命名集合组装而成（官方基准报告，即已发布的报告系列；以及平台测量，即平台自身的测量）。截至 2026 年 12 月 25 日，它在两个命名集合中承载 29 个条目：20 份官方基准报告与 9 项平台测量，覆盖 26 个不同的被测配对。</li><li>示例调用： <code>curl https://app.hereticeval.com/api/registry</code></li><li>面向机器的正式描述： <a href="../registry-schema.json">注册表文档的 JSON Schema</a> （模式版本 1.1.0）与 <a href="../registry-openapi.json">本端点的 OpenAPI 3 描述</a>。任何消费者都可以对照该模式验证一份响应。</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">字段</span></div>
 <h2 class="reveal">每个字段 <span class="alt">的含义。</span></h2>
 <table class="reports-table reveal"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
-<tr><td><code>registry</code></td><td>Schema label of the document: "Heretic Eval Bench registry: Official Bench Reports and Platform Measurements". The document carries both collections; every entry names its own in its <code>collection</code> field.</td></tr>
+<tr><td><code>registry</code></td><td>文档的模式标签："Heretic Eval Bench registry: Official Bench Reports and Platform Measurements"。该文档承载两个集合；每个条目都在它的 <code>collection</code> 字段中指名自己所属的集合。</td></tr>
 <tr><td><code>count</code></td><td>本文档中条目的数量。</td></tr>
-<tr><td><code>collections</code></td><td>The two named collections of the registry, each with its label and its entry count: <code>official_bench_reports</code> and <code>platform_measurements</code>.</td></tr>
-<tr><td><code>counters</code></td><td>Registry counters: <code>submitted</code>, <code>published</code>, <code>published_platform</code>, <code>published_historiques</code>, <code>held_private</code>, <code>withdrawn</code>.</td></tr>
-<tr><td><code>entries[].source</code></td><td><code>published_report</code> for the numbered series, <code>platform_registry</code> for a measurement delivered by the platform.</td></tr>
-<tr><td><code>entries[].collection</code></td><td>The named collection the entry belongs to: <code>official_bench_reports</code> for an Official Bench Report, <code>platform_measurements</code> for a Platform Measurement.</td></tr>
-<tr><td><code>entries[].report_number</code></td><td>Report number of the numbered series, or null. A Platform Measurement promoted into the Official Bench Reports carries its report number here and keeps its <code>measurement_id</code>.</td></tr>
+<tr><td><code>collections</code></td><td>注册表的两个命名集合，每个都带其标签与条目数量： <code>official_bench_reports</code> 与 <code>platform_measurements</code>。</td></tr>
+<tr><td><code>counters</code></td><td>注册表计数器： <code>submitted</code>, <code>published</code>, <code>published_platform</code>, <code>published_historiques</code>, <code>held_private</code>, <code>withdrawn</code>。</td></tr>
+<tr><td><code>entries[].source</code></td><td><code>published_report</code> 用于编号系列， <code>platform_registry</code> 用于平台交付的一项测量。</td></tr>
+<tr><td><code>entries[].collection</code></td><td>该条目所属的命名集合： <code>official_bench_reports</code> 用于一份官方基准报告， <code>platform_measurements</code> 用于一项平台测量。</td></tr>
+<tr><td><code>entries[].report_number</code></td><td>编号系列的报告编号，或为 null。一项被提升进官方基准报告的平台测量在此承载其报告编号，并保留其 <code>measurement_id</code>。</td></tr>
 <tr><td><code>entries[].measurement_id</code></td><td>平台测量标识符，对编号报告为 null。</td></tr>
 <tr><td><code>entries[].measurement_ref</code></td><td>该测量的简短公共引用，MES-000001 起，对编号报告为 null。</td></tr>
 <tr><td><code>entries[].publisher</code></td><td>修改后构建的发布者，当来源承载它时。</td></tr>
@@ -95,19 +95,19 @@
 <tr><td><code>entries[].corrections</code></td><td>涉及该条目的带日期更正，每个都带其编号、日期、类型、标题、摘要与效果。空列表意味着没有更正涉及该条目。</td></tr>
 </tbody></table>
 <p class="reports-note reveal">来源不承载的字段以 null 提供，从不补填。这条规则是契约的一部分：一个为 null 的修订意味着注册表不持有该修订，而不是它被遗忘了。</p></section>
-<p class="reveal">被测量的数字本身，注册表端点不承载它们，以静态导出的形式发布： <a href="../registry-export.csv">下载配对测量（CSV）</a> · <a href="../registry-export.json">下载配对测量（JSON）</a>. In the export, each measurement's <code>date</code> is its publication or delivery date, the same definition as <code>entries[].date</code> above; where a pair was measured on a different day, the report itself states that measurement date.</p></section>
+<p class="reveal">被测量的数字本身，注册表端点不承载它们，以静态导出的形式发布： <a href="../registry-export.csv">下载配对测量（CSV）</a> · <a href="../registry-export.json">下载配对测量（JSON）</a>。在导出中，每项测量的 <code>date</code> 是其发布或交付日期，定义与上面的 <code>entries[].date</code> 相同；当一对在另一天被测量时，报告本身会写明那个测量日期。</p></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">版本管理与限制</span></div>
-<ul class="prose reveal"><li>Versioning: the endpoint carries no version number in its address; the document identifies itself by its <code>registry</code> label. New fields may be added; a field that exists keeps its meaning, and a removed or renamed field would be announced on the <a href="../changelog.html">更新日志</a> 上先行宣布，然后才变更。</li><li>Schema versioning: the JSON Schema carries its own version in its <code>x-schema-version</code> field. A breaking change to the document is published as a new schema version at a new address (<code>registry-schema-&lt;version&gt;.json</code>), announced on the <a href="../changelog.html">更新日志</a> 上先行宣布后才生效，每个较早的模式版本都保留在它自己的地址上在线。</li><li>Rate limit: 60 requests per hour per IP address. Past the limit the service answers 429 with a <code>Retry-After</code> header; refused calls are not counted against the next window.</li><li>Stability of figures: a published figure changes only through a dated correction, which then appears in that entry's <code>corrections</code> list.</li></ul></section>
+<ul class="prose reveal"><li>版本管理：该端点的地址不带版本号；该文档通过它的 <code>registry</code> 标签自我标识。可以添加新字段；已存在的字段保持其含义，被删除或重命名的字段会在 <a href="../changelog.html">更新日志</a> 上先行宣布，然后才变更。</li><li>模式版本管理：JSON Schema 在它的 <code>x-schema-version</code> 字段。对文档的破坏性变更会作为一个新的模式版本发布在一个新地址（<code>registry-schema-&lt;version&gt;.json</code>），在 <a href="../changelog.html">更新日志</a> 上先行宣布后才生效，每个较早的模式版本都保留在它自己的地址上在线。</li><li>速率限制：每个 IP 地址每小时 60 次请求。超过限制后，服务以 429 应答，并带一个 <code>Retry-After</code> 标头；被拒绝的调用不计入下一个窗口。</li><li>数字的稳定性：一个已发布的数字只通过带日期的更正而改变，该更正随后出现在该条目的 <code>corrections</code> 列表中。</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">示例响应</span></div>
 <h2 class="reveal">该文档， <span class="alt">展示一个条目。</span></h2>
 <p class="reveal">顶层截至 2026 年 12 月 25 日完整呈现，一个条目（第 011 号报告）完整展示；实时文档以相同的形状承载每个条目。</p>
 <pre class="reveal" style="overflow:auto"><code>{
   &quot;registry&quot;: &quot;Heretic Eval Bench registry: Official Bench Reports and Platform Measurements&quot;,
-  &quot;count&quot;: 28,
+  &quot;count&quot;: 29,
   &quot;counters&quot;: {
     &quot;submitted&quot;: 43,
-    &quot;published&quot;: 28,
-    &quot;published_platform&quot;: 8,
+    &quot;published&quot;: 29,
+    &quot;published_platform&quot;: 9,
     &quot;published_historiques&quot;: 20,
     &quot;held_private&quot;: 12,
     &quot;withdrawn&quot;: 6
@@ -144,7 +144,7 @@
 }</code></pre></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">再使用</span></div>
 <ul class="prose reveal"><li>再使用数据时请注明出处：指名 Heretic Eval Bench 并链接该数字所来自的报告。数字是已声明协议下的比较，不是安全证书；当您重新发布时，请把协议版本与数字放在一起。</li><li>基准台代码与公开报告位于 GitHub 仓库中，遵循那里所示的许可证（基准台代码为 AGPL-3.0，如 <a href="replicate.html">复现页面</a> 所述）。本页记录该端点；它不授予超出这些许可证与本出处规则所述的任何许可。</li></ul>
-<p class="reveal"><a href="reports.html">官方基准报告，以表格形式</a> · <a href="../models.html">被测量的模型，每个一页</a> · <a href="method.html">方法</a></p></section>
+<p class="reveal"><a href="reports.html">官方基准报告，以表格形式</a> · <a href="models.html">被测量的模型，每个一页</a> · <a href="method.html">方法</a></p></section>
 </main>
 
 <footer>
