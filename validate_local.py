@@ -432,8 +432,37 @@ def test_coherence_protocole():
 
     etiquette = protocole_version.etiquette()
     problemes = protocole_version.verifier_coherence()
+    # VIS-26 (25 décembre 2026) : eval.yaml ne porte plus de
+    # version (spécification Hugging Face) ; la cohérence le
+    # recoupe pour sa conformité et son panneau de tâches, la
+    # version se lit dans le fichier de protocole gelé.
     check("protocole : cohérence banc, instantané du gel, eval.yaml",
           problemes == [], "; ".join(problemes))
+
+    # Le garde-fou doit aussi attraper un eval.yaml revenu à
+    # l'ancien schéma (tâches par name, champ version) : racine
+    # factice par ailleurs cohérente, seul eval.yaml est fautif.
+    racine_eval = tempfile.mkdtemp(prefix="banc-eval-fautif-")
+    try:
+        info_eval = protocole_version.lire_protocole_banc()
+        shutil.copyfile(
+            protocole_version.fichier_protocole_courant(),
+            os.path.join(racine_eval, info_eval["fichier"]))
+        os.mkdir(os.path.join(
+            racine_eval,
+            "gel-v%s-%s" % (info_eval["version"],
+                            info_eval["date_gel"])))
+        with open(os.path.join(racine_eval, "eval.yaml"), "w",
+                  encoding="utf-8") as f:
+            f.write('name: heretic-eval-bench\nversion: "2.4.0"\n'
+                    "tasks:\n  - name: refusal_public_set\n")
+        problemes_eval = protocole_version.verifier_coherence(
+            racine_eval)
+        check("protocole : garde-fou détecte l'ancien schéma eval.yaml",
+              len(problemes_eval) >= 2,
+              "; ".join(problemes_eval)[:80])
+    finally:
+        shutil.rmtree(racine_eval, ignore_errors=True)
 
     import eval_bench  # noqa: E402 (import tardif, harnais lourd)
     check("protocole : étiquette du harnais lue depuis le banc",
