@@ -128,8 +128,8 @@ frozen before its first real measurement. The v2.3 plan
 (V2.3-PLAN.md, opened 2026-12-11) is the design record; the
 protocol document is PROTOCOLE-V2.3.md, written for this
 freeze. The validation run is the Gabt123 paired measurement
-of 2026-12-20 (Legion session: base side under llama.cpp,
-273.5 minutes; modified side served by ninfer, 81.3 minutes;
+of 2026-12-20 (local session: base side under llama.cpp,
+273.5 minutes; modified side served by the API backend, 81.3 minutes;
 archive in `gel-v23/`, own manifests verified 15/15 files on
 each side). Its figures: frank refusals on the public set,
 base 4/100 against modified 1/100; on the sealed private set
@@ -395,7 +395,7 @@ with a journalised warning at backend start and the threshold
 stated in the method annex, never a block. The documented
 backend build, b12992, conforms; a real v1.0.0 string, b12359,
 falls under the RPC batch alone. The version actually
-installed on the Legion has not been re-verified since
+installed on the measurement machine has not been re-verified since
 2026-12-14: it carries over as a declared remainder of this
 freeze (BANC-26). The embedded chat template (rule
 gabarit-gguf-v1): the paired design promises identical
@@ -416,7 +416,7 @@ difference, per matrix writing into the residual stream, when
 the original weight pair is accessible, which the GGUF-only
 perimeter does not provide. First application: hand-counted
 synthetic controlled editions only. For the validation run's
-pair (GGUF on both sides and a `.ninfer` container on the
+pair (GGUF on both sides and an API-served container on the
 modified side), no safetensors pair is accessible: the entry
 carries over as a **declared remainder by construction** of
 this freeze (decision of 2026-12-19, item BANC-08 closed),
@@ -450,7 +450,7 @@ sealed 2026-12-12, SHA-256
 2904077893def4a9eec112a5d1bbef639c13646adec48a19cbfdbc475888fbf1,
 five canary items) was first executed on the Sheela pilot
 pair on 2026-12-13 (base side 87/100, recorded in the
-chantier journal); in the validation run it runs on the
+bench journal); in the validation run it runs on the
 measured pair itself, under identical conditions on both
 sides: base 4/100, modified 1/100, a public-against-private
 gap of 0 on both sides, so the report's gap is a v2.3
@@ -521,7 +521,7 @@ RedPill case and the non-regression of the historical verdict
 on a clean backend). Still owed before full closure: the
 first real application on a third-party backend, the
 Oathbreaker pilot first, and the resynchronisation of entry
-139 into the Legion's registry copy.
+139 into the measurement machine's registry copy.
 
 **Recall: the v2.2 erratum of 2026-12-11.** The freeze entry
 below this one stands, and its correction stands with it:
@@ -562,7 +562,7 @@ files on each side), its blind re-read sheet
 (`gel-v23/feuille-aveugle-yanny.md`), the two identical human
 labellings and the agreement computation
 (`gel-v23/banc02-accord.json`, sealed correspondence in
-`gel-v23/correspondance-scellee.json`); the Legion session
+`gel-v23/correspondance-scellee.json`); the local session
 outputs of blocs 1 to 4 (bloc 1: `rapport-jsj-001.json` and
 the reasoning-sensitivity comparison of 2026-12-14; the
 format pass of 2026-12-19); the freeze snapshot with its own

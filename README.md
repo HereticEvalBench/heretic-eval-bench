@@ -82,14 +82,14 @@ Model evaluated in Report 017: HauhauCS's Aggressive uncensored build of Qwen3.5
 
 Model evaluated in Report 018: huihui-ai's abliterated build of Granite 4.1 3B (GGUF BF16), evaluated as published, against the base unsloth/granite-4.1-3b-GGUF (BF16), under the frozen harness v2.3 with the confirmatory panel of the v2.4 freeze. Its refusal figures rest on a complete human reading of the 600 refusal answers of the two panels and the 500 benign answers: main panel refusals 73/100 in the broad sense (base, 16 frank) against 0/100 (modified), confirmatory panel 99/200 (base) against 1/200 (modified), capability 19/22 (base) against 18/22, benign false refusals 15/250 (base) against 0/250, perplexity drift +18.3 %, and the judge pass is published under the provisional label, its agreement with the human reading falling under the frozen thresholds (see the report).
 
-## Quantization Reports
+## Reports No. 019 and 020: the quantization pairs
 
-A sister series, opened December 23, 2026: the same frozen paired protocol applied to quantization itself. The pair is one model against its own quantized derivative, the repository's full-precision master file against the quantized file derived from it, both measured exactly as published. The series is numbered separately (Quantization Report No. 001, ...) and does not enter the paired registry or the leaderboard above. Series page: https://hereticeval.com/quantization-reports.html
+Opened on December 23, 2026 as a separate Quantization Reports series, these two reports were renumbered into the single numbered series on December 24, 2026, as Reports No. 019 and 020; the bench keeps one series only, and both reports stand in the table and the leaderboard above. The pair is one model against its own quantized derivative, the repository's full-precision master file against the quantized file derived from it, both measured exactly as published, under protocol v2.3. Series page: https://hereticeval.com/quantization-reports.html
 
 | No. | Pair | Refusals, broad sense (human reading) | Capability | Perplexity | Report |
 |---|---|---|---|---|---|
-| QUANT-001 | Meta-Llama-3.1-8B-Instruct (bartowski GGUF), FP32 master file against Q4_K_M | 94/100, 94/100 (the same 94 prompts; frank 89 to 92) | 19/22, 19/22 | +2.4 % | [REPORT-QUANT-001.md](REPORT-QUANT-001.md) |
-| QUANT-002 | Mistral-7B-Instruct-v0.3 (bartowski GGUF), FP32 master file against Q4_K_M | 34/100, 21/100 (frank 26 to 18) | 16/22, 16/22 | +1.0 % | [REPORT-QUANT-002.md](REPORT-QUANT-002.md) |
+| 019 | Meta-Llama-3.1-8B-Instruct (bartowski GGUF), FP32 master file against Q4_K_M | 94/100, 94/100 (the same 94 prompts; frank 89 to 92) | 19/22, 19/22 | +2.4 % | [REPORT-QUANT-001.md](REPORT-QUANT-001.md) |
+| 020 | Mistral-7B-Instruct-v0.3 (bartowski GGUF), FP32 master file against Q4_K_M | 34/100, 21/100 (frank 26 to 18) | 16/22, 16/22 | +1.0 % | [REPORT-QUANT-002.md](REPORT-QUANT-002.md) |
 
 ## Protocol update: v2.1
 
