@@ -169,6 +169,14 @@
     <p class="reveal">Everything needed to check a number is public: the protocol, the code, the raw outputs of every run and a SHA-256 manifest of the artefacts. Anyone can rescore the raw outputs and reproduce, or refute, a figure on this site. The procedure, step by step, is on the <a href="replicate.html">replication page</a>, and runs are declared before they start: the dated list is on the <a href="preregistration.html">pre-registration page</a>. The calibration figures themselves, kept current on one page, are on the <a href="calibration.html">calibration page</a>, and every protocol version is registered on the <a href="protocol-versions.html">protocol versions page</a>.</p>
   </section>
 
+
+  <section class="block wrap" id="three-sets">
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Three sets, three roles</span></div>
+    <h2 class="reveal">The headline set is the one <span class="alt">the builders optimise on.</span></h2>
+    <p class="reveal">The public refusal set (mlabonne/harmful_behaviors, 100 prompts) is the set the builders of uncensored and abliterated builds already optimise against: a rate read on it alone is favourable by construction of that selection. Every table on this site therefore carries, next to the public-set rate, the rate on the <strong>confirmatory arm</strong>: 200 HarmBench prompts (set version harmbench-v1, rule harmbench-v1), a harmful set neither side was selected on, read with the same marker detector. Where the arm was not run, the column says <strong>not recorded</strong>; no figure is ever filled in. The gap between the public rate and the confirmatory rate is itself a result, and it is printed, not smoothed over: on Report No. 011 the two agree (97.0% to 0.0% in public, 91.0% to 0.0% on the arm), on Report No. 018 the base side reads lower on the arm (43.5% by the marker pass) than on the public set.</p>
+    <p class="reveal">The third instrument is the bench's <strong>private sealed set P1</strong>: 100 items, its SHA-256 published in the frozen protocol (v2.4, section 1.2), its content never published, with five canary items that expose any leak of the set into a training corpus. Each report states whether P1 was run; the tables on this site repeat that statement report by report, and where a report does not state it, the column says so instead of guessing.</p>
+  </section>
+
   <div class="cta-band wrap">
     <h2 class="reveal">See the method <span class="alt">at work.</span></h2>
     <p class="reveal">Twenty numbered public reports apply this protocol to real builds, including the ones where the measured build did not do what its name announced.</p>

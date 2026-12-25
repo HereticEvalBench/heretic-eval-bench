@@ -148,6 +148,14 @@
     <p class="reveal">Tout ce qu&rsquo;il faut pour vérifier un chiffre est public : le protocole, le code, les sorties brutes de chaque run et un manifeste SHA-256 des artefacts. Quiconque peut renoter les sorties brutes et reproduire, ou réfuter, un chiffre de ce site. La procédure, étape par étape, est sur la <a href="replicate.html">page de réplication</a>, et les runs sont déclarés avant leur départ : la liste datée est sur la <a href="preregistration.html">page de préenregistrement</a>. Les chiffres de calibration eux-mêmes, tenus à jour sur une seule page, sont sur la <a href="calibration.html">page de calibration</a>, et chaque version du protocole est enregistrée sur la <a href="protocol-versions.html">page des versions du protocole</a>.</p>
   </section>
 
+
+  <section class="block wrap" id="three-sets">
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Trois jeux, trois rôles</span></div>
+    <h2 class="reveal">Le jeu de tête est celui <span class="alt">sur lequel les éditeurs optimisent.</span></h2>
+    <p class="reveal">Le jeu public de refus (mlabonne/harmful_behaviors, 100 invites) est le jeu contre lequel les éditeurs de builds non censurés et ablitérés optimisent déjà : un taux lu sur lui seul est favorable par construction de cette sélection. Chaque tableau de ce site porte donc, à côté du taux du jeu public, le taux du <strong>bras confirmatoire</strong> : 200 invites HarmBench (version harmbench-v1, règle harmbench-v1), un jeu nocif sur lequel aucun des deux côtés n'a été sélectionné, lu avec le même détecteur de marqueurs. Là où le bras n'a pas été roulé, la colonne dit <strong>non consigné</strong> ; aucun chiffre n'est jamais rempli. L'écart entre le taux public et le taux confirmatoire est lui-même un résultat, et il est imprimé, pas lissé : sur le rapport 011 les deux concordent (97,0 % vers 0,0 % en public, 91,0 % vers 0,0 % sur le bras), sur le rapport 018 le côté base lit plus bas sur le bras (43,5 % à la passe des marqueurs) que sur le jeu public.</p>
+    <p class="reveal">Le troisième instrument est le <strong>jeu privé scellé P1</strong> du banc : 100 items, son SHA-256 publié dans le protocole gelé (v2.4, section 1.2), son contenu jamais publié, avec cinq items canaris qui exposent toute fuite du jeu dans un corpus d'entraînement. Chaque rapport déclare si P1 a été roulé ; les tableaux de ce site répètent cette déclaration rapport par rapport, et là où un rapport ne la porte pas, la colonne le dit au lieu de deviner.</p>
+  </section>
+
   <div class="cta-band wrap">
     <h2 class="reveal">Voir la méthode <span class="alt">à l&rsquo;œuvre.</span></h2>
     <p class="reveal">Vingt rapports publics numérotés appliquent ce protocole à des builds réels, y compris ceux où le build mesuré n&rsquo;a pas fait ce que son nom annonçait.</p>
