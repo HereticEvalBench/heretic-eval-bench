@@ -22,8 +22,17 @@ def verifier_vivant():
              "quantization-reports.html", "report-019.html", "report-020.html"]
     manquantes = []
     for rel in pages:
-        with urllib.request.urlopen("https://hereticeval.com/" + rel, timeout=30) as r:
-            corps = r.read().decode("utf-8", "ignore")
+        corps = ""
+        for _ in range(3):
+            try:
+                with urllib.request.urlopen("https://hereticeval.com/" + rel, timeout=30) as r:
+                    corps = r.read().decode("utf-8", "ignore")
+                break
+            except Exception as e:
+                corps = getattr(e, "partial", b"")
+                corps = corps.decode("utf-8", "ignore") if isinstance(corps, bytes) else ""
+                if 'rel="icon"' in corps:
+                    break
         if 'rel="icon"' not in corps:
             manquantes.append(rel)
     return manquantes
