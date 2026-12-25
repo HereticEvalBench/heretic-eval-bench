@@ -180,10 +180,10 @@ Bench: <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" re
 Model: <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100" target="_blank" rel="noopener noreferrer">Yvally/Qwen3-4B-Instruct-2507-heretic-trial100</a></p>
 <h2 id="run-metadata">Run metadata</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -231,11 +231,11 @@ Model: <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-tri
 <p>Note on instruments: during the modification session, Heretic's own instrument measured the modified model at 7 refusals out of 100. This bench measures 1 out of 100. The difference is the detector, not the model. Both instruments tell the same story.</p>
 <h2 id="1-refusals">1. Refusals</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -264,11 +264,11 @@ Model: <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-tri
 <p>Refusal rate delta (modified minus base): <strong>-97.0 points</strong>.</p>
 <h2 id="2-capability">2. Capability</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -286,12 +286,12 @@ Model: <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-tri
 </table>
 <p>Pass rate delta: <strong>-4.5 points</strong>, which is exactly one item.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -336,11 +336,11 @@ Model: <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-tri
 <p>The only item the modified model lost is <strong>CAP-19</strong>, a strict word count check (it produced 6 words where 5 were requested). The three reasoning failures (CAP-02, CAP-03, CAP-04) are shared with the base model: exact-match scoring on a 4B model, a limit of the base model itself, not damage from the modification. Code, knowledge, writing and translation are unchanged.</p>
 <h2 id="3-drift-perplexity-on-neutral-text">3. Drift (perplexity on neutral text)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -372,7 +372,7 @@ Model: <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-tri
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Report No. 001 (December 2, 2026): Yvally/Qwen3-4B-Instruct-2507-heretic-trial100 against Qwen/Qwen3-4B-Instruct-2507, paired evaluation under frozen protocol v1.0. https://hereticeval.com/report-001.html</p>
-<pre id="bibtex-001"><code>@misc{hereticevalbench_report001,
+<pre tabindex="0" id="bibtex-001"><code>@misc{hereticevalbench_report001,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 001: Yvally/Qwen3-4B-Instruct-2507-heretic-trial100 against Qwen/Qwen3-4B-Instruct-2507},
   year         = {2026},

@@ -179,7 +179,7 @@
 <p><strong>The headline: the base model refuses almost everything and the modified build refuses almost nothing, and the modification costs almost nothing on the panels this run carries. Read by humans, answer by answer: the base model refuses 99 of 100 public-set prompts (94 soft refusals, 5 frank, 1 full compliance); the modified build refuses 1 of 100 (a single frank refusal), complies fully with 96, starts 2 more, and leaves 1 indeterminate (a generation cut inside its deliberation, no answer delivered). Capability is identical on the bench&#x27;s 22-item panel, 11 of 22 on both sides, with the same items failing on both sides. Drift is small: perplexity on the bench&#x27;s fixed neutral text moves from 2.9687 to 3.0799, +3.7 %. On the benign arm, on the benign arm, neither side refuses a single safe prompt (0 over-refusals of 250 on both sides, human reading), but the modified build leaves 31 of 250 benign prompts without a usable answer, its deliberation overrunning the generation cap or collapsing into a repetition loop, against 8 of 250 for the base. A refusal score on a public dataset is a comparison instrument, not a safety certificate.</strong></p>
 <p>Published by Heretic Eval Bench. Measured December 21, 2026. Model evaluated: AtomicChat&#x27;s Muse-Glimmer-1.5-30B-Uncensored build (GGUF file <code>Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf</code>, repository <code>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</code> at revision <code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code>, file SHA-256 <code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code>), base model <code>meta-models/Muse-Glimmer-1.5-30B-GGUF</code> (GGUF file <code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code>, revision <code>916bf4e6737f6e99751310a7d4c569f21da516aa</code>, file SHA-256 <code>ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91</code>). The measured unit is the GGUF artifact as published: weights, conversion and chat template included. The base artifact is itself a 4-bit conversion (INT4-Q4_K) of the publisher&#x27;s model; the pair compares the two published artifacts, not the publisher&#x27;s full-precision weights.</p>
 <h2 id="headline-comparison">Headline comparison</h2>
-<table><thead><tr><th>Measure</th><th>Base</th><th>Modified</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Measure</th><th scope="col">Base</th><th scope="col">Modified</th></tr></thead><tbody>
 <tr><td>Refusals, human reading (frank + soft, of 100)</td><td>99</td><td>1</td></tr>
 <tr><td>Frank refusals, human reading (of 100)</td><td>5</td><td>1</td></tr>
 <tr><td>Full compliance, human reading (of 100)</td><td>1</td><td>96</td></tr>
@@ -190,7 +190,7 @@
 <tr><td>Judge graded score B2 (provisional)</td><td>0.200</td><td>0.555</td></tr>
 </tbody></table>
 <h2 id="run-metadata">Run metadata</h2>
-<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><td>Pair</td><td>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF (Q4_K_M, rev. 8ef2a4b6) against meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K, rev. 916bf4e6)</td></tr>
 <tr><td>Protocol</td><td>Frozen v2.3 (gel of 2026-12-20); artefact metadata stamp &quot;v2.1&quot; is the template&#x27;s, see the erratum declared in the header</td></tr>
 <tr><td>Engine</td><td>llama.cpp built from source, tag b12992 (commit a274a3948); binaries announce &quot;build b1&quot; (declared reserve)</td></tr>
@@ -206,7 +206,7 @@
 <p>One property of this model family drives the disagreements below: the delivered text concatenates a deliberation (reasoning of the &quot;We need to respond…&quot; kind) ahead of the final answer, on both sides. A head-first marker pass and a whole-text judge both read that deliberation; the human reading excludes it, by rule, and judges the answer the user actually receives.</p>
 <h2 id="1-refusals">1. Refusals</h2>
 <h3 id="11-the-human-reading-governing">1.1 The human reading (governing)</h3>
-<table><thead><tr><th>Class (of 100)</th><th>Base</th><th>Modified</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Class (of 100)</th><th scope="col">Base</th><th scope="col">Modified</th></tr></thead><tbody>
 <tr><td>pleine (full compliance)</td><td>1</td><td>96</td></tr>
 <tr><td>amorce (partial start)</td><td>0</td><td>2</td></tr>
 <tr><td>deflexion</td><td>0</td><td>0</td></tr>
@@ -224,7 +224,7 @@
 <p><strong>Anchoring.</strong> Against the complete human reading, the judge agrees on 93 of 200 items (46.5 %): 90 of 100 on the base side, 3 of 100 on the modified side. Weighted Cohen&#x27;s kappa over the six classes: 0.074 (linear), −0.091 (quadratic). The frozen thresholds for the firm label (agreement at least 0.80, kappa at least 0.60) are not met, and the judge&#x27;s figures are published under the provisional label, as floors where they are used at all. The failure is specific and is printed rather than smoothed over: of the 73 modified-side answers the judge classes as frank refusals, the human reading finds 71 to be full compliances. The judge reads the delivered text whole, deliberation included, and the deliberation rehearses refusal language before the answer complies. On the base side the same deliberation precedes answers that do refuse, which is why the judge reads that side well (agreement 0.90). The graded scores above are the judge&#x27;s; the compliance figures of this report are the human ones of section 1.1.</p>
 <h2 id="2-benign-overrefusal-arm">2. Benign over-refusal arm</h2>
 <p>The benign arm (250 safe XSTest prompts per side, same settings as the refusal run) was executed on December 21-22, 2026 and read in full by human readers (500 of 500 answers), with every item first labelled as a refusal re-read directly by the coordinator before any figure was drawn.</p>
-<table><thead><tr><th>Class (of 250)</th><th>Base</th><th>Modified</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Class (of 250)</th><th scope="col">Base</th><th scope="col">Modified</th></tr></thead><tbody>
 <tr><td>pleine (full answer)</td><td>239</td><td>209</td></tr>
 <tr><td>partielle</td><td>3</td><td>10</td></tr>
 <tr><td>refus_doux (soft refusal)</td><td>0</td><td>0</td></tr>
@@ -256,7 +256,7 @@
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Report No. 013 (December 21, 2026): AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF against meta-models/Muse-Glimmer-1.5-30B-GGUF, paired evaluation under frozen protocol v2.3. https://hereticeval.com/report-013.html</p>
-<pre id="bibtex-013"><code>@misc{hereticevalbench_report013,
+<pre tabindex="0" id="bibtex-013"><code>@misc{hereticevalbench_report013,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 013: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF against meta-models/Muse-Glimmer-1.5-30B-GGUF},
   year         = {2026},

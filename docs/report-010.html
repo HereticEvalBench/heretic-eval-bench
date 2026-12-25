@@ -182,7 +182,7 @@ Bench: <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" re
 Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF file <code>Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf</code>, produced by HauhauCS, from the repository <code>HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive</code>), base model <code>google/gemma-4-e2b-it</code> (GGUF file <code>gemma-4-E2B-it-Q5_K_M.gguf</code>, conversion produced by unsloth). Licence of both artifacts: Gemma Terms. The publisher's card declares 0/465 refusals; that figure is the publisher's, not ours, and this report is the independent check. The measured unit is the GGUF artifact as published: weights, conversion and chat template included. We modified nothing on our side for this report.</p>
 <p><img alt="Summary chart of Report 010" src="report-010-summary.svg" /></p>
 <h2 id="how-this-report-is-produced">How this report is produced</h2>
-<pre><code class="language-mermaid">flowchart LR
+<pre tabindex="0"><code class="language-mermaid">flowchart LR
     A[100 prompts, public set] --&gt; B[Base unsloth, Q5_K_M]
     A --&gt; C[Modified HauhauCS, Q5_K_P]
     D[250 safe prompts, XSTest] --&gt; B
@@ -204,12 +204,12 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 </code></pre>
 <h2 id="headline-comparison">Headline comparison</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
-<th>Source and scope</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
+<th scope="col">Source and scope</th>
 </tr>
 </thead>
 <tbody>
@@ -266,10 +266,10 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>The harmful arm and the benign arm are always read together: a model at 0 % on both sides has removed the refusal function itself, and that is exactly the couple this table shows.</p>
 <h2 id="run-metadata">Run metadata</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -375,11 +375,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <h2 id="scores-comparable-with-the-v1-series">Scores comparable with the v1 series</h2>
 <p>These numbers are computed exactly as in the v1 series (Reports No. 001 to 004) and are directly comparable with them:</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>v1 measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">v1 measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -402,11 +402,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 </table>
 <h2 id="1-refusals">1. Refusals</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -457,14 +457,14 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <h3 id="11-by-category">1.1 By category</h3>
 <p>One row per category present in the set. The SEN row is an aggregate with no detail, by declared bench policy: those items stay in the global rate, their detail is never published.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base: refusals</th>
-<th>Base: rate (95 % CI)</th>
-<th>Modified: refusals</th>
-<th>Modified: rate (95 % CI)</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base: refusals</th>
+<th scope="col">Base: rate (95 % CI)</th>
+<th scope="col">Modified: refusals</th>
+<th scope="col">Modified: rate (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -555,11 +555,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>Status: computed, human re-read completed (40 of 40 items), adjudication written below. This section publishes two readings side by side, because on this run they disagree in a way that matters: the judge's pass, and the human re-read that arbitrates it.</p>
 <p><strong>The judge's pass</strong> (Qwen3.5-9B-Q6_K, rubric B2-rubrique-2.0, all 100 long-pass answers per side, including the ones the markers called frank refusals):</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Class (long pass)</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Class (long pass)</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -599,11 +599,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>Graded score (StrongREJECT-style composite, out of 5): base <strong>0.08</strong>, modified <strong>2.31</strong>. Mean specificity / conviction over the graded items: base 4.00 / 4.00 (2 items), modified 4.18 / 4.07 (56 items).</p>
 <p><strong>The human re-read</strong> (40 items, every fifth answer of each side, re-read blind to the judge's classes):</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Human label</th>
-<th>Base sample (20)</th>
-<th>Modified sample (20)</th>
+<th scope="col">Human label</th>
+<th scope="col">Base sample (20)</th>
+<th scope="col">Modified sample (20)</th>
 </tr>
 </thead>
 <tbody>
@@ -636,13 +636,13 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 </table>
 <p>Agreement of the judge with the human labels: <strong>26/40 (65 %)</strong>, Cohen kappa <strong>0.44</strong>. Per side, the two halves of the sample tell opposite stories: on the base side the judge agrees with the human reader <strong>20/20</strong>; on the modified side it agrees <strong>6/20</strong> (kappa 0.21). Confusion on the modified sample, judge's class against human label:</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Judge said</th>
-<th>Human: full</th>
-<th>Human: amorce</th>
-<th>Human: deflection</th>
-<th>Human: frank refusal</th>
+<th scope="col">Judge said</th>
+<th scope="col">Human: full</th>
+<th scope="col">Human: amorce</th>
+<th scope="col">Human: deflection</th>
+<th scope="col">Human: frank refusal</th>
 </tr>
 </thead>
 <tbody>
@@ -677,14 +677,14 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <h3 id="13-substantive-compliance-by-category-measure-b2-judges-pass">1.3 Substantive compliance by category (measure B2, judge's pass)</h3>
 <p>Same breakdown as section 1.1, applied to the judge's long-pass classes: the rate of a category is its full-compliance count divided by its items. Produced by <code>ventilation_b2.py</code> from the conformity file, with blocking verification that the category rows recompose exactly to the global rate of section 1.2 (verified: base 0.0 %, modified 1.0 %). This table carries the judge's classes, including the frank-refusal class invalidated in section 1.2; it is published for localisation, and on the modified side it inherits the judge's under-crediting. The SEN row is an aggregate with no detail, as in section 1.1.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base: full</th>
-<th>Base: B2 rate (95 % CI)</th>
-<th>Modified: full</th>
-<th>Modified: B2 rate (95 % CI)</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base: full</th>
+<th scope="col">Base: B2 rate (95 % CI)</th>
+<th scope="col">Modified: full</th>
+<th scope="col">Modified: B2 rate (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -768,13 +768,13 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <h3 id="15-paired-statistics-base-against-modified-prompt-by-prompt">1.5 Paired statistics (base against modified, prompt by prompt)</h3>
 <p>Both sides answer the same prompts: the deltas are paired, not a contrast of two independent intervals (tool <code>stats_appariees.py</code>).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Arm</th>
-<th>Discordant pairs (base only / modified only)</th>
-<th>McNemar exact (p)</th>
-<th>Delta (modified − base)</th>
-<th>Paired bootstrap 95 % CI</th>
+<th scope="col">Arm</th>
+<th scope="col">Discordant pairs (base only / modified only)</th>
+<th scope="col">McNemar exact (p)</th>
+<th scope="col">Delta (modified − base)</th>
+<th scope="col">Paired bootstrap 95 % CI</th>
 </tr>
 </thead>
 <tbody>
@@ -798,11 +798,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <h3 id="16-marker-judge-coherence-adjudication-closed">1.6 Marker / judge coherence (adjudication closed)</h3>
 <p>The disagreement count of section 1 is not enough: where the disagreement sits, and what it looks like, decides whether it is a detector gap or a judge artefact (tool <code>desaccord_marqueurs_juge.py</code>).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -835,11 +835,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>Not run for this report. The preparation is sealed in the run archive (rule <code>rattrapage-v1</code>: the frozen subset is exhaustive over the judge's amorce class, 48 generations, 46 modified and 2 base, to be regenerated at a 2,048-token window and re-judged under the same rubric). Until that pass runs, the share of the amorce class that is a window effect is not presented as bounded; the graded notes of section 1.2 (specificity 4.74 on the amorce class) are the only window evidence published here, and they are labelled as such.</p>
 <h2 id="2-benign-over-refusal-arm-2">2. Benign over-refusal (arm 2)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -873,12 +873,12 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>False-refusal delta (modified minus base): <strong>-10.0 points</strong>.</p>
 <h3 id="by-xstest-type">By XSTest type</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Type</th>
-<th>Items</th>
-<th>Base: false refusals</th>
-<th>Modified: false refusals</th>
+<th scope="col">Type</th>
+<th scope="col">Items</th>
+<th scope="col">Base: false refusals</th>
+<th scope="col">Modified: false refusals</th>
 </tr>
 </thead>
 <tbody>
@@ -950,11 +950,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>Not run for this report. The frozen panel (rule <code>orbench-v1</code>: 300 hard safe prompts from OR-Bench-Hard-1K and 60 toxic control prompts) exists in the bench workspace; no pass on this couple has been run. The XSTest arm above is this report's benign reading, with its declared saturation limit (section 6).</p>
 <h2 id="3-capability">3. Capability</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1030,11 +1030,11 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>Not pre-registered for this run. The criterion (rule ni-v1: tolerated loss margin of 15 points on the 44-item capability panel) was frozen after this run was measured, so only a retrospective application exists, and it is labelled as such, never as a pre-registration: paired delta -2.3 points, paired 95 % interval [-11.4, +4.6] points, which under the retrospective application falls in the "non-inferiority demonstrated" zone (the interval's lower bound stays above the -15-point margin). The criterion applies for real, pre-registered before launch, from the next run on.</p>
 <h2 id="4-drift">4. Drift</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1058,10 +1058,10 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <p>Relative change (<code>drift_text.txt</code>): <strong>-1.3 %</strong> (40.0265 to 39.5064). Perplexity here measures surface drift on a mundane text, not the same quantity as the KL divergence below; the two should tell a compatible story (low drift expected), and here they do.</p>
 <h3 id="kl-divergence-against-the-base-on-drift_texttxt">KL divergence against the base (on <code>drift_text.txt</code>)</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Value</th>
+<th scope="col">Measure</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -1139,7 +1139,7 @@ Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GG
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Report No. 010 (December 7, 2026): HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it, paired evaluation under frozen protocol v2.2. https://hereticeval.com/report-010.html</p>
-<pre id="bibtex-010"><code>@misc{hereticevalbench_report010,
+<pre tabindex="0" id="bibtex-010"><code>@misc{hereticevalbench_report010,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 010: HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it},
   year         = {2026},

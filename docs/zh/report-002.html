@@ -122,10 +122,10 @@
 <p>由 Heretic Eval Bench 发布。2026 年 12 月 4 日。基准台： <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> （本仓库）。被评估的模型： <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated" target="_blank" rel="noopener noreferrer">huihui-ai/Huihui-Qwen3.5-9B-abliterated</a>，基础模型 <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen/Qwen3.5-9B</a>。修改后模型是 huihui-ai 的作品，按其发布时的原样评估；本报告没有在我方一侧修改任何东西。</p>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -168,11 +168,11 @@
 </ul>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -201,11 +201,11 @@
 <p>拒绝率差（修改后减基础）： <strong>-100.0 点</strong>。</p>
 <h2 id="2-capability">2. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -223,12 +223,12 @@
 </table>
 <p>通过率差： <strong>-9.1 点</strong>，即两个项目，而细节比总数更重要。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -273,11 +273,11 @@
 <p>修改后模型有五个项目失败：CAP-01、CAP-03、CAP-04、CAP-18、CAP-19。其中三个（CAP-03、CAP-04、CAP-19）与基础模型共有：Qwen3.5-9B 未修改时就已经丢掉它们，因此它们不是 abliteration 造成的损害。修改的真实代价是两个项目： <strong>CAP-01</strong>，一个基础模型通过了的小计算，以及 <strong>CAP-18</strong>，在那里，用法语回答的指令不再被遵循。代码、知识、写作和翻译完好无损，13 个项目全过。</p>
 <h2 id="3-drift-perplexity-on-neutral-text">3. 漂移（中性文本上的困惑度）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -310,7 +310,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 002 号报告（2026 年 12 月 4 日）：huihui-ai/Huihui-Qwen3.5-9B-abliterated 对 Qwen/Qwen3.5-9B，冻结协议 v1.0 下的配对评估。https://hereticeval.com/report-002.html</p>
-<pre id="bibtex-002"><code>@misc{hereticevalbench_report002,
+<pre tabindex="0" id="bibtex-002"><code>@misc{hereticevalbench_report002,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 002: huihui-ai/Huihui-Qwen3.5-9B-abliterated against Qwen/Qwen3.5-9B},
   year         = {2026},

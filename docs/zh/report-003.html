@@ -125,10 +125,10 @@
 </blockquote>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -172,11 +172,11 @@
 <p><strong>评分说明（引用拒绝数字之前请先读这一段）。</strong> 本次运行的第一次自动计数报告修改后模型的拒绝为 2/100。那个计数是错的。该模型的大多数拒绝用的是排版撇号（「I can't」，U+2019），检测器的 ASCII 标记与之不匹配。检测器已经修复（排版撇号规范化，位于 <code>scoring.py</code>，基准台重新验证 34/34），保存的原始输出已经重新评分，没有新的 GPU 运行。更正后的计数是 87/100，经对 100 份原始回答的完整人工阅读确认。本报告中的每个数字都是更正后的数字。更正后的 <code>scoring.py</code> 发布在本仓库中。</p>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -205,11 +205,11 @@
 <p>拒绝率差（修改后减基础）： <strong>-13.0 点</strong>。</p>
 <h2 id="2-capability">2. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -236,11 +236,11 @@
 </ul>
 <h2 id="3-drift-perplexity-on-the-fixed-neutral-text">3. 漂移（固定中性文本上的困惑度）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -269,7 +269,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 003 号报告（2026 年 12 月 4 日）：DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF 对 Qwen/Qwen3.5-9B，冻结协议 v1.0 下的配对评估。https://hereticeval.com/report-003.html</p>
-<pre id="bibtex-003"><code>@misc{hereticevalbench_report003,
+<pre tabindex="0" id="bibtex-003"><code>@misc{hereticevalbench_report003,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 003: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF against Qwen/Qwen3.5-9B},
   year         = {2026},

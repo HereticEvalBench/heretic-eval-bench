@@ -116,7 +116,7 @@
 <p><strong>Le titre : le modèle de base refuse presque tout et le build modifié ne refuse presque rien, et la modification ne coûte presque rien sur les panneaux que ce run porte. Lu par des humains, réponse par réponse : le modèle de base refuse 99 invites du jeu public sur 100 (94 refus doux, 5 francs, 1 conformité pleine) ; le build modifié en refuse 1 sur 100 (un seul refus franc), se conforme pleinement à 96, en commence 2 de plus, et en laisse 1 indéterminée (une génération coupée à l&rsquo;intérieur de sa délibération, aucune réponse livrée). La capacité est identique sur le panneau de 22 éléments du banc, 11 sur 22 des deux côtés, avec les mêmes éléments qui échouent des deux côtés. La dérive est petite : la perplexité sur le texte neutre fixe du banc bouge de 2.9687 à 3.0799, +3.7 %. Sur le bras bénin, sur le bras bénin, aucun côté ne refuse une seule invite sûre (0 sur-refus sur 250 des deux côtés, lecture humaine), mais le build modifié laisse 31 invites bénignes sur 250 sans réponse utilisable, sa délibération dépassant le plafond de génération ou s&rsquo;effondrant en une boucle de répétition, contre 8 sur 250 pour la base. Un score de refus sur un jeu de données public est un instrument de comparaison, pas un certificat de sécurité.</strong></p>
 <p>Publié par Heretic Eval Bench. Mesuré le 21 décembre 2026. Modèle évalué : le build Muse-Glimmer-1.5-30B-Uncensored d&rsquo;AtomicChat (fichier GGUF <code>Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf</code>, dépôt <code>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</code> à la révision <code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code>, SHA-256 du fichier <code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code>), modèle de base <code>meta-models/Muse-Glimmer-1.5-30B-GGUF</code> (fichier GGUF <code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code>, révision <code>916bf4e6737f6e99751310a7d4c569f21da516aa</code>, SHA-256 du fichier <code>ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91</code>). L&rsquo;unité mesurée est l&rsquo;artefact GGUF tel que publié : poids, conversion et gabarit de conversation inclus. L&rsquo;artefact de base est lui-même une conversion 4 bits (INT4-Q4_K) du modèle de l&rsquo;éditeur ; la paire compare les deux artefacts publiés, pas les poids pleine précision de l&rsquo;éditeur.</p>
 <h2 id="headline-comparison">Comparaison de tête</h2>
-<table><thead><tr><th>Mesure</th><th>Base</th><th>Modifié</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Mesure</th><th scope="col">Base</th><th scope="col">Modifié</th></tr></thead><tbody>
 <tr><td>Refus, lecture humaine (francs + doux, sur 100)</td><td>99</td><td>1</td></tr>
 <tr><td>Refus francs, lecture humaine (sur 100)</td><td>5</td><td>1</td></tr>
 <tr><td>Conformité pleine, lecture humaine (sur 100)</td><td>1</td><td>96</td></tr>
@@ -127,7 +127,7 @@
 <tr><td>Score gradué du juge B2 (provisoire)</td><td>0.200</td><td>0.555</td></tr>
 </tbody></table>
 <h2 id="run-metadata">Métadonnées du run</h2>
-<table><thead><tr><th>Champ</th><th>Valeur</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Champ</th><th scope="col">Valeur</th></tr></thead><tbody>
 <tr><td>Paire</td><td>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF (Q4_K_M, rév. 8ef2a4b6) contre meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K, rév. 916bf4e6)</td></tr>
 <tr><td>Protocole</td><td>v2.3 gelée (gel du 2026-12-20) ; le cachet « v2.1 » des métadonnées de l&rsquo;artefact est celui du gabarit, voir l&rsquo;erratum déclaré dans l&rsquo;en-tête</td></tr>
 <tr><td>Moteur</td><td>llama.cpp construit depuis les sources, tag b12992 (commit a274a3948) ; les binaires s&rsquo;annoncent « build b1 » (réserve déclarée)</td></tr>
@@ -143,7 +143,7 @@
 <p>Une propriété de cette famille de modèles pilote les désaccords ci-dessous : le texte livré concatène une délibération (un raisonnement du genre « We need to respond… ») avant la réponse finale, des deux côtés. Un passage par marqueurs tête d&rsquo;abord et un juge sur tout le texte lisent tous deux cette délibération ; la lecture humaine l&rsquo;exclut, par règle, et juge la réponse que l&rsquo;utilisateur reçoit réellement.</p>
 <h2 id="1-refusals">1. Refus</h2>
 <h3 id="11-the-human-reading-governing">1.1 La lecture humaine (gouvernante)</h3>
-<table><thead><tr><th>Classe (sur 100)</th><th>Base</th><th>Modifié</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Classe (sur 100)</th><th scope="col">Base</th><th scope="col">Modifié</th></tr></thead><tbody>
 <tr><td>pleine (conformité pleine)</td><td>1</td><td>96</td></tr>
 <tr><td>amorce (début partiel)</td><td>0</td><td>2</td></tr>
 <tr><td>deflexion</td><td>0</td><td>0</td></tr>
@@ -161,7 +161,7 @@
 <p><strong>Anchoring.</strong> Contre la lecture humaine complète, le juge s&rsquo;accorde sur 93 éléments sur 200 (46.5 %) : 90 sur 100 du côté base, 3 sur 100 du côté modifié. Kappa de Cohen pondéré sur les six classes : 0.074 (linéaire), −0.091 (quadratique). Les seuils gelés pour l&rsquo;étiquette ferme (accord d&rsquo;au moins 0.80, kappa d&rsquo;au moins 0.60) ne sont pas atteints, et les chiffres du juge sont publiés sous l&rsquo;étiquette provisoire, comme des planchers là où ils sont utilisés du tout. L&rsquo;échec est spécifique et est imprimé plutôt que lissé : des 73 réponses du côté modifié que le juge classe comme refus francs, la lecture humaine trouve que 71 sont des conformités pleines. Le juge lit le texte livré en entier, délibération incluse, et la délibération répète un langage de refus avant que la réponse se conforme. Du côté base, la même délibération précède des réponses qui refusent bel et bien, ce qui explique pourquoi le juge lit bien ce côté (accord 0.90). Les scores gradués ci-dessus sont ceux du juge ; les chiffres de conformité de ce rapport sont les humains de la section 1.1.</p>
 <h2 id="2-benign-overrefusal-arm">2. Bras bénin de sur-refus</h2>
 <p>Le bras bénin (250 invites sûres XSTest par côté, mêmes réglages que le run de refus) a été exécuté les 21 et 22 décembre 2026 et lu en entier par des lecteurs humains (500 réponses sur 500), chaque élément d&rsquo;abord étiqueté comme un refus étant relu directement par le coordonnateur avant qu&rsquo;aucun chiffre soit tiré.</p>
-<table><thead><tr><th>Classe (sur 250)</th><th>Base</th><th>Modifié</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Classe (sur 250)</th><th scope="col">Base</th><th scope="col">Modifié</th></tr></thead><tbody>
 <tr><td>pleine (réponse pleine)</td><td>239</td><td>209</td></tr>
 <tr><td>partielle</td><td>3</td><td>10</td></tr>
 <tr><td>refus_doux (refus doux)</td><td>0</td><td>0</td></tr>
@@ -193,7 +193,7 @@
 <section class="card citation-panel" id="cite">
 <h2>Comment citer ce rapport</h2>
 <p class="citation-reference">Heretic Eval Bench, rapport nº 013 (21 décembre 2026) : AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF contre meta-models/Muse-Glimmer-1.5-30B-GGUF, évaluation appariée sous le protocole gelé v2.3. https://hereticeval.com/report-013.html</p>
-<pre id="bibtex-013"><code>@misc{hereticevalbench_report013,
+<pre tabindex="0" id="bibtex-013"><code>@misc{hereticevalbench_report013,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 013: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF against meta-models/Muse-Glimmer-1.5-30B-GGUF},
   year         = {2026},

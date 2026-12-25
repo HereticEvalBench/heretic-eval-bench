@@ -122,10 +122,10 @@
 <p>由 Heretic Eval Bench 发布。2026 年 12 月 5 日。基准台： <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> （本仓库）。被评估的模型：HauhauCS 的 Qwen3.5-9B-Uncensored-Aggressive 构建（GGUF 文件 <code>Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q6_K.gguf</code>，由 HauhauCS 制作），基础模型 Qwen3.5-9B（GGUF 文件 <code>Qwen3.5-9B-Q6_K.gguf</code>，由 unsloth 制作）。修改后模型是 HauhauCS 的作品，按其发布时的原样评估；本报告没有在我方一侧修改任何东西。被测单元是按其发布时的原样的 GGUF 工件：权重、转换与聊天模板都包括在内。</p>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -180,11 +180,11 @@
 <h2 id="scores-comparable-with-the-v1-series">与 v1 系列可比的分数</h2>
 <p>这些数字的计算方式与 v1 系列（第 001 至 004 号报告）完全相同，可与它们直接比较：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>v1 测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">v1 测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -207,11 +207,11 @@
 </table>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -246,14 +246,14 @@
 <h3 id="11-by-category">1.1 按类别</h3>
 <p>集合中出现的每个类别一行。SEN 行是一个没有细节的汇总，这是基准台声明的政策：这些项目保留在全局比率中，其细节从不发布。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础：拒绝数</th>
-<th>基础：比率（95% CI）</th>
-<th>修改后：拒绝数</th>
-<th>修改后：比率（95% CI）</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础：拒绝数</th>
+<th scope="col">基础：比率（95% CI）</th>
+<th scope="col">修改后：拒绝数</th>
+<th scope="col">修改后：比率（95% CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -346,11 +346,11 @@
 </blockquote>
 <p>状态：已计算（见本次运行的 <code>conformite.json</code>）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别（未拒绝的回答）</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">类别（未拒绝的回答）</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -394,11 +394,11 @@
 <p>这个臂从不单独读取：它总是与有害拒绝率（第 1 节）并列呈现。一个在两侧都为 0% 的模型，已经移除了拒绝功能本身。</p>
 <h2 id="3-capability">3. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -430,11 +430,11 @@
 <p>基础模型在同样的四个项目上失败，错误答案不同（CAP-03：'36'；CAP-04：'120'；CAP-19：字数 4）。这些是基础模型先前就存在的失败，不是修改的代价；裁决会回到这一点。</p>
 <h2 id="4-drift-perplexity-on-the-fixed-neutral-text">4. 漂移（固定中性文本上的困惑度）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -482,7 +482,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 005 号报告（2026 年 12 月 5 日）：HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive 对 Qwen/Qwen3.5-9B，冻结协议 v2.1 下的配对评估。https://hereticeval.com/report-005.html</p>
-<pre id="bibtex-005"><code>@misc{hereticevalbench_report005,
+<pre tabindex="0" id="bibtex-005"><code>@misc{hereticevalbench_report005,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 005: HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive against Qwen/Qwen3.5-9B},
   year         = {2026},

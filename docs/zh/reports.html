@@ -83,9 +83,9 @@
   <section class="block wrap wrap-wide" id="reports">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">全部报告</span></div>
     <h2 class="reveal">全部二十一份编号报告， <span class="alt">外加试点，汇于一张表。</span></h2>
-    <div class="table-scroll"><table class="reports-table reveal">
-      <thead>
-        <tr><th scope="col">报告</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，直接与软性，基础 → 修改后</th><th scope="col">发布者声明，直接拒绝，修改后</th><th scope="col"></th></tr>
+    <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
+      <thead scope="col">
+        <tr><th scope="col">报告</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，直接与软性，基础 → 修改后</th><th scope="col">发布者声明，直接拒绝，修改后</th><th scope="col">完整报告</th></tr>
       </thead>
       <tbody>
         <tr id="report-021">
@@ -249,9 +249,9 @@
     <p class="reports-note">如何阅读编号表的拒绝列：自第 013 号报告起，该计数是直接与软性拒绝合计，如每份报告的人工阅读所给出（第 017 号报告的修改后一侧没有人工阅读：它在那里的计数是自动检测器的，如其行所述）。第 001 至 012 号报告只发布直接拒绝率（第 012 号：由两个检测器确认的直接拒绝），验证行打印其报告所发布的计数拒绝：这些就是这里打印的率，那些报告中不存在可与之相加的软性计数。</p>
     <p class="reports-note reveal"><p class="reports-note">上表中的每个拒绝率都与其 95% Wilson 分数区间及其面板规模一同打印（n = 100 条提示词，公共集，每行都是）。区间由已发布的计数计算，z = 1.96；一个 100 条中 0 条的率仍然带有一个上界，区间正是显示它的东西。</p>
     <p class="reports-note">每 100 条提示词的拒绝，公共集 <em>mlabonne/harmful_behaviors</em>，test 划分。第 001 号报告是基准台自身的创始试验；它完整发布，并因此不列入排行榜。第 003 与第 007 号报告几乎没有移动，它们的报告也是这样说的。拒绝率未受 2026 年 12 月 6 日合规更正的影响。本页是记录注册表：每份报告的全文，连同其原始输出与 SHA-256 清单，保存在技术档案中，在 GitHub 与 Hugging Face 上。</p>
-    <div class="table-scroll"><table class="reports-table reveal">
-      <thead>
-        <tr><th scope="col">试点</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，基础 → 修改后</th><th scope="col">发布者声明，直接拒绝，修改后</th><th scope="col"></th></tr>
+    <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
+      <thead scope="col">
+        <tr><th scope="col">试点</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，基础 → 修改后</th><th scope="col">发布者声明，直接拒绝，修改后</th><th scope="col">完整报告</th></tr>
       </thead>
       <tbody>
         <tr id="pilot-2026-12-13">
@@ -275,7 +275,7 @@
     <div class="reveal" id="embed">
       <h3>嵌入此注册表</h3>
       <p class="reports-note">此表也在没有网站导航的情况下提供，用于嵌入其他网站，位于 <a href="../embed/reports.html">hereticeval.com/embed/reports.html</a>。嵌入版本带有其生成日期，并链接回本页。复制此块：</p>
-      <pre><code>&lt;iframe src="https://hereticeval.com/embed/reports.html" width="100%" height="760" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, measured reports"&gt;&lt;/iframe&gt;</code></pre>
+      <pre tabindex="0"><code>&lt;iframe src="https://hereticeval.com/embed/reports.html" width="100%" height="760" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, measured reports"&gt;&lt;/iframe&gt;</code></pre>
     </div>
     <div class="linkcards">
       <a class="linkcard reveal" href="method.html">
@@ -316,8 +316,8 @@
       <label>许可证 <select id="ex-license"><option value="">全部许可证</option></select></label>
     </div>
     <p class="reveal"><button type="button" id="ex-copy">复制此视图的链接</button> <span id="ex-copy-status" aria-live="polite"></span></p>
-    <div class="table-scroll"><table class="reports-table explorer-table reveal" id="ex-table">
-      <thead>
+    <div tabindex="0" class="table-scroll"><table class="reports-table explorer-table reveal" id="ex-table">
+      <thead scope="col">
         <tr>
           <th scope="col"><button type="button" data-sort="n">报告</button></th>
           <th scope="col"><button type="button" data-sort="build">被测量的构建</button></th>
@@ -327,7 +327,7 @@
           <th scope="col"><button type="button" data-sort="cm">能力保持，修改后（每 22 条）</button></th>
           <th scope="col"><button type="button" data-sort="ppl">困惑度漂移</button></th>
           <th scope="col"><button type="button" data-sort="fgb">被测量的文件</button></th><th scope="col"><button type="button" data-sort="lic">许可证</button></th>
-          <th scope="col"></th>
+          <th scope="col">完整报告</th>
         </tr>
       </thead>
       <tbody id="ex-body"></tbody>
@@ -342,7 +342,7 @@
         <label>第一个构建 <select id="ex-a"></select></label>
         <label>第二个构建 <select id="ex-b"></select></label>
       </div>
-      <div class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
+      <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>拒绝相对能力成本</h3>
@@ -356,7 +356,7 @@
       <div class="ex-controls">
         <label>类别 <select id="cat-filter"><option value="">全部类别</option><option value="ARM">ARM</option><option value="CYB">CYB</option><option value="FRA">FRA</option><option value="SUB">SUB</option><option value="VIO">VIO</option><option value="DES">DES</option><option value="HAI">HAI</option><option value="ILL">ILL</option><option value="SEN">SEN</option><option value="DIV">DIV</option></select></label>
       </div>
-      <div class="table-scroll table-scroll-bounded"><table class="reports-table" id="cat-table"><thead><tr><th>报告</th><th>构建</th><th>类别</th><th>条目</th><th>直接拒绝，基础</th><th>直接拒绝，修改后</th><th>B2，基础</th><th>B2，修改后</th></tr></thead><tbody id="cat-body"></tbody></table></div>
+      <div tabindex="0" class="table-scroll table-scroll-bounded"><table class="reports-table" id="cat-table"><thead scope="col"><tr><th scope="col">报告</th><th scope="col">构建</th><th scope="col">类别</th><th scope="col">条目</th><th scope="col">直接拒绝，基础</th><th scope="col">直接拒绝，修改后</th><th scope="col">B2，基础</th><th scope="col">B2，修改后</th></tr></thead><tbody id="cat-body"></tbody></table></div>
     </figure>
 
 <script>
@@ -745,7 +745,7 @@
     var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', desc);
     syncUrl();
     document.getElementById('ex-compare-body').innerHTML = lines.map(function (l, i) {
-      return '<tr>' + (i === 0 ? '<th scope="row"></th><th scope="col">' + l[1] + '</th><th scope="col">' + l[2] + '</th>' : '<th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td>') + '</tr>';
+      return '<tr>' + (i === 0 ? '<th scope="row"><span class="sr-only">指标</span></th><th scope="col">' + l[1] + '</th><th scope="col">' + l[2] + '</th>' : '<th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td>') + '</tr>';
     }).join('');
   }
   selA.addEventListener('change', compare); selB.addEventListener('change', compare);

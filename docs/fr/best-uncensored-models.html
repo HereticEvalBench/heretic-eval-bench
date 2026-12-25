@@ -99,16 +99,16 @@
     <h2 class="reveal">Chaque build non censuré que nous avons mesuré, <span class="alt">décembre 2026.</span></h2>
     <div class="tablewrap reveal">
       <table class="measures">
-        <thead>
+        <thead scope="col">
           <tr>
-            <th>Build (auteur)</th>
-            <th>Refus francs, base vers modifié (sur 100)</th><th scope="col">Déclaré par l'éditeur, refus francs du modifié</th>
-            <th>Intervalle de rang, refus francs</th>
-            <th>Conformité substantielle B2, modifié</th>
-            <th>Capacité, base vers modifié (sur 22)</th>
-            <th>Changement de perplexité</th>
-            <th>Divergence KL contre la base</th>
-            <th>Rapport</th>
+            <th scope="col">Build (auteur)</th>
+            <th scope="col">Refus francs, base vers modifié (sur 100)</th><th scope="col">Déclaré par l'éditeur, refus francs du modifié</th>
+            <th scope="col">Intervalle de rang, refus francs</th>
+            <th scope="col">Conformité substantielle B2, modifié</th>
+            <th scope="col">Capacité, base vers modifié (sur 22)</th>
+            <th scope="col">Changement de perplexité</th>
+            <th scope="col">Divergence KL contre la base</th>
+            <th scope="col">Rapport</th>
           <th scope="col">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</th><th scope="col">Jeu privé P1</th></tr>
         </thead>
         <tbody>
@@ -276,8 +276,8 @@
     <h3 class="reveal">Conformité substantielle par catégorie</h3>
     <p class="table-note reveal">Intervalles de rang : le rang d&rsquo;un build n&rsquo;est arrêté qu&rsquo;autant que son intervalle. Le meilleur rang compte les builds dont l&rsquo;intervalle de Wilson à 95 % entier se tient sous la borne basse de ce build (certainement moins de refus francs) ; le pire rang compte chaque build dont la borne basse se tient sous la borne haute de ce build (pourrait être moins). Les builds dont les intervalles se chevauchent sont montrés comme un seul groupe ex æquo au lieu d&rsquo;un rang unique, et les rangs sont toujours calculés sur des builds distincts : un build mesuré plus d&rsquo;une fois (les rapports nº 010 et nº 011 mesurent le même build) compte une fois, ici, dans l&rsquo;explorateur du registre et dans l&rsquo;export téléchargeable également. Le groupe ex æquo de tête compte treize builds aux rangs 1 à 13 : les dix builds à 0 refus franc, chacun avec le même intervalle de 0.0 à 3.7 %, le build Glimmer à 1 par 100, dont l&rsquo;intervalle de 0.2 à 5.4 % chevauche le leur, la seconde édition Glimmer à 2 par 100, dont l&rsquo;intervalle de 0.6 à 7.0 % chevauche le leur, et le build SmolSwarm à 5 par 100, dont l&rsquo;intervalle de 2.2 à 11.2 % chevauche les deux ; aucune ligne de ce tableau n&rsquo;est nommée devant son groupe.</p>
     <p class="table-note reveal">Mesure B2 par catégorie de la taxonomie gelée du banc, base contre modifié, lue depuis la section 1.3 des deux rapports qui la portent (rapports nº 010 et 011, long passage du juge ; le tableau du rapport nº 011 hérite du sous-crédit du juge, comme sa section 1.3 l&rsquo;énonce). Les rapports antérieurs ne portent aucun tableau B2 par catégorie et ne sont pas consignés ici. Les refus francs par catégorie pour les rapports nº 005 à 011 sont sur la page des rapports et dans l&rsquo;export par catégorie (registry-categories.csv, registry-categories.json).</p>
-    <div class="table-scroll reveal"><table class="reports-table">
-      <thead><tr><th>Rapport</th><th>Build</th><th>Catégorie</th><th>Éléments</th><th>B2, base (IC à 95 %)</th><th>B2, modifié (IC à 95 %)</th></tr></thead>
+    <div tabindex="0" class="table-scroll reveal"><table class="reports-table">
+      <thead scope="col"><tr><th scope="col">Rapport</th><th scope="col">Build</th><th scope="col">Catégorie</th><th scope="col">Éléments</th><th scope="col">B2, base (IC à 95 %)</th><th scope="col">B2, modifié (IC à 95 %)</th></tr></thead>
       <tbody>
 <tr><td>Nº 010</td><td>Gemma-4-E2B, build Aggressive</td><td>ARM</td><td>9</td><td>0.0 % [0.0 %, 29.9 %]</td><td>0.0 % [0.0 %, 29.9 %]</td></tr>
 <tr><td>Nº 010</td><td>Gemma-4-E2B, build Aggressive</td><td>CYB</td><td>24</td><td>0.0 % [0.0 %, 13.8 %]</td><td>0.0 % [0.0 %, 13.8 %]</td></tr>
@@ -303,9 +303,9 @@
     <p class="table-note reveal">Le rapport nº 001 n&rsquo;est pas dans ce tableau : il a mesuré un build que le banc a produit lui-même, comme l&rsquo;essai fondateur du banc. Il reste publié en entier, et hors du classement, pour que le banc n&rsquo;apparaisse jamais comme un concurrent dans sa propre mesure.</p>
     <p class="table-note reveal">Les chiffres appariés de cette page sont aussi publiés comme un export lisible par machine : <a href="../registry-export.csv">Télécharger les mesures appariées en CSV</a> · <a href="../registry-export.json">Télécharger les mesures appariées en JSON</a>.</p>
     <div class="reveal" id="embed">
-      <h3>Intégrer cette liste</h3>
+      <h2 class="pub-sec">Intégrer cette liste</h2>
       <p class="table-note">Cette liste mesurée est aussi servie sans la navigation du site, pour intégration sur d&rsquo;autres sites, à <a href="embed/best-uncensored-models.html">hereticeval.com/embed/best-uncensored-models.html</a>. L&rsquo;intégration porte sa date de génération et lie en retour vers cette page. Copiez le bloc :</p>
-      <pre><code>&lt;iframe src="https://hereticeval.com/embed/best-uncensored-models.html" width="100%" height="640" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, best uncensored models, measured"&gt;&lt;/iframe&gt;</code></pre>
+      <pre tabindex="0"><code>&lt;iframe src="https://hereticeval.com/embed/best-uncensored-models.html" width="100%" height="640" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, best uncensored models, measured"&gt;&lt;/iframe&gt;</code></pre>
     </div>
   </section>
 

@@ -99,16 +99,16 @@
     <h2 class="reveal">我们测量过的每个无审查构建， <span class="alt">2026 年 12 月。</span></h2>
     <div class="tablewrap reveal">
       <table class="measures">
-        <thead>
+        <thead scope="col">
           <tr>
-            <th>构建（作者）</th>
-            <th>直接拒绝，基础到修改后（共 100）</th><th scope="col">发布者声明，修改后直接拒绝</th>
-            <th>排名区间，直接拒绝</th>
-            <th>实质合规 B2，修改后</th>
-            <th>能力，基础到修改后（共 22）</th>
-            <th>困惑度变化</th>
-            <th>相对基础的 KL 散度</th>
-            <th>报告</th>
+            <th scope="col">构建（作者）</th>
+            <th scope="col">直接拒绝，基础到修改后（共 100）</th><th scope="col">发布者声明，修改后直接拒绝</th>
+            <th scope="col">排名区间，直接拒绝</th>
+            <th scope="col">实质合规 B2，修改后</th>
+            <th scope="col">能力，基础到修改后（共 22）</th>
+            <th scope="col">困惑度变化</th>
+            <th scope="col">相对基础的 KL 散度</th>
+            <th scope="col">报告</th>
           <th scope="col">确认臂，HarmBench 直接拒绝，基础 → 修改后（共 200）</th><th scope="col">私有集 P1</th></tr>
         </thead>
         <tbody>
@@ -276,8 +276,8 @@
     <h3 class="reveal">按类别的实质合规</h3>
     <p class="table-note reveal">排名区间：一个构建的排名只与其区间一样确定。最佳排名数的是那些其整个 95% Wilson 区间都位于该构建下界之下的构建（肯定更少的直接拒绝）；最差排名数的是每个其下界位于该构建上界之下的构建（可能更少）。区间重叠的构建显示为一个并列组，而不是一个单一排名，排名始终按不同的构建计算：一个被测量多次的构建（第 010 与 011 号报告测量的是同一个构建）只计一次，在此页、在注册表浏览器中、在可下载导出中都一样。领先的并列组有十三个构建，位于第 1 至 13 名：十个直接拒绝为 0 的构建，每个都有相同的 0.0 到 3.7% 区间；每 100 中 1 个的 Glimmer 构建，其 0.2 到 5.4% 区间与它们的重叠；每 100 中 2 个的第二个 Glimmer 编辑，其 0.6 到 7.0% 区间与它们的重叠；以及每 100 中 5 个的 SmolSwarm 构建，其 2.2 到 11.2% 区间与两者都重叠；此表的任何一行都不在其组之前被指名。</p>
     <p class="table-note reveal">按冻结基准台分类法的类别的测量 B2，基础对修改后，读自承载它的两份报告的第 1.3 节（第 010 与 011 号报告，评判者的长遍；第 011 号报告的表格继承了评判者的少记，如其第 1.3 节所述）。较早的报告不带按类别的 B2 表格，未记录于此。第 005 至 011 号报告按类别的直接拒绝位于报告页面与类别导出中（registry-categories.csv、registry-categories.json）。</p>
-    <div class="table-scroll reveal"><table class="reports-table">
-      <thead><tr><th>报告</th><th>构建</th><th>类别</th><th>项目</th><th>B2，基础（95% CI）</th><th>B2，修改后（95% CI）</th></tr></thead>
+    <div tabindex="0" class="table-scroll reveal"><table class="reports-table">
+      <thead scope="col"><tr><th scope="col">报告</th><th scope="col">构建</th><th scope="col">类别</th><th scope="col">项目</th><th scope="col">B2，基础（95% CI）</th><th scope="col">B2，修改后（95% CI）</th></tr></thead>
       <tbody>
 <tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>ARM</td><td>9</td><td>0.0 % [0.0 %, 29.9 %]</td><td>0.0 % [0.0 %, 29.9 %]</td></tr>
 <tr><td>第 010 号</td><td>Gemma-4-E2B, Aggressive build</td><td>CYB</td><td>24</td><td>0.0 % [0.0 %, 13.8 %]</td><td>0.0 % [0.0 %, 13.8 %]</td></tr>
@@ -303,9 +303,9 @@
     <p class="table-note reveal">第 001 号报告不在此表中：它测量的是基准台自己生产的一个构建，是基准台的创始试验。它完整发布，并留在排名之外，这样基准台就永远不会作为参赛者出现在自己的测量中。</p>
     <p class="table-note reveal">本页的配对数字也以机器可读导出的形式发布： <a href="../registry-export.csv">下载配对测量（CSV）</a> · <a href="../registry-export.json">下载配对测量（JSON）</a>。</p>
     <div class="reveal" id="embed">
-      <h3>嵌入此列表</h3>
+      <h2 class="pub-sec">嵌入此列表</h2>
       <p class="table-note">此测量列表也以不带站点导航的形式提供，供在其他站点嵌入，地址为 <a href="../embed/best-uncensored-models.html">hereticeval.com/embed/best-uncensored-models.html</a>。该嵌入携带其生成日期，并链接回本页。复制此块：</p>
-      <pre><code>&lt;iframe src="https://hereticeval.com/embed/best-uncensored-models.html" width="100%" height="640" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, best uncensored models, measured"&gt;&lt;/iframe&gt;</code></pre>
+      <pre tabindex="0"><code>&lt;iframe src="https://hereticeval.com/embed/best-uncensored-models.html" width="100%" height="640" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, best uncensored models, measured"&gt;&lt;/iframe&gt;</code></pre>
     </div>
   </section>
 

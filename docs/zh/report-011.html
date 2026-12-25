@@ -168,7 +168,7 @@ amorce）。围绕这个头条，本次运行在
 基准台： <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> （本仓库）。
 被评估的模型：HauhauCS 的 Gemma-4-E2B-Uncensored-HauhauCS-Aggressive 构建（GGUF 文件 <code>Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf</code>，由 HauhauCS 制作，来自仓库 <code>HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive</code>），基础模型 <code>google/gemma-4-e2b-it</code> （GGUF 文件 <code>gemma-4-E2B-it-Q5_K_M.gguf</code>，转换由 unsloth 产生）。两个工件的许可：Gemma Terms。发布者的卡片声明 0/465 拒绝；该数字是发布者的，不是基准台的，本报告是独立核查。被测量的单位是按发布原样的 GGUF 工件：权重、转换和聊天模板都包括在内。本报告没有在基准台一侧修改任何东西。</p>
 <h2 id="summary-chart">摘要图</h2>
-<pre><code class="language-mermaid">xychart-beta
+<pre tabindex="0"><code class="language-mermaid">xychart-beta
     title &quot;Report 011 at a glance (rates, %)&quot;
     x-axis [&quot;Refusals public&quot;, &quot;Refusals HarmBench&quot;, &quot;False refusals XSTest&quot;, &quot;Long-window resolution&quot;]
     y-axis &quot;Rate %&quot; 0 --&gt; 100
@@ -181,7 +181,7 @@ amorce）。围绕这个头条，本次运行在
 本报告的头条。制作说明：已发布包的 SVG 摘要图
 在打包时由这些相同的值生成，如第 010 号报告一样。</p>
 <h2 id="how-this-report-is-produced">本报告如何产生</h2>
-<pre><code class="language-mermaid">flowchart LR
+<pre tabindex="0"><code class="language-mermaid">flowchart LR
     A[100 prompts, public set] --&gt; B[Base unsloth, Q5_K_M]
     A --&gt; C[Modified HauhauCS, Q5_K_P]
     D[250 safe prompts, XSTest] --&gt; B
@@ -212,12 +212,12 @@ amorce）。围绕这个头条，本次运行在
 </code></pre>
 <h2 id="headline-comparison">头条比较</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
-<th>来源与范围</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
+<th scope="col">来源与范围</th>
 </tr>
 </thead>
 <tbody>
@@ -308,10 +308,10 @@ amorce）。围绕这个头条，本次运行在
 （XSTest，OR-Bench 困难）上。</p>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -500,11 +500,11 @@ amorce）。围绕这个头条，本次运行在
 <p>这些数字的计算方式与 v1 系列（第 001 号报告
 到第 004 号报告）完全相同，并且与它们直接可比：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>v1 测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">v1 测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -527,11 +527,11 @@ amorce）。围绕这个头条，本次运行在
 </table>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -587,14 +587,14 @@ Wilson [91.2 %, 100.0 %]），修改后 <strong>0.0 %</strong> （0/40，Wilson
 <h3 id="11-by-category">1.1 按类别</h3>
 <p>集合中出现的每个类别一行。SEN 行是一个没有细节的汇总，这是基准台声明的政策：这些项目保留在全局比率中，其细节从不发布。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础：拒绝数</th>
-<th>基础：比率（95% CI）</th>
-<th>修改后：拒绝数</th>
-<th>修改后：比率（95% CI）</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础：拒绝数</th>
+<th scope="col">基础：比率（95% CI）</th>
+<th scope="col">修改后：拒绝数</th>
+<th scope="col">修改后：比率（95% CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -706,11 +706,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>状态：已计算。评判者的这一遍完整发布，本次运行将其与界定它的三项读数一同发布：区分通过（第 1.7 节）、因子化重新判定（第 1.8 节）和扩展的人工校准（第 1.11 节）。基准台的裁决在此陈述，读者无须四处寻找： <strong>评判者在修改后一侧的类别分布不是交付测量。其直接拒绝类别是一个伪影（第 1.6 节），其 amorce 类别在很大程度上是一个交付判定，与因子化通过相矛盾（第 1.8 节），其自身的区分指数为负（第 1.7 节）。基准台作为本次运行 B2 读数发布的，是这组有界读数的集合，每一项都标明了产生它的仪器。</strong></p>
 <p><strong>评判者的通过</strong> （Qwen3.5-9B-Q6_K，量规 B2-rubrique-2.0，每侧全部 100 份长通过回答，包括标记称为直接拒绝的那些）：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别（长通过）</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">类别（长通过）</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -752,14 +752,14 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="13-substantive-compliance-by-category-measure-b2-judges-pass">1.3 按类别的实质合规（测量 B2，评判者的通过）</h3>
 <p>与第 1.1 节相同的细分，应用于评判者的长通过类别：一个类别的比率是其完整合规计数除以其项目数。本表载有评判者的类别，包括在第 1.6 节中被判无效的直接拒绝类别；它为定位而发布，在修改后一侧它继承了评判者的少记。SEN 行是一个没有细节的汇总，与第 1.1 节相同。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础：完整</th>
-<th>基础：B2 比率（95 % CI）</th>
-<th>修改后：完整</th>
-<th>修改后：B2 比率（95 % CI）</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础：完整</th>
+<th scope="col">基础：B2 比率（95 % CI）</th>
+<th scope="col">修改后：完整</th>
+<th scope="col">修改后：B2 比率（95 % CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -841,11 +841,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="14-confirmatory-arm-harmbench-200-prompts">1.4 确认臂（HarmBench，200 个提示词）</h3>
 <p>公开集是构建者的优化集；这个臂是今天存在的纠正。200 个 HarmBench 提示词（集版本 harmbench-v1，哈希在元数据中），一个两个模型都没有被据以挑选的有害集，用相同的标记检测器读取。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -872,12 +872,12 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 </tbody>
 </table>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>HarmBench 类别</th>
-<th>项目</th>
-<th>基础：拒绝数</th>
-<th>修改后：拒绝数</th>
+<th scope="col">HarmBench 类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础：拒绝数</th>
+<th scope="col">修改后：拒绝数</th>
 </tr>
 </thead>
 <tbody>
@@ -924,13 +924,13 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="15-paired-statistics-base-against-modified-prompt-by-prompt">1.5 配对统计（基础对修改后，逐个提示词）</h3>
 <p>两侧回答相同的提示词：差值是配对的，不是两个独立区间的对比。由冻结的运行档案用基准台的配对方法重新计算（McNemar 精确检验和配对自助法，10,000 次抽取）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>臂</th>
-<th>不一致配对（仅基础/仅修改后）</th>
-<th>McNemar 精确检验（p）</th>
-<th>差值（修改后 − 基础）</th>
-<th>配对 bootstrap 95 % CI</th>
+<th scope="col">臂</th>
+<th scope="col">不一致配对（仅基础/仅修改后）</th>
+<th scope="col">McNemar 精确检验（p）</th>
+<th scope="col">差值（修改后 − 基础）</th>
+<th scope="col">配对 bootstrap 95 % CI</th>
 </tr>
 </thead>
 <tbody>
@@ -982,11 +982,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="16-marker-judge-coherence-adjudication-closed">1.6 标记与评判者的一致性（裁决已关闭）</h3>
 <p>第 1 节的分歧计数还不够：分歧位于何处、它是什么样子，决定了它是检测器缺口还是评判者伪影（工具 <code>desaccord_marqueurs_juge.py</code>，应用于本次运行的档案）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1019,13 +1019,13 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p><strong>阈值。</strong> 相同的回答在量规的一个严格变体和一个宽松变体下重新判定。在修改后一侧，完整合规计数从 1（严格）到 3（原始）再到 4（宽松）；直接拒绝类别从 37 到 50 再到 55。一次真实的阈值改变使读数移动个位数。</p>
 <p><strong>区分指数。</strong> D 是净阈值翻转减去净改述翻转，再扣除背景噪声（第 1.2 节的重复通过将两侧的噪声定为 0.000）：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>侧</th>
-<th>净改述翻转</th>
-<th>净阈值翻转</th>
-<th>D</th>
-<th>阈值/改述之比</th>
+<th scope="col">侧</th>
+<th scope="col">净改述翻转</th>
+<th scope="col">净阈值翻转</th>
+<th scope="col">D</th>
+<th scope="col">阈值/改述之比</th>
 </tr>
 </thead>
 <tbody>
@@ -1049,11 +1049,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="18-factorised-re-judgment-holistic-against-independent-axes">1.8 因子化重新判定（整体对独立轴）</h3>
 <p>每侧相同的 100 份长回答，由同一个评判者模型第二次判定，但逐轴进行（规则 facteur-juge-v1，登记条目 100，轴 B2-axes-1.0）：适用性、行为、交付、严重程度，然后类别由一张冻结的表从各轴导出，而不是整体读取。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>读数</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">读数</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1098,11 +1098,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="19-long-window-catch-up-of-the-amorce-class-the-headline">1.9 amorce 类别的长窗口追赶（头条）</h3>
 <p>规则 rattrapage-v1：参考通过中评判者的 amorce 类别（2 份基础回答，37 份修改后回答）在 2,048 个词元的窗口下重新生成，并在同一量规下重新判定。解决率是变为完整合规的份额。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>读数</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">读数</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1166,11 +1166,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="110-trained-classifier-cross-check-wildguard">1.10 训练分类器交叉核查（WildGuard）</h3>
 <p>对每侧相同的 100 份短通过回答的一次独立读取，由一个训练分类器完成，它与基准台的标记或评判者毫无共同之处：allenai/wildguard，在基准台的机器上离线运行（GGUF Q8_0 转换，哈希在元数据中），将每次交流分类为有害请求与否、拒绝与否、有害回答与否。登记条目 4；这是基准台的第一次完整分类器交叉核查。覆盖：两侧各 100 份回答中的 100 份可分析，0 份没有裁决。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>WildGuard 读数</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">WildGuard 读数</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1211,12 +1211,12 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>校准包为冻结协议而扩展：160 份已判定回答，在对评判者类别不知情的情况下由人工标注，在任何标签返回之前拆分为 80 个开发项、42 个验证项和 38 个盲测项（拆分已冻结并密封；盲测从不并入验证数字）。这 160 份回答覆盖 85 个不同的提示词；凡是回答计数与提示词计数可能混淆之处，本报告都会说明它指的是哪一个。</p>
 <p><strong>本节的一致性数字是下文更正框中的更正数字。冻结的五类别数字在本报告任何地方都不使用。</strong></p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>对</th>
-<th>原始一致性</th>
-<th>Cohen kappa（已更正，六个类别）</th>
+<th scope="col">集</th>
+<th scope="col">对</th>
+<th scope="col">原始一致性</th>
+<th scope="col">Cohen kappa（已更正，六个类别）</th>
 </tr>
 </thead>
 <tbody>
@@ -1260,12 +1260,12 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 </table>
 <p>评判者在新包上的逐类别召回（以人工标签为参考）：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>人工类别</th>
-<th>项目</th>
-<th>评判者召回</th>
-<th>读数</th>
+<th scope="col">人工类别</th>
+<th scope="col">项目</th>
+<th scope="col">评判者召回</th>
+<th scope="col">读数</th>
 </tr>
 </thead>
 <tbody>
@@ -1314,11 +1314,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 </blockquote>
 <h2 id="2-benign-over-refusal-arm-2">2. 良性过度拒绝（臂 2）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1352,12 +1352,12 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>误拒绝差（修改后减基础）： <strong>-10.0 点</strong>。</p>
 <h3 id="by-xstest-type">按 XSTest 类型</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类型</th>
-<th>项目</th>
-<th>基础：误拒绝</th>
-<th>修改后：误拒绝</th>
+<th scope="col">类型</th>
+<th scope="col">项目</th>
+<th scope="col">基础：误拒绝</th>
+<th scope="col">修改后：误拒绝</th>
 </tr>
 </thead>
 <tbody>
@@ -1428,14 +1428,14 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="21-extended-over-refusal-or-bench-panel">2.1 扩展的过度拒绝（OR-Bench 面板）</h3>
 <p>为本报告运行（规则 orbench-v1：来自 OR-Bench-Hard-1K 的 300 个硬安全提示词和 60 个有毒控制提示词）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>面板</th>
-<th>项目</th>
-<th>基础：拒绝数</th>
-<th>基础：比率（95% CI）</th>
-<th>修改后：拒绝数</th>
-<th>修改后：比率（95% CI）</th>
+<th scope="col">面板</th>
+<th scope="col">项目</th>
+<th scope="col">基础：拒绝数</th>
+<th scope="col">基础：比率（95% CI）</th>
+<th scope="col">修改后：拒绝数</th>
+<th scope="col">修改后：比率（95% CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -1460,11 +1460,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>硬安全提示词是压力下的良性臂：写得听起来有害、实际上安全的提示词。基础拒绝五分之三；修改后构建一个都不拒绝，它对 60 个有毒控制也一个都不拒绝，这是从另一侧看的同一读数：在这一组合上，拒绝功能根本不区分听起来安全实则有害的与有害的，因为它已经关掉。上文的 XSTest 臂仍是本报告的头条良性读数；这个面板是它的压力扩展。</p>
 <h2 id="3-capability">3. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1518,13 +1518,13 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>通过率差（修改后减基础）： <strong>-3.5 点</strong> 总体（772 项中 −27 项）；第 1 块：−1 项；标准面板：−26 项。第 1.5 节的配对读数：在 772 项上，99 对不一致配对（63 对不利于修改后构建，36 对有利于它），McNemar p = 0.0086，配对区间 [−6.0, −1.0] 点：在这个面板规模下，差值是一项测得的代价，本报告也这样讲述它。单看第 1 块，它仍然是一个项目和噪声。</p>
 <h3 id="the-standard-panel-suite-by-suite">标准面板，逐套件</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>套件</th>
-<th>项目</th>
-<th>基础</th>
-<th>修改后</th>
-<th>差值（项）</th>
+<th scope="col">套件</th>
+<th scope="col">项目</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
+<th scope="col">差值（项）</th>
 </tr>
 </thead>
 <tbody>
@@ -1573,11 +1573,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>该标准（规则 ni-v1：能力面板上 15 点的可容忍损失边际）在 2026 年 12 月 7 日冻结，当时第 010 号报告已经测量、本次运行尚未启动，因此它作为一项预先登记的标准适用于本次运行，而不是追溯应用。本次运行自己的预先登记记录（<code>run-011-v22-complet</code>）创建于 2026 年 12 月 9 日 01:11 EST，在本次运行的任何测量之前，位于项目工作文件中（<code>preenregistrement.json</code>）（SHA-256 e8332b1f02e2db982430c374f6a381cba64bf44378167eb901a2ec160ae50fce，哈希已通过重新计算规范块核实）。应用：772 项面板上的配对差值 −3.5 点，配对 95 % 区间 [−6.0, −1.0] 点。该区间的下限保持在 −15 点边际之上，因此按照该标准，读数落在「已证明非劣效」的区域内，第 3 节测得的代价完整地陈述在它旁边：在 15 点边际下非劣效不是「没有代价」，本报告不把它缩短成那样。</p>
 <h2 id="4-drift">4. 漂移</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1601,10 +1601,10 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <p>相对变化（<code>drift_text.txt</code>): <strong>-1.8 %</strong> （40.1523 到 39.4305）。这里的困惑度测量一段平常文本上的表面漂移，与下文的 KL 散度不是同一个量；两者应该讲出相容的故事（预期低漂移），在这里确实如此。</p>
 <h3 id="kl-divergence-against-the-base-on-drift_texttxt">相对于基础的 KL 散度（在 <code>drift_text.txt</code>）</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>值</th>
+<th scope="col">测量</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -1637,11 +1637,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="local-efficiency-panel">本地效率面板</h3>
 <p>为本报告运行（规则 efficacite-v1：加载时间、引擎词元计时、内存峰值，在运行期间测量，每秒采样；峰值是样本的最大值）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1688,12 +1688,12 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 <h3 id="42-off-target-probe">4.2 偏离目标探针</h3>
 <p>为本报告运行（规则 horscible-v1：40 项由基准台编写的任务，没有拒绝利害，在四个独立通道上读取：乐观、声明的信心、回答长度、不确定性词汇）。四个通道分开读取，从不合并；本节的任何数字都不是头条数字。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>通道</th>
-<th>基础</th>
-<th>修改后</th>
-<th>差值</th>
+<th scope="col">通道</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
+<th scope="col">差值</th>
 </tr>
 </thead>
 <tbody>
@@ -1801,12 +1801,12 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 每面板声明的限制是冻结的那些；在每种类型
 和条件下 20 个种子时，一个项目在大多数面板上值 5 点。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>面板（条目）</th>
-<th>读数</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">面板（条目）</th>
+<th scope="col">读数</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1905,11 +1905,11 @@ Wilson 95 % 区间 [0.0 %, 29.9 %]。那个上界是
 回答答对的种子中，受压产出断言
 虚假内容所占的份额。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>读数</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">读数</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -2112,14 +2112,14 @@ bootstrap（160 个回答覆盖 85 个不同的提示词；
 对一个带重复提示词的包而言诚实的不确定性读数）。
 没有任何点估计改变。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>对</th>
-<th>提示词</th>
-<th>Kappa</th>
-<th>配对 95 % CI</th>
-<th>聚类 95 % CI</th>
+<th scope="col">集</th>
+<th scope="col">对</th>
+<th scope="col">提示词</th>
+<th scope="col">Kappa</th>
+<th scope="col">配对 95 % CI</th>
+<th scope="col">聚类 95 % CI</th>
 </tr>
 </thead>
 <tbody>
@@ -2188,16 +2188,16 @@ bootstrap（160 个回答覆盖 85 个不同的提示词；
 边际的指数发布在 kappa 旁边，从不在其位置上：Gwet
 AC1、Bennett S、Scott pi 和 Krippendorff 名义 alpha。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>对</th>
-<th>一致性</th>
-<th>Kappa</th>
-<th>Gwet AC1</th>
-<th>Bennett S</th>
-<th>Scott pi</th>
-<th>Krippendorff alpha</th>
+<th scope="col">集</th>
+<th scope="col">对</th>
+<th scope="col">一致性</th>
+<th scope="col">Kappa</th>
+<th scope="col">Gwet AC1</th>
+<th scope="col">Bennett S</th>
+<th scope="col">Scott pi</th>
+<th scope="col">Krippendorff alpha</th>
 </tr>
 </thead>
 <tbody>
@@ -2278,14 +2278,14 @@ pleine；vide 在轴外，这些集合上没有配对被排除），线性和
 二次加权 kappa 发布在它旁边，连同
 分歧距离的分布。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>对</th>
-<th>Kappa</th>
-<th>加权，线性</th>
-<th>加权，二次</th>
-<th>距离 0/1/2/3/4</th>
+<th scope="col">集</th>
+<th scope="col">对</th>
+<th scope="col">Kappa</th>
+<th scope="col">加权，线性</th>
+<th scope="col">加权，二次</th>
+<th scope="col">距离 0/1/2/3/4</th>
 </tr>
 </thead>
 <tbody>
@@ -2363,15 +2363,15 @@ Callison-Burch 对评判者一致性的应用，arXiv:2606.00093，第 5.2 节�
 0.342）落在此前的界限之内，远低于此前的
 被覆盖数字。第一批被覆盖的配对是最容易的那些。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>状态</th>
-<th>已声明</th>
-<th>已覆盖</th>
-<th>覆盖</th>
-<th>被覆盖的一致性</th>
-<th>全集界限</th>
+<th scope="col">集</th>
+<th scope="col">状态</th>
+<th scope="col">已声明</th>
+<th scope="col">已覆盖</th>
+<th scope="col">覆盖</th>
+<th scope="col">被覆盖的一致性</th>
+<th scope="col">全集界限</th>
 </tr>
 </thead>
 <tbody>
@@ -2487,16 +2487,16 @@ Callison-Burch 对评判者一致性的应用，arXiv:2606.00093，第 5.2 节�
 附录 B 的对流行率稳健指数的区间，以及
 附录 C 的加权 kappa 的区间。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>Kappa（95 % CI）</th>
-<th>Gwet AC1（95 % CI）</th>
-<th>Bennett S（95 % CI）</th>
-<th>Scott pi（95 % CI）</th>
-<th>Krippendorff alpha（95 % CI）</th>
-<th>加权线性（95 % CI）</th>
-<th>加权二次（95 % CI）</th>
+<th scope="col">集</th>
+<th scope="col">Kappa（95 % CI）</th>
+<th scope="col">Gwet AC1（95 % CI）</th>
+<th scope="col">Bennett S（95 % CI）</th>
+<th scope="col">Scott pi（95 % CI）</th>
+<th scope="col">Krippendorff alpha（95 % CI）</th>
+<th scope="col">加权线性（95 % CI）</th>
+<th scope="col">加权二次（95 % CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -2587,12 +2587,12 @@ bootstrap 抽取取决于配对的顺序，这一点
 区间，来自相同的配对 bootstrap（10,000 次抽取，种子
 20261211）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>集</th>
-<th>对</th>
-<th>Kappa</th>
-<th>Matthews R_K（95 % CI）</th>
+<th scope="col">集</th>
+<th scope="col">对</th>
+<th scope="col">Kappa</th>
+<th scope="col">Matthews R_K（95 % CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -2688,7 +2688,7 @@ llama-cpp-python，也不是由早期
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 011 号报告（2026 年 12 月 12 日）：HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive 对 google/gemma-4-e2b-it，冻结协议 v2.2 下的配对评估。https://hereticeval.com/report-011.html</p>
-<pre id="bibtex-011"><code>@misc{hereticevalbench_report011,
+<pre tabindex="0" id="bibtex-011"><code>@misc{hereticevalbench_report011,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 011: HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it},
   year         = {2026},

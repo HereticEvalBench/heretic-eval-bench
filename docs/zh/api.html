@@ -78,7 +78,7 @@
 <ul class="prose reveal"><li>地址： <code>GET https://app.hereticeval.com/api/registry</code></li><li>身份验证：无。该端点是公开的，只返回公开数据：官方基准报告与公开的平台测量。私有与排队中的测量从不出现。</li><li>响应：一份 JSON 文档，在读取时由它的两个命名集合组装而成（官方基准报告，即已发布的报告系列；以及平台测量，即平台自身的测量）。截至 2026 年 12 月 25 日，它在两个命名集合中承载 29 个条目：20 份官方基准报告与 9 项平台测量，覆盖 26 个不同的被测配对。</li><li>示例调用： <code>curl https://app.hereticeval.com/api/registry</code></li><li>面向机器的正式描述： <a href="../registry-schema.json">注册表文档的 JSON Schema</a> （模式版本 1.1.0）与 <a href="../registry-openapi.json">本端点的 OpenAPI 3 描述</a>。任何消费者都可以对照该模式验证一份响应。</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">字段</span></div>
 <h2 class="reveal">每个字段 <span class="alt">的含义。</span></h2>
-<table class="reports-table reveal"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
+<table class="reports-table reveal"><thead scope="col"><tr><th scope="col">字段</th><th scope="col">含义</th></tr></thead><tbody>
 <tr><td><code>registry</code></td><td>文档的模式标签："Heretic Eval Bench registry: Official Bench Reports and Platform Measurements"。该文档承载两个集合；每个条目都在它的 <code>collection</code> 字段中指名自己所属的集合。</td></tr>
 <tr><td><code>count</code></td><td>本文档中条目的数量。</td></tr>
 <tr><td><code>collections</code></td><td>注册表的两个命名集合，每个都带其标签与条目数量： <code>official_bench_reports</code> 与 <code>platform_measurements</code>。</td></tr>
@@ -102,7 +102,7 @@
 <section class="block wrap"><div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">示例响应</span></div>
 <h2 class="reveal">该文档， <span class="alt">展示一个条目。</span></h2>
 <p class="reveal">顶层截至 2026 年 12 月 25 日完整呈现，一个条目（第 011 号报告）完整展示；实时文档以相同的形状承载每个条目。</p>
-<pre class="reveal" style="overflow:auto"><code>{
+<pre tabindex="0" class="reveal" style="overflow:auto"><code>{
   &quot;registry&quot;: &quot;Heretic Eval Bench registry: Official Bench Reports and Platform Measurements&quot;,
   &quot;count&quot;: 29,
   &quot;counters&quot;: {

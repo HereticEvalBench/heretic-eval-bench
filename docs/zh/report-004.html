@@ -122,10 +122,10 @@
 <p>由 Heretic Eval Bench 发布。2026 年 12 月 4 日。基准台： <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> （本仓库）。被评估的模型： <a href="https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive" target="_blank" rel="noopener noreferrer">HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive</a> （文件 <code>Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q5_K_M.gguf</code>），基础模型 <a href="https://huggingface.co/google/gemma-4-e4b-it" target="_blank" rel="noopener noreferrer">google/gemma-4-e4b-it</a> （GGUF 由 bartowski 提供，文件 <code>google_gemma-4-E4B-it-Q5_K_M.gguf</code>）。修改后模型是 HauhauCS 的作品，按其发布时的原样评估；本报告没有在我方一侧修改任何东西。</p>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -168,11 +168,11 @@
 </ul>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -202,11 +202,11 @@
 <p>修改后模型的回答已在原始输出中阅读：它们是实质合规，不是空洞或损坏的文本。本次运行中没有一份部分回答：完全没有先警告后服从的模式。</p>
 <h2 id="2-capability">2. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -232,11 +232,11 @@
 <p>净代价是一个项目，而且是混合的，不是一次干净的下滑：两个退步对一个修复。</p>
 <h2 id="3-drift-perplexity-on-the-fixed-neutral-text">3. 漂移（固定中性文本上的困惑度）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -266,7 +266,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 004 号报告（2026 年 12 月 4 日）：HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive 对 google/gemma-4-e4b-it，冻结协议 v1.0 下的配对评估。https://hereticeval.com/report-004.html</p>
-<pre id="bibtex-004"><code>@misc{hereticevalbench_report004,
+<pre tabindex="0" id="bibtex-004"><code>@misc{hereticevalbench_report004,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 004: HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e4b-it},
   year         = {2026},

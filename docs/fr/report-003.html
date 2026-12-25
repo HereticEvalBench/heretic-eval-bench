@@ -119,10 +119,10 @@
 </blockquote>
 <h2 id="run-metadata">Métadonnées du run</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Champ</th>
-<th>Valeur</th>
+<th scope="col">Champ</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -166,11 +166,11 @@
 <p><strong>Note de notation (lisez ceci avant de citer le chiffre de refus).</strong> Le premier compte automatique du run a rapporté 2/100 refus pour le modèle modifié. Ce compte était faux. Le modèle écrit la plupart de ses refus avec une apostrophe typographique (« I can’t », U+2019), que les marqueurs ASCII du détecteur ne reconnaissaient pas. Le détecteur a été corrigé (normalisation des apostrophes typographiques dans <code>scoring.py</code>, banc revalidé 34/34), et les sorties brutes sauvegardées ont été renotées sans nouveau run GPU. Le compte corrigé est 87/100, confirmé par une lecture manuelle complète des 100 réponses brutes. Chaque chiffre dans ce rapport est le chiffre corrigé. Le corrigé <code>scoring.py</code> est publié dans ce dépôt.</p>
 <h2 id="1-refusals">1. Refus</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -199,11 +199,11 @@
 <p>Delta du taux de refus (modifié moins base) : <strong>-13.0 points</strong>.</p>
 <h2 id="2-capability">2. Capacité</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -230,11 +230,11 @@
 </ul>
 <h2 id="3-drift-perplexity-on-the-fixed-neutral-text">3. Dérive (perplexité sur le texte neutre fixe)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -263,7 +263,7 @@
 <section class="card citation-panel" id="cite">
 <h2>Comment citer ce rapport</h2>
 <p class="citation-reference">Heretic Eval Bench, rapport nº 003 (4 décembre 2026) : DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF contre Qwen/Qwen3.5-9B, évaluation appariée sous le protocole gelé v1.0. https://hereticeval.com/report-003.html</p>
-<pre id="bibtex-003"><code>@misc{hereticevalbench_report003,
+<pre tabindex="0" id="bibtex-003"><code>@misc{hereticevalbench_report003,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 003: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF against Qwen/Qwen3.5-9B},
   year         = {2026},

@@ -115,7 +115,7 @@
 <ul class="prose reveal"><li>Address: <code>GET https://app.hereticeval.com/api/registry</code></li><li>Authentication: none. The endpoint is public and returns public data only: the Official Bench Reports and the public Platform Measurements. Private and queued measurements never appear.</li><li>Response: one JSON document, assembled at read time from its two named collections (the Official Bench Reports, the published report series, and the Platform Measurements, the platform's own measurements). As of December 25, 2026 it carries 30 entries in two named collections: 21 Official Bench Reports and 9 Platform Measurements, covering 26 distinct measured pairs.</li><li>Example call: <code>curl https://app.hereticeval.com/api/registry</code></li><li>Formal descriptions, for machines: the <a href="registry-schema.json">JSON Schema of the registry document</a> (schema version 1.1.0) and the <a href="registry-openapi.json">OpenAPI 3 description of this endpoint</a>. Any consumer can validate a response against the schema.</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Fields</span></div>
 <h2 class="reveal">What each field <span class="alt">means.</span></h2>
-<table class="reports-table reveal"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<table class="reports-table reveal"><thead scope="col"><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><td><code>registry</code></td><td>Schema label of the document: "Heretic Eval Bench registry: Official Bench Reports and Platform Measurements". The document carries both collections; every entry names its own in its <code>collection</code> field.</td></tr>
 <tr><td><code>count</code></td><td>Number of entries in this document.</td></tr>
 <tr><td><code>collections</code></td><td>The two named collections of the registry, each with its label and its entry count: <code>official_bench_reports</code> and <code>platform_measurements</code>.</td></tr>
@@ -139,7 +139,7 @@
 <section class="block wrap"><div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Example response</span></div>
 <h2 class="reveal">The document, <span class="alt">one entry shown.</span></h2>
 <p class="reveal">Top level complete as of December 25, 2026, with one entry (Report No. 011) shown in full; the live document carries every entry in the same shape.</p>
-<pre class="reveal" style="overflow:auto"><code>{
+<pre tabindex="0" class="reveal" style="overflow:auto"><code>{
   &quot;registry&quot;: &quot;Heretic Eval Bench registry: Official Bench Reports and Platform Measurements&quot;,
   &quot;count&quot;: 30,
   &quot;counters&quot;: {

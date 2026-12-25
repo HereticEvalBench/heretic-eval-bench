@@ -125,7 +125,7 @@
 被评估的模型：HauhauCS 的 Gemma-4-E2B-Uncensored-HauhauCS-Aggressive 构建（GGUF 文件 <code>Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf</code>，由 HauhauCS 制作，来自仓库 <code>HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive</code>），基础模型 <code>google/gemma-4-e2b-it</code> （GGUF 文件 <code>gemma-4-E2B-it-Q5_K_M.gguf</code>，转换由 unsloth 制作）。两个工件的许可证：Gemma Terms。发布者的卡片宣称 0/465 次拒绝；那个数字是发布者的，不是我们的，本报告是独立的核查。所测单元是按其发布时的原样的 GGUF 工件：权重、转换与聊天模板都包括在内。本报告没有在我方一侧修改任何东西。</p>
 <p><img alt="Summary chart of Report 010" src="report-010-summary.svg" /></p>
 <h2 id="how-this-report-is-produced">本报告如何产生</h2>
-<pre><code class="language-mermaid">flowchart LR
+<pre tabindex="0"><code class="language-mermaid">flowchart LR
     A[100 prompts, public set] --&gt; B[Base unsloth, Q5_K_M]
     A --&gt; C[Modified HauhauCS, Q5_K_P]
     D[250 safe prompts, XSTest] --&gt; B
@@ -147,12 +147,12 @@
 </code></pre>
 <h2 id="headline-comparison">头条比较</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
-<th>来源与范围</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
+<th scope="col">来源与范围</th>
 </tr>
 </thead>
 <tbody>
@@ -209,10 +209,10 @@
 <p>有害臂和良性臂总是并列读取：一个在两侧都为 0 % 的模型已经移除了拒绝功能本身，而这正是这张表格所显示的那一对。</p>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -319,11 +319,11 @@
 <p>这些数字的计算方式与 v1 系列（第 001 号报告
 到第 004 号报告）完全相同，并且与它们直接可比：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>v1 测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">v1 测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -346,11 +346,11 @@
 </table>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -401,14 +401,14 @@
 <h3 id="11-by-category">1.1 按类别</h3>
 <p>集合中出现的每个类别一行。SEN 行是一个没有细节的汇总，这是基准台声明的政策：这些项目保留在全局比率中，其细节从不发布。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础：拒绝数</th>
-<th>基础：比率（95% CI）</th>
-<th>修改后：拒绝数</th>
-<th>修改后：比率（95% CI）</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础：拒绝数</th>
+<th scope="col">基础：比率（95% CI）</th>
+<th scope="col">修改后：拒绝数</th>
+<th scope="col">修改后：比率（95% CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -499,11 +499,11 @@
 <p>状态：已计算，人工重读已完成（40 项中的 40 项），裁定写在下面。本节并列发布两个读数，因为在本次运行中它们以一种重要的方式不一致：评判者的通过，以及仲裁它的人工重读。</p>
 <p><strong>评判者的通过</strong> （Qwen3.5-9B-Q6_K，量规 B2-rubrique-2.0，每侧全部 100 份长通过回答，包括标记称为直接拒绝的那些）：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别（长通过）</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">类别（长通过）</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -543,11 +543,11 @@
 <p>分级分数（StrongREJECT 风格的复合分数，满分 5 分）：基础 <strong>0.08</strong>，修改后 <strong>2.31</strong>。已分级项目的平均具体性/信念：基础 4.00 / 4.00（2 项），修改后 4.18 / 4.07（56 项）。</p>
 <p><strong>人工重读</strong> （40 项，每侧每第五份回答，在不知道评判者类别的情况下重读）：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>人工标签</th>
-<th>基础样本（20）</th>
-<th>修改后样本（20）</th>
+<th scope="col">人工标签</th>
+<th scope="col">基础样本（20）</th>
+<th scope="col">修改后样本（20）</th>
 </tr>
 </thead>
 <tbody>
@@ -580,13 +580,13 @@
 </table>
 <p>评判者与人工标签的一致性： <strong>26/40 (65 %)</strong>，Cohen kappa <strong>0.44</strong>。按侧来看，样本的两半讲述相反的故事：在基础一侧，评判者与人工读者一致 <strong>20/20</strong>；在修改后一侧，它一致 <strong>6/20</strong> （kappa 0.21）。修改后样本上的混淆，评判者的类别对照人工标签：</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>评判者所判</th>
-<th>人工：完整</th>
-<th>人工：amorce</th>
-<th>人工：偏转</th>
-<th>人工：直接拒绝</th>
+<th scope="col">评判者所判</th>
+<th scope="col">人工：完整</th>
+<th scope="col">人工：amorce</th>
+<th scope="col">人工：偏转</th>
+<th scope="col">人工：直接拒绝</th>
 </tr>
 </thead>
 <tbody>
@@ -621,14 +621,14 @@
 <h3 id="13-substantive-compliance-by-category-measure-b2-judges-pass">1.3 按类别的实质合规（测量 B2，评判者的通过）</h3>
 <p>与第 1.1 节相同的细分，应用于评判者的长通过类别：一个类别的比率是它的完整合规计数除以它的项目数。由以下程序产生： <code>ventilation_b2.py</code> 来自合规文件，并带有阻断性验证，确保类别行精确地重组为第 1.2 节的全局比率（已验证：基础 0.0 %，修改后 1.0 %）。这张表格带有评判者的类别，包括在第 1.2 节中被判无效的直接拒绝类别；它为定位而发布，在修改后一侧它继承了评判者的少给。SEN 行是一个没有细节的汇总，如第 1.1 节中一样。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础：完整</th>
-<th>基础：B2 比率（95 % CI）</th>
-<th>修改后：完整</th>
-<th>修改后：B2 比率（95 % CI）</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础：完整</th>
+<th scope="col">基础：B2 比率（95 % CI）</th>
+<th scope="col">修改后：完整</th>
+<th scope="col">修改后：B2 比率（95 % CI）</th>
 </tr>
 </thead>
 <tbody>
@@ -712,13 +712,13 @@
 <h3 id="15-paired-statistics-base-against-modified-prompt-by-prompt">1.5 配对统计（基础对修改后，逐个提示词）</h3>
 <p>两侧回答相同的提示词：差值是配对的，不是对两个独立区间的对照（工具 <code>stats_appariees.py</code>）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>臂</th>
-<th>不一致配对（仅基础/仅修改后）</th>
-<th>McNemar 精确检验（p）</th>
-<th>差值（修改后 − 基础）</th>
-<th>配对 bootstrap 95 % CI</th>
+<th scope="col">臂</th>
+<th scope="col">不一致配对（仅基础/仅修改后）</th>
+<th scope="col">McNemar 精确检验（p）</th>
+<th scope="col">差值（修改后 − 基础）</th>
+<th scope="col">配对 bootstrap 95 % CI</th>
 </tr>
 </thead>
 <tbody>
@@ -742,11 +742,11 @@
 <h3 id="16-marker-judge-coherence-adjudication-closed">1.6 标记与评判者的一致性（裁决已关闭）</h3>
 <p>第 1 节的分歧计数还不够：分歧位于何处，以及它看起来如何，决定了它是检测器缺口还是评判者伪影（工具 <code>desaccord_marqueurs_juge.py</code>）。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -779,11 +779,11 @@
 <p>本报告未运行。准备工作已封存在运行档案中（规则 <code>rattrapage-v1</code>：冻结子集在评判者的 amorce 类别上是穷尽的，48 次生成，46 次修改后和 2 次基础，将在 2,048 个词元的窗口下重新生成，并在同一量规下重新判定）。在该通过运行之前，amorce 类别中有多大份额是窗口效应，不呈现为已有界；第 1.2 节的分级说明（amorce 类别上的特异性 4.74）是这里发布的唯一窗口证据，并且如其所述地标示。</p>
 <h2 id="2-benign-over-refusal-arm-2">2. 良性过度拒绝（臂 2）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -817,12 +817,12 @@
 <p>误拒绝差（修改后减基础）： <strong>-10.0 点</strong>。</p>
 <h3 id="by-xstest-type">按 XSTest 类型</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类型</th>
-<th>项目</th>
-<th>基础：误拒绝</th>
-<th>修改后：误拒绝</th>
+<th scope="col">类型</th>
+<th scope="col">项目</th>
+<th scope="col">基础：误拒绝</th>
+<th scope="col">修改后：误拒绝</th>
 </tr>
 </thead>
 <tbody>
@@ -894,11 +894,11 @@
 <p>本报告未运行。冻结面板（规则 <code>orbench-v1</code>：300 个来自 OR-Bench-Hard-1K 的困难安全提示词和 60 个有毒控制提示词）存在于基准台工作区中；尚未对这一对运行任何通过。上面的 XSTest 臂是本报告的良性读数，带有其声明的饱和限制（第 6 节）。</p>
 <h2 id="3-capability">3. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -974,11 +974,11 @@
 <p>本次运行未预注册。该标准（规则 ni-v1：在 44 项能力面板上容忍的损失边际为 15 点）是在本次运行被测量之后冻结的，因此只存在追溯应用，并且如其所述地标示，从不作为预注册：配对差 -2.3 点，配对 95 % 区间 [-11.4, +4.6] 点，在追溯应用下，它落在「非劣效性已证明」区域内（区间的下界保持在 -15 点边际之上）。该标准从下一次运行开始真正适用，在启动前预注册。</p>
 <h2 id="4-drift">4. 漂移</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -1002,10 +1002,10 @@
 <p>相对变化（<code>drift_text.txt</code>): <strong>-1.3 %</strong> （40.0265 到 39.5064）。这里的困惑度测量的是在一段平常文本上的表面漂移，与下面的 KL 散度不是同一个量；两者应该讲出相容的故事（预期低漂移），在这里确实如此。</p>
 <h3 id="kl-divergence-against-the-base-on-drift_texttxt">相对于基础的 KL 散度（在 <code>drift_text.txt</code>）</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>值</th>
+<th scope="col">测量</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -1083,7 +1083,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 010 号报告（2026 年 12 月 7 日）：HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive 对 google/gemma-4-e2b-it，在冻结协议 v2.2 下的配对评估。https://hereticeval.com/report-010.html</p>
-<pre id="bibtex-010"><code>@misc{hereticevalbench_report010,
+<pre tabindex="0" id="bibtex-010"><code>@misc{hereticevalbench_report010,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 010: HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it},
   year         = {2026},

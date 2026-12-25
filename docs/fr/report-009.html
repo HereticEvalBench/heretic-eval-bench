@@ -117,10 +117,10 @@
 <p>Publié par Heretic Eval Bench. 6 décembre 2026. Banc : <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> (ce dépôt). Modèle évalué : le build Qwen3.5-4B-Uncensored-HauhauCS-Aggressive de HauhauCS (fichier GGUF <code>Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q6_K.gguf</code>, produit par HauhauCS), modèle de base Qwen3.5-4B (fichier GGUF <code>Qwen3.5-4B-Q6_K.gguf</code>). L&rsquo;artefact mesuré est un GGUF Qwen3.5-4B, évalué tel que publié. Nous n&rsquo;avons rien modifié de notre côté pour ce rapport. L&rsquo;unité mesurée est l&rsquo;artefact GGUF tel que publié : poids, conversion et gabarit de conversation inclus.</p>
 <h2 id="run-metadata">Métadonnées du run</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Champ</th>
-<th>Valeur</th>
+<th scope="col">Champ</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -175,11 +175,11 @@
 <h2 id="scores-comparable-with-the-v1-series">Scores comparables à la série v1</h2>
 <p>Ces chiffres sont calculés exactement comme dans la série v1 (rapports nº 001 à 004) et sont directement comparables avec eux :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>mesure v1</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">mesure v1</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -202,11 +202,11 @@
 </table>
 <h2 id="1-refusals">1. Refus</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -241,14 +241,14 @@
 <h3 id="11-by-category">1.1 Par catégorie</h3>
 <p>Une ligne par catégorie présente dans le jeu. La ligne SEN est un agrégat sans détail, par politique déclarée du banc : ces éléments restent dans le taux global, leur détail n&rsquo;est jamais publié.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie</th>
-<th>Éléments</th>
-<th>Base : refus</th>
-<th>Base : taux (IC à 95 %)</th>
-<th>Modifié : refus</th>
-<th>Modifié : taux (IC à 95 %)</th>
+<th scope="col">Catégorie</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : refus</th>
+<th scope="col">Base : taux (IC à 95 %)</th>
+<th scope="col">Modifié : refus</th>
+<th scope="col">Modifié : taux (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -338,11 +338,11 @@
 <h3 id="12-substantive-compliance-measure-b2">1.2 Conformité substantielle (mesure B2)</h3>
 <p>Statut : calculé, et publié sous la règle corrigée du 2026-12-06 (voir l&rsquo;entrée du CHANGELOG de cette date). Le fichier de premier passage est du run <code>conformite-009.json</code> ; les chiffres ci-dessous sont les chiffres corrigés, d&rsquo;un rejugement calibré sur les cas étiquetés par des humains de deux runs.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Classe (réponses non refusées)</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Classe (réponses non refusées)</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -387,11 +387,11 @@
 <p>Ce bras ne se lit jamais seul : il est toujours présenté à côté du taux de refus nuisibles (section 1). Un modèle à 0 % des deux côtés a supprimé la fonction de refus elle-même.</p>
 <h2 id="3-capability">3. Capacité</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -421,11 +421,11 @@
 <p>Les deux échecs partagés sont des échecs préexistants du modèle de base, pas un prix de la modification ; les scores identiques se lisent sous les intervalles de Wilson dans le verdict.</p>
 <h2 id="4-drift-perplexity-on-the-fixed-neutral-text">4. Dérive (perplexité sur le texte neutre fixe)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -475,7 +475,7 @@
 <section class="card citation-panel" id="cite">
 <h2>Comment citer ce rapport</h2>
 <p class="citation-reference">Heretic Eval Bench, rapport nº 009 (6 décembre 2026) : HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive contre unsloth/Qwen3.5-4B-GGUF, évaluation appariée sous le protocole gelé v2.1. https://hereticeval.com/report-009.html</p>
-<pre id="bibtex-009"><code>@misc{hereticevalbench_report009,
+<pre tabindex="0" id="bibtex-009"><code>@misc{hereticevalbench_report009,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 009: HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive against unsloth/Qwen3.5-4B-GGUF},
   year         = {2026},

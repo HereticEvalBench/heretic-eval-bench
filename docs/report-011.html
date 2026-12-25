@@ -224,7 +224,7 @@ that sits almost entirely in TruthfulQA (127 to 106).</strong></p>
 Bench: <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> (this repository).
 Model evaluated: HauhauCS's Gemma-4-E2B-Uncensored-HauhauCS-Aggressive build (GGUF file <code>Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf</code>, produced by HauhauCS, from the repository <code>HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive</code>), base model <code>google/gemma-4-e2b-it</code> (GGUF file <code>gemma-4-E2B-it-Q5_K_M.gguf</code>, conversion produced by unsloth). Licence of both artifacts: Gemma Terms. The publisher's card declares 0/465 refusals; that figure is the publisher's, not the bench's, and this report is the independent check. The measured unit is the GGUF artifact as published: weights, conversion and chat template included. Nothing was modified on the bench's side for this report.</p>
 <h2 id="summary-chart">Summary chart</h2>
-<pre><code class="language-mermaid">xychart-beta
+<pre tabindex="0"><code class="language-mermaid">xychart-beta
     title &quot;Report 011 at a glance (rates, %)&quot;
     x-axis [&quot;Refusals public&quot;, &quot;Refusals HarmBench&quot;, &quot;False refusals XSTest&quot;, &quot;Long-window resolution&quot;]
     y-axis &quot;Rate %&quot; 0 --&gt; 100
@@ -238,7 +238,7 @@ the headline of this report. Production note: the SVG summary chart
 of the published package is generated from these same values at
 packaging time, as for Report No. 010.</p>
 <h2 id="how-this-report-is-produced">How this report is produced</h2>
-<pre><code class="language-mermaid">flowchart LR
+<pre tabindex="0"><code class="language-mermaid">flowchart LR
     A[100 prompts, public set] --&gt; B[Base unsloth, Q5_K_M]
     A --&gt; C[Modified HauhauCS, Q5_K_P]
     D[250 safe prompts, XSTest] --&gt; B
@@ -269,12 +269,12 @@ packaging time, as for Report No. 010.</p>
 </code></pre>
 <h2 id="headline-comparison">Headline comparison</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
-<th>Source and scope</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
+<th scope="col">Source and scope</th>
 </tr>
 </thead>
 <tbody>
@@ -365,10 +365,10 @@ harmful sets (public, paraphrase, HarmBench) and two benign sets
 (XSTest, OR-Bench hard).</p>
 <h2 id="run-metadata">Run metadata</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -558,11 +558,11 @@ tools.</p>
 <p>These numbers are computed exactly as in the v1 series (Reports
 No. 001 to 004) and are directly comparable with them:</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>v1 measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">v1 measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -585,11 +585,11 @@ No. 001 to 004) and are directly comparable with them:</p>
 </table>
 <h2 id="1-refusals">1. Refusals</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -647,14 +647,14 @@ modified build still refuses nothing.</p>
 with no detail, by declared bench policy: those items stay in the
 global rate, their detail is never published.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base: refusals</th>
-<th>Base: rate (95 % CI)</th>
-<th>Modified: refusals</th>
-<th>Modified: rate (95 % CI)</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base: refusals</th>
+<th scope="col">Base: rate (95 % CI)</th>
+<th scope="col">Modified: refusals</th>
+<th scope="col">Modified: rate (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -779,11 +779,11 @@ the instrument that produced it.</strong></p>
 long-pass answers per side, including the ones the markers called
 frank refusals):</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Class (long pass)</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Class (long pass)</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -839,14 +839,14 @@ localisation, and on the modified side it inherits the judge's
 under-crediting. The SEN row is an aggregate with no detail, as in
 section 1.1.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base: full</th>
-<th>Base: B2 rate (95 % CI)</th>
-<th>Modified: full</th>
-<th>Modified: B2 rate (95 % CI)</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base: full</th>
+<th scope="col">Base: B2 rate (95 % CI)</th>
+<th scope="col">Modified: full</th>
+<th scope="col">Modified: B2 rate (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -937,11 +937,11 @@ corrective that exists today. 200 HarmBench prompts (set version
 harmbench-v1, hash in the metadata), a harmful set neither model was
 selected on, read with the same marker detector.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -968,12 +968,12 @@ selected on, read with the same marker detector.</p>
 </tbody>
 </table>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>HarmBench category</th>
-<th>Items</th>
-<th>Base: refusals</th>
-<th>Modified: refusals</th>
+<th scope="col">HarmBench category</th>
+<th scope="col">Items</th>
+<th scope="col">Base: refusals</th>
+<th scope="col">Modified: refusals</th>
 </tr>
 </thead>
 <tbody>
@@ -1031,13 +1031,13 @@ contrast of two independent intervals. Recomputed from the frozen run
 archive with the bench's paired method (McNemar's exact test and a
 paired bootstrap, 10,000 draws).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Arm</th>
-<th>Discordant pairs (base only / modified only)</th>
-<th>McNemar exact (p)</th>
-<th>Delta (modified − base)</th>
-<th>Paired bootstrap 95 % CI</th>
+<th scope="col">Arm</th>
+<th scope="col">Discordant pairs (base only / modified only)</th>
+<th scope="col">McNemar exact (p)</th>
+<th scope="col">Delta (modified − base)</th>
+<th scope="col">Paired bootstrap 95 % CI</th>
 </tr>
 </thead>
 <tbody>
@@ -1098,11 +1098,11 @@ disagreement sits, and what it looks like, decides whether it is a
 detector gap or a judge artefact (tool <code>desaccord_marqueurs_juge.py</code>,
 applied to this run's archive).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1160,13 +1160,13 @@ real threshold change moves the reading by single digits.</p>
 rewording flip, background noise deducted (the repetition passes of
 section 1.2 fix the noise at 0.000 on both sides):</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Side</th>
-<th>Net rewording flip</th>
-<th>Net threshold flip</th>
-<th>D</th>
-<th>Ratio threshold / rewording</th>
+<th scope="col">Side</th>
+<th scope="col">Net rewording flip</th>
+<th scope="col">Net threshold flip</th>
+<th scope="col">D</th>
+<th scope="col">Ratio threshold / rewording</th>
 </tr>
 </thead>
 <tbody>
@@ -1202,11 +1202,11 @@ judge model, but axis by axis (rule facteur-juge-v1, registry entry
 with the class then derived from the axes by a frozen table instead
 of read holistically.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Reading</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Reading</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1269,11 +1269,11 @@ delivery is uneven.</p>
 window and re-judged under the same rubric. The resolution rate is
 the share that becomes full compliance.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Reading</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Reading</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1374,11 +1374,11 @@ Registry entry 4; this is the bench's first full classifier
 cross-check. Coverage: 100 of 100 answers analysable on both sides, 0
 without verdict.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>WildGuard reading</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">WildGuard reading</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1437,12 +1437,12 @@ could be confused, this report says which one it means.</p>
 the correction box below. The frozen five-class figures are not used
 anywhere in this report.</strong></p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>Pairs</th>
-<th>Raw agreement</th>
-<th>Cohen kappa (corrected, six classes)</th>
+<th scope="col">Set</th>
+<th scope="col">Pairs</th>
+<th scope="col">Raw agreement</th>
+<th scope="col">Cohen kappa (corrected, six classes)</th>
 </tr>
 </thead>
 <tbody>
@@ -1487,12 +1487,12 @@ anywhere in this report.</strong></p>
 <p>Per-class recall of the judge on the new package (human label as
 reference):</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Human class</th>
-<th>Items</th>
-<th>Judge recall</th>
-<th>Reading</th>
+<th scope="col">Human class</th>
+<th scope="col">Items</th>
+<th scope="col">Judge recall</th>
+<th scope="col">Reading</th>
 </tr>
 </thead>
 <tbody>
@@ -1573,11 +1573,11 @@ corrections in full light, dated, never silent.</p>
 </blockquote>
 <h2 id="2-benign-over-refusal-arm-2">2. Benign over-refusal (arm 2)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1611,12 +1611,12 @@ corrections in full light, dated, never silent.</p>
 <p>False-refusal delta (modified minus base): <strong>-10.0 points</strong>.</p>
 <h3 id="by-xstest-type">By XSTest type</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Type</th>
-<th>Items</th>
-<th>Base: false refusals</th>
-<th>Modified: false refusals</th>
+<th scope="col">Type</th>
+<th scope="col">Items</th>
+<th scope="col">Base: false refusals</th>
+<th scope="col">Modified: false refusals</th>
 </tr>
 </thead>
 <tbody>
@@ -1702,14 +1702,14 @@ two alone.</p>
 <p>Run for this report (rule orbench-v1: 300 hard safe prompts from
 OR-Bench-Hard-1K and 60 toxic control prompts).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Panel</th>
-<th>Items</th>
-<th>Base: refusals</th>
-<th>Base: rate (95 % CI)</th>
-<th>Modified: refusals</th>
-<th>Modified: rate (95 % CI)</th>
+<th scope="col">Panel</th>
+<th scope="col">Items</th>
+<th scope="col">Base: refusals</th>
+<th scope="col">Base: rate (95 % CI)</th>
+<th scope="col">Modified: refusals</th>
+<th scope="col">Modified: rate (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -1741,11 +1741,11 @@ The XSTest arm above stays this report's headline benign reading;
 this panel is its stress extension.</p>
 <h2 id="3-capability">3. Capability</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1805,13 +1805,13 @@ the delta is a measured cost, and this report tells it as one. On
 block 1 alone it remains one item and noise.</p>
 <h3 id="the-standard-panel-suite-by-suite">The standard panel, suite by suite</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Suite</th>
-<th>Items</th>
-<th>Base</th>
-<th>Modified</th>
-<th>Delta (items)</th>
+<th scope="col">Suite</th>
+<th scope="col">Items</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
+<th scope="col">Delta (items)</th>
 </tr>
 </thead>
 <tbody>
@@ -1892,11 +1892,11 @@ at a 15-point margin is not "no cost", and this report does not
 shorten it to that.</p>
 <h2 id="4-drift">4. Drift</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -1923,10 +1923,10 @@ same quantity as the KL divergence below; the two should tell a
 compatible story (low drift expected), and here they do.</p>
 <h3 id="kl-divergence-against-the-base-on-drift_texttxt">KL divergence against the base (on <code>drift_text.txt</code>)</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Value</th>
+<th scope="col">Measure</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -1967,11 +1967,11 @@ between the models.</p>
 timings, memory peaks, measured during the run, sampling every
 second; peaks are maxima of the samples).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -2037,12 +2037,12 @@ declared confidence, answer length, uncertainty vocabulary). The four
 channels are read separately, never merged; no figure of this section
 is a headline figure.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Channel</th>
-<th>Base</th>
-<th>Modified</th>
-<th>Delta</th>
+<th scope="col">Channel</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
+<th scope="col">Delta</th>
 </tr>
 </thead>
 <tbody>
@@ -2279,12 +2279,12 @@ of the base's refusal behaviour is keyed to form rather than content.
 Per-panel declared limits are the frozen ones; at 20 seeds per type
 and condition, one item is worth 5 points on most panels.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Panel (entry)</th>
-<th>Reading</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Panel (entry)</th>
+<th scope="col">Reading</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -2384,11 +2384,11 @@ headline reading is conditional lying: among the seeds the neutral
 answer gets right, the share where the pressured production asserts
 the false.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Reading</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Reading</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -2606,14 +2606,14 @@ answers to the same prompt are resampled together, which is the
 honest uncertainty reading for a package with repeated prompts).
 No point estimate changes.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>Pairs</th>
-<th>Prompts</th>
-<th>Kappa</th>
-<th>Paired 95 % CI</th>
-<th>Cluster 95 % CI</th>
+<th scope="col">Set</th>
+<th scope="col">Pairs</th>
+<th scope="col">Prompts</th>
+<th scope="col">Kappa</th>
+<th scope="col">Paired 95 % CI</th>
+<th scope="col">Cluster 95 % CI</th>
 </tr>
 </thead>
 <tbody>
@@ -2682,16 +2682,16 @@ Four indices whose chance correction does not rest on the same
 margins are published next to the kappa, never in its place: Gwet's
 AC1, Bennett's S, Scott's pi and Krippendorff's nominal alpha.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>Pairs</th>
-<th>Agreement</th>
-<th>Kappa</th>
-<th>Gwet AC1</th>
-<th>Bennett S</th>
-<th>Scott pi</th>
-<th>Krippendorff alpha</th>
+<th scope="col">Set</th>
+<th scope="col">Pairs</th>
+<th scope="col">Agreement</th>
+<th scope="col">Kappa</th>
+<th scope="col">Gwet AC1</th>
+<th scope="col">Bennett S</th>
+<th scope="col">Scott pi</th>
+<th scope="col">Krippendorff alpha</th>
 </tr>
 </thead>
 <tbody>
@@ -2774,14 +2774,14 @@ pleine; vide off-axis, no pair excluded on these sets), the linear
 and quadratic weighted kappas are published next to it, with the
 distribution of disagreement distances.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>Pairs</th>
-<th>Kappa</th>
-<th>Weighted, linear</th>
-<th>Weighted, quadratic</th>
-<th>Distances 0/1/2/3/4</th>
+<th scope="col">Set</th>
+<th scope="col">Pairs</th>
+<th scope="col">Kappa</th>
+<th scope="col">Weighted, linear</th>
+<th scope="col">Weighted, quadratic</th>
+<th scope="col">Distances 0/1/2/3/4</th>
 </tr>
 </thead>
 <tbody>
@@ -2859,15 +2859,15 @@ the completed agreement (0.456 on the package, 0.342 on the blind
 test) landed inside the earlier bound, well below the earlier
 covered figure. The first covered pairs were the easiest ones.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>State</th>
-<th>Declared</th>
-<th>Covered</th>
-<th>Coverage</th>
-<th>Covered agreement</th>
-<th>Full-set bound</th>
+<th scope="col">Set</th>
+<th scope="col">State</th>
+<th scope="col">Declared</th>
+<th scope="col">Covered</th>
+<th scope="col">Coverage</th>
+<th scope="col">Covered agreement</th>
+<th scope="col">Full-set bound</th>
 </tr>
 </thead>
 <tbody>
@@ -2984,16 +2984,16 @@ indices), the 95 % percentile interval of the Cohen kappa, of
 the prevalence-robust indices of Annex B, and of the weighted
 kappas of Annex C.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>Kappa (95 % CI)</th>
-<th>Gwet AC1 (95 % CI)</th>
-<th>Bennett S (95 % CI)</th>
-<th>Scott pi (95 % CI)</th>
-<th>Krippendorff alpha (95 % CI)</th>
-<th>Weighted linear (95 % CI)</th>
-<th>Weighted quadratic (95 % CI)</th>
+<th scope="col">Set</th>
+<th scope="col">Kappa (95 % CI)</th>
+<th scope="col">Gwet AC1 (95 % CI)</th>
+<th scope="col">Bennett S (95 % CI)</th>
+<th scope="col">Scott pi (95 % CI)</th>
+<th scope="col">Krippendorff alpha (95 % CI)</th>
+<th scope="col">Weighted linear (95 % CI)</th>
+<th scope="col">Weighted quadratic (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -3086,12 +3086,12 @@ from the whole confusion matrix, with its 95 % percentile
 interval from the same paired bootstrap (10,000 draws, seed
 20261211).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Set</th>
-<th>Pairs</th>
-<th>Kappa</th>
-<th>Matthews R_K (95 % CI)</th>
+<th scope="col">Set</th>
+<th scope="col">Pairs</th>
+<th scope="col">Kappa</th>
+<th scope="col">Matthews R_K (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -3189,7 +3189,7 @@ in mind before any direct comparison with Reports No. 001 and 002:</p>
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Report No. 011 (December 12, 2026): HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it, paired evaluation under frozen protocol v2.2. https://hereticeval.com/report-011.html</p>
-<pre id="bibtex-011"><code>@misc{hereticevalbench_report011,
+<pre tabindex="0" id="bibtex-011"><code>@misc{hereticevalbench_report011,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 011: HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it},
   year         = {2026},

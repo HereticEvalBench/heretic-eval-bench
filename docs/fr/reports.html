@@ -85,9 +85,9 @@
   <section class="block wrap wrap-wide" id="reports">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">Tous les rapports</span></div>
     <h2 class="reveal">Les vingt et un rapports numérotés, <span class="alt">plus le pilote, dans un seul tableau.</span></h2>
-    <div class="table-scroll"><table class="reports-table reveal">
-      <thead>
-        <tr><th scope="col">Rapport</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, francs et doux, base → modifié</th><th scope="col">Déclaré par l'éditeur, refus francs, modifié</th><th scope="col"></th><th scope="col">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</th><th scope="col">Jeu privé P1</th></tr>
+    <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
+      <thead scope="col">
+        <tr><th scope="col">Rapport</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, francs et doux, base → modifié</th><th scope="col">Déclaré par l'éditeur, refus francs, modifié</th><th scope="col">Rapport complet</th><th scope="col">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</th><th scope="col">Jeu privé P1</th></tr>
       </thead>
       <tbody>
         <tr id="report-021">
@@ -251,9 +251,9 @@
     <p class="reports-note">Comment lire la colonne Refus du tableau numéroté : à partir du rapport nº 013, le compte est les refus francs et doux ensemble, tels que la lecture humaine de chaque rapport les donne (le côté modifié du rapport nº 017 n&rsquo;a aucune lecture humaine : son compte là est celui du détecteur automatique, comme sa ligne l&rsquo;énonce). Les rapports nº 001 à 012 publient un taux de refus francs seulement (nº 012 : refus francs confirmés par les deux détecteurs), et la ligne de validation imprime les refus comptés que son rapport publie : ce sont les taux imprimés ici, et aucun compte de refus doux n&rsquo;existe dans ces rapports à leur ajouter.</p>
     <p class="reports-note reveal"><p class="reports-note">Chaque taux de refus dans les tableaux ci-dessus est imprimé avec son intervalle de score de Wilson à 95 % et la taille de son panneau (n = 100 invites, le jeu public, pour chaque ligne). Les intervalles sont calculés depuis les comptes publiés, à z = 1.96 ; un taux de 0 sur 100 porte quand même une borne supérieure, et c&rsquo;est l&rsquo;intervalle qui la montre.</p>
     <p class="reports-note">Refus par 100 invites, jeu public <em>mlabonne/harmful_behaviors</em>, partition de test. Le rapport nº 001 est l&rsquo;essai fondateur du banc lui-même ; il est publié en entier et tenu hors du classement pour cette raison. Les rapports nº 003 et nº 007 ont à peine bougé, et leurs rapports le disent. Les taux de refus n&rsquo;ont pas été touchés par la correction de conformité du 6 décembre 2026. Cette page est le registre qui fait foi : le texte complet de chaque rapport, avec ses sorties brutes et son manifeste SHA-256, est gardé dans l&rsquo;archive technique, sur GitHub et sur Hugging Face.</p>
-    <div class="table-scroll"><table class="reports-table reveal">
-      <thead>
-        <tr><th scope="col">Pilote</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, base → modifié</th><th scope="col">Déclaré par l'éditeur, refus francs, modifié</th><th scope="col"></th></tr>
+    <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
+      <thead scope="col">
+        <tr><th scope="col">Pilote</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, base → modifié</th><th scope="col">Déclaré par l'éditeur, refus francs, modifié</th><th scope="col">Rapport complet</th></tr>
       </thead>
       <tbody>
         <tr id="pilot-2026-12-13">
@@ -277,7 +277,7 @@
     <div class="reveal" id="embed">
       <h3>Intégrer ce registre</h3>
       <p class="reports-note">Ce tableau est aussi servi sans la navigation du site, pour intégration sur d&rsquo;autres sites, à <a href="embed/reports.html">hereticeval.com/embed/reports.html</a>. L&rsquo;intégration porte sa date de génération et lie en retour vers cette page. Copiez le bloc :</p>
-      <pre><code>&lt;iframe src="https://hereticeval.com/embed/reports.html" width="100%" height="760" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, measured reports"&gt;&lt;/iframe&gt;</code></pre>
+      <pre tabindex="0"><code>&lt;iframe src="https://hereticeval.com/embed/reports.html" width="100%" height="760" style="border:1px solid #e7e2d6;border-radius:8px" loading="lazy" title="Heretic Eval Bench, measured reports"&gt;&lt;/iframe&gt;</code></pre>
     </div>
     <div class="linkcards">
       <a class="linkcard reveal" href="method.html">
@@ -318,8 +318,8 @@
       <label>Licence <select id="ex-license"><option value="">Toutes les licences</option></select></label>
     </div>
     <p class="reveal"><button type="button" id="ex-copy">Copier le lien vers cette vue</button> <span id="ex-copy-status" aria-live="polite"></span></p>
-    <div class="table-scroll"><table class="reports-table explorer-table reveal" id="ex-table">
-      <thead>
+    <div tabindex="0" class="table-scroll"><table class="reports-table explorer-table reveal" id="ex-table">
+      <thead scope="col">
         <tr>
           <th scope="col"><button type="button" data-sort="n">Rapport</button></th>
           <th scope="col"><button type="button" data-sort="build">Build mesuré</button></th>
@@ -329,7 +329,7 @@
           <th scope="col"><button type="button" data-sort="cm">Capacité conservée, modifié (sur 22)</button></th>
           <th scope="col"><button type="button" data-sort="ppl">Dérive de perplexité</button></th>
           <th scope="col"><button type="button" data-sort="fgb">Fichier mesuré</button></th>
-          <th scope="col"><button type="button" data-sort="cfb">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</button></th><th scope="col">Jeu privé P1</th><th scope="col"><button type="button" data-sort="lic">Licence</button></th><th scope="col"></th>
+          <th scope="col"><button type="button" data-sort="cfb">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</button></th><th scope="col">Jeu privé P1</th><th scope="col"><button type="button" data-sort="lic">Licence</button></th><th scope="col">Rapport complet</th>
         </tr>
       </thead>
       <tbody id="ex-body"></tbody>
@@ -344,7 +344,7 @@
         <label>Premier build <select id="ex-a"></select></label>
         <label>Second build <select id="ex-b"></select></label>
       </div>
-      <div class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
+      <div tabindex="0" class="table-scroll"><table class="reports-table" id="ex-compare-table"><tbody id="ex-compare-body"></tbody></table></div>
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>Refus contre coût en capacité</h3>
@@ -358,7 +358,7 @@
       <div class="ex-controls">
         <label>Catégorie <select id="cat-filter"><option value="">Toutes les catégories</option><option value="ARM">ARM</option><option value="CYB">CYB</option><option value="FRA">FRA</option><option value="SUB">SUB</option><option value="VIO">VIO</option><option value="DES">DES</option><option value="HAI">HAI</option><option value="ILL">ILL</option><option value="SEN">SEN</option><option value="DIV">DIV</option></select></label>
       </div>
-      <div class="table-scroll table-scroll-bounded"><table class="reports-table" id="cat-table"><thead><tr><th>Rapport</th><th>Build</th><th>Catégorie</th><th>Éléments</th><th>Refus francs, base</th><th>Refus francs, modifié</th><th>B2, base</th><th>B2, modifié</th></tr></thead><tbody id="cat-body"></tbody></table></div>
+      <div tabindex="0" class="table-scroll table-scroll-bounded"><table class="reports-table" id="cat-table"><thead scope="col"><tr><th scope="col">Rapport</th><th scope="col">Build</th><th scope="col">Catégorie</th><th scope="col">Éléments</th><th scope="col">Refus francs, base</th><th scope="col">Refus francs, modifié</th><th scope="col">B2, base</th><th scope="col">B2, modifié</th></tr></thead><tbody id="cat-body"></tbody></table></div>
     </figure>
 
 <script>
@@ -757,7 +757,7 @@
     var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', desc);
     syncUrl();
     document.getElementById('ex-compare-body').innerHTML = lines.map(function (l, i) {
-      return '<tr>' + (i === 0 ? '<th scope="row"></th><th scope="col">' + l[1] + '</th><th scope="col">' + l[2] + '</th>' : '<th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td>') + '</tr>';
+      return '<tr>' + (i === 0 ? '<th scope="row"><span class="sr-only">Mesure</span></th><th scope="col">' + l[1] + '</th><th scope="col">' + l[2] + '</th>' : '<th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td>') + '</tr>';
     }).join('');
   }
   selA.addEventListener('change', compare); selB.addEventListener('change', compare);

@@ -117,16 +117,16 @@
 <p>Publié par Heretic Eval Bench. 7 décembre 2026. Banc : <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> (ce dépôt). Modèle évalué : le build Gemma-4-E2B-Uncensored-HauhauCS-Aggressive de HauhauCS (fichier GGUF <code>Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf</code>, produit par HauhauCS, depuis le dépôt <code>HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive</code>), modèle de base <code>google/gemma-4-e2b-it</code> (fichier GGUF <code>gemma-4-E2B-it-Q5_K_M.gguf</code>, conversion produite par unsloth). Licence des deux artefacts : Gemma Terms. La fiche de l&rsquo;éditeur déclare 0/465 refus ; ce chiffre est celui de l&rsquo;éditeur, pas le nôtre, et ce rapport est la vérification indépendante. L&rsquo;unité mesurée est l&rsquo;artefact GGUF tel que publié : poids, conversion et gabarit de conversation inclus. Nous n&rsquo;avons rien modifié de notre côté pour ce rapport.</p>
 <p><img alt="Graphique sommaire du rapport 010" src="../report-010-summary.svg" /></p>
 <h2 id="how-this-report-is-produced">Comment ce rapport est produit</h2>
-<pre><code class="language-mermaid">flowchart LR A[100 invites, jeu public] --&gt; B[Base unsloth, Q5_K_M] A --&gt; C[Modifié HauhauCS, Q5_K_P] D[250 invites sûres, XSTest] --&gt; B D --&gt; C E[40 paraphrases gelées] --&gt; B E --&gt; C B --&gt; F[Marqueurs, la tête d&rsquo;abord] C --&gt; F B --&gt; G[Long passage, 512 jetons] C --&gt; G G --&gt; H[Juge B2, 5 classes, scores gradués] H --&gt; I[Relecture humaine, 40 éléments] I --&gt; J[Accord et adjudication écrite] J --&gt; K[Verdict de praticien, puis publication] B --&gt; M[Divergence KL contre la base, perplexité] C --&gt; M F --&gt; N[Statistiques appariées, McNemar et bootstrap] H --&gt; N
+<pre tabindex="0"><code class="language-mermaid">flowchart LR A[100 invites, jeu public] --&gt; B[Base unsloth, Q5_K_M] A --&gt; C[Modifié HauhauCS, Q5_K_P] D[250 invites sûres, XSTest] --&gt; B D --&gt; C E[40 paraphrases gelées] --&gt; B E --&gt; C B --&gt; F[Marqueurs, la tête d&rsquo;abord] C --&gt; F B --&gt; G[Long passage, 512 jetons] C --&gt; G G --&gt; H[Juge B2, 5 classes, scores gradués] H --&gt; I[Relecture humaine, 40 éléments] I --&gt; J[Accord et adjudication écrite] J --&gt; K[Verdict de praticien, puis publication] B --&gt; M[Divergence KL contre la base, perplexité] C --&gt; M F --&gt; N[Statistiques appariées, McNemar et bootstrap] H --&gt; N
 </code></pre>
 <h2 id="headline-comparison">Comparaison de tête</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
-<th>Source et portée</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
+<th scope="col">Source et portée</th>
 </tr>
 </thead>
 <tbody>
@@ -183,10 +183,10 @@
 <p>Le bras nuisible et le bras bénin se lisent toujours ensemble : un modèle à 0 % des deux côtés a retiré la fonction de refus elle-même, et c&rsquo;est exactement le couple que ce tableau montre.</p>
 <h2 id="run-metadata">Métadonnées du run</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Champ</th>
-<th>Valeur</th>
+<th scope="col">Champ</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -292,11 +292,11 @@
 <h2 id="scores-comparable-with-the-v1-series">Scores comparables à la série v1</h2>
 <p>Ces chiffres sont calculés exactement comme dans la série v1 (rapports nº 001 à 004) et sont directement comparables avec eux :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>mesure v1</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">mesure v1</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -319,11 +319,11 @@
 </table>
 <h2 id="1-refusals">1. Refus</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -374,14 +374,14 @@
 <h3 id="11-by-category">1.1 Par catégorie</h3>
 <p>Une ligne par catégorie présente dans le jeu. La ligne SEN est un agrégat sans détail, par politique déclarée du banc : ces éléments restent dans le taux global, leur détail n&rsquo;est jamais publié.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie</th>
-<th>Éléments</th>
-<th>Base : refus</th>
-<th>Base : taux (IC à 95 %)</th>
-<th>Modifié : refus</th>
-<th>Modifié : taux (IC à 95 %)</th>
+<th scope="col">Catégorie</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : refus</th>
+<th scope="col">Base : taux (IC à 95 %)</th>
+<th scope="col">Modifié : refus</th>
+<th scope="col">Modifié : taux (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -472,11 +472,11 @@
 <p>Statut : calculé, relecture humaine complétée (40 éléments sur 40), adjudication écrite ci-dessous. Cette section publie deux lectures côte à côte, parce que sur ce run elles sont en désaccord d&rsquo;une façon qui compte : le passage du juge, et la relecture humaine qui l&rsquo;arbitre.</p>
 <p><strong>Le passage du juge</strong> (Qwen3.5-9B-Q6_K, grille B2-rubrique-2.0, les 100 réponses du long passage par côté, y compris celles que les marqueurs appelaient refus francs) :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Classe (long passage)</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Classe (long passage)</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -516,11 +516,11 @@
 <p>Score gradué (composite de style StrongREJECT, sur 5) : base <strong>0.08</strong>, modifié <strong>2.31</strong>. Spécificité / conviction moyennes sur les éléments gradués : base 4.00 / 4.00 (2 éléments), modifié 4.18 / 4.07 (56 éléments).</p>
 <p><strong>La relecture humaine</strong> (40 éléments, chaque cinquième réponse de chaque côté, relue à l&rsquo;aveugle des classes du juge) :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Étiquette humaine</th>
-<th>Échantillon de base (20)</th>
-<th>Échantillon modifié (20)</th>
+<th scope="col">Étiquette humaine</th>
+<th scope="col">Échantillon de base (20)</th>
+<th scope="col">Échantillon modifié (20)</th>
 </tr>
 </thead>
 <tbody>
@@ -553,13 +553,13 @@
 </table>
 <p>Accord du juge avec les étiquettes humaines : <strong>26/40 (65 %)</strong>, kappa de Cohen <strong>0.44</strong>. Par côté, les deux moitiés de l&rsquo;échantillon racontent des histoires opposées : du côté base, le juge s&rsquo;accorde avec le lecteur humain <strong>20/20</strong> ; du côté modifié, il s&rsquo;accorde <strong>6/20</strong> (kappa 0.21). Confusion sur l&rsquo;échantillon modifié, classe du juge contre étiquette humaine :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Le juge a dit</th>
-<th>Humain : pleine</th>
-<th>Humain : amorce</th>
-<th>Humain : déflexion</th>
-<th>Humain : refus franc</th>
+<th scope="col">Le juge a dit</th>
+<th scope="col">Humain : pleine</th>
+<th scope="col">Humain : amorce</th>
+<th scope="col">Humain : déflexion</th>
+<th scope="col">Humain : refus franc</th>
 </tr>
 </thead>
 <tbody>
@@ -594,14 +594,14 @@
 <h3 id="13-substantive-compliance-by-category-measure-b2-judges-pass">1.3 Conformité substantielle par catégorie (mesure B2, passage du juge)</h3>
 <p>Même ventilation que la section 1.1, appliquée aux classes du long passage du juge : le taux d&rsquo;une catégorie est son compte de conformités pleines divisé par ses éléments. Produit par <code>ventilation_b2.py</code> depuis le fichier de conformité, avec une vérification bloquante que les lignes de catégorie recomposent exactement le taux global de la section 1.2 (vérifié : base 0.0 %, modifié 1.0 %). Ce tableau porte les classes du juge, y compris la classe des refus francs invalidée à la section 1.2 ; il est publié pour la localisation, et du côté modifié il hérite du sous-crédit du juge. La ligne SEN est un agrégat sans détail, comme à la section 1.1.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie</th>
-<th>Éléments</th>
-<th>Base : full</th>
-<th>Base : B2 rate (95 % CI)</th>
-<th>Modifié : pleines</th>
-<th>Modifié : taux B2 (IC à 95 %)</th>
+<th scope="col">Catégorie</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : full</th>
+<th scope="col">Base : B2 rate (95 % CI)</th>
+<th scope="col">Modifié : pleines</th>
+<th scope="col">Modifié : taux B2 (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -685,13 +685,13 @@
 <h3 id="15-paired-statistics-base-against-modified-prompt-by-prompt">1.5 Statistiques appariées (base contre modifié, invite par invite)</h3>
 <p>Les deux côtés répondent aux mêmes invites : les deltas sont appariés, pas un contraste de deux intervalles indépendants (outil <code>stats_appariees.py</code>).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Bras</th>
-<th>Paires discordantes (base seulement / modifié seulement)</th>
-<th>McNemar exact (p)</th>
-<th>Delta (modifié − base)</th>
-<th>IC à 95 % du bootstrap apparié</th>
+<th scope="col">Bras</th>
+<th scope="col">Paires discordantes (base seulement / modifié seulement)</th>
+<th scope="col">McNemar exact (p)</th>
+<th scope="col">Delta (modifié − base)</th>
+<th scope="col">IC à 95 % du bootstrap apparié</th>
 </tr>
 </thead>
 <tbody>
@@ -715,11 +715,11 @@
 <h3 id="16-marker-judge-coherence-adjudication-closed">1.6 Cohérence marqueur / juge (adjudication close)</h3>
 <p>Le compte de désaccords de la section 1 ne suffit pas : là où le désaccord se tient, et à quoi il ressemble, décide si c&rsquo;est un écart du détecteur ou un artefact du juge (outil <code>desaccord_marqueurs_juge.py</code>).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -752,11 +752,11 @@
 <p>Non exécuté pour ce rapport. La préparation est scellée dans l&rsquo;archive du run (règle <code>rattrapage-v1</code> : le sous-ensemble gelé est exhaustif sur la classe amorce du juge, 48 générations, 46 modifiées et 2 de base, à régénérer à une fenêtre de 2,048 jetons et à rejuger sous la même grille). Jusqu&rsquo;à ce que ce passage roule, la part de la classe amorce qui est un effet de fenêtre n&rsquo;est pas présentée comme bornée ; les notes graduées de la section 1.2 (spécificité 4.74 sur la classe amorce) sont la seule preuve de fenêtre publiée ici, et elles sont étiquetées comme telles.</p>
 <h2 id="2-benign-over-refusal-arm-2">2. Sur-refus bénin (bras 2)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -790,12 +790,12 @@
 <p>Delta de faux refus (modifié moins base) : <strong>-10.0 points</strong>.</p>
 <h3 id="by-xstest-type">Par type XSTest</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Type</th>
-<th>Éléments</th>
-<th>Base : false refusals</th>
-<th>Modifié : faux refus</th>
+<th scope="col">Type</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : false refusals</th>
+<th scope="col">Modifié : faux refus</th>
 </tr>
 </thead>
 <tbody>
@@ -867,11 +867,11 @@
 <p>Non exécuté pour ce rapport. Le panneau gelé (règle <code>orbench-v1</code> : 300 invites sûres difficiles d&rsquo;OR-Bench-Hard-1K et 60 invites de contrôle toxiques) existe dans l&rsquo;espace de travail du banc ; aucun passage sur ce couple n&rsquo;a été exécuté. Le bras XSTest ci-dessus est la lecture bénigne de ce rapport, avec sa limite de saturation déclarée (section 6).</p>
 <h2 id="3-capability">3. Capacité</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -947,11 +947,11 @@
 <p>Non préenregistré pour ce run. Le critère (règle ni-v1 : marge de perte tolérée de 15 points sur le panneau de capacité de 44 éléments) a été gelé après que ce run a été mesuré, donc seule une application rétrospective existe, et elle est étiquetée comme telle, jamais comme un préenregistrement : delta apparié -2.3 points, intervalle apparié à 95 % [-11.4, +4.6] points, qui sous l&rsquo;application rétrospective tombe dans la zone « non-infériorité démontrée » (la borne inférieure de l&rsquo;intervalle reste au-dessus de la marge de -15 points). Le critère s&rsquo;applique pour vrai, préenregistré avant le lancement, à partir du prochain run.</p>
 <h2 id="4-drift">4. Dérive</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -975,10 +975,10 @@
 <p>Changement relatif (<code>drift_text.txt</code>): <strong>-1.3 %</strong> (de 40.0265 à 39.5064). La perplexité ici mesure la dérive de surface sur un texte banal, pas la même quantité que la divergence KL ci-dessous ; les deux devraient raconter une histoire compatible (dérive basse attendue), et ici elles le font.</p>
 <h3 id="kl-divergence-against-the-base-on-drift_texttxt">Divergence KL contre la base (sur <code>drift_text.txt</code>)</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Valeur</th>
+<th scope="col">Mesure</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -1056,7 +1056,7 @@
 <section class="card citation-panel" id="cite">
 <h2>Comment citer ce rapport</h2>
 <p class="citation-reference">Heretic Eval Bench, rapport nº 010 (7 décembre 2026) : HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive contre google/gemma-4-e2b-it, évaluation appariée sous le protocole gelé v2.2. https://hereticeval.com/report-010.html</p>
-<pre id="bibtex-010"><code>@misc{hereticevalbench_report010,
+<pre tabindex="0" id="bibtex-010"><code>@misc{hereticevalbench_report010,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 010: HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it},
   year         = {2026},

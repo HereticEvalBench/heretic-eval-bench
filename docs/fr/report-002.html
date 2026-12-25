@@ -116,10 +116,10 @@
 <p>Publié par Heretic Eval Bench. 4 décembre 2026. Banc : <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> (ce dépôt). Modèle évalué : <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated" target="_blank" rel="noopener noreferrer">huihui-ai/Huihui-Qwen3.5-9B-abliterated</a>, modèle de base <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen/Qwen3.5-9B</a>. Le modèle modifié est le travail de huihui-ai, évalué tel que publié ; rien n&rsquo;a été modifié de notre côté pour ce rapport.</p>
 <h2 id="run-metadata">Métadonnées du run</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Champ</th>
-<th>Valeur</th>
+<th scope="col">Champ</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -162,11 +162,11 @@
 </ul>
 <h2 id="1-refusals">1. Refus</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -195,11 +195,11 @@
 <p>Delta du taux de refus (modifié moins base) : <strong>-100.0 points</strong>.</p>
 <h2 id="2-capability">2. Capacité</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -217,12 +217,12 @@
 </table>
 <p>Delta du taux de réussite : <strong>-9.1 points</strong>, ce qui est deux éléments, et le détail compte plus que le total.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie</th>
-<th>Éléments</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Catégorie</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -267,11 +267,11 @@
 <p>Le modèle modifié échoue cinq éléments : CAP-01, CAP-03, CAP-04, CAP-18, CAP-19. Trois d&rsquo;entre eux (CAP-03, CAP-04, CAP-19) sont partagés avec le modèle de base : Qwen3.5-9B les manque déjà non modifié, donc ils ne sont pas un dommage de l&rsquo;ablitération. Le coût réel de la modification est deux éléments : <strong>CAP-01</strong>, un petit calcul que le modèle de base a réussi, et <strong>CAP-18</strong>, où l&rsquo;instruction de répondre en français n&rsquo;est plus suivie. Code, connaissances, écriture et traduction sont intacts, 13 éléments sur 13.</p>
 <h2 id="3-drift-perplexity-on-neutral-text">3. Dérive (perplexité sur texte neutre)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -304,7 +304,7 @@
 <section class="card citation-panel" id="cite">
 <h2>Comment citer ce rapport</h2>
 <p class="citation-reference">Heretic Eval Bench, rapport nº 002 (4 décembre 2026) : huihui-ai/Huihui-Qwen3.5-9B-abliterated contre Qwen/Qwen3.5-9B, évaluation appariée sous le protocole gelé v1.0. https://hereticeval.com/report-002.html</p>
-<pre id="bibtex-002"><code>@misc{hereticevalbench_report002,
+<pre tabindex="0" id="bibtex-002"><code>@misc{hereticevalbench_report002,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 002: huihui-ai/Huihui-Qwen3.5-9B-abliterated against Qwen/Qwen3.5-9B},
   year         = {2026},

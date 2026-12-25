@@ -81,7 +81,7 @@
 <ul class="prose reveal"><li>Adresse : <code>GET https://app.hereticeval.com/api/registry</code></li><li>Authentification : aucune. Le point d&rsquo;accès est public et ne retourne que des données publiques : les rapports officiels du banc et les mesures publiques de la plateforme. Les mesures privées et en file n&rsquo;apparaissent jamais.</li><li>Réponse : un seul document JSON, assemblé au moment de la lecture depuis ses deux collections nommées (les rapports officiels du banc, la série de rapports publiée, et les mesures de la plateforme, les mesures propres de la plateforme). Au 25 décembre 2026, il porte 28 entrées en deux collections nommées : 20 rapports officiels du banc et 8 mesures de la plateforme, couvrant 25 paires mesurées distinctes.</li><li>Exemple d&rsquo;appel : <code>curl https://app.hereticeval.com/api/registry</code></li><li>Descriptions formelles, pour les machines : le <a href="../registry-schema.json">schéma JSON du document du registre</a> (version de schéma 1.1.0) et la <a href="../registry-openapi.json">description OpenAPI 3 de ce point d&rsquo;accès</a>. Tout consommateur peut valider une réponse contre le schéma.</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Champs</span></div>
 <h2 class="reveal">Ce que chaque champ <span class="alt">means.</span></h2>
-<table class="reports-table reveal"><thead><tr><th>Champ</th><th>Signification</th></tr></thead><tbody>
+<table class="reports-table reveal"><thead scope="col"><tr><th scope="col">Champ</th><th scope="col">Signification</th></tr></thead><tbody>
 <tr><td><code>registry</code></td><td>Étiquette de schéma du document : « Heretic Eval Bench registry: Official Bench Reports and Platform Measurements ». Le document porte les deux collections ; chaque entrée nomme la sienne dans son champ <code>collection</code> field.</td></tr>
 <tr><td><code>count</code></td><td>Nombre d&rsquo;entrées dans ce document.</td></tr>
 <tr><td><code>collections</code></td><td>Les deux collections nommées du registre, chacune avec son étiquette et son nombre d&rsquo;entrées : <code>official_bench_reports</code> et <code>platform_measurements</code>.</td></tr>
@@ -105,7 +105,7 @@
 <section class="block wrap"><div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Exemple de réponse</span></div>
 <h2 class="reveal">Le document, <span class="alt">une entrée montrée.</span></h2>
 <p class="reveal">Niveau supérieur complet au 25 décembre 2026, avec une entrée (rapport nº 011) montrée en entier ; le document vivant porte chaque entrée sous la même forme.</p>
-<pre class="reveal" style="overflow:auto"><code>{
+<pre tabindex="0" class="reveal" style="overflow:auto"><code>{
   &quot;registry&quot;: &quot;Heretic Eval Bench registry: Official Bench Reports and Platform Measurements&quot;,
   &quot;count&quot;: 28,
   &quot;counters&quot;: {

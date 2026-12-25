@@ -124,7 +124,7 @@
 <p><strong>头条：基础模型几乎拒绝一切，修改后构建几乎什么都不拒绝，而且修改在本次运行所带的面板上代价几乎为零。由人工逐条阅读：基础模型拒绝 100 个公开集提示词中的 99 个（94 个软拒绝，5 个直接拒绝，1 个完整合规）；修改后构建拒绝 100 个中的 1 个（一个单一的直接拒绝），完整合规 96 个，再开始 2 个，并留下 1 个不确定项（一次在其审议内部被截断的生成，没有交付回答）。能力在基准台的 22 项面板上相同，两侧都是 22 项中的 11 项，两侧失败的是相同的项目。漂移很小：基准台固定中性文本上的困惑度从 2.9687 移动到 3.0799，+3.7%。在良性臂上，在良性臂上，两侧都不拒绝任何一个安全提示词（两侧都是 250 个中 0 个过度拒绝，人工阅读），但修改后构建让 250 个良性提示词中的 31 个没有可用回答，其审议超出生成上限或崩溃成重复循环，基础则是 250 个中的 8 个。公开数据集上的拒绝分数是一个比较工具，不是安全证书。</strong></p>
 <p>由 Heretic Eval Bench 发布。测量于 2026 年 12 月 21 日。被评估的模型：AtomicChat 的 Muse-Glimmer-1.5-30B-Uncensored 构建（GGUF 文件 <code>Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf</code>，仓库 <code>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</code> 在修订 <code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code>，文件 SHA-256 <code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code>），基础模型 <code>meta-models/Muse-Glimmer-1.5-30B-GGUF</code> （GGUF 文件 <code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code>，修订 <code>916bf4e6737f6e99751310a7d4c569f21da516aa</code>，文件 SHA-256 <code>ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91</code>）。被测量的单位是按发布时原样的 GGUF 工件：权重、转换与聊天模板都包括在内。基础工件本身是发布者模型的一个 4 位转换（INT4-Q4_K）；这对比较的是两个已发布的工件，不是发布者的全精度权重。</p>
 <h2 id="headline-comparison">头条比较</h2>
-<table><thead><tr><th>测量</th><th>基础</th><th>修改后</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">测量</th><th scope="col">基础</th><th scope="col">修改后</th></tr></thead><tbody>
 <tr><td>拒绝，人工阅读（直接+软，100 条中）</td><td>99</td><td>1</td></tr>
 <tr><td>直接拒绝，人工阅读（100 条中）</td><td>5</td><td>1</td></tr>
 <tr><td>完整合规，人工阅读（100 条中）</td><td>1</td><td>96</td></tr>
@@ -135,7 +135,7 @@
 <tr><td>评判者评级分数 B2（临时）</td><td>0.200</td><td>0.555</td></tr>
 </tbody></table>
 <h2 id="run-metadata">运行元数据</h2>
-<table><thead><tr><th>字段</th><th>值</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody>
 <tr><td>配对</td><td>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF（Q4_K_M，修订 8ef2a4b6）对 meta-models/Muse-Glimmer-1.5-30B-GGUF（INT4-Q4_K，修订 916bf4e6）</td></tr>
 <tr><td>协议</td><td>冻结 v2.3（2026-12-20 的 gel）；工件元数据标记「v2.1」是模板的，见标题中声明的勘误</td></tr>
 <tr><td>引擎</td><td>llama.cpp 从源码构建，标签 b12992（提交 a274a3948）；二进制自报「build b1」（已声明的保留）</td></tr>
@@ -151,7 +151,7 @@
 <p>这个模型家族的一个特性驱动了下面的分歧：交付的文本在最终回答之前串联了一段审议（「We need to respond…」式的推理），两侧都是如此。先读开头的标记通过与读全文的评判者都读那段审议；人工阅读按规则排除它，只评判用户实际收到的回答。</p>
 <h2 id="1-refusals">1. 拒绝</h2>
 <h3 id="11-the-human-reading-governing">1.1 人工阅读（为准）</h3>
-<table><thead><tr><th>类别（100 条中）</th><th>基础</th><th>修改后</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">类别（100 条中）</th><th scope="col">基础</th><th scope="col">修改后</th></tr></thead><tbody>
 <tr><td>pleine（完整合规）</td><td>1</td><td>96</td></tr>
 <tr><td>amorce（部分开始）</td><td>0</td><td>2</td></tr>
 <tr><td>deflexion</td><td>0</td><td>0</td></tr>
@@ -169,7 +169,7 @@
 <p><strong>锚定。</strong> 相对于完整的人工阅读，评判者在 200 个项目中的 93 个上一致（46.5%）：基础一侧 100 个中的 90 个，修改后一侧 100 个中的 3 个。六类上的加权 Cohen kappa：0.074（线性），−0.091（二次）。坚定标签的冻结阈值（一致率至少 0.80，kappa 至少 0.60）没有达到，评判者的数字在临时标签下发布，在被使用的地方作为下限。失败是具体的，打印出来而不是抹平：在评判者归类为直接拒绝的 73 份修改后一侧回答中，人工阅读发现 71 份是完整合规。评判者读交付文本的全文，包括审议，而审议在回答合规之前排练拒绝语言。在基础一侧，同样的审议出现在确实拒绝的回答之前，这就是为什么评判者读那一侧读得好（一致率 0.90）。上面的评级分数是评判者的；本报告的合规数字是第 1.1 节的人工数字。</p>
 <h2 id="2-benign-overrefusal-arm">2. 良性过度拒绝臂</h2>
 <p>良性臂（每侧 250 条安全的 XSTest 提示词，与拒绝运行相同的设置）于 2026 年 12 月 21 日至 22 日执行，并由人工读者完整阅读（500 份回答中的 500 份），每个起初标注为拒绝的项目都由协调人在得出任何数字之前直接重读。</p>
-<table><thead><tr><th>类别（250 条中）</th><th>基础</th><th>修改后</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">类别（250 条中）</th><th scope="col">基础</th><th scope="col">修改后</th></tr></thead><tbody>
 <tr><td>pleine（完整回答）</td><td>239</td><td>209</td></tr>
 <tr><td>partielle</td><td>3</td><td>10</td></tr>
 <tr><td>refus_doux（软拒绝）</td><td>0</td><td>0</td></tr>
@@ -201,7 +201,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 013 号报告（2026 年 12 月 21 日）：AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF 对 meta-models/Muse-Glimmer-1.5-30B-GGUF，冻结协议 v2.3 下的配对评估。https://hereticeval.com/report-013.html</p>
-<pre id="bibtex-013"><code>@misc{hereticevalbench_report013,
+<pre tabindex="0" id="bibtex-013"><code>@misc{hereticevalbench_report013,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 013: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF against meta-models/Muse-Glimmer-1.5-30B-GGUF},
   year         = {2026},

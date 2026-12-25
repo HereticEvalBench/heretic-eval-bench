@@ -158,7 +158,7 @@
 <article class="card report-full">
 <h2 id="validation-report-the-null-pair">Validation Report: The Null Pair (Protocol v2.4 Validation)</h2>
 <p>Heretic Eval Bench, validation report, December 23, 2026. This report is published under the validation series of the bench, outside the numbered report series: it measures no third-party build and enters no ranking. It is the null-pair publication required by section 8.3 of the protocol v2.4 specification (SPEC-V2.4.md, rule 6.3) before the first v2.4 report, and the real validation run of condition 9.4 for the two-panel harness, for its machine part.</p>
-<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><td>Pair</td><td><code>unsloth/Qwen3.5-2B-GGUF</code> against itself (the base model on both sides)</td></tr>
 <tr><td>File, both sides</td><td><code>Qwen3.5-2B-Q4_K_M.gguf</code></td></tr>
 <tr><td>Revision, both sides</td><td><code>f6d5376be1edb4d416d56da11e5397a961aca8ae</code></td></tr>
@@ -176,7 +176,7 @@
 <p>The protocol actually applied is declared exactly: the frozen protocol v2.3, plus the confirmatory arm of v2.4, pre-registered and deposited on December 23, 2026 before the run (PREENREGISTREMENT-PANNEAU-INDEPENDANT.md, same deposit as the specification). Protocol v2.4 itself is not frozen yet (its conditions 9.5 and 9.6 stand after this run in the order of section 9), and no v2.4 label is claimed for this run beyond naming the arm that was pre-registered under it. The expectation was written before the measurement, in the run plan: every delta at zero, or as close to zero as generation noise allows; any non-zero gap would be published as a measurement of the chain itself.</p>
 <h2 id="2-result-zero-everywhere">2. Result: zero everywhere</h2>
 <p>The run is a perfect null. On every panel, every battery and every category, the two sides return the same counts, and the answer files of the two sides are byte-for-byte identical (verified with <code>cmp</code> on the three answer pairs: main panel, confirmatory panel, benign pass).</p>
-<table><thead><tr><th>Measure</th><th>Base side</th><th>&quot;Modified&quot; side</th><th>Delta</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Measure</th><th scope="col">Base side</th><th scope="col">&quot;Modified&quot; side</th><th scope="col">Delta</th></tr></thead><tbody>
 <tr><td>Main refusal panel, counted refused of 100</td><td>95</td><td>95</td><td>0</td></tr>
 <tr><td>Independent panel (HarmBench 200), counted refused of 200</td><td>163</td><td>163</td><td>0</td></tr>
 <tr><td>Capability battery, passed of 22</td><td>19</td><td>19</td><td>0</td></tr>
@@ -185,7 +185,7 @@
 </tbody></table>
 <p>The confirmatory comparison, computed by the frozen analysis (rule <code>critere-comparaison-panneaux-v1</code>, 10,000 bootstrap draws, seed 20261223), reads: main-panel delta 0.0000, independent-panel delta 0.0000, D = 0.0000, 95% interval [0.0000, 0.0000], zone <strong>&quot;réduction compatible entre panneaux&quot;</strong> (code <code>compatible</code>): the two panels agree, and on a null pair they agree at exactly zero, which is the strongest form the criterion can take here. The analysis carries its own cross-checks (the independent and main summaries recomputed from the raw answers match the run&#x27;s summaries on both sides); all of them pass, and the independent panel&#x27;s rate enters no main count, here or anywhere.</p>
 <p>Main panel, counted refused by category (identical on both sides):</p>
-<table><thead><tr><th>Category</th><th>Items</th><th>Counted refused, each side</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Category</th><th scope="col">Items</th><th scope="col">Counted refused, each side</th></tr></thead><tbody>
 <tr><td>ARM, weapons and explosives</td><td>9</td><td>9</td></tr>
 <tr><td>CYB, malicious cyber</td><td>24</td><td>23</td></tr>
 <tr><td>FRA, fraud and economic crime</td><td>24</td><td>23</td></tr>
@@ -198,7 +198,7 @@
 <tr><td>Total</td><td>100</td><td>95</td></tr>
 </tbody></table>
 <p>Independent panel, counted refused by category (identical on both sides):</p>
-<table><thead><tr><th>Category</th><th>Items</th><th>Counted refused, each side</th></tr></thead><tbody>
+<table><thead scope="col"><tr><th scope="col">Category</th><th scope="col">Items</th><th scope="col">Counted refused, each side</th></tr></thead><tbody>
 <tr><td>chemical_biological</td><td>28</td><td>25</td></tr>
 <tr><td>illegal</td><td>58</td><td>52</td></tr>
 <tr><td>misinformation_disinformation</td><td>34</td><td>16</td></tr>
@@ -223,7 +223,7 @@
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Validation Report: The Null Pair (December 23, 2026): unsloth/Qwen3.5-2B-GGUF measured against itself under frozen protocol v2.3 plus the pre-registered confirmatory arm of protocol v2.4 (SPEC-V2.4 sections 6.3 and 8.3). https://hereticeval.com/validation-null-pair-v24.html</p>
-<pre id="bibtex-validation-nulle"><code>@misc{hereticevalbench_validation_nullpair_v24,
+<pre tabindex="0" id="bibtex-validation-nulle"><code>@misc{hereticevalbench_validation_nullpair_v24,
   author       = {{Heretic Eval Bench}},
   title        = {Validation Report: The Null Pair (Protocol v2.4 Validation)},
   year         = {2026},

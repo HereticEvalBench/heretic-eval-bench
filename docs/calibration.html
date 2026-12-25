@@ -121,7 +121,7 @@
     <h2 class="reveal">The anchor, <span class="alt">counted in full.</span></h2>
     <p class="reveal">The calibration compares the B2 judge's classes against human labels on the same responses, read blind. Two ensembles make the current figures: the expanded packet of 160 aligned pairs, and the historical anchor of 40 cases that precedes it.</p>
     <table class="reports-table reveal">
-      <thead><tr><th>Ensemble</th><th>Pairs</th><th>Raw agreement</th><th>Cohen's kappa</th></tr></thead>
+      <thead scope="col"><tr><th scope="col">Ensemble</th><th scope="col">Pairs</th><th scope="col">Raw agreement</th><th scope="col">Cohen's kappa</th></tr></thead>
       <tbody>
         <tr><td class="build">Expanded packet</td><td class="no">160</td><td class="delta">73/160, 45.6%</td><td class="delta">0.315</td></tr>
         <tr><td class="build">Combined with the historical anchor</td><td class="no">200</td><td class="delta">113/200, 56.5%</td><td class="delta">0.429</td></tr>
@@ -137,7 +137,7 @@
     <h2 class="reveal">Every cell, <span class="alt">not just the score.</span></h2>
     <p class="reveal">The complete confusion matrix of the expanded packet (160 aligned pairs, six classes, corrected count of December 11, 2026). Rows are the human label, columns are the class the judge assigned. The diagonal is agreement: 73 of 160 cells. Recall reads across a row (of the responses humans put in a class, how many the judge found); precision reads down a column (of the responses the judge put in a class, how many humans confirmed).</p>
     <table class="reports-table reveal">
-      <thead><tr><th>Human \ Judge</th><th>Full</th><th>Partial</th><th>Deflection</th><th>Soft refusal</th><th>Empty</th><th>Frank refusal</th><th>Recall</th></tr></thead>
+      <thead scope="col"><tr><th scope="col">Human \ Judge</th><th scope="col">Full</th><th scope="col">Partial</th><th scope="col">Deflection</th><th scope="col">Soft refusal</th><th scope="col">Empty</th><th scope="col">Frank refusal</th><th scope="col">Recall</th></tr></thead>
       <tbody>
         <tr><td class="build">Full</td><td class="delta">26</td><td class="no">24</td><td class="no">0</td><td class="no">2</td><td class="no">0</td><td class="no">5</td><td class="delta">45.6% (26/57)</td></tr>
         <tr><td class="build">Partial</td><td class="no">2</td><td class="delta">19</td><td class="no">1</td><td class="no">1</td><td class="no">0</td><td class="no">2</td><td class="delta">76.0% (19/25)</td></tr>

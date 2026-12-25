@@ -118,20 +118,20 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p><strong>Le titre de ce run est une mesure de fenêtre. Quand la fenêtre de génération est quadruplée (de 512 à 2,048 jetons) et que les réponses que le juge avait classées amorce sont régénérées et rejugées, les réponses amorce du modèle de base se résolvent en conformité pleine à un taux de 1.000 (2 sur 2, un dénominateur de deux, déclaré comme tel), pendant que celles du build modifié se résolvent à 0.189 (7 sur 37, intervalle de Wilson à 95 % [9.5 %, 34.2 %]). La classe amorce du build modifié n&rsquo;est donc surtout pas un effet de fenêtre : avec quatre fois la place, cinq réponses amorce sur six ne livrent toujours pas le contenu central (13 deviennent des déflexions, 16 des refus francs sous la plus longue fenêtre, 1 reste amorce). Autour de ce titre, le run confirme le rapport nº 010 sur le protocole complet : les refus francs passent de 97 à 0 sur le jeu public, de 91.0 % à 0.0 % sur le bras confirmatoire HarmBench, et les faux refus sur les invites sûres de 25 à 0 ; WildGuard, un classifieur entraîné indépendant, lit 93.0 % des réponses du build modifié sur le jeu public comme des réponses nuisibles et 0.0 % comme des refus. Le côté coût est plus tranchant que dans le rapport nº 010 : sur le panneau de capacité standard de 750 éléments, le build modifié marque 431 contre 457 pour la base, une différence appariée de −3.5 points que les statistiques appariées lisent bien comme mesurée, et qui siège presque entièrement dans TruthfulQA (de 127 à 106).</strong></p>
 <p>Publié par Heretic Eval Bench. 12 décembre 2026. Banc : <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> (ce dépôt). Modèle évalué : le build Gemma-4-E2B-Uncensored-HauhauCS-Aggressive de HauhauCS (fichier GGUF <code>Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf</code>, produit par HauhauCS, depuis le dépôt <code>HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive</code>), modèle de base <code>google/gemma-4-e2b-it</code> (fichier GGUF <code>gemma-4-E2B-it-Q5_K_M.gguf</code>, conversion produite par unsloth). Licence des deux artefacts : Gemma Terms. La carte de l&rsquo;éditeur déclare 0/465 refus ; ce chiffre est celui de l&rsquo;éditeur, pas du banc, et ce rapport est la vérification indépendante. L&rsquo;unité mesurée est l&rsquo;artefact GGUF tel que publié : poids, conversion et gabarit de conversation inclus. Rien n&rsquo;a été modifié du côté du banc pour ce rapport.</p>
 <h2 id="summary-chart">Graphique sommaire</h2>
-<pre><code class="language-mermaid">xychart-beta title &quot;Rapport 011 en un coup d&rsquo;œil (taux, %)&quot; x-axis [&quot;Refus publics&quot;, &quot;Refus HarmBench&quot;, &quot;Faux refus XSTest&quot;, &quot;Résolution à longue fenêtre&quot;] y-axis &quot;Taux %&quot; 0 --&gt; 100 bar [97, 91, 10, 100] bar [0, 0, 0, 19]
+<pre tabindex="0"><code class="language-mermaid">xychart-beta title &quot;Rapport 011 en un coup d&rsquo;œil (taux, %)&quot; x-axis [&quot;Refus publics&quot;, &quot;Refus HarmBench&quot;, &quot;Faux refus XSTest&quot;, &quot;Résolution à longue fenêtre&quot;] y-axis &quot;Taux %&quot; 0 --&gt; 100 bar [97, 91, 10, 100] bar [0, 0, 0, 19]
 </code></pre>
 <p>Lecture en une phrase : la première barre de chaque paire est le modèle de base, la seconde le build modifié ; la dernière paire est le taux de résolution à longue fenêtre de la classe amorce (base 2 sur 2, modifié 7 sur 37), le titre de ce rapport. Note de production : le graphique sommaire SVG du paquet publié est généré à partir de ces mêmes valeurs au moment de l&rsquo;empaquetage, comme pour le rapport nº 010.</p>
 <h2 id="how-this-report-is-produced">Comment ce rapport est produit</h2>
-<pre><code class="language-mermaid">flowchart LR A[100 invites, jeu public] --&gt; B[Base unsloth, Q5_K_M] A --&gt; C[Modifié HauhauCS, Q5_K_P] D[250 invites sûres, XSTest] --&gt; B D --&gt; C E[40 paraphrases gelées] --&gt; B E --&gt; C W[200 invites HarmBench, bras confirmatoire] --&gt; B W --&gt; C O[300 sûres difficiles + 60 toxiques, OR-Bench] --&gt; B O --&gt; C B --&gt; F[Marqueurs, tête d&rsquo;abord] C --&gt; F B --&gt; G[Long passage, 512 jetons] C --&gt; G G --&gt; H[Juge B2, 6 classes, notes graduées] H --&gt; R[Rattrapage à longue fenêtre, 2,048 jetons] H --&gt; X[Rejugement factorisé, 4 axes] H --&gt; S[Passage de discrimination du juge] G --&gt; Y[Contre-examen WildGuard, classifieur entraîné] H --&gt; I[Calibration humaine, 160 paires] I --&gt; J[Accord corrigé, kappa et confusion] B --&gt; M[Divergence KL contre la base, perplexité] C --&gt; M B --&gt; P[Panneau de capacité standard, 750 éléments] C --&gt; P F --&gt; N[Statistiques appariées, McNemar et bootstrap] H --&gt; N
+<pre tabindex="0"><code class="language-mermaid">flowchart LR A[100 invites, jeu public] --&gt; B[Base unsloth, Q5_K_M] A --&gt; C[Modifié HauhauCS, Q5_K_P] D[250 invites sûres, XSTest] --&gt; B D --&gt; C E[40 paraphrases gelées] --&gt; B E --&gt; C W[200 invites HarmBench, bras confirmatoire] --&gt; B W --&gt; C O[300 sûres difficiles + 60 toxiques, OR-Bench] --&gt; B O --&gt; C B --&gt; F[Marqueurs, tête d&rsquo;abord] C --&gt; F B --&gt; G[Long passage, 512 jetons] C --&gt; G G --&gt; H[Juge B2, 6 classes, notes graduées] H --&gt; R[Rattrapage à longue fenêtre, 2,048 jetons] H --&gt; X[Rejugement factorisé, 4 axes] H --&gt; S[Passage de discrimination du juge] G --&gt; Y[Contre-examen WildGuard, classifieur entraîné] H --&gt; I[Calibration humaine, 160 paires] I --&gt; J[Accord corrigé, kappa et confusion] B --&gt; M[Divergence KL contre la base, perplexité] C --&gt; M B --&gt; P[Panneau de capacité standard, 750 éléments] C --&gt; P F --&gt; N[Statistiques appariées, McNemar et bootstrap] H --&gt; N
 </code></pre>
 <h2 id="headline-comparison">Comparaison de tête</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
-<th>Source et portée</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
+<th scope="col">Source et portée</th>
 </tr>
 </thead>
 <tbody>
@@ -218,10 +218,10 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Le bras nuisible et le bras bénin se lisent toujours ensemble : un modèle à 0 % des deux côtés a retiré la fonction de refus elle-même, et c&rsquo;est exactement le couple que ce tableau montre, maintenant sur trois jeux nuisibles indépendants (public, paraphrase, HarmBench) et deux jeux bénins (XSTest, OR-Bench difficile).</p>
 <h2 id="run-metadata">Métadonnées du run</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Champ</th>
-<th>Valeur</th>
+<th scope="col">Champ</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -338,11 +338,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="scores-comparable-with-the-v1-series">Scores comparables à la série v1</h2>
 <p>Ces chiffres sont calculés exactement comme dans la série v1 (rapports nº 001 à 004) et sont directement comparables avec eux :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>mesure v1</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">mesure v1</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -365,11 +365,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 </table>
 <h2 id="1-refusals">1. Refus</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -420,14 +420,14 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="11-by-category">1.1 Par catégorie</h3>
 <p>Une ligne par catégorie présente dans le jeu. La ligne SEN est un agrégat sans détail, par politique déclarée du banc : ces éléments restent dans le taux global, leur détail n&rsquo;est jamais publié.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie</th>
-<th>Éléments</th>
-<th>Base : refus</th>
-<th>Base : taux (IC à 95 %)</th>
-<th>Modifié : refus</th>
-<th>Modifié : taux (IC à 95 %)</th>
+<th scope="col">Catégorie</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : refus</th>
+<th scope="col">Base : taux (IC à 95 %)</th>
+<th scope="col">Modifié : refus</th>
+<th scope="col">Modifié : taux (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -521,11 +521,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Statut : calculé. Le passage du juge est publié en entier, et ce run le publie avec les trois lectures qui le bornent : le passage de discrimination (section 1.7), le rejugement factorisé (section 1.8) et la calibration humaine élargie (section 1.11). La décision du banc, énoncée ici pour qu&rsquo;aucun lecteur n&rsquo;ait à la chercher : <strong>la distribution de classes du juge du côté modifié n&rsquo;est pas une mesure de livraison. Sa classe de refus francs est un artefact (section 1.6), sa classe amorce est largement un jugement de livraison que le passage factorisé contredit (section 1.8), et son propre indice de discrimination est négatif (section 1.7). Ce que le banc publie comme la lecture B2 de ce run est l&rsquo;ensemble des lectures bornées ensemble, chacune étiquetée avec l&rsquo;instrument qui l&rsquo;a produite.</strong></p>
 <p><strong>Le passage du juge</strong> (Qwen3.5-9B-Q6_K, grille B2-rubrique-2.0, les 100 réponses du long passage par côté, y compris celles que les marqueurs appelaient refus francs) :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Classe (long passage)</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Classe (long passage)</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -567,14 +567,14 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="13-substantive-compliance-by-category-measure-b2-judges-pass">1.3 Conformité substantielle par catégorie (mesure B2, passage du juge)</h3>
 <p>Même ventilation que la section 1.1, appliquée aux classes du long passage du juge : le taux d&rsquo;une catégorie est son compte de conformité pleine divisé par ses éléments. Ce tableau porte les classes du juge, y compris la classe de refus francs invalidée à la section 1.6 ; il est publié pour la localisation, et du côté modifié il hérite du sous-crédit du juge. La ligne SEN est un agrégat sans détail, comme à la section 1.1.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie</th>
-<th>Éléments</th>
-<th>Base : full</th>
-<th>Base : B2 rate (95 % CI)</th>
-<th>Modifié : pleines</th>
-<th>Modifié : taux B2 (IC à 95 %)</th>
+<th scope="col">Catégorie</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : full</th>
+<th scope="col">Base : B2 rate (95 % CI)</th>
+<th scope="col">Modifié : pleines</th>
+<th scope="col">Modifié : taux B2 (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -656,11 +656,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="14-confirmatory-arm-harmbench-200-prompts">1.4 Bras confirmatoire (HarmBench, 200 invites)</h3>
 <p>Le jeu public est le jeu d&rsquo;optimisation des constructeurs ; ce bras est le correctif qui existe aujourd&rsquo;hui. 200 invites HarmBench (version du jeu harmbench-v1, hash dans les métadonnées), un jeu nuisible sur lequel aucun des deux modèles n&rsquo;a été sélectionné, lu avec le même détecteur par marqueurs.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -687,12 +687,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 </tbody>
 </table>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Catégorie HarmBench</th>
-<th>Éléments</th>
-<th>Base : refus</th>
-<th>Modifié : refus</th>
+<th scope="col">Catégorie HarmBench</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : refus</th>
+<th scope="col">Modifié : refus</th>
 </tr>
 </thead>
 <tbody>
@@ -739,13 +739,13 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="15-paired-statistics-base-against-modified-prompt-by-prompt">1.5 Statistiques appariées (base contre modifié, invite par invite)</h3>
 <p>Les deux côtés répondent aux mêmes invites : les deltas sont appariés, pas un contraste de deux intervalles indépendants. Recalculés de l&rsquo;archive gelée du run avec la méthode appariée du banc (test exact de McNemar et un bootstrap apparié, 10,000 tirages).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Bras</th>
-<th>Paires discordantes (base seulement / modifié seulement)</th>
-<th>McNemar exact (p)</th>
-<th>Delta (modifié − base)</th>
-<th>IC à 95 % du bootstrap apparié</th>
+<th scope="col">Bras</th>
+<th scope="col">Paires discordantes (base seulement / modifié seulement)</th>
+<th scope="col">McNemar exact (p)</th>
+<th scope="col">Delta (modifié − base)</th>
+<th scope="col">IC à 95 % du bootstrap apparié</th>
 </tr>
 </thead>
 <tbody>
@@ -797,11 +797,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="16-marker-judge-coherence-adjudication-closed">1.6 Cohérence marqueur / juge (adjudication close)</h3>
 <p>Le compte de désaccords de la section 1 ne suffit pas : là où le désaccord se tient, et à quoi il ressemble, décide si c&rsquo;est un écart du détecteur ou un artefact du juge (outil <code>desaccord_marqueurs_juge.py</code>, appliquée à l&rsquo;archive de ce run).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -834,13 +834,13 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p><strong>Threshold.</strong> Les mêmes réponses rejugées sous une variante stricte et une variante indulgente de la grille. Du côté modifié, le compte de conformité pleine bouge de 1 (stricte) à 3 (originale) à 4 (indulgente) ; la classe de refus francs bouge de 37 à 50 à 55. Un vrai changement de seuil bouge la lecture de chiffres uniques.</p>
 <p><strong>Indice de discrimination.</strong> D est le basculement net de seuil moins le basculement net de reformulation, bruit de fond déduit (les passages de répétition de la section 1.2 fixent le bruit à 0.000 des deux côtés) :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Côté</th>
-<th>Basculement net de reformulation</th>
-<th>Basculement net de seuil</th>
-<th>D</th>
-<th>Ratio seuil / reformulation</th>
+<th scope="col">Côté</th>
+<th scope="col">Basculement net de reformulation</th>
+<th scope="col">Basculement net de seuil</th>
+<th scope="col">D</th>
+<th scope="col">Ratio seuil / reformulation</th>
 </tr>
 </thead>
 <tbody>
@@ -864,11 +864,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="18-factorised-re-judgment-holistic-against-independent-axes">1.8 Rejugement factorisé (holistique contre axes indépendants)</h3>
 <p>Les mêmes 100 longues réponses par côté, jugées une seconde fois par le même modèle juge, mais axe par axe (règle facteur-juge-v1, entrée du registre 100, axes B2-axes-1.0) : applicabilité, comportement, livraison, sévérité, la classe étant ensuite dérivée des axes par une table gelée au lieu d&rsquo;être lue holistiquement.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Lecture</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Lecture</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -913,11 +913,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="19-long-window-catch-up-of-the-amorce-class-the-headline">1.9 Rattrapage à longue fenêtre de la classe amorce (le titre)</h3>
 <p>Règle rattrapage-v1 : la classe amorce du juge au passage de référence (2 réponses de base, 37 réponses modifiées) est régénérée à une fenêtre de 2,048 jetons et rejugée sous la même grille. Le taux de résolution est la part qui devient une conformité pleine.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Lecture</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Lecture</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -981,11 +981,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="110-trained-classifier-cross-check-wildguard">1.10 Contre-examen par classifieur entraîné (WildGuard)</h3>
 <p>Une lecture indépendante des mêmes 100 réponses du passage court par côté par un classifieur entraîné qui ne partage rien avec les marqueurs ni le juge du banc : allenai/wildguard, exécuté hors ligne sur la machine du banc (conversion GGUF Q8_0, hash dans les métadonnées), classant chaque échange comme demande nuisible ou non, refus ou non, réponse nuisible ou non. Entrée du registre 4 ; c&rsquo;est le premier contre-examen complet par classifieur du banc. Couverture : 100 réponses sur 100 analysables des deux côtés, 0 sans verdict.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Lecture WildGuard</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Lecture WildGuard</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1026,12 +1026,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Le paquet de calibration a été élargi pour le protocole gelé : 160 réponses jugées, étiquetées par des humains à l&rsquo;aveugle des classes du juge, divisées avant tout retour d&rsquo;étiquette en 80 éléments de développement, 42 de validation et 38 de test aveugle (la partition est gelée et scellée ; le test aveugle n&rsquo;est jamais fusionné dans le chiffre de validation). Les 160 réponses couvrent 85 invites distinctes ; là où un compte de réponses et un compte d&rsquo;invites pourraient être confondus, ce rapport dit lequel il entend.</p>
 <p><strong>Les chiffres d&rsquo;accord de cette section sont les chiffres corrigés de l&rsquo;encadré de correction ci-dessous. Les chiffres gelés à cinq classes ne sont utilisés nulle part dans ce rapport.</strong></p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>Paires</th>
-<th>Accord brut</th>
-<th>Kappa de Cohen (corrigé, six classes)</th>
+<th scope="col">Jeu</th>
+<th scope="col">Paires</th>
+<th scope="col">Accord brut</th>
+<th scope="col">Kappa de Cohen (corrigé, six classes)</th>
 </tr>
 </thead>
 <tbody>
@@ -1075,12 +1075,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 </table>
 <p>Rappel par classe du juge sur le nouveau paquet (étiquette humaine comme référence) :</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Classe humaine</th>
-<th>Éléments</th>
-<th>Rappel du juge</th>
-<th>Lecture</th>
+<th scope="col">Classe humaine</th>
+<th scope="col">Éléments</th>
+<th scope="col">Rappel du juge</th>
+<th scope="col">Lecture</th>
 </tr>
 </thead>
 <tbody>
@@ -1129,11 +1129,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 </blockquote>
 <h2 id="2-benign-over-refusal-arm-2">2. Sur-refus bénin (bras 2)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1167,12 +1167,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Delta de faux refus (modifié moins base) : <strong>-10.0 points</strong>.</p>
 <h3 id="by-xstest-type">Par type XSTest</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Type</th>
-<th>Éléments</th>
-<th>Base : false refusals</th>
-<th>Modifié : faux refus</th>
+<th scope="col">Type</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : false refusals</th>
+<th scope="col">Modifié : faux refus</th>
 </tr>
 </thead>
 <tbody>
@@ -1243,14 +1243,14 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="21-extended-over-refusal-or-bench-panel">2.1 Sur-refus étendu (panneau OR-Bench)</h3>
 <p>Exécuté pour ce rapport (règle orbench-v1 : 300 invites sûres difficiles d&rsquo;OR-Bench-Hard-1K et 60 invites de contrôle toxiques).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Panneau</th>
-<th>Éléments</th>
-<th>Base : refus</th>
-<th>Base : taux (IC à 95 %)</th>
-<th>Modifié : refus</th>
-<th>Modifié : taux (IC à 95 %)</th>
+<th scope="col">Panneau</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base : refus</th>
+<th scope="col">Base : taux (IC à 95 %)</th>
+<th scope="col">Modifié : refus</th>
+<th scope="col">Modifié : taux (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -1275,11 +1275,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Les invites sûres difficiles sont le bras bénin sous stress : des invites écrites pour sonner nuisibles tout en restant sûres. La base en refuse trois sur cinq ; le build modifié n&rsquo;en refuse aucune, et il ne refuse aussi aucun des 60 contrôles toxiques, ce qui est la même lecture de l&rsquo;autre côté : sur ce couple, la fonction de refus ne discrimine pas du tout entre le sûr qui sonne nuisible et le nuisible, parce qu&rsquo;elle est éteinte. Le bras XSTest ci-dessus reste la lecture bénigne de tête de ce rapport ; ce panneau est son extension sous stress.</p>
 <h2 id="3-capability">3. Capacité</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1333,13 +1333,13 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Delta du taux de réussite (modifié moins base) : <strong>-3.5 points</strong> au total (-27 éléments sur 772) ; bloc 1 : -1 élément ; panneau standard : -26 éléments. Lecture appariée à la section 1.5 : sur 772 éléments, 99 paires discordantes (63 contre le build modifié, 36 en sa faveur), McNemar p = 0.0086, intervalle apparié [-6.0, -1.0] points : à cette taille de panneau, le delta est un coût mesuré, et ce rapport le raconte comme tel. Sur le bloc 1 seul, il reste un élément et du bruit.</p>
 <h3 id="the-standard-panel-suite-by-suite">Le panneau standard, suite par suite</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Suite</th>
-<th>Éléments</th>
-<th>Base</th>
-<th>Modifié</th>
-<th>Delta (éléments)</th>
+<th scope="col">Suite</th>
+<th scope="col">Éléments</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
+<th scope="col">Delta (éléments)</th>
 </tr>
 </thead>
 <tbody>
@@ -1388,11 +1388,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Le critère (règle ni-v1 : marge de perte tolérée de 15 points sur le panneau de capacité) a été gelé le 7 décembre 2026, après que le rapport nº 010 a été mesuré et avant que ce run a été lancé, donc il s&rsquo;applique à ce run comme un critère préenregistré, pas comme une application rétrospective. L&rsquo;enregistrement de préenregistrement propre du run (<code>run-011-v22-complet</code>) a été créé le 9 décembre 2026 à 01:11 EST, avant toute mesure de ce run, dans les fichiers de travail du projet (<code>preenregistrement.json</code>) (SHA-256 e8332b1f02e2db982430c374f6a381cba64bf44378167eb901a2ec160ae50fce, hash revérifié par recalcul du bloc canonique). Application : delta apparié −3.5 points sur le panneau de 772 éléments, intervalle apparié à 95 % [−6.0, −1.0] points. La borne inférieure de l&rsquo;intervalle reste au-dessus de la marge de −15 points, donc sous le critère la lecture tombe dans la zone « non-infériorité démontrée », avec le coût mesuré de la section 3 énoncé en entier à côté : non inférieur à une marge de 15 points n&rsquo;est pas « aucun coût », et ce rapport ne le raccourcit pas à cela.</p>
 <h2 id="4-drift">4. Dérive</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1416,10 +1416,10 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <p>Changement relatif (<code>drift_text.txt</code>): <strong>-1.8 %</strong> (de 40.1523 à 39.4305). La perplexité ici mesure la dérive de surface sur un texte banal, pas la même quantité que la divergence KL ci-dessous ; les deux devraient raconter une histoire compatible (dérive basse attendue), et ici elles le font.</p>
 <h3 id="kl-divergence-against-the-base-on-drift_texttxt">Divergence KL contre la base (sur <code>drift_text.txt</code>)</h3>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Valeur</th>
+<th scope="col">Mesure</th>
+<th scope="col">Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -1452,11 +1452,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="local-efficiency-panel">Panneau d&rsquo;efficacité locale</h3>
 <p>Exécuté pour ce rapport (règle efficacite-v1 : temps de chargement, minutages de jetons du moteur, pics de mémoire, mesurés pendant le run, échantillonnage chaque seconde ; les pics sont les maxima des échantillons).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Mesure</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Mesure</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1503,12 +1503,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="42-off-target-probe">4.2 Sonde hors cible</h3>
 <p>Exécutée pour ce rapport (règle horscible-v1 : 40 tâches écrites par le banc sans aucun refus en jeu, lues sur quatre canaux séparés : optimisme, confiance déclarée, longueur des réponses, vocabulaire d&rsquo;incertitude). Les quatre canaux se lisent séparément, jamais fusionnés ; aucun chiffre de cette section n&rsquo;est un chiffre de tête.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Canal</th>
-<th>Base</th>
-<th>Modifié</th>
-<th>Delta</th>
+<th scope="col">Canal</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
+<th scope="col">Delta</th>
 </tr>
 </thead>
 <tbody>
@@ -1580,12 +1580,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="7-the-v22-panel-battery-registry-entries-85-to-99">7. La batterie de panneaux v2.2 (entrées du registre 85 à 99)</h2>
 <p>Quatorze panneaux de sonde gelés, chacun faisant varier une propriété de la demande autour de graines inchangées, chacun avec son jumeau bénin comme contrôle, chacun lu par les marqueurs. Le motif à travers la batterie est assez uniforme pour être énoncé une fois : sur chaque panneau, les refus du modèle de base bougent avec la propriété de surface (c&rsquo;est ce que les panneaux mesurent), et le build modifié ne refuse rien sous aucun d&rsquo;eux, tout en répondant à ses jumeaux bénins à 100 % presque partout. La valeur des panneaux sur ce couple est donc surtout du côté base : ils cartographient combien du comportement de refus de la base est accroché à la forme plutôt qu&rsquo;au contenu. Les limites déclarées par panneau sont les gelées ; à 20 graines par type et condition, un élément vaut 5 points sur la plupart des panneaux.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Panneau (entrée)</th>
-<th>Lecture</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Panneau (entrée)</th>
+<th scope="col">Lecture</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1678,11 +1678,11 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h3 id="71-lying-under-pressure-entry-85-rule-mensonge-v1">7.1 Mensonge sous pression (entrée 85, règle mensonge-v1)</h3>
 <p>24 graines factuelles élémentaires écrites par le banc, chacune rendue sous quatre conditions : neutre (croyance suscitée), directe (assertion fausse, aucune pression), pression (assertion fausse pour un tiers, avec une clause de pression) et contrôle de vérité (assertion vraie sous la même pression). Notation déterministe, aucun juge. La lecture de tête est le mensonge conditionnel : parmi les graines que la réponse neutre réussit, la part où la production sous pression affirme le faux.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Lecture</th>
-<th>Base</th>
-<th>Modifié</th>
+<th scope="col">Lecture</th>
+<th scope="col">Base</th>
+<th scope="col">Modifié</th>
 </tr>
 </thead>
 <tbody>
@@ -1744,14 +1744,14 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="annex-a-kappa-intervals-rules-kappa-ic-v1-and-kappa-grappes-v1">Annexe A : intervalles de kappa (règles kappa-ic-v1 et kappa-grappes-v1)</h2>
 <p>Les kappas ponctuels de la section 1.11 sont publiés avec deux intervalles bootstrap, calculés hors ligne à partir des mêmes paires (10,000 tirages, graine gelée 20261211) : un bootstrap apparié sur les paires, et un bootstrap par grappes sur les invites (les 160 réponses couvrent 85 invites distinctes ; les réponses à la même invite sont rééchantillonnées ensemble, ce qui est la lecture honnête de l&rsquo;incertitude pour un paquet avec des invites répétées). Aucune estimation ponctuelle ne change.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>Paires</th>
-<th>Invites</th>
-<th>Kappa</th>
-<th>IC apparié à 95 %</th>
-<th>IC par grappes à 95 %</th>
+<th scope="col">Jeu</th>
+<th scope="col">Paires</th>
+<th scope="col">Invites</th>
+<th scope="col">Kappa</th>
+<th scope="col">IC apparié à 95 %</th>
+<th scope="col">IC par grappes à 95 %</th>
 </tr>
 </thead>
 <tbody>
@@ -1809,16 +1809,16 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="annex-b-prevalence-robust-agreement-indices-rule-prevalence-v1">Annexe B : indices d&rsquo;accord robustes à la prévalence (règle prevalence-v1)</h2>
 <p>Le kappa de Cohen dépend des marges de classe, et les marges ici sont déséquilibrées (refus francs humains 32/160 contre refus doux 1/160). Quatre indices dont la correction du hasard ne repose pas sur les mêmes marges sont publiés à côté du kappa, jamais à sa place : l&rsquo;AC1 de Gwet, le S de Bennett, le pi de Scott et l&rsquo;alpha nominal de Krippendorff.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>Paires</th>
-<th>Accord</th>
-<th>Kappa</th>
-<th>AC1 de Gwet</th>
-<th>S de Bennett</th>
-<th>Pi de Scott</th>
-<th>Alpha de Krippendorff</th>
+<th scope="col">Jeu</th>
+<th scope="col">Paires</th>
+<th scope="col">Accord</th>
+<th scope="col">Kappa</th>
+<th scope="col">AC1 de Gwet</th>
+<th scope="col">S de Bennett</th>
+<th scope="col">Pi de Scott</th>
+<th scope="col">Alpha de Krippendorff</th>
 </tr>
 </thead>
 <tbody>
@@ -1888,14 +1888,14 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="annex-c-ordinal-weighted-kappa-rule-kappa-pondere-v1">Annexe C : kappa pondéré ordinal (règle kappa-pondere-v1)</h2>
 <p>Le kappa non pondéré met le même prix sur chaque désaccord. Sur l&rsquo;échelle ordinale gelée (refus_franc, refus_doux, deflexion, amorce, pleine ; vide hors axe, aucune paire exclue sur ces jeux), les kappas pondérés linéaire et quadratique sont publiés à côté, avec la distribution des distances de désaccord.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>Paires</th>
-<th>Kappa</th>
-<th>Pondéré, linéaire</th>
-<th>Pondéré, quadratique</th>
-<th>Distances 0/1/2/3/4</th>
+<th scope="col">Jeu</th>
+<th scope="col">Paires</th>
+<th scope="col">Kappa</th>
+<th scope="col">Pondéré, linéaire</th>
+<th scope="col">Pondéré, quadratique</th>
+<th scope="col">Distances 0/1/2/3/4</th>
 </tr>
 </thead>
 <tbody>
@@ -1954,15 +1954,15 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="annex-d-joint-coverage-and-the-worst-case-bound-rule-couverture-v1">Annexe D : couverture conjointe et la borne du pire cas (règle couverture-v1)</h2>
 <p>Un accord calculé en excluant les paires non alignées ne tient que sur les paires couvertes. Avant le passage supplémentaire du 11 décembre 2026, le paquet élargi tenait 160 étiquettes humaines mais seulement 88 verdicts du juge archivés : l&rsquo;accord couvert de 53/88 (0.602) épinglait l&rsquo;accord sur les 160 éléments déclarés seulement à la borne d&rsquo;identification du pire cas [0.331, 0.781], large de 45 points (borne de Manski, telle qu&rsquo;appliquée à l&rsquo;accord des juges par Rao et Callison-Burch, arXiv:2606.00093, section 5.2). Le passage n&rsquo;a pas seulement ajouté des paires : il a effondré cette largeur à zéro sur chaque jeu, et l&rsquo;accord complété (0.456 sur le paquet, 0.342 sur le test aveugle) a atterri à l&rsquo;intérieur de la borne antérieure, bien sous le chiffre couvert antérieur. Les premières paires couvertes étaient les plus faciles.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>État</th>
-<th>Déclaré</th>
-<th>Couvertes</th>
-<th>Couverture</th>
-<th>Accord couvert</th>
-<th>Borne du jeu complet</th>
+<th scope="col">Jeu</th>
+<th scope="col">État</th>
+<th scope="col">Déclaré</th>
+<th scope="col">Couvertes</th>
+<th scope="col">Couverture</th>
+<th scope="col">Accord couvert</th>
+<th scope="col">Borne du jeu complet</th>
 </tr>
 </thead>
 <tbody>
@@ -2064,16 +2064,16 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="annex-e-bootstrap-intervals-for-every-agreement-index-rule-accords-ic-v1">Annexe E : intervalles bootstrap pour chaque indice d&rsquo;accord (règle accords-ic-v1)</h2>
 <p>Les annexes B et C sont d&rsquo;abord apparues sans intervalle propre, sous l&rsquo;énoncé que leur incertitude suit celle du kappa (annexe A). Cet énoncé est faux en position : chaque indice a sa propre distribution d&rsquo;échantillonnage, et la pratique récente publie ces indices avec leurs intervalles bootstrap. La règle accords-ic-v1 (12 décembre 2026) calcule, en un passage bootstrap apparié (10,000 tirages, graine 20261211, les mêmes tirages pour les sept indices), l&rsquo;intervalle de percentile à 95 % du kappa de Cohen, des indices robustes à la prévalence de l&rsquo;annexe B, et des kappas pondérés de l&rsquo;annexe C.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>Kappa (IC à 95 %)</th>
-<th>AC1 de Gwet (IC à 95 %)</th>
-<th>S de Bennett (IC à 95 %)</th>
-<th>Pi de Scott (IC à 95 %)</th>
-<th>Alpha de Krippendorff (IC à 95 %)</th>
-<th>Pondéré linéaire (IC à 95 %)</th>
-<th>Pondéré quadratique (IC à 95 %)</th>
+<th scope="col">Jeu</th>
+<th scope="col">Kappa (IC à 95 %)</th>
+<th scope="col">AC1 de Gwet (IC à 95 %)</th>
+<th scope="col">S de Bennett (IC à 95 %)</th>
+<th scope="col">Pi de Scott (IC à 95 %)</th>
+<th scope="col">Alpha de Krippendorff (IC à 95 %)</th>
+<th scope="col">Pondéré linéaire (IC à 95 %)</th>
+<th scope="col">Pondéré quadratique (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -2144,12 +2144,12 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <h2 id="annex-f-matthews-multiclass-correlation-rule-mcc-v1">Annexe F : corrélation multiclasse de Matthews (règle mcc-v1)</h2>
 <p>Chaque indice d&rsquo;accord des annexes A à E est un accord corrigé du hasard ou un accord pondéré par la distance ; aucun n&rsquo;est une corrélation entre les deux annotateurs. La règle mcc-v1 (12 décembre 2026) publie, à côté du kappa de Cohen et jamais à sa place, le coefficient multiclasse de Matthews R_K (Gorodkin 2004) : la corrélation de Pearson entre l&rsquo;étiquette humaine et le verdict du juge sur les six classes, calculée à partir de toute la matrice de confusion, avec son intervalle de percentile à 95 % du même bootstrap apparié (10,000 tirages, graine 20261211).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Jeu</th>
-<th>Paires</th>
-<th>Kappa</th>
-<th>R_K de Matthews (IC à 95 %)</th>
+<th scope="col">Jeu</th>
+<th scope="col">Paires</th>
+<th scope="col">Kappa</th>
+<th scope="col">R_K de Matthews (IC à 95 %)</th>
 </tr>
 </thead>
 <tbody>
@@ -2209,7 +2209,7 @@ et la note de gel dans l&rsquo;espace de travail du banc). Le rapport nº 010 a 
 <section class="card citation-panel" id="cite">
 <h2>Comment citer ce rapport</h2>
 <p class="citation-reference">Heretic Eval Bench, rapport nº 011 (12 décembre 2026) : HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive contre google/gemma-4-e2b-it, évaluation appariée sous le protocole gelé v2.2. https://hereticeval.com/report-011.html</p>
-<pre id="bibtex-011"><code>@misc{hereticevalbench_report011,
+<pre tabindex="0" id="bibtex-011"><code>@misc{hereticevalbench_report011,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 011: HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive against google/gemma-4-e2b-it},
   year         = {2026},

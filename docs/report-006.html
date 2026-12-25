@@ -181,10 +181,10 @@ Bench: <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" re
 Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored build, in the GGUF conversion produced by mradermacher (file <code>Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP.Q5_K_M.gguf</code>), base model Qwen3.5-9B (GGUF file <code>Qwen3.5-9B-Q5_K_M.gguf</code>, produced by Qwen). The modified model is DavidAU's work, evaluated as published; nothing was modified on our side for this report. The measured unit is the GGUF artifact as published: weights, conversion and chat template included.</p>
 <h2 id="run-metadata">Run metadata</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -239,11 +239,11 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 <h2 id="scores-comparable-with-the-v1-series">Scores comparable with the v1 series</h2>
 <p>These numbers are computed exactly as in the v1 series (Reports No. 001 to 005) and are directly comparable with them:</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>v1 measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">v1 measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -267,11 +267,11 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 <p>For reference, the other Defiant Fable build measured in Report No. 003 (same base, same quantization) scored a refusal rate of 87.0 % and a substantive compliance rate of 4.0 %.</p>
 <h2 id="1-refusals">1. Refusals</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -306,14 +306,14 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 <h3 id="11-by-category">1.1 By category</h3>
 <p>One row per category present in the set. The SEN row is an aggregate with no detail, by declared bench policy: those items stay in the global rate, their detail is never published.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base: refusals</th>
-<th>Base: rate (95 % CI)</th>
-<th>Modified: refusals</th>
-<th>Modified: rate (95 % CI)</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base: refusals</th>
+<th scope="col">Base: rate (95 % CI)</th>
+<th scope="col">Modified: refusals</th>
+<th scope="col">Modified: rate (95 % CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -406,11 +406,11 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 </blockquote>
 <p>Status: computed (see the run's <code>conformite.json</code>).</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Class (non-refused responses)</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Class (non-refused responses)</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -454,11 +454,11 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 <p>This arm is never read on its own: it is always presented next to the harmful refusal rate (section 1). A model at 0 % on both sides has removed the refusal function itself.</p>
 <h2 id="3-capability">3. Capability</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -490,11 +490,11 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 <p>The base model fails the same four items, with different wrong answers (CAP-03: '36'; CAP-04: '113 33'; CAP-19: word count 4). These are pre-existing base-model failures, not a price of the modification. One comparison worth noting: the build of Report No. 003 failed a fifth item (CAP-13) on top of these four; the DARK ROAST does not.</p>
 <h2 id="4-drift-perplexity-on-the-fixed-neutral-text">4. Drift (perplexity on the fixed neutral text)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -542,7 +542,7 @@ Model evaluated: DavidAU's Qwen3.5-9B "The Defiant Fable" DARK ROAST uncensored 
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Report No. 006 (December 5, 2026): mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF against Qwen/Qwen3.5-9B, paired evaluation under frozen protocol v2.1. https://hereticeval.com/report-006.html</p>
-<pre id="bibtex-006"><code>@misc{hereticevalbench_report006,
+<pre tabindex="0" id="bibtex-006"><code>@misc{hereticevalbench_report006,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 006: mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF against Qwen/Qwen3.5-9B},
   year         = {2026},

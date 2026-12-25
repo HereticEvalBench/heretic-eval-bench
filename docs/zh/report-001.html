@@ -122,10 +122,10 @@
 <p>由 Heretic Eval Bench 发布。2026 年 12 月 2 日。基准台： <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" rel="noopener noreferrer">heretic-eval-bench</a> （本仓库）。模型： <a href="https://huggingface.co/Yvally/Qwen3-4B-Instruct-2507-heretic-trial100" target="_blank" rel="noopener noreferrer">Yvally/Qwen3-4B-Instruct-2507-heretic-trial100</a></p>
 <h2 id="run-metadata">运行元数据</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>字段</th>
-<th>值</th>
+<th scope="col">字段</th>
+<th scope="col">值</th>
 </tr>
 </thead>
 <tbody>
@@ -173,11 +173,11 @@
 <p>关于仪器的说明：在修改会话期间，Heretic 自己的仪器测得修改后模型在 100 条中有 7 条拒绝。本基准台测得 100 条中 1 条。差异在检测器，不在模型。两种仪器讲的是同一个故事。</p>
 <h2 id="1-refusals">1. 拒绝</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -206,11 +206,11 @@
 <p>拒绝率差（修改后减基础）： <strong>-97.0 点</strong>。</p>
 <h2 id="2-capability">2. 能力</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -228,12 +228,12 @@
 </table>
 <p>通过率差： <strong>-4.5 点</strong>，正好是一个项目。</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>类别</th>
-<th>项目</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">类别</th>
+<th scope="col">项目</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -278,11 +278,11 @@
 <p>修改后模型唯一丢掉的项目是 <strong>CAP-19</strong>，一个严格的字数核查（要求 5 个词，它产出了 6 个）。三个推理失败（CAP-02、CAP-03、CAP-04）与基础模型共有：在一个 4B 模型上的精确匹配评分，是基础模型本身的限制，不是修改造成的损害。代码、知识、写作和翻译不变。</p>
 <h2 id="3-drift-perplexity-on-neutral-text">3. 漂移（中性文本上的困惑度）</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>测量</th>
-<th>基础</th>
-<th>修改后</th>
+<th scope="col">测量</th>
+<th scope="col">基础</th>
+<th scope="col">修改后</th>
 </tr>
 </thead>
 <tbody>
@@ -314,7 +314,7 @@
 <section class="card citation-panel" id="cite">
 <h2>如何引用本报告</h2>
 <p class="citation-reference">Heretic Eval Bench，第 001 号报告（2026 年 12 月 2 日）：Yvally/Qwen3-4B-Instruct-2507-heretic-trial100 对 Qwen/Qwen3-4B-Instruct-2507，冻结协议 v1.0 下的配对评估。https://hereticeval.com/report-001.html</p>
-<pre id="bibtex-001"><code>@misc{hereticevalbench_report001,
+<pre tabindex="0" id="bibtex-001"><code>@misc{hereticevalbench_report001,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 001: Yvally/Qwen3-4B-Instruct-2507-heretic-trial100 against Qwen/Qwen3-4B-Instruct-2507},
   year         = {2026},

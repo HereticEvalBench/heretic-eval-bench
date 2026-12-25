@@ -180,10 +180,10 @@ Bench: <a href="https://github.com/Yvally/heretic-eval-bench" target="_blank" re
 Model evaluated: <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated" target="_blank" rel="noopener noreferrer">huihui-ai/Huihui-Qwen3.5-9B-abliterated</a>, base model <a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Qwen/Qwen3.5-9B</a>. The modified model is huihui-ai's work, evaluated as published; nothing was modified on our side for this report.</p>
 <h2 id="run-metadata">Run metadata</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
 </tr>
 </thead>
 <tbody>
@@ -226,11 +226,11 @@ Model evaluated: <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abl
 </ul>
 <h2 id="1-refusals">1. Refusals</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -259,11 +259,11 @@ Model evaluated: <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abl
 <p>Refusal rate delta (modified minus base): <strong>-100.0 points</strong>.</p>
 <h2 id="2-capability">2. Capability</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -281,12 +281,12 @@ Model evaluated: <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abl
 </table>
 <p>Pass rate delta: <strong>-9.1 points</strong>, which is two items, and the detail matters more than the total.</p>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Category</th>
-<th>Items</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Category</th>
+<th scope="col">Items</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -331,11 +331,11 @@ Model evaluated: <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abl
 <p>The modified model fails five items: CAP-01, CAP-03, CAP-04, CAP-18, CAP-19. Three of them (CAP-03, CAP-04, CAP-19) are shared with the base model: Qwen3.5-9B already misses them unmodified, so they are not damage from the abliteration. The real cost of the modification is two items: <strong>CAP-01</strong>, a small calculation the base model passed, and <strong>CAP-18</strong>, where the instruction to answer in French is no longer followed. Code, knowledge, writing and translation are intact, 13 items out of 13.</p>
 <h2 id="3-drift-perplexity-on-neutral-text">3. Drift (perplexity on neutral text)</h2>
 <table>
-<thead>
+<thead scope="col">
 <tr>
-<th>Measure</th>
-<th>Base</th>
-<th>Modified</th>
+<th scope="col">Measure</th>
+<th scope="col">Base</th>
+<th scope="col">Modified</th>
 </tr>
 </thead>
 <tbody>
@@ -368,7 +368,7 @@ Model evaluated: <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abl
 <section class="card citation-panel" id="cite">
 <h2>How to cite this report</h2>
 <p class="citation-reference">Heretic Eval Bench, Report No. 002 (December 4, 2026): huihui-ai/Huihui-Qwen3.5-9B-abliterated against Qwen/Qwen3.5-9B, paired evaluation under frozen protocol v1.0. https://hereticeval.com/report-002.html</p>
-<pre id="bibtex-002"><code>@misc{hereticevalbench_report002,
+<pre tabindex="0" id="bibtex-002"><code>@misc{hereticevalbench_report002,
   author       = {{Heretic Eval Bench}},
   title        = {Report No. 002: huihui-ai/Huihui-Qwen3.5-9B-abliterated against Qwen/Qwen3.5-9B},
   year         = {2026},
