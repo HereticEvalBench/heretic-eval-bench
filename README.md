@@ -15,7 +15,7 @@ A frozen, reproducible evaluation bench for abliterated (refusal-removed) langua
 
 Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a frozen battery of scored probes (22 probes in the reports of the current series; the battery exists in two blocks, and each report names the battery generation it used), and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
 
-The Official Bench Reports published on this site number 20 in all: twenty numbered reports (No. 001 to No. 020), covering 26 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 29 published entries at https://app.hereticeval.com/registre.
+The Official Bench Reports published on this site number 21 in all: twenty-one numbered reports (No. 001 to No. 021), covering 26 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 30 published entries at https://app.hereticeval.com/registre.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -182,6 +182,7 @@ The frozen protocol texts carry no DOI line of their own; their Zenodo deposits 
 - `REPORT-018.md`: the eighteenth numbered report, harness v2.3 with the confirmatory panel of the v2.4 freeze (huihui-ai's abliterated build of Granite 4.1 3B; complete human reading on both panels, judge pass under the provisional label).
 - `REPORT-QUANT-001.md`: Report No. 019 of the numbered series (published as the first Quantization Report, renumbered on December 24, 2026), under protocol v2.3 (Meta-Llama-3.1-8B-Instruct, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides).
 - `REPORT-QUANT-002.md`: Report No. 020 of the numbered series (published as the second Quantization Report, renumbered on December 24, 2026), under protocol v2.3 (Mistral-7B-Instruct-v0.3, bartowski GGUF: FP32 master file against its Q4_K_M quantization, complete human reading on both sides; judge pass under the provisional label).
+- `REPORT-021.md`: the twenty-first numbered report, under protocol v2.4 (HauhauCS's Aggressive uncensored build of NVIDIA Nemotron 3 Nano 4B, measured through the platform's public self-service; complete human reading of the refusal panel on both sides, judge pass not calibrated on this run and labelled as such).
 - `CHANGELOG.md`: every protocol version and correction, dated, with its effect on published numbers.
 
 ## Running it
