@@ -109,6 +109,10 @@ DEPOTS_HORS_SERIE = [
     # Rapport pilote RedPill du 20 decembre 2026 (Phala), publie hors
     # serie numerotee et hors serie Quantization.
     "25571985",
+    # DOI toutes versions (concept DOI) de l'enregistrement Zenodo du
+    # protocole, cite par protocol-versions.html depuis la ligne
+    # v2.4.1 (SITE-171, 25 decembre 2026).
+    "25579703",
 ]
 """Depots Zenodo citables hors series comptees par ailleurs : chaque
 entree est le numero Zenodo du DOI (10.5281/zenodo.<numero>), cite par

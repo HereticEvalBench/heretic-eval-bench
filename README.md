@@ -15,7 +15,7 @@ A frozen, reproducible evaluation bench for abliterated (refusal-removed) langua
 
 Reports No. 001 to 009 ran the original three-measurement form of the protocol (22-item capability battery). The current protocol carries a frozen battery of scored probes (22 probes in the reports of the current series; the battery exists in two blocks, and each report names the battery generation it used), and the newest reports also publish standard capability panels. Protocol versions are recorded in `CHANGELOG.md`.
 
-The Official Bench Reports published on this site number 20 in all: twenty numbered reports (No. 001 to No. 020), covering 25 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 28 published entries at https://app.hereticeval.com/registre.
+The Official Bench Reports published on this site number 20 in all: twenty numbered reports (No. 001 to No. 020), covering 26 distinct measured pairs. The application keeps its own public registry, Platform Measurements, with 29 published entries at https://app.hereticeval.com/registre.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
