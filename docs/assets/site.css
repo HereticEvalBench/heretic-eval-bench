@@ -932,3 +932,67 @@ form.contact select:focus { outline: 2px solid rgba(232, 73, 15, 0.5); outline-o
   .report-fig { margin: 30px 0; }
   .report-fig svg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .pilot-kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
+
+/* ==========================================================
+   SITE-163, gabarit des pages de rapport (25 dec. 2026) :
+   fil d'Ariane integre, en-tete heros, resume visuel en heros,
+   carte d'identite structuree. Aucune autre surface touchee.
+   ========================================================== */
+.report-crumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--faint);
+  padding: 22px 0 4px; margin: 0 0 6px;
+}
+.report-crumb a { color: var(--muted); text-decoration: none; }
+.report-crumb a:hover { color: var(--accent-deep); text-decoration: underline; }
+.report-crumb span[aria-current] { color: var(--ink); font-weight: 600; }
+.report-hero-head { padding: 18px 0 2px; }
+.report-hero-head .report-eyebrow {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent-deep); margin: 0 0 10px;
+}
+.report-hero-head h1 {
+  font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em;
+  font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.08; margin: 0 0 8px;
+  max-width: 22ch;
+}
+.report-page .card { margin: 0 0 22px; }
+.report-visual.report-hero {
+  background:
+    radial-gradient(720px 300px at 88% -80px, rgba(232, 73, 15, 0.10), rgba(232, 73, 15, 0) 60%),
+    linear-gradient(180deg, #ffffff, var(--paper-2));
+  border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 24px; padding: 34px 36px 20px;
+  box-shadow: var(--shadow-lift); margin: 18px 0 26px;
+}
+.report-visual.report-hero .rv-title { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.report-identity { padding: 30px 36px 18px; }
+.report-id-grid { margin: 0 0 14px; }
+.rid-row {
+  display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 8px 22px;
+  padding: 11px 0; border-bottom: 1px solid var(--line-soft);
+}
+.rid-row:last-child { border-bottom: none; }
+.rid-row dt {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
+  padding-top: 4px; margin: 0;
+}
+.rid-row dd { margin: 0; color: var(--ink); font-size: 0.97rem; overflow-wrap: anywhere; }
+.rid-row dd strong { color: var(--ink); }
+.exec.report-hero-card {
+  background:
+    radial-gradient(720px 300px at 88% -80px, rgba(232, 73, 15, 0.10), rgba(232, 73, 15, 0) 60%),
+    linear-gradient(180deg, #ffffff, var(--paper-2));
+  border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 24px; padding: 30px 36px 16px;
+  box-shadow: var(--shadow-lift); margin: 18px 0 26px;
+}
+@media (max-width: 700px) {
+  .rid-row { grid-template-columns: 1fr; gap: 2px; }
+  .report-visual.report-hero, .exec.report-hero-card { padding: 26px 22px 12px; }
+  .report-identity { padding: 24px 22px 12px; }
+  .report-crumb { padding-top: 16px; }
+}

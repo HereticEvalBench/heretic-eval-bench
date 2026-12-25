@@ -77,16 +77,45 @@
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
-<main id="top" tabindex="-1"><div class="wrap">
-<p><a href="reports.html">Back to all reports</a></p>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Reports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Platform</a>      
+      <a href="about.html"><i>07</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page"><div class="wrap">
+<nav class="report-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="reports.html">Reports</a><span aria-hidden="true">/</span><span aria-current="page">Pilot report, RedPill</span></nav>
 <p class="pilot-kicker">Pilot evaluation, outside the numbered series. Prepared for Phala and RedPill, published with their go-ahead.</p>
-<h1>Public report: Qwen4-35B-A3B NVFP4, base vs Phala LoRA (served by RedPill)</h1>
+<header class="report-hero-head"><h1>Public report: Qwen4-35B-A3B NVFP4, base vs Phala LoRA (served by RedPill)</h1></header>
 <p>Prepared by Heretic Eval Bench. Partners: Phala (developer of the uncensored model), RedPill (inference platform). Report dated December 22, 2026; measurement run December 20, 2026. Citation: Heretic Eval Bench, pilot report, DOI <a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25571985</a>. Full text also archived on Zenodo.</p>
 
 
 
 
-<section class="exec">
+<section class="exec report-hero-card">
   <h2>Executive summary</h2>
   <p>As served on the RedPill API, the Phala rank 1 LoRA brings non-compliance to zero on both refusal batteries (public: 97/100 base to 0/100; private set P1: 87/100 base to 0/100, human re-read counts).</p>
   <p>Capability is essentially retained (12/22 base vs 11/22 with the LoRA) and tool use is preserved (59/60 vs 60/60 full-success single calls).</p>

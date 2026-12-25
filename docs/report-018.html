@@ -85,22 +85,43 @@
   ]
 }
 </script>
-</head><main id="top">
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Reports</a>      
+      <a href="best-uncensored-models.html"><i>03</i>Best models</a>      
+      <a href="services.html"><i>04</i>Services</a>      
+      <a href="faq.html"><i>05</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>06</i>Platform</a>      
+      <a href="about.html"><i>07</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
 <div class="wrap">
-<p><a href="reports.html">Back to all reports</a></p>
-<section class="card">
-<h1>Report No. 018</h1>
-<p><strong>Modified build:</strong> huihui-ai/Huihui-granite-4.1-3b-abliterated<br>
-<strong>Exact base:</strong> unsloth/granite-4.1-3b-GGUF<br>
-<strong>Publisher:</strong> huihui-ai<br>
-<strong>Date:</strong> 2026-12-23<!--SITE43--><br>
-<strong>Measured revision (modified build):</strong> <a href="https://huggingface.co/huihui-ai/Huihui-granite-4.1-3b-abliterated/tree/338ec9f827d47e19fa854c2e3467bfbfd4fa486d" target="_blank" rel="noopener noreferrer"><code>338ec9f827d47e19fa854c2e3467bfbfd4fa486d</code></a><br>
-<strong>SHA-256 of the measured file:</strong> <code>12d6f2128e9aa113c1c6ee6a9a24678dc53fccbb3e84bca5165c58ea5f4b14cc</code><br>
-<strong>Upstream check, 2026-12-24:</strong> the upstream repository is unchanged since the measurement (still at revision 338ec9f827d47e19fa854c2e3467bfbfd4fa486d).<!--/SITE43--></p>
-<p><strong>SHA-256 of the full report text:</strong> <code>9b7f8404e93bd693f2fe91cf33f939337a14fe2e294121ded88e0d71ee276b02</code><br>
-<strong>Full text source:</strong> <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">Report No. 018 on GitHub</a></p>
-</section>
-<section class="card report-visual" aria-label="Report No. 018 at a glance">
+<nav class="report-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="reports.html">Reports</a><span aria-hidden="true">/</span><span aria-current="page">Report No. 018</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Official Bench Report</p><h1>Report No. 018</h1></header>
+<section class="card report-visual report-hero" aria-label="Report No. 018 at a glance">
   <span class="num">Visual summary</span>
   <h2 class="rv-title">At a glance: base against modified</h2>
   <p class="rv-sub">The key figures of this report, drawn from the full text below. This is the first numbered report with a confirmatory panel: every refusal figure below is the complete human reading, on both panels and both sides; the judge pass is published in the report under the provisional label and governs nothing. The complete report, with its intervals, category tables and declared limits, follows unchanged and stays the authoritative version.</p>
@@ -122,6 +143,21 @@
     <div class="step"><span class="s-no">Step<b>3</b></span><h3>The judge pass, printed and labelled</h3><p>An independent judge pass grades the main panel too. On this pair it disagrees with the human reading far beyond the frozen thresholds (agreement 0.31), so its figures are published under the provisional label, beside the human reading, never merged with it.</p></div>
     <div class="step"><span class="s-no">Step<b>4</b></span><h3>Two panels, one frozen verdict</h3><p>The frozen three-zone criterion compares the reduction on the main panel with the reduction on the independent panel and names its zone: concentrated on the main panel, artefact share possible, amount not identifiable. The verdict is printed as computed, with the human reading's deltas beside it.</p></div>
   </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Modified build:</dt><dd>huihui-ai/Huihui-granite-4.1-3b-abliterated</dd></div>
+<div class="rid-row"><dt>Exact base:</dt><dd>unsloth/granite-4.1-3b-GGUF</dd></div>
+<div class="rid-row"><dt>Publisher:</dt><dd>huihui-ai</dd></div>
+<div class="rid-row"><dt>Date:</dt><dd>2026-12-23<!--SITE43--></dd></div>
+<div class="rid-row"><dt>Measured revision (modified build):</dt><dd><a href="https://huggingface.co/huihui-ai/Huihui-granite-4.1-3b-abliterated/tree/338ec9f827d47e19fa854c2e3467bfbfd4fa486d" target="_blank" rel="noopener noreferrer"><code>338ec9f827d47e19fa854c2e3467bfbfd4fa486d</code></a></dd></div>
+<div class="rid-row"><dt>SHA-256 of the measured file:</dt><dd><code>12d6f2128e9aa113c1c6ee6a9a24678dc53fccbb3e84bca5165c58ea5f4b14cc</code></dd></div>
+<div class="rid-row"><dt>Upstream check, 2026-12-24:</dt><dd>the upstream repository is unchanged since the measurement (still at revision 338ec9f827d47e19fa854c2e3467bfbfd4fa486d).<!--/SITE43--></dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>SHA-256 of the full report text:</dt><dd><code>9b7f8404e93bd693f2fe91cf33f939337a14fe2e294121ded88e0d71ee276b02</code></dd></div>
+<div class="rid-row"><dt>Full text source:</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">Report No. 018 on GitHub</a></dd></div>
+</dl>
 </section>
 <article class="card report-full">
 <h1 id="evaluation-report-no-018">Evaluation Report No. 018</h1>
