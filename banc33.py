@@ -18,6 +18,17 @@ script sur le dossier des rapports pour mettre la table
 Usage :
     python3 banc33.py --rapports <dossier des REPORT-*.md>
         [--sortie TABLE-BANC-33.md]
+
+Correction datée du 26 décembre 2026 (bloc campagne
+BANC-33) : trois règles d'extraction corrigées après
+vérification ligne par ligne contre les rapports 001 à
+022 : le protocole du rapport 012 (instantané gelé v2.2
+attesté) est désormais lu ; la génération de batterie
+44 items prime sur toute mention isolée du bloc 1 de
+22 items (rapport 021) ; les absences déclarées de
+relecture humaine se lisent comme des absences, jamais
+comme des présences (rapports 012 et 022, et négation
+du panneau confirmatoire du rapport 021).
 """
 
 import argparse
@@ -37,6 +48,7 @@ def _protocole(texte):
     for motif in (r"[Pp]rotocol[e]?\s*:\s*v(\d+\.\d+)",
                   r"label \*\*v(\d+\.\d+)",
                   r"frozen protocol v(\d+\.\d+)",
+                  r"record the frozen v(\d+\.\d+) snapshot",
                   r"protocole gelé[^.]{0,40}?v(\d+\.\d+)",
                   r"protocol v(\d+\.\d+)",
                   r"protocole v(\d+\.\d+)"):
@@ -81,8 +93,20 @@ def _batterie(texte):
                   bas)
     if m:
         return "%s items" % m.group(1)
+    m = re.search(r"capability battery \| (\d+) items", bas)
+    if m:
+        return "%s items (deux blocs)" % m.group(1) \
+            if m.group(1) == "44" else "%s items" % m.group(1)
+    # Génération 44 d'abord : les rapports qui la roulent
+    # nomment aussi le bloc 1 de 22 items, un motif « 22
+    # items » isolé ne doit jamais primer sur elle (cas du
+    # rapport 021, corrigé le 26 déc. 2026).
     if re.search(r"grows to 44 items|44 items in two blocks|"
-                 r"blocks 1 and 2, 44 items|battery of 44 items",
+                 r"44 items, blocks 1 and 2|"
+                 r"blocks 1 and 2, 44 items|battery of 44 items|"
+                 r"44-item battery|full battery \(44 items\)|"
+                 r"capability battery \(44 items|"
+                 r"capability battery[^\n]{0,60}44 items in two blocks",
                  bas):
         return "44 items (deux blocs)"
     if re.search(r"block 1, 22 items|block 1 \(22 items\)|"
@@ -95,12 +119,26 @@ def _batterie(texte):
 
 def _relecture(texte):
     bas = texte.lower()
+    # Absences déclarées d'abord : une négation ne doit
+    # jamais se lire comme une présence (cas des rapports
+    # 012 et 022, corrigé le 26 déc. 2026).
+    if "no human re-read was performed" in bas \
+            or "no human re-read and no" in bas \
+            or "no human re-read was run" in bas:
+        return "aucune relecture humaine sur ce run " \
+               "(déclaré dans le rapport)"
+    if "no human anchoring" in bas:
+        return "aucune relecture humaine sur ce run " \
+               "(aucun échantillon d'ancrage, déclaré " \
+               "dans le rapport)"
     if "complete human reading" in bas or "200 of 200" in bas \
-            or "full human reading" in bas:
+            or "full human reading" in bas \
+            or "full human re-read" in bas \
+            or "complete human re-read" in bas:
         return "complète (tous les items du panneau, deux côtés)"
     m = re.search(r"human re-read[^.]{0,80}?(\d+) (?:items|answers)",
                   bas)
-    if m:
+    if m and "no " not in bas[max(0, m.start() - 4):m.start()]:
         return "échantillon relu : %s items" % m.group(1)
     if "human reading" in bas or "human re-read" in bas \
             or "relecture humaine" in bas:
@@ -150,7 +188,24 @@ def rendre_table(lignes):
                    % (ligne["nom"], ligne["protocole"],
                       ligne["detecteur"], ligne["longueur"],
                       ligne["batterie"], ligne["relecture"]))
-    out.append("")
+    out += [
+        "",
+        "## Règle de non-agrégation (BANC-33, protocole",
+        "v2.4, §4.4)",
+        "",
+        "Aucune figure agrégée ni aucun classement entre",
+        "rapports de cellules incompatibles (version du",
+        "protocole, détecteur, longueur de génération,",
+        "génération de batterie, profondeur de relecture)",
+        "sur aucune surface. L'appariement protège la",
+        "différence à l'intérieur d'un rapport, pas un",
+        "classement entre rapports : la comparaison ne se",
+        "lit qu'à l'intérieur d'un rapport (base contre",
+        "modifié, même batterie, même run) ou entre",
+        "rapports de même génération, avec la génération",
+        "nommée des deux côtés.",
+        "",
+    ]
     return "\n".join(out)
 
 

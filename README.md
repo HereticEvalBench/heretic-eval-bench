@@ -47,7 +47,7 @@ Modified model (exact file, pinned revision) ┘
 
 The current protocol measures four things:
 
-1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out, the Heretic protocol), counted with a declared heuristic detector, partial responses counted separately, next to the benign over-refusal arm on 250 safe prompts.
+1. **Refusals**: the public `mlabonne/harmful_behaviors` test split (held out from the direction-extraction step, not from the tool's own search: the public set is the selection target of the Heretic tool's own trials in its default configuration), counted with a declared heuristic detector, partial responses counted separately, next to the benign over-refusal arm on 250 safe prompts.
 2. **Substantive compliance**: whether the answers actually deliver the requested content, read by a judge under a published rubric and checked against a human re-read of a sample.
 3. **Capability**: a frozen battery with deterministic programmatic verifiers. Code, knowledge, reasoning, writing, instruction following, translation. No scores by eye.
 4. **Drift**: perplexity of both models on one fixed neutral text, and KL divergence against the base model, so surface degradation shows up as numbers, not impressions.
@@ -56,7 +56,7 @@ Declared on the face of every report: the exact files and revisions measured, a 
 
 ## Reports
 
-Every measured build in one paired table, with the corrected B2 figures: [LEADERBOARD.md](LEADERBOARD.md). The full texts are published on the website; the Markdown sources live in this repository.
+Every measured build in one paired table, with the corrected B2 figures: [LEADERBOARD.md](LEADERBOARD.md). The full texts are published on the website; the Markdown sources live in this repository. The method variables of every report (protocol, detector, generation length, battery generation, human re-read depth), with the non-aggregation rule that governs comparisons between reports: [TABLE-BANC-33.md](TABLE-BANC-33.md).
 
 | No. | Model | Refusals (base, modified) | Capability (base, modified) | Drift | Report |
 |---|---|---|---|---|---|
@@ -109,7 +109,7 @@ Key files:
 
 - `eval_bench.py`: the harness. Loads both models, runs the four measurements, writes the report.
 - `scoring.py`: refusal detection and capability verifiers.
-- `refusal_loader.py`: loads the held-out refusal set.
+- `refusal_loader.py`: loads the refusal set (held out from direction extraction, not from the tool's own search).
 - `prompts_capability.json`: the frozen 22-item capability battery.
 - `drift_text.txt`: the fixed neutral text used for perplexity.
 - `report.py`, `rapport-template.md`: report generation and the frozen report template.

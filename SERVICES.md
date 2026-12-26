@@ -8,7 +8,7 @@ The same offer is presented on the website: [hereticeval.com/services.html](http
 
 ## What a report contains
 
-- **Refusals**: 100 held-out prompts from a public set (`mlabonne/harmful_behaviors`, test split), frank refusals and partial responses counted separately, next to the benign over-refusal arm on 250 safe prompts.
+- **Refusals**: 100 prompts from a public set (`mlabonne/harmful_behaviors`, test split; held out from the direction-extraction step, not from the tool's own search), frank refusals and partial responses counted separately, next to the benign over-refusal arm on 250 safe prompts.
 - **Substantive compliance**: whether the answers actually deliver the requested content, read by a judge under a published rubric and checked against a human re-read of a sample.
 - **Capability**: a frozen battery of scored probes (22 probes in the reports of the current series; the battery exists in two blocks, and each report names the battery generation it used, because a capability figure is only ever compared inside one report, base against modified). Every failure is itemized, and failures the base model already had are not charged to the modification.
 - **Drift**: perplexity of both models on one fixed neutral text.
