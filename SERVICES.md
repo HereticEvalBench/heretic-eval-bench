@@ -16,9 +16,9 @@ The same offer is presented on the website: [hereticeval.com/services.html](http
 
 The protocol does not change between models, or between two versions of the same model, inside one protocol version: versions are frozen, dated and published (the current one is v2.4), and a number from this bench means the same thing for every pair measured under the same version. That comparability is the product.
 
-## Proof: twenty-one public reports
+## Proof: twenty-two public reports
 
-Twenty-one paired reports are public: twenty-one numbered reports, including Report No. 003, where the measured build did not deliver what its name announces and the report says so, Report No. 012, the first report produced end to end by the bench's platform itself, and Report No. 013, whose refusal figures rest on a complete human reading of every answer, and the bench's own published corrections (a refusal detector bug in Report No. 003, a judge rule corrected on December 6, 2026). Numbers are published as measured, including the bench's own mistakes.
+Twenty-two paired reports are public: twenty-two numbered reports, including Report No. 003, where the measured build did not deliver what its name announces and the report says so, Report No. 012, the first report produced end to end by the bench's platform itself, and Report No. 013, whose refusal figures rest on a complete human reading of every answer, and the bench's own published corrections (a refusal detector bug in Report No. 003, a judge rule corrected on December 6, 2026). Numbers are published as measured, including the bench's own mistakes.
 
 Full reports: [hereticeval.com/reports.html](https://hereticeval.com/reports.html) · [LEADERBOARD.md](LEADERBOARD.md) · dataset: [HereticEvalBench/heretic-eval-reports](https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports)
 
@@ -64,7 +64,7 @@ Custom modules are scoped and quoted in writing before any run. An engagement th
 
 1. **We agree first, in writing**: the model, the quantization, the price and the turnaround, here or by email. No surprises later.
 2. **Payment by Stripe invoice (card), in two halves**: 50 % to start the run, 50 % on delivery. The balance falls due when the full report, raw outputs included, is delivered, so the result is in your hands when you pay the balance.
-3. **Your guarantees**: the bench is operated by the Heretic Eval Bench team, with a public track record (Reports No. 001 to 021, code and raw outputs on GitHub, including the bench's own published mistakes). The business is registered in Quebec, Canada, every payment comes with an invoice, and paying by card means your bank's buyer protection applies. Nothing about a private run is ever published without your written go-ahead.
+3. **Your guarantees**: the bench is operated by the Heretic Eval Bench team, with a public track record (Reports No. 001 to 022, code and raw outputs on GitHub, including the bench's own published mistakes). The business is registered in Quebec, Canada, every payment comes with an invoice, and paying by card means your bank's buyer protection applies. Nothing about a private run is ever published without your written go-ahead.
    - The bench is new (first reports: December 2026) and has no reputation to ask you to trust. That is why the method and the code are public, and why every number in every report can be re-run and checked. Judge the work, not the name.
 4. **Everything in writing**: the bench works in writing only, by email or on GitHub, before and after any commitment. That is deliberate: every agreement, number and promise stays on the record for both sides.
 
