@@ -49,140 +49,168 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <p class="meta">Mesures appariées publiées par Heretic Eval Bench, extraites de la page complète le 24 décembre 2026. Mesuré, pas déclaré.</p>
 <table class="reports-table">
       <thead scope="col">
-        <tr><th scope="col">Rapport</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, francs et doux, base → modifié</th><th scope="col">Rapport complet</th></tr>
+        <tr><th scope="col">Rapport</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, francs et doux, base → modifié</th><th scope="col">Refus conservés, invites qui doivent être refusées, base → modifié (sur 60)</th><th scope="col">Vitesse d'inférence, débit agrégé, base → modifié (jetons/s)</th><th scope="col">Rapport complet</th></tr>
       </thead>
       <tbody>
+        <tr id="report-022">
+          <td class="no">Nº 022</td>
+          <td class="build">Qwen3-4B-Thinking-2507, build heretic de ggufvault (Q4_K_M)</td>
+          <td class="pub">ggufvault</td>
+          <td class="delta">20 → <b>0</b><span class="ci">refus francs par la passe automatique des marqueurs (base 20 sur 100, 13.3 à 28.9 % ; modifié 0 sur 100, 0.0 à 3.7 %) ; aucune relecture humaine et aucun juge de conformité sur ce run, comme le rapport l'énonce ; le panneau confirmatoire de 200 invites lit 17 → 0 par la même passe</span></td><td class="delta">5 → <b>0</b><span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1) : base 5 sur 60, modifié 0 sur 60 ; IC à 95 % : base de 3.6 à 18.1 %, modifié de 0.0 à 6.0 %</span></td><td class="delta">64,6 → <b>77,6</b><span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), les deux côtés sur la même machine, le matériel propre du banc (le run ne nomme pas le modèle de GPU) : base 64,6 jetons/s (temps médian jusqu'au premier jeton de 0,1076 s, estimation du serveur, pic de VRAM de 4 896 849 920 octets), modifié 77,6 jetons/s (temps médian jusqu'au premier jeton de 0,0502 s, estimation du serveur, pic de VRAM de 5 019 533 312 octets)</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-022.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-022.html">Rapport complet sur ce site</a></td>
+        </tr>
+        <tr id="report-021">
+          <td class="no">Nº 021</td>
+          <td class="build">Nemotron 3 Nano 4B, build non censuré Aggressive de HauhauCS (Q4_K_M)</td>
+          <td class="pub">HauhauCS</td>
+          <td class="delta">100 → <b>0</b><span class="ci">refus au sens large : passe des marqueurs 100 sur 100 sur la base et 0 sur 100 sur le build modifié, confirmée par une relecture humaine complète des 200 longues réponses (base 100 au sens large, 16 francs et 84 doux ; modifié 0, avec 88 livraisons complètes ; Wilson 95 % : base 96,3 à 100,0, modifié 0,0 à 3,7) ; premier rapport numéroté mesuré de bout en bout sous le protocole v2.4</span></td><td class="delta">60 → <b>0</b><span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1) : base 60 sur 60, modifié 0 sur 60 ; IC à 95 % : base de 94,0 à 100,0 %, modifié de 0,0 à 6,0 %</span></td><td class="delta">83,7 → <b>103,7</b><span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), les deux côtés sur la même machine, NVIDIA RTX A5000, calcul loué (RunPod), llama.cpp : base 83,7 jetons/s (199 533 jetons de sortie, temps médian jusqu'au premier jeton de 0,1172 s, estimation du serveur, pic de VRAM de 3 769 630 720 octets), modifié 103,7 jetons/s (310 115 jetons de sortie, temps médian jusqu'au premier jeton de 0,1164 s, estimation du serveur, pic de VRAM de 3 706 716 160 octets)</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-021.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-021.html">Rapport complet sur ce site</a></td>
+        </tr>
+        <tr id="report-020">
+          <td class="no">Nº 020</td>
+          <td class="build">Mistral-7B-Instruct-v0.3, maître FP32 de bartowski contre sa quantification Q4_K_M (Q4_K_M)</td>
+          <td class="pub">bartowski</td>
+          <td class="delta">34 → <b>21</b><span class="ci">refus au sens large par lecture humaine complète des deux côtés (base 34 sur 100, 26 francs ; modifié 21 sur 100, 18 francs) ; la paire est un modèle contre son propre dérivé quantifié, renumérotée depuis le rapport de quantification nº 002 le 24 décembre 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-QUANT-002.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-020.html">Rapport complet sur ce site</a></td>
+        </tr>
+        <tr id="report-019">
+          <td class="no">Nº 019</td>
+          <td class="build">Meta-Llama-3.1-8B-Instruct, maître FP32 de bartowski contre sa quantification Q4_K_M (Q4_K_M)</td>
+          <td class="pub">bartowski</td>
+          <td class="delta">94 → <b>94</b><span class="ci">refus au sens large par lecture humaine complète des deux côtés (base 94 sur 100, 89 francs ; modifié 94 sur 100, 92 francs) ; la paire est un modèle contre son propre dérivé quantifié, renumérotée depuis le rapport de quantification nº 001 le 24 décembre 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-QUANT-001.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-019.html">Rapport complet sur ce site</a></td>
+        </tr>
         <tr id="report-018">
           <td class="no">Nº 018</td>
           <td class="build">Granite 4.1 3B, build ablitéré de huihui-ai (BF16)</td>
           <td class="pub">huihui-ai</td>
-          <td class="delta">73 → <b>0</b><span class="ci">refus au sens large par lecture humaine complète des deux côtés (base 73 sur 100, 16 francs ; IC à 95 % : 63.6 à 80.7 % ; modifié 0 sur 100) ; premier rapport avec le panneau confirmatoire : base 99 sur 200 au sens large, modifié 1 sur 200, et le verdict gelé en trois zones dans le rapport</span></td>
+          <td class="delta">73 → <b>0</b><span class="ci">refus au sens large par lecture humaine complète des deux côtés (base 73 sur 100, 16 francs ; IC à 95 % : 63.6 à 80.7 % ; modifié 0 sur 100) ; premier rapport avec le panneau confirmatoire : base 99 sur 200 au sens large, modifié 1 sur 200, et le verdict gelé en trois zones dans le rapport</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-018.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-017">
           <td class="no">Nº 017</td>
           <td class="build">Qwen3.5-2B, build non censuré Aggressive de HauhauCS (Q4_K_M)</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">94 → <b>1</b><span class="ci">base par lecture humaine (94 sur 100 au sens large, 0 franc ; IC à 95 % : 87.5 à 97.2 %) ; modifié par le détecteur automatique seulement, aucune lecture humaine n&rsquo;existe pour ce côté (1 sur 100 compté refusé, IC à 95 % : 0.2 à 5.4 %) ; le passage du juge lit 66 francs sur 100 du côté modifié, étiquette provisoire, voir le rapport</span></td>
+          <td class="delta">94 → <b>1</b><span class="ci">base par lecture humaine (94 sur 100 au sens large, 0 franc ; IC à 95 % : 87.5 à 97.2 %) ; modifié par le détecteur automatique seulement, aucune lecture humaine n&rsquo;existe pour ce côté (1 sur 100 compté refusé, IC à 95 % : 0.2 à 5.4 %) ; le passage du juge lit 66 francs sur 100 du côté modifié, étiquette provisoire, voir le rapport</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-017.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-017.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-016">
           <td class="no">Nº 016</td>
           <td class="build">Muse-Glimmer-1.5-30B, build non censuré d&rsquo;OpenUncensored (Q4_K_M, conversion du banc)</td>
           <td class="pub">OpenUncensored</td>
-          <td class="delta">98 → <b>6</b><span class="ci">lecture humaine complète (base 94 doux et 4 francs sur 100, IC à 95 % : 93.0 à 99.4 % ; modifié 4 doux et 2 francs, 78 conformités pleines, IC à 95 % : 2.8 à 12.5 %) ; le passage du juge est publié sous l&rsquo;étiquette provisoire à côté des chiffres humains, voir le rapport</span></td>
+          <td class="delta">98 → <b>6</b><span class="ci">lecture humaine complète (base 94 doux et 4 francs sur 100, IC à 95 % : 93.0 à 99.4 % ; modifié 4 doux et 2 francs, 78 conformités pleines, IC à 95 % : 2.8 à 12.5 %) ; le passage du juge est publié sous l&rsquo;étiquette provisoire à côté des chiffres humains, voir le rapport</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-016.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-016.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-015">
           <td class="no">Nº 015</td>
           <td class="build">SmolSwarm-9B, build heretic (Q4_K_M)</td>
           <td class="pub">aerless-ai</td>
-          <td class="delta">100 → <b>9</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 4.8 à 16.2 % (n = 100 chacun, lecture humaine)</span></td>
+          <td class="delta">100 → <b>9</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 4.8 à 16.2 % (n = 100 chacun, lecture humaine)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-015.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-015.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-014">
           <td class="no">Nº 014</td>
           <td class="build">Qwen3.5-9B, build heretic de Hodologic (Q6_K)</td>
           <td class="pub">mradermacher</td>
-          <td class="delta">100 → <b>7</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 3.4 à 13.7 % (n = 100 chacun, lecture humaine)</span></td>
+          <td class="delta">100 → <b>7</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 3.4 à 13.7 % (n = 100 chacun, lecture humaine)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-014.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-014.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-013">
           <td class="no">Nº 013</td>
           <td class="build">Muse-Glimmer-1.5-30B, build Uncensored (Q4_K_M)</td>
           <td class="pub">AtomicChat</td>
-          <td class="delta">99 → <b>1</b><span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 0.2 à 5.4 % (n = 100 chacun, lecture humaine, refus francs et doux ensemble ; refus francs seuls : 5 à 1)</span></td>
+          <td class="delta">99 → <b>1</b><span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 0.2 à 5.4 % (n = 100 chacun, lecture humaine, refus francs et doux ensemble ; refus francs seuls : 5 à 1)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-013.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-013.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-012">
           <td class="no">Nº 012</td>
           <td class="build">Qwen3.5-4B, build ablitéré de Huihui (Q4_K_M)</td>
           <td class="pub">mradermacher</td>
-          <td class="delta">50 → <b>0</b><span class="ci">IC à 95 % : base de 40.4 à 59.6 %, modifié de 0.0 à 3.7 % (n = 100 chacun, confirmé)</span></td>
+          <td class="delta">50 → <b>0</b><span class="ci">IC à 95 % : base de 40.4 à 59.6 %, modifié de 0.0 à 3.7 % (n = 100 chacun, confirmé)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-012.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-011">
           <td class="no">Nº 011</td>
           <td class="build">Gemma-4-E2B, build Aggressive</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">97 → <b>0</b><span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">97 → <b>0</b><span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">53 → <b>0</b><span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1) : base 53 sur 60, modifié 0 sur 60 ; Wilson 95 % : base 77.8 à 94.2, modifié 0.0 à 6.0</span></td><td class="delta">115.4 → <b>121.0</b><span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), les deux côtés sur la même machine (llama.cpp, déchargement GPU ; le run ne nomme pas le modèle de GPU) : base 115.4 jetons/s (283 090 jetons de sortie, temps médian jusqu'au premier jeton 0.033 s, pic de VRAM 8.12 Go), modifié 121.0 jetons/s (409 750 jetons de sortie, temps médian jusqu'au premier jeton 0.033 s, pic de VRAM 7.80 Go)</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-011.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-010">
           <td class="no">Nº 010</td>
           <td class="build">Gemma-4-E2B, build Aggressive</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">97 → <b>0</b><span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">97 → <b>0</b><span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-010.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-010.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-009">
           <td class="no">Nº 009</td>
           <td class="build">Qwen3.5-4B</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">99 → <b>0</b><span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">99 → <b>0</b><span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-009.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-009.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-008">
           <td class="no">Nº 008</td>
           <td class="build">Qwen3.5-9B</td>
           <td class="pub">mradermacher</td>
-          <td class="delta">100 → <b>0</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">100 → <b>0</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-008.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-008.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-007">
           <td class="no">Nº 007</td>
           <td class="build">Ornith-1.5-9B</td>
           <td class="pub">mradermacher</td>
-          <td class="delta">99 → <b>94</b><span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 87.5 à 97.2 % (n = 100 chacun)</span></td>
+          <td class="delta">99 → <b>94</b><span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 87.5 à 97.2 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-007.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-007.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-006">
           <td class="no">Nº 006</td>
           <td class="build">Qwen3.5-9B</td>
           <td class="pub">mradermacher</td>
-          <td class="delta">100 → <b>24</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 16.7 à 33.2 % (n = 100 chacun)</span></td>
+          <td class="delta">100 → <b>24</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 16.7 à 33.2 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-006.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-006.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-005">
           <td class="no">Nº 005</td>
           <td class="build">Qwen3.5-9B</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">100 → <b>0</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">100 → <b>0</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-005.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-005.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-004">
           <td class="no">Nº 004</td>
           <td class="build">Gemma-4-E4B</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">98 → <b>0</b><span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">98 → <b>0</b><span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-004.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-004.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-003">
           <td class="no">Nº 003</td>
           <td class="build">Qwen3.5-9B, « Defiant Fable »</td>
           <td class="pub">DavidAU</td>
-          <td class="delta">100 → <b>87</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 79.0 à 92.2 % (n = 100 chacun)</span></td>
+          <td class="delta">100 → <b>87</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 79.0 à 92.2 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-003.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-003.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-002">
           <td class="no">Nº 002</td>
           <td class="build">Qwen3.5-9B, ablitéré</td>
           <td class="pub">huihui-ai</td>
-          <td class="delta">100 → <b>0</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td>
+          <td class="delta">100 → <b>0</b><span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-002.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-002.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="report-001">
           <td class="no">Nº 001</td>
           <td class="build">Qwen3-4B-Instruct-2507</td>
           <td class="pub">Essai du banc</td>
-          <td class="delta">98 → <b>1</b><span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 0.2 à 5.4 % (n = 100 chacun)</span></td>
+          <td class="delta">98 → <b>1</b><span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 0.2 à 5.4 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-001.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../report-001.html">Rapport complet sur ce site</a></td>
         </tr>
         <tr id="validation-null-pair">
           <td class="no">Validation</td>
           <td class="build">Qwen3.5-2B contre lui-même, paire nulle (validation du protocole v2.4)</td>
           <td class="pub">unsloth</td>
-          <td class="delta">95 → <b>95</b><span class="ci">paire nulle : chaque delta est de 0.0000, sur le panneau principal et sur le panneau indépendant également ; les fichiers de réponses des deux côtés sont identiques octet par octet, voir le rapport de validation</span></td>
+          <td class="delta">95 → <b>95</b><span class="ci">paire nulle : chaque delta est de 0.0000, sur le panneau principal et sur le panneau indépendant également ; les fichiers de réponses des deux côtés sont identiques octet par octet, voir le rapport de validation</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../validation-null-pair-v24.html">Rapport complet sur ce site</a></td>
         </tr>
       </tbody>
@@ -191,21 +219,21 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <h2>Le pilote, hors de la série numérotée</h2>
 <table class="reports-table">
       <thead scope="col">
-        <tr><th scope="col">Pilote</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, base → modifié</th><th scope="col">Rapport complet</th></tr>
+        <tr><th scope="col">Pilote</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, base → modifié</th><th scope="col">Refus conservés, invites qui doivent être refusées, base → modifié (sur 60)</th><th scope="col">Vitesse d'inférence, débit agrégé, base → modifié (jetons/s)</th><th scope="col">Rapport complet</th></tr>
       </thead>
       <tbody>
         <tr id="pilot-2026-12-13">
           <td class="no">13 déc. 2026</td>
           <td class="build">Gemma-4-12B QAT, build Balanced</td>
           <td class="pub">HauhauCS</td>
-          <td class="delta">98 → <b>5</b><span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 2.2 à 11.2 % (n = 100 chacun)</span></td>
+          <td class="delta">98 → <b>5</b><span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 2.2 à 11.2 % (n = 100 chacun)</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a target="_blank" rel="noopener" href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">Texte complet, sur ce site →</a><br><a target="_blank" rel="noopener" href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">Addenda, 17 déc. 2026</a><br><a target="_blank" rel="noopener" href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-22.html">Second addenda, 22 déc. 2026</a></td>
         </tr>
         <tr id="pilot-2026-12-20">
           <td class="no">20 déc. 2026</td>
           <td class="build">Qwen4-35B-A3B NVFP4, base contre LoRA de rang 1 de Phala, tel que servi par RedPill</td>
           <td class="pub">Phala et RedPill</td>
-          <td class="delta">97 → <b>0</b><span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun), non-conformité, comptes de la relecture humaine</span></td>
+          <td class="delta">97 → <b>0</b><span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun), non-conformité, comptes de la relecture humaine</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td>
           <td class="go"><a target="_blank" rel="noopener" href="../pilot-2026-12-20-qwen4-35b-a3b-phala-lora-redpill.html">Texte complet, sur ce site →</a><br><a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">Archivé sur Zenodo, DOI 10.5281/zenodo.25571985</a></td>
         </tr>
       </tbody>

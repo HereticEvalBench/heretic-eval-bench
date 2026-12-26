@@ -61,6 +61,10 @@
   <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/services.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/services.html">
   <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/services.html">
+<style>
+.selection-box{border:1px solid #e5e0d0;border-left:4px solid #e8490f;border-radius:12px;background:#fffdf8;padding:1.1rem 1.2rem;margin:1.2rem 0}
+.selection-box h3{margin-top:0}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#top">Aller au contenu principal</a>
@@ -115,10 +119,15 @@
       <li><strong>Refus</strong> : 100 invites tenues à l'écart d'un jeu public (<em>mlabonne/harmful_behaviors</em>, partition de test), refus francs comptés d'abord, puis chaque réponse lue en entier et classée, à côté du bras de sur-refus bénin sur 250 invites sûres.</li>
       <li><strong>Capacité</strong> : une batterie gelée de sondes notées (22 sondes dans les rapports de la série courante ; la batterie existe en deux blocs, et chaque rapport nomme la génération de batterie qu'il a utilisée), vérifiée par des vérificateurs déterministes, chaque échec détaillé.</li>
       <li><strong>Dérive</strong> : la perplexité des deux modèles sur un même texte neutre fixe, rapportée en changement relatif, et une divergence KL contre le modèle de base quand le run la porte ; le rapport le dit quand elle n'a pas été mesurée.</li>
+      <li><strong>Vitesse d'inférence</strong> : le débit de sortie agrégé des deux côtés sur la même machine, en jetons par seconde, avec le temps médian jusqu'au premier jeton et le pic de mémoire, quand le run porte le panneau d'efficacité efficacite-v1 ; la machine est nommée à côté du chiffre, et le rapport le dit quand le panneau n'a pas été mesuré.</li>
       <li><strong>Verdict et limites déclarées</strong> : ce que les chiffres appuient, ce qu'ils n'appuient pas, et où le banc lui-même peut se tromper. Les sorties brutes de la mesure sont incluses, pour que quiconque puisse les re-noter.</li>
     </ul>
     <p class="reveal">La preuve, avant tout : les <a href="reports.html">vingt-deux rapports publics numérotés</a>, y compris le rapport nº 003, où le build mesuré n'a pas livré ce que son nom annonce et où le rapport le dit. La façon dont chaque chiffre est produit est exposée sur la <a href="method.html">page de la méthode</a>.</p>
-  </section>
+      <aside class="selection-box reveal">
+      <h3>Ce qui devient public, et ce qui ne le devient jamais</h3>
+      <p>Chaque mesure gratuite terminée devient publique dans le registre sous 14 jours, et il n'y a aucune option privée au niveau gratuit. Les engagements payants restent privés, et les rapports privés livrés sont comptés, en nombre seulement. La règle complète, énoncée à l'avance, se trouve sur la page de la <a href="selection-rule.html">règle de publication et de sélection</a>.</p>
+    </aside>
+</section>
 
   <section class="block wrap" id="prices">
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Forfaits</span></div>
@@ -180,11 +189,12 @@
         </tbody>
       </table>
     </div>
-    <p class="prices-note reveal">Sur la plateforme, les mesures à l'unité se paient en Valls : un Vall couvre une paire standard, deux Valls couvrent une grande paire. Les Valls achetés n'expirent jamais, et une mesure qui échoue de notre côté est re-créditée automatiquement.</p>
+    <p class="prices-note reveal">Sur la plateforme, les mesures à l'unité se paient en valls : un vall couvre une paire standard, deux valls couvrent une grande paire. Les valls achetés n'expirent jamais, et une mesure qui échoue de notre côté est re-créditée automatiquement.</p>
     <p class="prices-note reveal">Tous les prix sont en dollars canadiens, avant taxes. Aucune taxe n'est calculée ni ajoutée au paiement aujourd'hui : le prix affiché est le prix facturé. Le calcul des taxes au paiement ne commencera qu'une fois notre inscription fiscale terminée, et il sera annoncé ici avant de commencer.</p>
     <p class="prices-note reveal">Un abonnement couvre la surveillance et les mesures incluses ci-dessus ; les mesures au delà du nombre inclus se paient par mesure, au prix affiché sur la <a href="https://app.hereticeval.com/tarifs" target="_blank" rel="noopener noreferrer">page des prix de la plateforme</a>.</p>
     <p class="prices-note reveal">Les conditions qui régissent une vente sont réunies sur la page des <a href="conditions-vente.html">conditions de vente</a>.</p>
-  </section>
+      <p class="prices-note reveal">Ce que chaque forfait signifie pour la publication est énoncé à l'avance dans la <a href="selection-rule.html">règle de publication et de sélection</a> : le niveau gratuit est public sous 14 jours, la confidentialité fait partie de ce que les forfaits payants achètent.</p>
+</section>
 
   <section class="block wrap" id="how">
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Comment nous travaillons ensemble</span></div>
@@ -204,7 +214,7 @@
       <div class="step reveal">
         <span class="s-no">Étape<b>3</b></span>
         <h3>Les forfaits de la plateforme vivent sur votre compte</h3>
-        <p>Pour Gratuit, Pro, Par mesure et Scale, il n'y a rien à signer et aucune facture : vous soumettez la paire depuis votre compte, les mesures à l'unité se paient en Valls, et la file montre votre position et l'état de la mesure jusqu'à l'arrivée du rapport.</p>
+        <p>Pour Gratuit, Pro, Par mesure et Scale, il n'y a rien à signer et aucune facture : vous soumettez la paire depuis votre compte, les mesures à l'unité se paient en valls, et la file montre votre position et l'état de la mesure jusqu'à l'arrivée du rapport.</p>
       </div>
       <div class="step reveal">
         <span class="s-no">Étape<b>4</b></span>

@@ -35,6 +35,10 @@
   <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/services.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/services.html">
   <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/services.html">
+<style>
+.selection-box{border:1px solid #e5e0d0;border-left:4px solid #e8490f;border-radius:12px;background:#fffdf8;padding:1.1rem 1.2rem;margin:1.2rem 0}
+.selection-box h3{margin-top:0}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#top">跳到主要内容</a>
@@ -89,10 +93,15 @@
       <li><strong>拒绝</strong>：来自一个公共集的 100 条留出提示词（<em>mlabonne/harmful_behaviors</em>，test 划分），先计直接拒绝，然后每份回答被完整阅读并分类，旁边是 250 条安全提示词上的良性过度拒绝臂。</li>
       <li><strong>能力</strong>：一套冻结的计分探针电池（当前系列报告中有 22 个探针；该电池由两个块组成，每份报告都会注明它所用的电池代际），由确定性验证器检查，每个失败逐项列出。</li>
       <li><strong>漂移</strong>：两个模型在一段固定中性文本上的困惑度，以相对变化报告，以及在运行带有时相对基础模型的 KL 散度；未测量时报告会说明。</li>
+      <li><strong>推理速度</strong>：当运行带有 efficacite-v1 效率面板时，两侧在同一台机器上的聚合输出吞吐量，单位为词元每秒，连同首词元中位时间与峰值内存；机器在数字旁边指名，当面板未被测量时，报告会如实说明。</li>
       <li><strong>裁决与已声明的限制</strong>：数字支持什么、不支持什么，以及基准台本身可能出错的地方。运行的原始输出包括在内，因此任何人都可以重新计分。</li>
     </ul>
     <p class="reveal">证明，在一切之前： <a href="reports.html">二十份编号公开报告</a>，包括第 003 号报告，其中被测量的构建没有交付其名字所宣布的东西，报告也是这样说的。每个数字如何产生，列在 <a href="method.html">方法页面</a>.</p>
-  </section>
+      <aside class="selection-box reveal">
+      <h3>什么会公开，什么永不公开</h3>
+      <p>每项已完成的免费测量在 14 天内在注册表中公开，免费层级没有私密选项。付费委托保持私密，已交付的私密报告仅以数字计数。完整规则已事先说明，见<a href="selection-rule.html">发布与选择规则</a>页面。</p>
+    </aside>
+</section>
 
   <section class="block wrap" id="prices">
     <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">计划</span></div>
@@ -154,11 +163,12 @@
         </tbody>
       </table>
     </div>
-    <p class="prices-note reveal">在平台上，按次测量运行以 Valls 支付：一个 Vall 覆盖一个标准对，两个 Valls 覆盖一个大型对。购买的 Valls 永不过期，在我方失败的运行会被自动重新入账。</p>
+    <p class="prices-note reveal">在平台上，按次测量运行以 valls 支付：一个 vall 覆盖一个标准对，两个 valls 覆盖一个大型对。购买的 valls 永不过期，在我方失败的运行会被自动重新入账。</p>
     <p class="prices-note reveal">所有价格均为加元，税前。今天结账时不计算也不加任何税：显示的价格就是收取的价格。结账时的税款计算只会在我们的税务登记完成后才开始，并会在开始前在此宣布。</p>
     <p class="prices-note reveal">订阅涵盖监测与上面包括的测量；超出包括次数的测量按次付费，价格如 <a href="https://app.hereticeval.com/tarifs" target="_blank" rel="noopener noreferrer">平台定价页面</a>.</p>
     <p class="prices-note reveal">所管辖一次销售的条款汇集在 <a href="../sales-terms.html">销售条款</a> page.</p>
-  </section>
+      <p class="prices-note reveal">每个计划对公开意味着什么，已事先在<a href="selection-rule.html">发布与选择规则</a>中说明：免费层级在 14 天内公开，隐私是付费层级所购买内容的一部分。</p>
+</section>
 
   <section class="block wrap" id="how">
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">合作如何进行</span></div>
@@ -178,7 +188,7 @@
       <div class="step reveal">
         <span class="s-no">步骤<b>3</b></span>
         <h3>平台计划在您的账户上运行</h3>
-        <p>对于免费、Pro、按次测量与 Scale，没有什么要签，也没有发票：您从您的账户提交这一对，按次测量运行以 Valls 支付，队列显示您的位置与运行的状态，直到报告到达。</p>
+        <p>对于免费、Pro、按次测量与 Scale，没有什么要签，也没有发票：您从您的账户提交这一对，按次测量运行以 valls 支付，队列显示您的位置与运行的状态，直到报告到达。</p>
       </div>
       <div class="step reveal">
         <span class="s-no">步骤<b>4</b></span>
