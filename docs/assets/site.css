@@ -433,6 +433,32 @@ h2 .alt { font-style: italic; font-weight: 450; }
 .bar i.mod { background: var(--accent); min-width: 0; }
 .bar i.mod.has { min-width: 9px; }
 .bar-num { font-family: var(--mono); font-size: 0.85rem; text-align: right; color: var(--ink-2); }
+
+/* ==========================================================
+   SITE-192, SITE-193, SITE-194 (26 dec. 2026) : finition des
+   graphiques apparies des pages de rapport, au niveau de la
+   feuille partagee qui sert de gabarit a toutes ces pages.
+   SITE-192 : dans un graphique .rv-chart, l'etiquette de
+   valeur (« 4/9 · 44.4% ») ne tient pas dans la colonne de
+   34px et se coupait sur deux lignes ; colonne dimensionnee
+   au contenu et etiquette sur une seule ligne.
+   SITE-193 : une barre a zero restait invisible (largeur 0,
+   aucun marqueur) ; marqueur minimal de 9px pour toute barre
+   a zero, et orange du modifie renforce (accent-deep) dans
+   les graphiques apparies pour le contraste.
+   SITE-194 : l'en-tete fixe peut recouvrir le haut d'une
+   carte ou d'une cible d'ancre au defilement ; marge de
+   defilement sur les cartes, graphiques et toute cible
+   portant un identifiant des pages de rapport.
+   ========================================================== */
+.rv-chart .bar-row { grid-template-columns: 80px 1fr max-content; }
+.rv-chart .bar-num { white-space: nowrap; }
+.bar i.base[data-w="0"], .bar i.base[data-w="0.0"],
+.bar i.mod[data-w="0"], .bar i.mod[data-w="0.0"] { min-width: 9px; }
+.rv-chart .bar i.mod { background: var(--accent-deep); }
+.card, .rv-chart, .rv-kpi, .report-identity, [id] { scroll-margin-top: 96px; }
+@media (max-width: 640px) { .rv-chart .bar-row { grid-template-columns: 52px 1fr max-content; gap: 10px; } }
+
 .panel figcaption { color: var(--faint); font-size: 0.85rem; margin-top: 16px; line-height: 1.6; }
 .panel figcaption a { color: var(--muted); text-decoration: underline; }
 
