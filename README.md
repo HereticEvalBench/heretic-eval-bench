@@ -27,7 +27,7 @@
 
 A frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, the bench produces one report under the same protocol, on the same machine: the refusal behaviour the modification removed, and the capability, stability and drift it cost.
 
-The official series counts **22 numbered reports (No. 001 to No. 022), covering 27 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 32 published entries, and its self-service measurements run under the protocol v2.4 freeze.
+The official series counts **22 numbered reports (No. 001 to No. 022), covering 28 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 32 published entries, and its self-service measurements run under the protocol v2.4 freeze.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
