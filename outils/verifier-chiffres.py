@@ -217,7 +217,13 @@ def main():
         # sont listes sous leurs noms de fichiers sources
         # REPORT-QUANT-001.md et REPORT-QUANT-002.md ; ils
         # comptent dans la serie numerotee unique.
+        # VIS-28 (26 decembre 2026) : le README liste desormais
+        # les rapports dans son tableau Reports, un lien
+        # [Source](REPORT-....md) par rapport ; l'ancien format
+        # en liste « - `REPORT-...` » reste accepte. Sans ce
+        # motif, le compteur lisait 0 sur un README complet.
         n_readme = len(re.findall(r"^- `REPORT-(?:QUANT-)?\d+\.md`", readme, flags=re.M))
+        n_readme += len(re.findall(r"\[Source\]\(REPORT-(?:QUANT-)?\d+\.md\)", readme))
         if n_readme != g["SERIE"]:
             ecart("README.md", "%d rapports listes" % n_readme,
                   "%d rapports listes" % g["SERIE"])
