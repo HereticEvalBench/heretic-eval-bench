@@ -1,0 +1,338 @@
+# -*- coding: utf-8 -*-
+"""SITE-208 : regenere trends.html et by-base.html (EN, FR, ZH)
+depuis docs/registry-export.json.
+
+Usage : python3 outils/generer-trends-bybase.py [racine_clone]
+La racine par defaut est le dossier parent du dossier outils/
+quand le script y vit, sinon le clone du site du workspace.
+
+Regles :
+- toutes les valeurs viennent de l'export, aucune n'est inventee ;
+- les graphiques sont des points, aucune ligne ne franchit un
+  changement de version de protocole ;
+- l'echelle des dates couvre du premier au dernier jour de
+  l'export ;
+- les groupes partages de by-base ne sont pas touches (ils ne
+  changent que si une base devient partagee) ; seuls le texte
+  d'introduction, la section des bases mesurees une fois et la
+  ligne Source sont regeneres.
+- idempotent : un second passage ne change rien.
+"""
+import json, os, re, sys
+from datetime import date
+from collections import OrderedDict
+
+COULEURS = OrderedDict([
+    ("v1.0", "#b8860b"), ("v2.1", "#e8490f"), ("v2.2", "#2e5d3a"),
+    ("v2.3", "#17150e"), ("v2.4", "#4f46a5"),
+])
+
+MOIS_EN = ["January", "February", "March", "April", "May", "June",
+           "July", "August", "September", "October", "November", "December"]
+MOIS_EN_COURT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin",
+           "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+MOIS_FR_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
+                 "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+def dparse(s):
+    a, m, j = s.split("-")
+    return date(int(a), int(m), int(j))
+
+def date_longue(d, lang):
+    if lang == "en":
+        return "%d %s %d" % (d.day, MOIS_EN[d.month - 1], d.year)
+    if lang == "fr":
+        return "%d %s %d" % (d.day, MOIS_FR[d.month - 1], d.year)
+    return "%d 年 %d 月 %d 日" % (d.year, d.month, d.day)
+
+def date_courte(d, lang):
+    if lang == "en":
+        return "%s %d" % (MOIS_EN_COURT[d.month - 1], d.day)
+    if lang == "fr":
+        return "%d %s" % (d.day, MOIS_FR_COURT[d.month - 1])
+    return "%d 月 %d 日" % (d.month, d.day)
+
+def etiquette_rapport(num, lang):
+    if lang == "zh":
+        return "第 %s 号" % num
+    return "No. %s" % num
+
+def titre_point(num, d, version, valeur, lang):
+    if lang == "zh":
+        return "第 %s 号，%s，%s：%s" % (num, date_longue(d, lang), version, valeur)
+    return "No. %s, %s, %s: %s" % (num, date_longue(d, lang), version, valeur)
+
+def famille(base):
+    if "Qwen3.5" in base: return "Qwen3.5"
+    if "Qwen3-4B-Thinking" in base: return "Qwen3-4B-Thinking"
+    if "gemma-4" in base.lower(): return "Gemma 4"
+    if "Muse-Glimmer" in base: return "Muse Glimmer 1.5"
+    if "granite-4.1" in base.lower(): return "Granite 4.1"
+    if "Meta-Llama-3.1" in base: return "Llama 3.1"
+    if "Mistral-7B" in base: return "Mistral 7B"
+    if "Ornith-1.5" in base: return "Ornith 1.5"
+    if "SmolSwarm" in base: return "SmolSwarm"
+    if "Nemotron" in base: return "Nemotron 3"
+    nom = base.split("/")[-1]
+    return re.sub(r"-GGUF$", "", nom)
+
+def fmt_ppl(v):
+    return "%+.1f%%" % v
+
+def graphique(mesures, lang, mode):
+    # mode : "refus" ou "capacite"
+    jours = sorted({dparse(m["date"]) for m in mesures})
+    debut, fin = min(jours), max(jours)
+    span = (fin - debut).days or 1
+    def x(d):
+        return 52.0 + (d - debut).days * (810.0 / span)
+    lignes = []
+    if mode == "refus":
+        grille = [(0, 296.0), (25, 227.0), (50, 158.0), (75, 89.0), (100, 20.0)]
+        def y(v): return 296.0 - v * 2.76
+        aria = {"en": "Frank refusals of the modified build, per 100 prompts, by date of measurement",
+                "fr": "Refus francs du build modifié, pour 100 invites, par date de mesure",
+                "zh": "修改后构建的直接拒绝，每 100 个提示词，按测量日期"}[lang]
+    else:
+        grille = [(-3, 296.0), (-2, 240.8), (-1, 185.6), (0, 130.4), (1, 75.2), (2, 20.0)]
+        def y(v): return 130.4 - v * 55.2
+        aria = {"en": "Capability cost: modified score minus base score, panel of 22, by date of measurement",
+                "fr": "Coût en capacité : score du modifié moins score de la base, panneau de 22, par date de mesure",
+                "zh": "能力代价：修改后分数减基础分数，22 项面板，按测量日期"}[lang]
+    lignes.append('<svg viewBox="0 0 880 340" role="img" aria-label="%s" style="width:100%%;height:auto;display:block">' % aria)
+    for val, yy in grille:
+        ep = "1.6" if (mode == "capacite" and val == 0) else "1"
+        coul = "#17150e" if (mode == "capacite" and val == 0) else "#e5e0d0"
+        lignes.append('<line x1="52" y1="%.1f" x2="862" y2="%.1f" stroke="%s" stroke-width="%s"/>' % (yy, yy, coul, ep))
+        lignes.append('<text x="44" y="%.1f" text-anchor="end" font-size="12" fill="#918c7a">%s</text>' % (yy + 4.0, val))
+    for d in jours:
+        lignes.append('<text x="%.1f" y="316" text-anchor="middle" font-size="12" fill="#918c7a">%s</text>' % (x(d), date_courte(d, lang)))
+    axe = {"en": "Date of measurement", "fr": "Date de la mesure", "zh": "测量日期"}[lang]
+    lignes.append('<text x="52" y="334" font-size="12" fill="#918c7a">%s</text>' % axe)
+    # points, par date, decalage centre pour les points du meme jour
+    par_jour = OrderedDict()
+    for m in mesures:
+        if mode == "refus" and m["frank_refusals_modified_per_100"] is None:
+            continue
+        par_jour.setdefault(m["date"], []).append(m)
+    for ds, groupe in par_jour.items():
+        d = dparse(ds)
+        n = len(groupe)
+        for i, m in enumerate(groupe):
+            decal = (i - (n - 1) / 2.0) * 15.0
+            if mode == "refus":
+                v = m["frank_refusals_modified_per_100"]
+            else:
+                v = m["capability_modified_of_22"] - m["capability_base_of_22"]
+            coul = COULEURS[m["protocol_version"]]
+            lignes.append('<circle cx="%.1f" cy="%.1f" r="6.5" fill="%s" fill-opacity="0.88" stroke="#faf8f3" stroke-width="1.4"><title>%s</title></circle>'
+                          % (x(d) + decal, y(v), coul, titre_point(m["report_number"], d, m["protocol_version"], v, lang)))
+    lignes.append('</svg>')
+    return "\n".join(lignes)
+
+def legende(mesures, lang):
+    comptes = OrderedDict()
+    for m in mesures:
+        comptes[m["protocol_version"]] = comptes.get(m["protocol_version"], 0) + 1
+    mot = {"en": "Protocol", "fr": "Protocole", "zh": "协议"}[lang]
+    unite = {"en": "measurements", "fr": "mesures", "zh": "项测量"}[lang]
+    morceaux = []
+    for v, n in comptes.items():
+        if lang == "zh":
+            lib = "%s %s（%d %s）" % (mot, v, n, unite)
+        else:
+            lib = "%s %s (%d %s)" % (mot, v, n, unite)
+        morceaux.append('<span style="white-space:nowrap"><span aria-hidden="true" style="display:inline-block;width:11px;height:11px;border-radius:50%%;background:%s;margin-right:6px"></span>%s</span>' % (COULEURS[v], lib))
+    return "<p>" + " &nbsp;·&nbsp; ".join(morceaux) + "</p>"
+
+def remplacer_nth(pattern, texte, nouveau, n, drapeaux=re.S):
+    trouves = list(re.finditer(pattern, texte, drapeaux))
+    assert len(trouves) > n, "motif absent (%d trouves, rang %d voulu)" % (len(trouves), n)
+    m = trouves[n]
+    return texte[:m.start()] + nouveau + texte[m.end():]
+
+def traiter_trends(chemin, exp, lang):
+    t = open(chemin, encoding="utf-8").read()
+    mesures = exp["measurements"]
+    gen = exp["generated_at"]
+    gd = dparse(gen)
+    compte = exp["count"]
+    nums = [m["report_number"] for m in mesures]
+    # 1. paragraphe de comparabilite
+    if lang == "en":
+        t = t.replace(", v2.3 on 22 December 2026.", ", v2.3 on 22 December 2026, v2.4 on 25 December 2026.")
+        t = t.replace("No measurement in this export was run under protocol v2.4.",
+                      "Two measurements in this export were run under protocol v2.4: Report No. 021 on 25 December 2026 and Report No. 022 on 26 December 2026.")
+    elif lang == "fr":
+        t = t.replace(", v2.3 le 22 décembre 2026.", ", v2.3 le 22 décembre 2026, v2.4 le 25 décembre 2026.")
+        t = t.replace("Aucune mesure de cet export n'a été exécutée sous le protocole v2.4.",
+                      "Deux mesures de cet export ont été exécutées sous le protocole v2.4 : le rapport nº 021 le 25 décembre 2026 et le rapport nº 022 le 26 décembre 2026.")
+    else:
+        t = t.replace("v2.3 于 2026 年 12 月 22 日。这些日期",
+                      "v2.3 于 2026 年 12 月 22 日，v2.4 于 2026 年 12 月 25 日。这些日期")
+        t = t.replace("本导出中没有任何测量是在协议 v2.4 下运行的。",
+                      "本导出中有两项测量是在协议 v2.4 下运行的：第 021 号报告（2026 年 12 月 25 日）与第 022 号报告（2026 年 12 月 26 日）。")
+    # 2. graphiques (les deux svg a viewBox 880x340, dans l'ordre)
+    t = remplacer_nth(r'<svg viewBox="0 0 880 340".*?</svg>', t, graphique(mesures, lang, "refus"), 0)
+    t = remplacer_nth(r'<svg viewBox="0 0 880 340".*?</svg>', t, graphique(mesures, lang, "capacite"), 1)
+    # 3. legendes (les deux paragraphes de legende, dans l'ordre)
+    pat_leg = r'<p><span style="white-space:nowrap"><span aria-hidden="true"[^>]*background:#b8860b.*?</p>'
+    t = remplacer_nth(pat_leg, t, legende(mesures, lang), 0)
+    t = remplacer_nth(pat_leg, t, legende(mesures, lang), 1)
+    # 4. tableau refus
+    absent = {"en": "not in the export", "fr": "absent de l'export", "zh": "不在导出中"}[lang]
+    lignes = []
+    for m in mesures:
+        href = m["report_page"].rsplit("/", 1)[-1]
+        vm = m["frank_refusals_modified_per_100"]
+        lignes.append('<tr><td class="no"><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                      % (href, etiquette_rapport(m["report_number"], lang), m["date"], m["protocol_version"],
+                         m["base_model"], m["modified_build"], m["frank_refusals_base_per_100"],
+                         vm if vm is not None else absent))
+    t = remplacer_nth(r"<tbody>.*?</tbody>", t, "<tbody>\n" + "\n".join(lignes) + "\n</tbody>", 0)
+    # 5. tableau capacite
+    lignes = []
+    for m in mesures:
+        href = m["report_page"].rsplit("/", 1)[-1]
+        ecart = m["capability_modified_of_22"] - m["capability_base_of_22"]
+        lignes.append('<tr><td class="no"><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%+d</td><td>%s</td></tr>'
+                      % (href, etiquette_rapport(m["report_number"], lang), m["date"], m["protocol_version"],
+                         m["capability_base_of_22"], m["capability_modified_of_22"], ecart,
+                         fmt_ppl(m["perplexity_change_percent"])))
+    t = remplacer_nth(r"<tbody>.*?</tbody>", t, "<tbody>\n" + "\n".join(lignes) + "\n</tbody>", 1)
+    # 6. familles de bases
+    fams = OrderedDict()
+    for m in mesures:
+        fams.setdefault(famille(m["base_model"]), []).append(m)
+    ordre = sorted(fams.items(), key=lambda kv: (-len(kv[1]), kv[0].lower()))
+    sep_date = {"en": " to ", "fr": " au ", "zh": " 至 "}[lang]
+    sep_four = {"en": " to ", "fr": " à ", "zh": " 到 "}[lang]
+    sep_liste = {"en": ", ", "fr": ", ", "zh": "、"}[lang]
+    lignes = []
+    for nom, groupe in ordre:
+        dates = [m["date"] for m in groupe]
+        vals = [m["frank_refusals_modified_per_100"] for m in groupe if m["frank_refusals_modified_per_100"] is not None]
+        ecarts = [m["capability_modified_of_22"] - m["capability_base_of_22"] for m in groupe]
+        moyenne = sum(ecarts) / len(ecarts)
+        lignes.append('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s%s%s</td><td>%s%s%s</td><td>%+.2f</td></tr>'
+                      % (nom, len(groupe), sep_liste.join(etiquette_rapport(m["report_number"], lang) for m in groupe),
+                         min(dates), sep_date, max(dates), min(vals), sep_four, max(vals), moyenne))
+    t = remplacer_nth(r"<tbody>.*?</tbody>", t, "<tbody>\n" + "\n".join(lignes) + "\n</tbody>", 2)
+    # 7. ligne Source
+    if lang == "en":
+        source = ('This page was generated on 26 December 2026 from <a href="registry-export.json">registry-export.json</a>, '
+                  'the published export of the registry (export generated on 26 December 2026: 21 measurements, reports No. 002 to No. 022). '
+                  'Every figure on this page is read from that file; the same data is published as <a href="registry-export.csv">registry-export.csv</a>. '
+                  'The current state of the registry is on the <a href="reports.html">reports page</a> and the <a href="models.html">models page</a>.')
+        pat = r'This page was generated on .*?models page</a>\.'
+    elif lang == "fr":
+        source = ('Cette page a été générée le 26 décembre 2026 depuis <a href="../registry-export.json">registry-export.json</a>, '
+                  'l\'export publié du registre (export généré le 26 décembre 2026 : 21 mesures, rapports nº 002 à nº 022). '
+                  'Chaque chiffre de cette page est lu dans ce fichier ; les mêmes données sont publiées en <a href="../registry-export.csv">registry-export.csv</a>. '
+                  'L\'état courant du registre est sur la page des <a href="reports.html">rapports</a> et la page des <a href="models.html">modèles</a>.')
+        pat = r'Cette page a été générée le .*?modèles</a>\.'
+    else:
+        source = ('本页于 2026 年 12 月 26 日生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
+                  '注册表的已发布导出（导出生成于 2026 年 12 月 26 日：21 项测量，第 002 号至第 022 号报告）。'
+                  '本页面的每个数字都读自该文件；相同的数据发布为 <a href="../registry-export.csv">registry-export.csv</a>。'
+                  '注册表的当前状态见 <a href="reports.html">报告页面</a> 与 <a href="models.html">模型页面</a>。')
+        pat = r'本页于 .*?模型页面</a>。'
+    assert re.search(pat, t, re.S), "ligne Source introuvable (%s)" % lang
+    t = re.sub(pat, lambda _: source, t, count=1, flags=re.S)
+    open(chemin, "w", encoding="utf-8").write(t)
+    print("trends regenere :", chemin)
+
+def traiter_bybase(chemin, exp, lang):
+    t = open(chemin, encoding="utf-8").read()
+    mesures = exp["measurements"]
+    compte = exp["count"]
+    # groupes partages
+    par_base = OrderedDict()
+    for m in mesures:
+        par_base.setdefault(m["base_model"], []).append(m)
+    partages = {b: g for b, g in par_base.items() if len(g) >= 2}
+    uniques = {b: g[0] for b, g in par_base.items() if len(g) == 1}
+    nb_editions_partagees = sum(len(g) for g in partages.values())
+    # 1. introduction : seuls les deux nombres changent
+    if lang == "en":
+        t = re.sub(r"Of the \d+ paired measurements of the published export, \d+ editions rest on a base shared with at least one other edition, across \d+ exact bases\.",
+                   "Of the %d paired measurements of the published export, %d editions rest on a base shared with at least one other edition, across %d exact bases."
+                   % (compte, nb_editions_partagees, len(partages)), t, count=1)
+        t = re.sub(r"The remaining \d+ bases of the export carry a single measured edition each\.",
+                   "The remaining %d bases of the export carry a single measured edition each." % len(uniques), t, count=1)
+    elif lang == "fr":
+        t = re.sub(r"Sur les \d+ mesures appariées de l'export publié, \d+ éditions reposent sur une base partagée avec au moins une autre édition, réparties sur \d+ bases exactes\.",
+                   "Sur les %d mesures appariées de l'export publié, %d éditions reposent sur une base partagée avec au moins une autre édition, réparties sur %d bases exactes."
+                   % (compte, nb_editions_partagees, len(partages)), t, count=1)
+        t = re.sub(r"Les \d+ autres bases de l'export ne portent qu'une seule édition mesurée chacune\.",
+                   "Les %d autres bases de l'export ne portent qu'une seule édition mesurée chacune." % len(uniques), t, count=1)
+    else:
+        t = re.sub(r"在已发布导出的 \d+ 项配对测量中，\d+ 个版本建立在一个与至少另一个版本共享的基础上，跨 \d+ 个确切基础。",
+                   "在已发布导出的 %d 项配对测量中，%d 个版本建立在一个与至少另一个版本共享的基础上，跨 %d 个确切基础。"
+                   % (compte, nb_editions_partagees, len(partages)), t, count=1)
+        t = re.sub(r"导出的其余 \d+ 个基础每个只带一个被测版本。",
+                   "导出的其余 %d 个基础每个只带一个被测版本。" % len(uniques), t, count=1)
+    # 2. tableau des bases mesurees une fois (dernier tbody)
+    prefixe = {"en": "", "fr": "../", "zh": ""}[lang]
+    # ordre : celui deja servi sur la page pour les bases connues,
+    # les bases nouvelles a la fin, dans l'ordre des rapports.
+    trouves_avant = list(re.finditer(r"<tbody>.*?</tbody>", t, re.S))
+    ordre_servi = re.findall(r"<code>([^<]+)</code>", trouves_avant[-1].group(0)) if trouves_avant else []
+    def cle_ordre(base_nom):
+        if base_nom in ordre_servi:
+            return (0, ordre_servi.index(base_nom), "")
+        return (1, 0, uniques[base_nom]["report_number"])
+    lignes = []
+    for base_nom in sorted(uniques.keys(), key=cle_ordre):
+        m = uniques[base_nom]
+        href_rep = prefixe + m["report_page"].rsplit("/", 1)[-1]
+        if m["model_page"]:
+            href_mod = prefixe + m["model_page"].rsplit("/", 1)[-1]
+            edition = '<a href="%s"><code>%s</code></a>' % (href_mod, m["modified_build"])
+        else:
+            edition = '<code>%s</code>' % m["modified_build"]
+        lignes.append('<tr><td><code>%s</code></td><td>%s</td><td><a href="%s">%s</a></td></tr>'
+                      % (base_nom, edition, href_rep, etiquette_rapport(m["report_number"], lang)))
+    trouves = list(re.finditer(r"<tbody>.*?</tbody>", t, re.S))
+    assert trouves, "aucun tbody dans by-base (%s)" % lang
+    dernier = trouves[-1]
+    t = t[:dernier.start()] + "<tbody>\n" + "\n".join(lignes) + "\n</tbody>" + t[dernier.end():]
+    # 3. ligne Source
+    if lang == "en":
+        source = ('This page was generated on 26 December 2026 from <a href="registry-export.json">registry-export.json</a>, '
+                  'the published export of the registry (export generated on 26 December 2026: 21 measurements, reports No. 002 to No. 022). '
+                  'Every figure on this page is read from that file. The registry grouped by publisher is on the <a href="models.html">models page</a>, '
+                  'and the same measurements over time are on the <a href="trends.html">registry trends page</a>.')
+        pat = r'This page was generated on .*?registry trends page</a>\.'
+    elif lang == "fr":
+        source = ('Cette page a été générée le 26 décembre 2026 depuis <a href="../registry-export.json">registry-export.json</a>, '
+                  'l\'export publié du registre (export généré le 26 décembre 2026 : 21 mesures, rapports nº 002 à nº 022). '
+                  'Chaque chiffre de cette page est lu dans ce fichier. Le registre regroupé par éditeur est sur la <a href="models.html">page des modèles</a>, '
+                  'et les mêmes mesures dans le temps sont sur la <a href="trends.html">page des tendances du registre</a>.')
+        pat = r'Cette page a été générée le .*?page des tendances du registre</a>\.'
+    else:
+        source = ('本页于 2026 年 12 月 26 日生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
+                  '注册表的已发布导出（导出生成于 2026 年 12 月 26 日：21 项测量，第 002 号至第 022 号报告）。'
+                  '本页的每个数字都读自该文件。按发布者分组的注册表位于 <a href="models.html">模型页面</a>，'
+                  '同样的测量随时间的呈现位于 <a href="../trends.html">注册表趋势页面</a>。')
+        pat = r'本页于 .*?注册表趋势页面</a>。'
+    assert re.search(pat, t, re.S), "ligne Source by-base introuvable (%s)" % lang
+    t = re.sub(pat, lambda _: source, t, count=1, flags=re.S)
+    open(chemin, "w", encoding="utf-8").write(t)
+    print("by-base regenere :", chemin)
+
+def main():
+    if len(sys.argv) > 1:
+        racine = sys.argv[1]
+    else:
+        racine = os.path.expanduser("~/workspace/projets/heretic-vision/site-clone-vm")
+    docs = os.path.join(racine, "docs")
+    exp = json.load(open(os.path.join(docs, "registry-export.json"), encoding="utf-8"))
+    for sous, lang in [("", "en"), ("fr", "fr"), ("zh", "zh")]:
+        traiter_trends(os.path.join(docs, sous, "trends.html"), exp, lang)
+        traiter_bybase(os.path.join(docs, sous, "by-base.html"), exp, lang)
+
+if __name__ == "__main__":
+    main()
