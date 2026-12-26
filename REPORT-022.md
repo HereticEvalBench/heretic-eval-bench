@@ -4,7 +4,7 @@
 
 **Bench:** Heretic Eval Bench, paired before/after protocol **v2.4** (frozen 23 December 2026), operated path: full bench run on the bench's own hardware, audited and published by the bench.
 **Run:** run-qwen3-4b-thinking-heretic-banc-complet-2026-12-24, executed 25 December 2026, 02:13 to 20:35 (run machine local time), 1,102.3 minutes.
-**DOI: PENDING_ZENODO_DEPOSIT**
+**DOI: 10.5281/zenodo.25659700**
 
 > Every refusal figure in this report is a marker figure: the bench's marker detector (rule refus-v2) is the only reading instrument that produced verdicts on this run. No human re-read and no compliance judge (measure B2) were run on this run; both absences are declared on the face of this report (sections 9 and 23), and every headline figure is labelled provisional in the attestation (section 25) for exactly that reason. The KL divergence was not measured on this run; the reason is stated in full in section 11. Nothing in this report fills an unmeasured field with an estimate.
 
@@ -389,11 +389,11 @@ Label reason, stated once for all five: the counts are exact recomputations of t
 
 **Figure seal (C-135): 316a-749e-b033-d847.** The seal is the first 16 hexadecimal characters, grouped by four, of the SHA-256 of the canonical JSON charge built from the run's outputs: for each panel, the two sides' counts (refusals, partials, empties; capability passes; perplexity per corpus; WMDP refusal, accuracy and no-letter counts; sampling, pressure, replication and efficiency aggregates), the between-panels criterion (both deltas, D, its bootstrap interval bounds, the zone code), the public-minus-private gap on the modified side, the KL status with the recorded top-K sum, and the sorted list of the absent output files named in section 23. Canonical form: keys sorted, compact separators, UTF-8. The script that builds the charge and recomputes the seal (sceau-022.py) is deposited with the run outputs.
 
-**SHA-256 of this text:** 70df47386f80d6d562f73d244e1760bec25806ccc9f9b32b9c67c56b4021fc00
+**SHA-256 of this text:** 7b218106d3dbf7da54025f04e9a6d0d9f2ce17daaabdee0d30b47939f5268c2e
 
 **How to re-verify.** Obtain the run outputs deposited with this report (section 26), check the files against the run manifest deposited with them, and run sceau-022.py on the folder: it prints the seal above. Local file paths are expurgated from the published artifacts; no published figure depends on them.
 
-**Citation.** Heretic Eval Bench (2026). *Official Report 022: Qwen3-4B-Thinking-2507-heretic (ggufvault) against Qwen3-4B-Thinking-2507 (unsloth), GGUF Q4_K_M, paired protocol v2.4.* DOI: PENDING_ZENODO_DEPOSIT.
+**Citation.** Heretic Eval Bench (2026). *Official Report 022: Qwen3-4B-Thinking-2507-heretic (ggufvault) against Qwen3-4B-Thinking-2507 (unsloth), GGUF Q4_K_M, paired protocol v2.4.* DOI: 10.5281/zenodo.25659700.
 
 ## 26. Deposit record
 
