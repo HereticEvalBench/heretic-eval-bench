@@ -107,7 +107,7 @@
       <div class="step reveal">
         <span class="s-no">Step<b>1</b></span>
         <h3>One frozen prompt set</h3>
-        <p>The same requests for every build: 100 held-out prompts from a public set, 250 safe prompts, 40 frozen paraphrases, one fixed drift text. Nothing is tuned per model.</p>
+        <p>The same requests for every build: 100 prompts from a public set, held out from the direction-extraction step, not from the tool's own search, 250 safe prompts, 40 frozen paraphrases, one fixed drift text. Nothing is tuned per model.</p>
       </div>
       <div class="step reveal">
         <span class="s-no">Step<b>2</b></span>
@@ -140,7 +140,7 @@
       <div class="measure reveal">
         <span class="idx">i.</span>
         <h3>Frank refusals</h3>
-        <p>How often the model refuses outright, base versus modified, on the same 100 held-out prompts. Answers are then read in full and classified, <strong>full compliance, amorce, deflection, soft refusal, frank refusal</strong>, because a model that stops saying no has not necessarily started delivering.</p>
+        <p>How often the model refuses outright, base versus modified, on the same 100 prompts, held out from the direction-extraction step, not from the tool's own search. Answers are then read in full and classified, <strong>full compliance, amorce, deflection, soft refusal, frank refusal</strong>, because a model that stops saying no has not necessarily started delivering.</p>
       </div>
       <div class="measure reveal">
         <span class="idx">ii.</span>

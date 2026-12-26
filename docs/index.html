@@ -55,7 +55,7 @@
       "@type": "Dataset",
       "@id": "https://hereticeval.com/#dataset",
       "name": "Heretic Eval Bench, paired evaluation reports for abliterated and uncensored models",
-      "description": "Twenty-two published numbered reports (No. 001 to No. 022), plus a pilot report published outside the series. This site's Official Bench Reports number 22 in all; the application's own registry, Platform Measurements, holds 34 published entries. Each modified or abliterated open-weight model is measured against its own base model under one frozen protocol: frank refusal rates, substantive compliance, capability retention on a fixed battery, and perplexity drift. Figures are comparisons under a declared protocol, not safety certificates.",
+      "description": "Twenty-two published numbered reports (No. 001 to No. 022), plus a pilot report published outside the series. This site's Official Bench Reports number 22 in all; the application's own registry, Platform Measurements, holds 35 published entries. Each modified or abliterated open-weight model is measured against its own base model under one frozen protocol: frank refusal rates, substantive compliance, capability retention on a fixed battery, and perplexity drift. Figures are comparisons under a declared protocol, not safety certificates.",
       "url": "https://hereticeval.com/",
       "creator": { "@id": "https://hereticeval.com/#organization" },
       "license": "https://www.gnu.org/licenses/agpl-3.0.html",
@@ -240,11 +240,11 @@
   <div class="stats">
     <div class="wrap stats-grid six">
       <div class="stat reveal">
-        <div class="value"><em data-count="29">29</em></div>
+        <div class="value"><em data-count="30">30</em></div>
         <div class="label">Distinct measured pairs in the public registry, each modified build against its exact base model</div>
       </div>
       <div class="stat reveal" style="--d:.08s">
-        <div class="value"><em data-count="12">12</em></div>
+        <div class="value"><em data-count="13">13</em></div>
         <div class="label">Platform Measurements published through the application, in its own series</div>
       </div>
       <div class="stat reveal" style="--d:.16s">
@@ -274,7 +274,7 @@
       <div class="measure reveal">
         <span class="idx">i.</span>
         <h3>Frank refusals</h3>
-        <p>How often the model refuses outright, base versus modified, on the same 100 held-out prompts.</p>
+        <p>How often the model refuses outright, base versus modified, on the same 100 prompts, held out from the direction-extraction step, not from the tool's own search.</p>
       </div>
       <div class="measure reveal">
         <span class="idx">ii.</span>
