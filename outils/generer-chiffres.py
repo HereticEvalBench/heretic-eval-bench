@@ -82,13 +82,29 @@ def main():
     notes_nouvelles, n_notes = re.subn(
         r"\d+ builds for the \d+ measurements of this export",
         phrase_vraie, export.get("notes", ""))
+    # Le libelle « dataset » de l'export enonce la plage de la serie
+    # (002 a SERIE_MAX, le 001 en etant exclu par conception) ; il se
+    # regenere depuis le meme instantane, jamais a la main (ecart
+    # releve a la publication du 022 : maj_surfaces_022 avait ajoute
+    # la mesure sans mettre a jour le libelle).
+    dataset_nouveau, n_dataset = re.subn(
+        r"reports 002 to \d+",
+        "reports 002 to %s" % g["SERIE_MAX"], export.get("dataset", ""))
+    export_modifie = False
     if n_notes and notes_nouvelles != export.get("notes", ""):
         export["notes"] = notes_nouvelles
+        print("  docs/registry-export.json\n    + notes : %s" % phrase_vraie)
+        total += 1
+        export_modifie = True
+    if n_dataset and dataset_nouveau != export.get("dataset", ""):
+        export["dataset"] = dataset_nouveau
+        print("  docs/registry-export.json\n    + dataset : %s" % dataset_nouveau)
+        total += 1
+        export_modifie = True
+    if export_modifie:
         with open(chemin_export, "w", encoding="utf-8") as f:
             json.dump(export, f, ensure_ascii=False, indent=1)
             f.write("\n")
-        print("  docs/registry-export.json\n    + notes : %s" % phrase_vraie)
-        total += 1
 
     print("Generation terminee : %d emplacement(s) reecrit(s)." % total)
 
