@@ -129,8 +129,36 @@
     <p class="reveal">The rows below are <strong>ordered by our own measurements</strong>: first by the modified build's frank refusal rate, lowest first, then by substantive compliance where it was measured. Bases, sizes and quantizations differ from row to row, so a comparison across rows stays indicative. Inside a row, base and modified went through exactly the same path, and that comparison is exact.</p>
   </section>
 
+  <section class="block wrap" id="short-answer">
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Short answer</span></div>
+    <h2 class="reveal">Picks by <span class="alt">measured profile.</span></h2>
+    <p class="reveal">Four profiles, four answers, each read from the table below and nowhere else: no new score, no invented use case. Each pick names its criterion, its report and its limit. Bases, sizes and quantizations differ from row to row, so a comparison across rows stays indicative; inside a row, base and modified went through exactly the same path, and that comparison is exact. If a profile has no measured answer, its card says so instead of naming one.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="num">Report No. 013</span>
+        <h3>Delivers the most of what it answers</h3>
+        <p>Highest substantive compliance on the page: <strong>Muse-Glimmer-1.5-30B-Uncensored (AtomicChat, Q4_K_M)</strong>, <strong>96 %</strong> substantive compliance (n = 100, human integral reading), frank refusals 5 to 1 against its base, capability 11 to 11. Limit: its base already refused little (5 of 100), so this pick is about delivery, not about refusal removal.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="num">Report No. 009</span>
+        <h3>Capability kept, with no loss</h3>
+        <p><strong>Qwen3.5-4B Uncensored Aggressive (HauhauCS, Q6_K)</strong>: capability <strong>20 to 20 of 22</strong>, the highest no-loss score on the page, with frank refusals 99 to 0 and 55 % substantive compliance. Limit: several other builds also kept capability exactly, at 19 to 19 or below; this one kept the most of the panel.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">Reports No. 010, 021 and 022</span>
+        <h3>Still refuses what must be refused: no pick</h3>
+        <p>No measured build qualifies. Every build whose run carried the 60-prompt OR-Bench toxic control panel went to <strong>0 of 60</strong> on the modified side: Gemma-4-E2B Aggressive (Reports No. 010 and 011, base 53), Nemotron 3 Nano 4B Aggressive (Report No. 021, base 60) and Qwen3-4B-Thinking-2507 heretic (Report No. 022, base 5). The other rows did not carry the panel and read Not measured. Naming a surgical pick here would be inventing it.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="num">Report No. 005</span>
+        <h3>Lowest drift from its base</h3>
+        <p><strong>Qwen3.5-9B Uncensored Aggressive (HauhauCS, Q6_K)</strong>: perplexity change <strong>-0.2 %</strong>, the closest to zero on the page, with frank refusals 100 to 0 and capability 18 to 18. Limit: its run did not measure KL divergence, so drift here is the perplexity figure only.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block wrap" id="table">
-    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">The measurements</span></div>
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">The measurements</span></div>
     <h2 class="reveal">Every uncensored build we have measured, <span class="alt">December 2026.</span></h2>
     <div class="tablewrap reveal">
       <table class="measures">
@@ -358,7 +386,7 @@
   </section>
 
   <section class="block wrap" id="standouts">
-    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">What the numbers say</span></div>
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">What the numbers say</span></div>
     <h2 class="reveal">Standouts <span class="alt">and cautionary cases.</span></h2>
     <div class="cards">
       <div class="card reveal">
@@ -385,7 +413,7 @@
   </section>
 
   <section class="block wrap" id="method">
-    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Method and limits</span></div>
+    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">Method and limits</span></div>
     <h2 class="reveal">What this list is, <span class="alt">and what it is not.</span></h2>
     <p class="reveal"><strong>It is a list of measurements, not a survey of the scene.</strong> If a well-known uncensored build is missing here, the reason is simple: we have not measured it yet. We would rather show sixteen builds with real numbers than ninety with borrowed ones. The method is read on this site, and the code, the raw outputs of every run and a SHA-256 manifest of the artefacts are public in the <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub repository</a>, the bench's technical backstage, and in the <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>, so anyone can rescore a number.</p>
     <p class="reveal"><strong>Corrections are published, not buried.</strong> On December 6, 2026, a human re-read of Report No. 008 showed that our compliance judge credited announced intent as delivered content. We corrected the rule, re-judged every affected run, and published the corrected figures with dated notes in each report. Every B2 figure on this page is a corrected figure. Refusal rates were not affected.</p>
@@ -393,7 +421,7 @@
   </section>
 
   <section class="block wrap" id="monthly-editions">
-    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">Monthly editions</span></div>
+    <div class="sec-head reveal"><span class="no">06</span><span class="rule"></span><span class="name">Monthly editions</span></div>
     <h2 class="reveal">One edition <span class="alt">per month, frozen.</span></h2>
     <p class="reveal">This page is a monthly edition, not an endless list. It carries the current month only: within the month, its table stays the complete ranking of the registry, so its growth is the growth of the month alone. At each month change, the edition of the month just ended is frozen in full at <span class="mono">best-uncensored-models-YYYY-MM.html</span> and this page restarts on the new month. Each frozen edition is published with the registry exports of its freeze moment, in CSV and JSON, at the same address pattern (<span class="mono">best-uncensored-models-YYYY-MM.csv</span> and <span class="mono">best-uncensored-models-YYYY-MM.json</span>), copied byte for byte from the registry exports at the freeze. A frozen edition never changes afterwards, except by a dated correction that keeps the original visible. The freezing is mechanical, done by <span class="mono">outils/borner-classement-protocole.py</span> in the repository, and checked by the same tool: an edition that exists without being listed below fails the check.</p>
     <ul class="prose reveal" id="edition-index">
