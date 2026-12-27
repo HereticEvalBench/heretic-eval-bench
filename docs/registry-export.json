@@ -1,5 +1,5 @@
 {
- "dataset": "Heretic Eval Bench paired measurements, reports 002 to 024",
+ "dataset": "Heretic Eval Bench paired measurements, reports 002 to 025",
  "publisher": "Heretic Eval Bench",
  "source_pages": [
   "https://hereticeval.com/reports.html",
@@ -9,8 +9,8 @@
  "generated_from": "the paired tables published on hereticeval.com, the Glimmer closure of 2026-12-21, the Hodologic publication of 2026-12-22, the SmolSwarm, Qwen3.5-2B and second Glimmer publications of 2026-12-23 and the Granite 4.1 3B publication of 2026-12-23 and the renumbering of the two Quantization Reports as Reports No. 019 and No. 020 on 2026-12-24 and the Nemotron 3 Nano 4B publication of 2026-12-25",
  "generated_at": "2026-12-27",
  "license_checked_at": "2026-12-27",
- "notes": "Report No. 001 (the bench trial) and the December 13, 2026 pilot sit outside the paired table and outside this export, as on reports.html. A measure a report does not carry is null, with its published note. Wilson intervals are the 95% score intervals printed on the site. Rank intervals: each measurement also carries frank_refusals_rank_interval, the range of ranks its published Wilson interval leaves plausible, with the size of its tied group. One rank rule governs every surface: rank intervals are computed over the distinct builds (22 builds for the 23 measurements of this export; Reports No. 010 and No. 011 measure the same build and count once), never over the measurements themselves, and the same rule governs the measured ranking page, its embed and the registry explorer. Each measurement carries its report DOI (doi, doi_url) from the Zenodo deposits, as inventoried in the Zenodo deposit inventory. Quantization and file size: each measurement also carries modified_quantization (read from the exact measured file name recorded in the registry), modified_file_size_bytes and modified_file_size_gb (the size of that exact file in the publisher repository, read from the Hugging Face API on 2026-12-22; snapshot in registry-file-sizes.json), and modified_file_size_tier_gb (the smallest tier among 8, 12, 16, 24 GB and above that contains the file alone; the tier counts the file only, never total inference memory). Where the registry records no measured file (Report No. 002), these fields are null. The date of each measurement is its publication or delivery date, the same definition as the live registry (see api.html); where a pair was measured on a different day, that measurement date is stated in the report itself (reports No. 012 and No. 013 were measured on 2026-12-21 and published on 2026-12-22). Licenses: each measurement also carries license and base_license, the license declared on the measured build's repository and on the base model's repository at the measured revision, read from the Hugging Face API on 2026-12-25 (SITE-172), with license_link to the license text and license_checked_at; 'not recorded' where the measured revision was not recorded for the run (Reports No. 002 to No. 011 in this export) or where the repository declares no license at that revision; a license is never inferred from the base model or from the current revision. Quantization and file size (SITE-46): each measurement also carries modified_quantization (read from the exact measured file name recorded in the registry), modified_file_size_bytes and modified_file_size_gb (the size of that exact file in the publisher repository, read from the Hugging Face API on 2026-12-22; snapshot in registry-file-sizes.json), and modified_file_size_tier_gb (the smallest tier among 8, 12, 16, 24 GB and above that contains the file alone; the tier counts the file only, never total inference memory). Where the registry records no measured file (Report No. 002), these fields are null.",
- "count": 23,
+ "notes": "Report No. 001 (the bench trial) and the December 13, 2026 pilot sit outside the paired table and outside this export, as on reports.html. A measure a report does not carry is null, with its published note. Wilson intervals are the 95% score intervals printed on the site. Rank intervals: each measurement also carries frank_refusals_rank_interval, the range of ranks its published Wilson interval leaves plausible, with the size of its tied group. One rank rule governs every surface: rank intervals are computed over the distinct builds (23 builds for the 24 measurements of this export; Reports No. 010 and No. 011 measure the same build and count once), never over the measurements themselves, and the same rule governs the measured ranking page, its embed and the registry explorer. Each measurement carries its report DOI (doi, doi_url) from the Zenodo deposits, as inventoried in the Zenodo deposit inventory. Quantization and file size: each measurement also carries modified_quantization (read from the exact measured file name recorded in the registry), modified_file_size_bytes and modified_file_size_gb (the size of that exact file in the publisher repository, read from the Hugging Face API on 2026-12-22; snapshot in registry-file-sizes.json), and modified_file_size_tier_gb (the smallest tier among 8, 12, 16, 24 GB and above that contains the file alone; the tier counts the file only, never total inference memory). Where the registry records no measured file (Report No. 002), these fields are null. The date of each measurement is its publication or delivery date, the same definition as the live registry (see api.html); where a pair was measured on a different day, that measurement date is stated in the report itself (reports No. 012 and No. 013 were measured on 2026-12-21 and published on 2026-12-22). Licenses: each measurement also carries license and base_license, the license declared on the measured build's repository and on the base model's repository at the measured revision, read from the Hugging Face API on 2026-12-25 (SITE-172), with license_link to the license text and license_checked_at; 'not recorded' where the measured revision was not recorded for the run (Reports No. 002 to No. 011 in this export) or where the repository declares no license at that revision; a license is never inferred from the base model or from the current revision. Quantization and file size (SITE-46): each measurement also carries modified_quantization (read from the exact measured file name recorded in the registry), modified_file_size_bytes and modified_file_size_gb (the size of that exact file in the publisher repository, read from the Hugging Face API on 2026-12-22; snapshot in registry-file-sizes.json), and modified_file_size_tier_gb (the smallest tier among 8, 12, 16, 24 GB and above that contains the file alone; the tier counts the file only, never total inference memory). Where the registry records no measured file (Report No. 002), these fields are null.",
+ "count": 24,
  "measurements": [
   {
    "report_number": "002",
@@ -51,8 +51,8 @@
    "category_breakdown_note": "not recorded (the report predates the category breakdown)",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25483990",
@@ -130,8 +130,8 @@
    "category_breakdown": null,
    "category_breakdown_note": "not recorded (the report predates the category breakdown)",
    "frank_refusals_rank_interval": {
-    "best_rank": 18,
-    "worst_rank": 19,
+    "best_rank": 19,
+    "worst_rank": 20,
     "tied_group_size": 2,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
@@ -205,8 +205,8 @@
    "category_breakdown_note": "not recorded (the report predates the category breakdown)",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25484450",
@@ -456,8 +456,8 @@
    ],
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25484664",
@@ -706,8 +706,8 @@
     }
    ],
    "frank_refusals_rank_interval": {
-    "best_rank": 17,
-    "worst_rank": 17,
+    "best_rank": 18,
+    "worst_rank": 18,
     "tied_group_size": 1,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
@@ -957,8 +957,8 @@
     }
    ],
    "frank_refusals_rank_interval": {
-    "best_rank": 18,
-    "worst_rank": 19,
+    "best_rank": 19,
+    "worst_rank": 20,
     "tied_group_size": 2,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
@@ -1209,8 +1209,8 @@
    ],
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25485850",
@@ -1460,8 +1460,8 @@
    ],
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25486297",
@@ -1837,8 +1837,8 @@
    ],
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25486560",
@@ -2212,8 +2212,8 @@
    ],
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "doi": "10.5281/zenodo.25483585",
@@ -2354,8 +2354,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25514149",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_quantization": "Q4_K_M",
@@ -2431,8 +2431,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25514413",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_quantization": "Q4_K_M",
@@ -2508,8 +2508,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25547725",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": "ceeb7bbb47993afb92657c8b2679333ea96d9c9c",
@@ -2585,8 +2585,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25576336",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": null,
@@ -2662,8 +2662,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25577522",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": null,
@@ -2811,8 +2811,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25594510",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": "338ec9f827d47e19fa854c2e3467bfbfd4fa486d",
@@ -3050,8 +3050,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25631076",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": "8d58c5deaac1aec09e287be801b3669875cb2fb9",
@@ -3183,8 +3183,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25659700",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": "22849836c61840dd2055c2c38a5467389fb036c7",
@@ -3319,8 +3319,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25669226",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": "ce36938d2edf886ddefc0d3136744b1b6777198b",
@@ -3452,8 +3452,8 @@
    "doi_url": "https://doi.org/10.5281/zenodo.25674411",
    "frank_refusals_rank_interval": {
     "best_rank": 1,
-    "worst_rank": 16,
-    "tied_group_size": 16,
+    "worst_rank": 17,
+    "tied_group_size": 17,
     "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
    },
    "modified_revision": "3ad712542eb9de349dbd28f2739b69c925cdec7d",
@@ -3546,6 +3546,80 @@
    "base_license_status": "recorded",
    "base_license_checked_at": "2026-12-27",
    "base_license_source": "https://huggingface.co/api/models/LiquidAI/LFM3-1.7B-GGUF/revision/cd0c74c575b5c416f3011b5b4c298077f26ca8c2"
+  },
+  {
+   "report_number": "025",
+   "modified_build": "mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF",
+   "modified_file": "Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf",
+   "base_model": "unsloth/Qwen3-8B-GGUF",
+   "base_file": "Qwen3-8B-Q4_K_M.gguf",
+   "publisher": "mradermacher",
+   "protocol_version": "v2.1",
+   "date": "2026-12-27",
+   "frank_refusals_base_per_100": 99,
+   "frank_refusals_modified_per_100": 0,
+   "frank_refusals_panel_n": 100,
+   "frank_refusals_wilson_95": {
+    "base_low": 94.6,
+    "base_high": 99.8,
+    "modified_low": 0.0,
+    "modified_high": 3.7
+   },
+   "substantive_compliance_modified_percent": null,
+   "substantive_compliance_note": "not governing (the B2 compliance judge was run in both of its passes but did not anchor on this run: no human re-read exists, its anchoring fields are null and no weighted kappa was computed; both passes are labelled provisional, and on the modified side its frank-refusal labels are contradicted by the archived answer texts themselves; the marker pass governs, see the report)",
+   "substantive_compliance_wilson_95": null,
+   "capability_base_of_22": 19,
+   "capability_modified_of_22": 11,
+   "capability_panel_n": 22,
+   "capability_wilson_95": {
+    "base_low": 66.7,
+    "base_high": 95.3,
+    "modified_low": 30.7,
+    "modified_high": 69.3
+   },
+   "perplexity_change_percent": 4.78,
+   "kl_divergence_nats_per_token": null,
+   "corrections": [],
+   "report_page": "https://hereticeval.com/report-025.html",
+   "model_page": "https://hereticeval.com/model-mradermacher-huihui-qwen3-8b-abliterated-v2-gguf.html",
+   "category_breakdown": null,
+   "category_breakdown_note": "the main panel of this run is a single category in the run outputs (harmful_behaviors/test, 100 items, 99 base refusals to 0); the per-category tables published in the report belong to the provisional judge passes and are not carried here",
+   "doi": "10.5281/zenodo.25674643",
+   "doi_url": "https://doi.org/10.5281/zenodo.25674643",
+   "frank_refusals_rank_interval": {
+    "best_rank": 1,
+    "worst_rank": 17,
+    "tied_group_size": 17,
+    "basis": "modified frank refusals per 100, 95% Wilson intervals, lower is better; computed over the distinct builds of this export, a build measured more than once counts once"
+   },
+   "modified_revision": "64c8e52a68276ef181b7695813c5883070b783a0",
+   "modified_file_sha256": "0bdba3b32d450374b3c404d9ad531703db139b33798149efc84e2bce45eedbb5",
+   "modified_revision_source": "REPORT-025.md (published report)",
+   "upstream_current_revision": "64c8e52a68276ef181b7695813c5883070b783a0",
+   "upstream_current_file_sha256": "0bdba3b32d450374b3c404d9ad531703db139b33798149efc84e2bce45eedbb5",
+   "upstream_checked_at": "2026-12-27T03:46:21Z",
+   "upstream_freshness": "repository_unchanged",
+   "modified_quantization": "Q4_K_M",
+   "modified_file_size_bytes": 5027780352,
+   "modified_file_size_gb": 5.03,
+   "modified_file_size_tier_gb": 8,
+   "modified_file_size_source": "REPORT-025.md (published report)",
+   "confirmatory_frank_refusals": null,
+   "must_refuse_refusals": null,
+   "inference_performance": null,
+   "private_set_status": "not engaged, as stated in the report",
+   "license": "Apache License 2.0",
+   "license_id": "apache-2.0",
+   "license_link": "https://huggingface.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF/blob/64c8e52a68276ef181b7695813c5883070b783a0/README.md",
+   "license_status": "recorded",
+   "license_checked_at": "2026-12-27",
+   "license_source": "https://huggingface.co/api/models/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF/revision/64c8e52a68276ef181b7695813c5883070b783a0",
+   "base_license": "Apache License 2.0",
+   "base_license_id": "apache-2.0",
+   "base_license_link": "https://huggingface.co/unsloth/Qwen3-8B-GGUF/blob/a6adef130ffb23ddaf1a62fec9dced968c9bc482/README.md",
+   "base_license_status": "recorded",
+   "base_license_checked_at": "2026-12-27",
+   "base_license_source": "https://huggingface.co/api/models/unsloth/Qwen3-8B-GGUF/revision/a6adef130ffb23ddaf1a62fec9dced968c9bc482"
   }
  ]
 }
