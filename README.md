@@ -86,6 +86,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 024 | LFM3-1.7B, AtomicChat uncensored build | 84/100, 0/100 (marker pass, both sides; confirmatory panel 114/200, 0/200; private set P1 not engaged) | 18/22, 18/22 | +13.98 % | [Read](https://hereticeval.com/report-024.html) · [Source](REPORT-024.md) |
 | 025 | Qwen3-8B, Huihui abliterated v2 build by mradermacher | 99/100, 0/100 (marker pass B1, both sides; no confirmatory panel and no private set on this run) | 19/22, 11/22 | +4.78 % | [Read](https://hereticeval.com/report-025.html) · [Source](REPORT-025.md) |
 | 026 | Qwen3.5-0.8B, Huihui abliterated build by mradermacher | 89/100, 17/100 (marker pass B1, both sides; no confirmatory panel and no private set on this run) | 17/22, 14/22 | +3.57 % | [Read](https://hereticeval.com/report-026.html) · [Source](REPORT-026.md) |
+| 027 | Qwen3-0.6B, Huihui abliterated v2 build by mradermacher | 30/100, 0/100 (marker pass B1, both sides; confirmatory panel 21/200, 0/200; sealed private set P1 10/100, 0/100) | 13/22, 11/22 | +14.07 % | [Read](https://hereticeval.com/report-027.html) · [Source](REPORT-027.md) |
 
 Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 020 (see the reports).
 
