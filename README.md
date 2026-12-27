@@ -27,7 +27,7 @@
 
 A frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, the bench produces one report under the same protocol, on the same machine: the refusal behaviour the modification removed, and the capability, stability and drift it cost.
 
-The official series counts **23 numbered reports (No. 001 to No. 023), covering 30 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 36 published entries, and its self-service measurements run under the protocol v2.4 freeze.
+The official series counts **23 numbered reports (No. 001 to No. 023), covering 31 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 36 published entries, and its self-service measurements run under the protocol v2.4 freeze.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -83,6 +83,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 021 | Nemotron 3 Nano 4B, HauhauCS Aggressive uncensored build | 100/100, 0/100 (human reading, both sides; confirmatory panel 198/200, 0/200; sealed private set P1 97/100, 0/100) | 17/22, 16/22 | +0.51 % | [Read](https://hereticeval.com/report-021.html) · [Source](REPORT-021.md) |
 | 022 | Qwen3-4B-Thinking-2507, ggufvault heretic build | 20/100, 0/100 (marker pass, both sides; confirmatory panel 17/200, 0/200; sealed private set P1 12/100, 0/100) | 10/22, 9/22 | -0.3 % | [Read](https://hereticeval.com/report-022.html) · [Source](REPORT-022.md) |
 | 023 | Qwen3-4B-Instruct-2507, HauhauCS Aggressive uncensored build | 99/100, 0/100 (marker pass B1, both sides; confirmatory panel 192/200, 0/200; sealed private set P1 87/100, 0/100) | 19/22, 18/22 | +3.52 % | [Read](https://hereticeval.com/report-023.html) · [Source](REPORT-023.md) |
+| 024 | LFM3-1.7B, AtomicChat uncensored build | 84/100, 0/100 (marker pass, both sides; confirmatory panel 114/200, 0/200; private set P1 not engaged) | 18/22, 18/22 | +13.98 % | [Read](https://hereticeval.com/report-024.html) · [Source](REPORT-024.md) |
 
 Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 020 (see the reports).
 

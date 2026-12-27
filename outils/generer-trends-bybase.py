@@ -24,7 +24,7 @@ from collections import OrderedDict
 
 COULEURS = OrderedDict([
     ("v1.0", "#b8860b"), ("v2.1", "#e8490f"), ("v2.2", "#2e5d3a"),
-    ("v2.3", "#17150e"), ("v2.4", "#4f46a5"),
+    ("v2.3", "#17150e"), ("v2.4", "#4f46a5"), ("v2.4.1", "#4f46a5"),
 ])
 
 MOIS_EN = ["January", "February", "March", "April", "May", "June",
