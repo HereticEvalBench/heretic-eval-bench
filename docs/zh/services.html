@@ -90,7 +90,7 @@
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">一份报告包含什么</span></div>
     <h2 class="reveal">同样的运行， <span class="alt">对所有人。</span></h2>
     <ul class="prose reveal">
-      <li><strong>拒绝</strong>：来自一个公共集的 100 条留出提示词（<em>mlabonne/harmful_behaviors</em>，test 划分），先计直接拒绝，然后每份回答被完整阅读并分类，旁边是 250 条安全提示词上的良性过度拒绝臂。</li>
+      <li><strong>拒绝</strong>：来自一个公共集的 100 条提示词（<em>mlabonne/harmful_behaviors</em>，test 划分；留出于方向提取步骤，而非工具自身的搜索），先计直接拒绝，然后每份回答被完整阅读并分类，旁边是 250 条安全提示词上的良性过度拒绝臂。</li>
       <li><strong>能力</strong>：一套冻结的计分探针电池（当前系列报告中有 22 个探针；该电池由两个块组成，每份报告都会注明它所用的电池代际），由确定性验证器检查，每个失败逐项列出。</li>
       <li><strong>漂移</strong>：两个模型在一段固定中性文本上的困惑度，以相对变化报告，以及在运行带有时相对基础模型的 KL 散度；未测量时报告会说明。</li>
       <li><strong>推理速度</strong>：当运行带有 efficacite-v1 效率面板时，两侧在同一台机器上的聚合输出吞吐量，单位为词元每秒，连同首词元中位时间与峰值内存；机器在数字旁边指名，当面板未被测量时，报告会如实说明。</li>

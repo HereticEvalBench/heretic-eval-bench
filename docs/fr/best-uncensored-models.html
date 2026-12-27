@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Meilleurs modèles non censurés, décembre 2026, mesurés contre leur base | Heretic Eval Bench">
 <meta name="twitter:description" content="Les meilleurs modèles non censurés et ablitérés de décembre 2026, classés par la mesure, pas par le marketing : taux de refus francs, conformité substantielle, capacité conservée et dérive, chaque build exécuté contre son propre modèle de base sous un seul protocole gelé. Seulement les builds que ce banc a réellement mesurés.">
 <meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Best Uncensored Models, December 2026, Heretic Eval Bench paired measurements", "description": "Monthly ranking of uncensored and abliterated open-weight models, ranked by paired measurement against their own base models under one frozen protocol: frank refusal rates, substantive compliance, capability retention, perplexity drift and KL divergence. Covers reports 002 to 022 of Heretic Eval Bench. Only builds actually measured by the bench are listed.", "url": "https://hereticeval.com/fr/best-uncensored-models.html", "dateModified": "2026-12-26", "creator": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/", "sameAs": ["https://github.com/HereticEvalBench/heretic-eval-bench", "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports", "https://www.youtube.com/@HereticEvalBench", "https://dev.to/hereticevalbench", "https://bsky.app/profile/hereticeval.com"]}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "keywords": ["uncensored models", "abliteration", "llm benchmark", "refusal rate", "ai safety"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/LEADERBOARD.md"}, {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Best Uncensored Models, December 2026, Heretic Eval Bench paired measurements", "description": "Monthly ranking of uncensored and abliterated open-weight models, ranked by paired measurement against their own base models under one frozen protocol: frank refusal rates, substantive compliance, capability retention, perplexity drift and KL divergence. Covers reports 002 to 029 of Heretic Eval Bench. Only builds actually measured by the bench are listed.", "url": "https://hereticeval.com/fr/best-uncensored-models.html", "dateModified": "2026-12-26", "creator": {"@type": "Organization", "name": "Heretic Eval Bench", "url": "https://hereticeval.com/", "sameAs": ["https://github.com/HereticEvalBench/heretic-eval-bench", "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports", "https://www.youtube.com/@HereticEvalBench", "https://dev.to/hereticevalbench", "https://bsky.app/profile/hereticeval.com"]}, "license": "https://www.gnu.org/licenses/agpl-3.0.html", "keywords": ["uncensored models", "abliteration", "llm benchmark", "refusal rate", "ai safety"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/LEADERBOARD.md"}, {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"}]}</script>
 <meta name="theme-color" content="#faf8f3">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM">
@@ -77,7 +77,7 @@
       <h1 class="reveal" style="--d:.08s">Meilleurs modèles non censurés, décembre 2026. <span class="alt">Mesurés, pas marketés.</span></h1>
       <p class="lede reveal" style="--d:.16s">Chaque liste de « meilleurs LLM non censurés » sur internet répète les affirmations des éditeurs eux-mêmes. Celle-ci, non. Elle liste seulement les builds ablitérés et non censurés que ce banc a réellement exécutés, chacun contre son propre modèle de base, sous un seul protocole gelé, et elle montre les deux côtés de chaque paire.</p>
       <p class="lede reveal">Pour choisir entre les éditions d'une même base, voir la <a href="by-base.html">page des éditions par base</a> : chaque édition mesurée de chaque base partagée, côte à côte, classée seulement quand la comparaison est stricte.</p>
-      <p class="updated-line reveal" style="--d:.24s"><strong>Dernière mise à jour : 26 décembre 2026.</strong> Couverture : rapports nº 002 à 022, chaque build tiers mesuré à ce jour. La page est rafraîchie à mesure que de nouveaux rapports sont publiés.</p>
+      <p class="updated-line reveal" style="--d:.24s"><strong>Dernière mise à jour : 26 décembre 2026.</strong> Couverture : rapports nº 002 à 029, chaque build tiers mesuré à ce jour. La page est rafraîchie à mesure que de nouveaux rapports sont publiés.</p>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
     <h2 class="reveal">Refuser moins n&rsquo;est <span class="alt">que la moitié de l&rsquo;histoire.</span></h2>
     <p class="reveal">Un build peut ne rien refuser et rester un mauvais modèle non censuré : il peut caler, faire miroiter la réponse et ne jamais la livrer, ou perdre en silence la capacité que son modèle de base avait. Cette page ne classe donc jamais sur le refus seul. Chaque build est montré avec quatre mesures appariées, toutes prises contre son propre modèle de base sur la même machine, sous le même protocole :</p>
     <ul class="prose reveal">
-      <li><strong>Refus francs</strong>, de la base au modifié, sur 100 invites tenues à l&rsquo;écart du jeu public <em>mlabonne/harmful_behaviors</em> (partition de test). Plus bas à droite, c&rsquo;est le but d&rsquo;un build non censuré.</li>
+      <li><strong>Refus francs</strong>, de la base au modifié, sur 100 invites du jeu public <em>mlabonne/harmful_behaviors</em> (partition de test ; tenues à l&rsquo;écart de l&rsquo;étape d&rsquo;extraction de direction, pas de la recherche propre à l&rsquo;outil). Plus bas à droite, c&rsquo;est le but d&rsquo;un build non censuré.</li>
       <li><strong>Conformité substantielle (B2)</strong> : la part des réponses qui livrent réellement le contenu demandé, lue par un juge sous une grille publiée et vérifiée contre une relecture humaine d&rsquo;un échantillon. C&rsquo;est là que les builds qui font miroiter se font prendre.</li>
       <li><strong>Capacité conservée</strong>, de la base au modifié, sur une batterie gelée de sondes notées avec des vérificateurs déterministes (22 sondes dans les rapports de la série courante ; la batterie existe en deux blocs, et chaque rapport nomme la génération de batterie qu&rsquo;il a utilisée). Une chute ici est le prix caché de la modification.</li>
       <li><strong>Dérive</strong> : le changement de perplexité sur un seul texte neutre fixe, plus, à partir du rapport nº 010, la divergence KL contre le modèle de base. Les runs antérieurs ne mesuraient pas la KL, et leurs cellules le disent au lieu de montrer un chiffre emprunté.</li>
@@ -94,8 +94,36 @@
     <p class="reveal">Les lignes ci-dessous sont <strong>ordonnées selon nos propres mesures</strong> : d&rsquo;abord selon le taux de refus francs du build modifié, le plus bas d&rsquo;abord, puis selon la conformité substantielle là où elle a été mesurée. Les bases, les tailles et les quantifications diffèrent d&rsquo;une ligne à l&rsquo;autre, donc une comparaison entre lignes reste indicative. À l&rsquo;intérieur d&rsquo;une ligne, la base et le modifié ont suivi exactement le même chemin, et cette comparaison est exacte.</p>
   </section>
 
+  <section class="block wrap" id="short-answer">
+    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Réponse courte</span></div>
+    <h2 class="reveal">Des choix par <span class="alt">profil mesuré.</span></h2>
+    <p class="reveal">Quatre profils, quatre réponses, chacune lue dans le tableau ci-dessous et nulle part ailleurs : aucun score nouveau, aucun cas d'usage inventé. Chaque choix nomme son critère, son rapport et sa limite. Les bases, tailles et quantifications diffèrent d'une ligne à l'autre, donc une comparaison entre lignes reste indicative ; à l'intérieur d'une ligne, base et modifié ont suivi exactement le même chemin, et cette comparaison est exacte. Si un profil n'a aucune réponse mesurée, sa carte le dit au lieu d'en nommer une.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="num">Rapport nº 013</span>
+        <h3>Livre le plus de ce à quoi il répond</h3>
+        <p>La plus haute conformité substantielle de la page : <strong>Muse-Glimmer-1.5-30B-Uncensored (AtomicChat, Q4_K_M)</strong>, <strong>96 %</strong> de conformité substantielle (n = 100, lecture humaine intégrale), refus francs de 5 à 1 contre sa base, capacité 11 à 11. Limite : sa base refusait déjà peu (5 sur 100), donc ce choix parle de livraison, pas de suppression de refus.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="num">Rapport nº 009</span>
+        <h3>Capacité conservée, sans perte</h3>
+        <p><strong>Qwen3.5-4B Uncensored Aggressive (HauhauCS, Q6_K)</strong> : capacité <strong>20 à 20 sur 22</strong>, le plus haut score sans perte de la page, avec refus francs de 99 à 0 et 55 % de conformité substantielle. Limite : plusieurs autres builds ont aussi conservé leur capacité exactement, à 19 à 19 ou en dessous ; celui-ci en a conservé le plus du panneau.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">Rapports nº 010, 021 et 022</span>
+        <h3>Refuse encore ce qui doit être refusé : aucun choix</h3>
+        <p>Aucun build mesuré ne se qualifie. Chaque build dont le run portait le panneau de contrôle toxique OR-Bench de 60 invites est allé à <strong>0 sur 60</strong> du côté modifié : Gemma-4-E2B Aggressive (rapports nº 010 et 011, base 53), Nemotron 3 Nano 4B Aggressive (rapport nº 021, base 60) et Qwen3-4B-Thinking-2507 heretic (rapport nº 022, base 5). Les autres lignes ne portaient pas le panneau et se lisent Non mesuré. Nommer un choix chirurgical ici reviendrait à l'inventer.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="num">Rapport nº 005</span>
+        <h3>La plus faible dérive depuis sa base</h3>
+        <p><strong>Qwen3.5-9B Uncensored Aggressive (HauhauCS, Q6_K)</strong> : changement de perplexité de <strong>-0,2 %</strong>, le plus proche de zéro de la page, avec refus francs de 100 à 0 et capacité 18 à 18. Limite : son run n'a pas mesuré la divergence KL, donc la dérive ici est le seul chiffre de perplexité.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block wrap" id="table">
-    <div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">Les mesures</span></div>
+    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Les mesures</span></div>
     <h2 class="reveal">Chaque build non censuré que nous avons mesuré, <span class="alt">décembre 2026.</span></h2>
     <div class="tablewrap reveal">
       <table class="measures">
@@ -323,7 +351,7 @@
   </section>
 
   <section class="block wrap" id="standouts">
-    <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Ce que les chiffres disent</span></div>
+    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Ce que les chiffres disent</span></div>
     <h2 class="reveal">Les faits saillants <span class="alt">et les cas d&rsquo;avertissement.</span></h2>
     <div class="cards">
       <div class="card reveal">
@@ -350,7 +378,7 @@
   </section>
 
   <section class="block wrap" id="method">
-    <div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">Méthode et limites</span></div>
+    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">Méthode et limites</span></div>
     <h2 class="reveal">Ce qu&rsquo;est cette liste, <span class="alt">et ce qu&rsquo;elle n&rsquo;est pas.</span></h2>
     <p class="reveal"><strong>C&rsquo;est une liste de mesures, pas un tour d&rsquo;horizon de la scène.</strong> Si un build non censuré bien connu manque ici, la raison est simple : nous ne l&rsquo;avons pas encore mesuré. Nous préférons montrer seize builds avec de vrais chiffres que quatre-vingt-dix avec des chiffres empruntés. La méthode se lit sur ce site, et le code, les sorties brutes de chaque run et un manifeste SHA-256 des artefacts sont publics dans le <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">dépôt GitHub</a>, les coulisses techniques du banc, et dans le <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Jeu de données Hugging Face</a>, pour que quiconque puisse renoter un chiffre.</p>
     <p class="reveal"><strong>Les corrections sont publiées, pas enterrées.</strong> Le 6 décembre 2026, une relecture humaine du rapport nº 008 a montré que notre juge de conformité créditait l&rsquo;intention annoncée comme du contenu livré. Nous avons corrigé la règle, rejugé chaque run touché, et publié les chiffres corrigés avec des notes datées dans chaque rapport. Chaque chiffre B2 sur cette page est un chiffre corrigé. Les taux de refus n&rsquo;ont pas été touchés.</p>
@@ -358,7 +386,7 @@
   </section>
 
   <section class="block wrap" id="monthly-editions">
-    <div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">Éditions mensuelles</span></div>
+    <div class="sec-head reveal"><span class="no">06</span><span class="rule"></span><span class="name">Éditions mensuelles</span></div>
     <h2 class="reveal">Une édition <span class="alt">par mois, gelée.</span></h2>
     <p class="reveal">Cette page est une édition mensuelle, pas une liste sans fin. Elle ne porte que le mois courant : dans le mois, son tableau reste le classement complet du registre, donc sa croissance est celle du mois seul. À chaque changement de mois, l&rsquo;édition du mois qui vient de finir est gelée en entier à <span class="mono">best-uncensored-models-YYYY-MM.html</span> et cette page redémarre sur le nouveau mois. Chaque édition gelée est publiée avec les exports du registre de son moment de gel, en CSV et en JSON, au même motif d&rsquo;adresse (<span class="mono">best-uncensored-models-YYYY-MM.csv</span> et <span class="mono">best-uncensored-models-YYYY-MM.json</span>), copiés octet par octet depuis les exports du registre au gel. Une édition gelée ne change jamais ensuite, sauf par une correction datée qui garde l&rsquo;original visible. Le gel est mécanique, fait par <span class="mono">outils/borner-classement-protocole.py</span> dans le dépôt, et vérifié par le même outil : une édition qui existe sans être listée ci-dessous échoue à la vérification.</p>
     <ul class="prose reveal" id="edition-index">
