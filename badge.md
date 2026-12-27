@@ -4,7 +4,7 @@ If the bench measured your build, you can reference the measurement on your mode
 
 ## Public reports (this repository)
 
-Link the report and, if you want an image, embed its summary card. Summary cards exist for the newest reports:
+Link the report and, if you want an image, embed its summary card. Summary cards exist in this repository for these reports:
 
 - Report No. 011: `https://raw.githubusercontent.com/HereticEvalBench/heretic-eval-bench/main/report-011-summary.svg`
 - Report No. 010: `https://raw.githubusercontent.com/HereticEvalBench/heretic-eval-bench/main/report-010-summary.svg`

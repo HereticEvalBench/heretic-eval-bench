@@ -199,6 +199,18 @@ def mot_fr(n):
     return _MOTS_FR[n]
 
 
+_MOTS_ZH = {
+    10: "十", 11: "十一", 12: "十二", 13: "十三", 14: "十四", 15: "十五",
+    16: "十六", 17: "十七", 18: "十八", 19: "十九", 20: "二十",
+    21: "二十一", 22: "二十二", 23: "二十三", 24: "二十四", 25: "二十五",
+    26: "二十六", 27: "二十七", 28: "二十八", 29: "二十九", 30: "三十",
+}
+
+
+def mot_zh(n):
+    return _MOTS_ZH[n]
+
+
 def date_en(iso):
     """2026-12-23 -> December 23, 2026 (format des pages anglaises)."""
     mois = ["January", "February", "March", "April", "May", "June", "July",
@@ -666,8 +678,107 @@ REGLES = [
      r"## Proof: " + _ALTERN_EN + r" public reports",
      lambda g, c: "## Proof: %s public reports" % mot_en(g["TOTAL_PUBLICS"])),
     ("SERVICES.md",
-     _ALTERN_EN_CAP + r" paired reports are public",
-     lambda g, c: "%s paired reports are public" % mot_en(g["TOTAL_PUBLICS"], capitale=True)),
+     _ALTERN_EN_CAP + r" numbered paired reports are public, Report No\. 001 to No\. \d{3}",
+     lambda g, c: "%s numbered paired reports are public, "
+                  "Report No. 001 to No. %s"
+                  % (mot_en(g["SERIE"], capitale=True),
+                     g["SERIE_MAX"])),
+    # SERVICES.md : phrase du pilote (audit des surfaces du
+    # 27 decembre 2026 : l'ancienne phrase « We are a new bench »
+    # remplacee par l'enonce de la serie publiee)
+    ("SERVICES.md",
+     r"has published \d+ numbered paired reports",
+     lambda g, c: "has published %d numbered paired reports"
+                  % g["SERIE"]),
+    # Accueils miroirs FR et ZH (audit des surfaces du
+    # 27 decembre 2026) : les compteurs des miroirs etaient restes
+    # a l'etat de 20 rapports / 28 entrees / 25 paires / 8 mesures
+    # / 27 depots alors que l'accueil EN porte les valeurs vraies.
+    # Memes grandeurs que l'EN, libelles propres a chaque langue ;
+    # les donnees structurees des miroirs sont en anglais, comme
+    # l'EN. Regle de Yanny du 27 decembre 2026 : tout changement
+    # de page se fait pour les trois langues en meme temps.
+    ("docs/fr/index.html",
+     _ALTERN_EN_CAP + r" published numbered reports \(No\. \d+ to No\. \d+\)",
+     lambda g, c: "%s published numbered reports (%s)"
+                  % (mot_en(g["SERIE"], capitale=True),
+                     _plage_serie(g, c))),
+    ("docs/fr/index.html",
+     r"plus a pilot report published outside the series\. This site's Official Bench Reports number \d+ in all; the application's own registry, Platform Measurements, holds \d+ published entries",
+     lambda g, c: "plus a pilot report published outside the "
+                  "series. This site's Official Bench Reports "
+                  "number %d in all; the application's own "
+                  "registry, Platform Measurements, holds %d "
+                  "published entries"
+                  % (g["OFFICIELS"], g["REGISTRE"])),
+    ("docs/fr/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Rapports publics numérotés publiés à ce jour)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["SERIE"], g["SERIE"])),
+    ("docs/fr/index.html",
+     r"nº \d+ à nº \d+",
+     lambda g, c: "nº %s à nº %s"
+                  % (g["SERIE_MIN"], g["SERIE_MAX"])),
+    ("docs/fr/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Paires mesurées distinctes au registre public)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["PAIRES_DISTINCTES"], g["PAIRES_DISTINCTES"])),
+    ("docs/fr/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Mesures de la plateforme publiées par l&rsquo;application)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["PLATEFORME"], g["PLATEFORME"])),
+    ("docs/fr/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Dépôts citables avec un DOI)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["DEPOTS"], g["DEPOTS"])),
+    ("docs/fr/index.html",
+     r"les " + _ALTERN_FR + r" rapports numérotés",
+     lambda g, c: "les %s rapports numérotés" % mot_fr(g["SERIE"])),
+    ("docs/fr/index.html",
+     r"le banc a publié \d+ rapports publics : \d+ rapports numérotés en une seule série",
+     lambda g, c: "le banc a publié %d rapports publics : %d "
+                  "rapports numérotés en une seule série"
+                  % (g["TOTAL_PUBLICS"], g["SERIE"])),
+    ("docs/zh/index.html",
+     _ALTERN_EN_CAP + r" published numbered reports \(No\. \d+ to No\. \d+\)",
+     lambda g, c: "%s published numbered reports (%s)"
+                  % (mot_en(g["SERIE"], capitale=True),
+                     _plage_serie(g, c))),
+    ("docs/zh/index.html",
+     r"plus a pilot report published outside the series\. This site's Official Bench Reports number \d+ in all; the application's own registry, Platform Measurements, holds \d+ published entries",
+     lambda g, c: "plus a pilot report published outside the "
+                  "series. This site's Official Bench Reports "
+                  "number %d in all; the application's own "
+                  "registry, Platform Measurements, holds %d "
+                  "published entries"
+                  % (g["OFFICIELS"], g["REGISTRE"])),
+    ("docs/zh/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">迄今已发布的编号公开报告)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["SERIE"], g["SERIE"])),
+    ("docs/zh/index.html",
+     r"第 \d+ 号至第 \d+ 号",
+     lambda g, c: "第 %s 号至第 %s 号"
+                  % (g["SERIE_MIN"], g["SERIE_MAX"])),
+    ("docs/zh/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">公共注册表中不同的已测配对)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["PAIRES_DISTINCTES"], g["PAIRES_DISTINCTES"])),
+    ("docs/zh/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">通过应用发布的 Platform Measurements)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["PLATEFORME"], g["PLATEFORME"])),
+    ("docs/zh/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">附 DOI 的可引用存档)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>"
+                  % (g["DEPOTS"], g["DEPOTS"])),
+    ("docs/zh/index.html",
+     r"全部[一二三四五六七八九十]+份编号报告",
+     lambda g, c: "全部%s份编号报告" % mot_zh(g["SERIE"])),
+    ("docs/zh/index.html",
+     r"共发布了 \d+ 份公开报告：一个单一系中的 \d+ 份编号报告",
+     lambda g, c: "共发布了 %d 份公开报告：一个单一系中的 %d 份编号报告"
+                  % (g["TOTAL_PUBLICS"], g["SERIE"])),
     # SITE-188 (25 decembre 2026) : le bloc compteur de la regle de
     # selection sur reports.html, EN, FR et ZH. Les trois nombres
     # viennent de selection_counter de l'instantane du registre de

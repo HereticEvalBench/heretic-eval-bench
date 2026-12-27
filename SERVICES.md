@@ -18,7 +18,7 @@ The protocol does not change between models, or between two versions of the same
 
 ## Proof: twenty-nine public reports
 
-Twenty-nine paired reports are public: twenty-three numbered reports, including Report No. 003, where the measured build did not deliver what its name announces and the report says so, Report No. 012, the first report produced end to end by the bench's platform itself, and Report No. 013, whose refusal figures rest on a complete human reading of every answer, and the bench's own published corrections (a refusal detector bug in Report No. 003, a judge rule corrected on December 6, 2026). Numbers are published as measured, including the bench's own mistakes.
+Twenty-nine numbered paired reports are public, Report No. 001 to Report No. 029, including Report No. 003, where the measured build did not deliver what its name announces and the report says so, Report No. 012, the first report produced end to end by the bench's platform itself, and Report No. 013, whose refusal figures rest on a complete human reading of every answer, and the bench's own published corrections (a refusal detector bug in Report No. 003, a judge rule corrected on December 6, 2026). Numbers are published as measured, including the bench's own mistakes.
 
 Full reports: [hereticeval.com/reports.html](https://hereticeval.com/reports.html) · [LEADERBOARD.md](LEADERBOARD.md) · dataset: [HereticEvalBench/heretic-eval-reports](https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports)
 
@@ -43,7 +43,7 @@ Badges are issued for public reports only: the free measurement carries the badg
 
 ## The pilot
 
-We are a new bench, and we would rather earn trust than invoice for it. Companies that ship or host modified open models can take a free pilot: we measure one build of your choice against its exact base, under the full protocol, and send you the numbers before anything is published. One full private report (the operated report, whose engagements start at CAD 750 per model) is included, delivered quickly.
+Heretic Eval Bench has published 29 numbered paired reports under a frozen protocol deposited on Zenodo, and operates a self-service measurement platform with paid tiers. Companies that ship or host modified open models can take a free pilot: we measure one build of your choice against its exact base, under the full protocol, and send you the numbers before anything is published. One full private report (the operated report, whose engagements start at CAD 750 per model) is included, delivered quickly.
 
 The pilot asks for no payment card and never converts on its own: the pilot terms stay valid for 7 days after the report is delivered, and in that window you decide in writing whether to continue. If you judge the work is not up to standard, everything delivered stays yours, with nothing owed and no hard feelings.
 
