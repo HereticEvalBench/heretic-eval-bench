@@ -219,6 +219,76 @@ def date_en(iso):
     return "%s %d, %s" % (mois[int(m) - 1], int(j), a)
 
 
+_MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin",
+            "juillet", "août", "septembre", "octobre", "novembre",
+            "décembre"]
+_MOIS_FR_RE = (r"(?:janvier|février|mars|avril|mai|juin|juillet|août|"
+               r"septembre|octobre|novembre|décembre)")
+_DATE_ZH_RE = r"\d{4} 年 \d{1,2} 月 \d{1,2} 日"
+
+
+def date_fr(iso):
+    """2026-12-28 -> 28 décembre 2026 (format des pages françaises)."""
+    a, m, j = iso.split("-")
+    return "%d %s %s" % (int(j), _MOIS_FR[int(m) - 1], a)
+
+
+def date_zh(iso):
+    """2026-12-28 -> 2026 年 12 月 28 日 (format des pages chinoises)."""
+    a, m, j = iso.split("-")
+    return "%s 年 %d 月 %d 日" % (a, int(m), int(j))
+
+
+def _officiels_meta_fr(g, _c):
+    """Énoncé séparé des métadonnées FR (about, accessibility)."""
+    return ("Les rapports officiels du banc publiés sur ce site sont "
+            "%d au total ; la série de rapports numérotés va du "
+            "nº %s au nº %s, et chaque rapport et chaque version du "
+            "protocole est déposé sur Zenodo avec son propre DOI."
+            % (g["OFFICIELS"], g["SERIE_MIN"], g["SERIE_MAX"]))
+
+
+def _officiels_corps_about_fr(g, _c):
+    """Corps de fr/about.html : mêmes grandeurs que le corps EN."""
+    return ("Les rapports officiels du banc publiés sur ce site sont "
+            "%d au total : %d rapports numérotés (la série va du "
+            "nº %s au nº %s). Chaque rapport et chaque version du "
+            "protocole est déposé sur Zenodo avec son propre DOI, "
+            "%d dépôts citables au total. L&rsquo;application tient "
+            "son propre registre public, les mesures de la plateforme : "
+            "%d entrées publiées, les %d rapports officiels du banc "
+            "qu&rsquo;il porte plus %d mesures propres, numérotées "
+            "MES-000001 et suivantes, à <a href=\"https://app."
+            "hereticeval.com/registre\" target=\"_blank\" "
+            "rel=\"noopener noreferrer\">app.hereticeval.com/"
+            "registre</a>."
+            % (g["OFFICIELS"], g["SERIE"], g["SERIE_MIN"],
+               g["SERIE_MAX"], g["DEPOTS"], g["REGISTRE"],
+               g["HISTORIQUES"], g["PLATEFORME"]))
+
+
+def _officiels_meta_zh(g, _c):
+    """Énoncé séparé des métadonnées ZH (about)."""
+    return ("本网站的官方基准报告共 %d 份；编号报告系列从第 %s 号到第 %s 号，"
+            "每份报告与每个协议版本都存放在 Zenodo，各有自己的 DOI。"
+            % (g["OFFICIELS"], g["SERIE_MIN"], g["SERIE_MAX"]))
+
+
+def _officiels_corps_about_zh(g, _c):
+    """Corps de zh/about.html : mêmes grandeurs que le corps EN."""
+    return ("本网站发布的官方基准报告共 %d 份：%d 份编号报告（该系列从第 %s 号到第 %s 号）。"
+            "每份报告与每个协议版本都存放在 Zenodo，各有自己的 DOI，可引用存放共 %d 份。"
+            "应用维护着它自己的公开注册表，即平台测量（Platform Measurements）："
+            "已发布条目 %d 条，即它所载的 %d 份官方基准报告，加上它自己的 %d 次测量，"
+            "编号从 MES-000001 起，位于 <a href=\"https://app."
+            "hereticeval.com/registre\" target=\"_blank\" "
+            "rel=\"noopener noreferrer\">app.hereticeval.com/"
+            "registre</a>。"
+            % (g["OFFICIELS"], g["SERIE"], g["SERIE_MIN"],
+               g["SERIE_MAX"], g["DEPOTS"], g["REGISTRE"],
+               g["HISTORIQUES"], g["PLATEFORME"]))
+
+
 # --- Regles d'emplacements ---------------------------------------------------
 # Chaque regle : (fichier, motif regex, constructeur) ou
 # (fichier, motif regex, constructeur, marqueur de zone). Le constructeur
@@ -522,6 +592,94 @@ REGLES = [
      r"&quot;held_private&quot;: \d+",
      lambda g, c: "&quot;held_private&quot;: %d" % g["COMPTEURS"]["held_private"]),
     ("docs/api.html",
+     r"&quot;withdrawn&quot;: \d+",
+     lambda g, c: "&quot;withdrawn&quot;: %d" % g["COMPTEURS"]["withdrawn"]),
+    # Miroirs FR et ZH de about.html, accessibility.html et api.html
+    # (lot quotidien des miroirs du 28 decembre 2026) : ces
+    # emplacements n'etaient gouvernes que pour l'EN ; les miroirs
+    # etaient restes a l'etat de 20/21 rapports, 27/30 depots,
+    # 28/30 entrees et, sur api, au 25 decembre avec les compteurs
+    # de l'exemple d'alors. Memes grandeurs que l'EN, libelles
+    # propres a chaque langue, dates au format de chaque langue.
+    ("docs/fr/about.html",
+     r"Les rapports officiels du banc publiés sur ce site sont \d+ au total ; la série de rapports numérotés va du nº \d+ au nº \d+, et chaque rapport et chaque version du protocole est déposé sur Zenodo avec son propre DOI\.",
+     _officiels_meta_fr),
+    ("docs/fr/about.html",
+     r"Les rapports officiels du banc publiés sur ce site sont \d+ au total : \d+ rapports numérotés \(la série va du nº \d+ au nº \d+\)\. Chaque rapport et chaque version du protocole est déposé sur Zenodo avec son propre DOI, \d+ dépôts citables au total\. L&rsquo;application tient son propre registre public, les mesures de la plateforme : \d+ entrées publiées, les \d+ rapports officiels du banc qu&rsquo;il porte plus \d+ mesures propres, numérotées MES-000001 et suivantes, à <a href=\"https://app\.hereticeval\.com/registre\"[^>]*>app\.hereticeval\.com/registre</a>\.",
+     _officiels_corps_about_fr),
+    ("docs/fr/accessibility.html",
+     r"Les rapports officiels du banc publiés sur ce site sont \d+ au total ; la série de rapports numérotés va du nº \d+ au nº \d+, et chaque rapport et chaque version du protocole est déposé sur Zenodo avec son propre DOI\.",
+     _officiels_meta_fr),
+    ("docs/zh/about.html",
+     r"本网站的官方基准报告共 \d+ 份；编号报告系列从第 \d+ 号到第 \d+ 号，每份报告与每个协议版本都存放在 Zenodo，各有自己的 DOI。",
+     _officiels_meta_zh),
+    ("docs/zh/about.html",
+     r"本网站发布的官方基准报告共 \d+ 份：\d+ 份编号报告（该系列从第 \d+ 号到第 \d+ 号）。每份报告与每个协议版本都存放在 Zenodo，各有自己的 DOI，可引用存放共 \d+ 份。应用维护着它自己的公开注册表，即平台测量（Platform Measurements）：已发布条目 \d+ 条，即它所载的 \d+ 份官方基准报告，加上它自己的 \d+ 次测量，编号从 MES-000001 起，位于 <a href=\"https://app\.hereticeval\.com/registre\"[^>]*>app\.hereticeval\.com/registre</a>。",
+     _officiels_corps_about_zh),
+    # fr/api.html : phrase principale, date et compteurs decomposes
+    ("docs/fr/api.html",
+     r"Au \d{1,2} " + _MOIS_FR_RE + r" \d{4}, il porte \d+ entrées en deux collections nommées : \d+ rapports officiels du banc et \d+ mesures de la plateforme, couvrant \d+ paires mesurées distinctes\.",
+     lambda g, c: "Au %s, il porte %d entrées en deux collections "
+                  "nommées : %d rapports officiels du banc et %d "
+                  "mesures de la plateforme, couvrant %d paires "
+                  "mesurées distinctes."
+                  % (date_fr(g["DATE"]), g["REGISTRE"],
+                     g["HISTORIQUES"], g["PLATEFORME"],
+                     g["PAIRES_DISTINCTES"])),
+    ("docs/fr/api.html",
+     r"Niveau supérieur complet au \d{1,2} " + _MOIS_FR_RE + r" \d{4}",
+     lambda g, c: "Niveau supérieur complet au %s" % date_fr(g["DATE"])),
+    ("docs/fr/api.html",
+     r"&quot;count&quot;: \d+",
+     lambda g, c: "&quot;count&quot;: %d" % g["REGISTRE"]),
+    ("docs/fr/api.html",
+     r"&quot;submitted&quot;: \d+",
+     lambda g, c: "&quot;submitted&quot;: %d" % g["COMPTEURS"]["submitted"]),
+    ("docs/fr/api.html",
+     r"&quot;published&quot;: \d+",
+     lambda g, c: "&quot;published&quot;: %d" % g["PUBLIEES"]),
+    ("docs/fr/api.html",
+     r"&quot;published_platform&quot;: \d+",
+     lambda g, c: "&quot;published_platform&quot;: %d" % g["PLATEFORME"]),
+    ("docs/fr/api.html",
+     r"&quot;published_historiques&quot;: \d+",
+     lambda g, c: "&quot;published_historiques&quot;: %d" % g["HISTORIQUES"]),
+    ("docs/fr/api.html",
+     r"&quot;held_private&quot;: \d+",
+     lambda g, c: "&quot;held_private&quot;: %d" % g["COMPTEURS"]["held_private"]),
+    ("docs/fr/api.html",
+     r"&quot;withdrawn&quot;: \d+",
+     lambda g, c: "&quot;withdrawn&quot;: %d" % g["COMPTEURS"]["withdrawn"]),
+    # zh/api.html : phrase principale, date et compteurs decomposes
+    ("docs/zh/api.html",
+     r"截至 " + _DATE_ZH_RE + r"，它在两个命名集合中承载 \d+ 个条目：\d+ 份官方基准报告与 \d+ 项平台测量，覆盖 \d+ 个不同的被测配对。",
+     lambda g, c: "截至 %s，它在两个命名集合中承载 %d 个条目：%d 份官方基准报告与 "
+                  "%d 项平台测量，覆盖 %d 个不同的被测配对。"
+                  % (date_zh(g["DATE"]), g["REGISTRE"],
+                     g["HISTORIQUES"], g["PLATEFORME"],
+                     g["PAIRES_DISTINCTES"])),
+    ("docs/zh/api.html",
+     r"顶层截至 " + _DATE_ZH_RE + r"完整呈现",
+     lambda g, c: "顶层截至 %s完整呈现" % date_zh(g["DATE"])),
+    ("docs/zh/api.html",
+     r"&quot;count&quot;: \d+",
+     lambda g, c: "&quot;count&quot;: %d" % g["REGISTRE"]),
+    ("docs/zh/api.html",
+     r"&quot;submitted&quot;: \d+",
+     lambda g, c: "&quot;submitted&quot;: %d" % g["COMPTEURS"]["submitted"]),
+    ("docs/zh/api.html",
+     r"&quot;published&quot;: \d+",
+     lambda g, c: "&quot;published&quot;: %d" % g["PUBLIEES"]),
+    ("docs/zh/api.html",
+     r"&quot;published_platform&quot;: \d+",
+     lambda g, c: "&quot;published_platform&quot;: %d" % g["PLATEFORME"]),
+    ("docs/zh/api.html",
+     r"&quot;published_historiques&quot;: \d+",
+     lambda g, c: "&quot;published_historiques&quot;: %d" % g["HISTORIQUES"]),
+    ("docs/zh/api.html",
+     r"&quot;held_private&quot;: \d+",
+     lambda g, c: "&quot;held_private&quot;: %d" % g["COMPTEURS"]["held_private"]),
+    ("docs/zh/api.html",
      r"&quot;withdrawn&quot;: \d+",
      lambda g, c: "&quot;withdrawn&quot;: %d" % g["COMPTEURS"]["withdrawn"]),
     # llms.txt : perimetre des exports (rapports apparies)
