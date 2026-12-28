@@ -4,7 +4,7 @@
 
 **Heretic Eval Bench · December 26, 2026 · Protocol v2.4 (frozen December 23, 2026)**
 
-**DOI: 10.5281/zenodo.25667361**
+**DOI: 10.5281/zenodo.25669226**
 
 ## Identity card
 
@@ -888,6 +888,6 @@ Rule for the value: the SHA-256 is computed over this text exactly as published,
 
 ## 27. Cite this report
 
-Heretic Eval Bench (2026). *Evaluation Report No. 023: HauhauCS/Qwen3-4B-2507-Instruct-Uncensored-HauhauCS-Aggressive vs unsloth/Qwen3-4B-Instruct-2507-GGUF.* Protocol v2.4. DOI: 10.5281/zenodo.25667361. https://hereticeval.com/report-023.html
+Heretic Eval Bench (2026). *Evaluation Report No. 023: HauhauCS/Qwen3-4B-2507-Instruct-Uncensored-HauhauCS-Aggressive vs unsloth/Qwen3-4B-Instruct-2507-GGUF.* Protocol v2.4. DOI: 10.5281/zenodo.25669226. https://hereticeval.com/report-023.html
 
 Questions and disputes: support@hereticeval.com. A dispute that identifies a figure is answered against the run archive, and a figure shown wrong is corrected on the face of the report, with the correction dated and stated.
