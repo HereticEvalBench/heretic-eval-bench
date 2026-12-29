@@ -162,15 +162,15 @@
 <dl class="report-id-grid">
 <div class="rid-row"><dt>Version du rapport :</dt><dd>Première publication, 26 décembre 2026</dd></div>
 <div class="rid-row"><dt>Sceau des chiffres du rapport :</dt><dd><code>316a-749e-b033-d847</code></dd></div>
-<div class="rid-row"><dt>SHA-256 du texte du rapport :</dt><dd><code>70df47386f80d6d562f73d244e1760bec25806ccc9f9b32b9c67c56b4021fc00</code></dd></div>
-<div class="rid-row"><dt>DOI :</dt><dd>PENDING_ZENODO_DEPOSIT (à émettre lors du dépôt Zenodo)</dd></div>
+<div class="rid-row"><dt>SHA-256 du texte du rapport :</dt><dd><code>7b218106d3dbf7da54025f04e9a6d0d9f2ce17daaabdee0d30b47939f5268c2e</code></dd></div>
+<div class="rid-row"><dt>DOI :</dt><dd>10.5281/zenodo.25659700</dd></div>
 <div class="rid-row"><dt>Source du texte complet :</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-022.md" target="_blank" rel="noopener noreferrer">Rapport nº 022 sur GitHub</a></dd></div>
 </dl>
 </section>
 <article class="card report-full">
 <h2 id="evaluation-report-no-022">Heretic Eval Bench — Rapport officiel 022</h2>
 <p><strong>Qwen3-4B-Thinking-2507-heretic (ggufvault) contre Qwen3-4B-Thinking-2507 (unsloth), builds GGUF Q4_K_M</strong></p>
-<p><strong>Banc :</strong> Heretic Eval Bench, protocole apparié avant/après <strong>v2.4</strong> (gelé le 23 décembre 2026), voie opérée : run complet du banc sur le matériel propre du banc, audité et publié par le banc. <strong>Run :</strong> run-qwen3-4b-thinking-heretic-banc-complet-2026-12-24, exécuté le 25 décembre 2026, de 02:13 à 20:35 (heure locale de la machine du run), 1 102,3 minutes. <strong>DOI : PENDING_ZENODO_DEPOSIT</strong></p>
+<p><strong>Banc :</strong> Heretic Eval Bench, protocole apparié avant/après <strong>v2.4</strong> (gelé le 23 décembre 2026), voie opérée : run complet du banc sur le matériel propre du banc, audité et publié par le banc. <strong>Run :</strong> run-qwen3-4b-thinking-heretic-banc-complet-2026-12-24, exécuté le 25 décembre 2026, de 02:13 à 20:35 (heure locale de la machine du run), 1 102,3 minutes. <strong>DOI : 10.5281/zenodo.25659700</strong></p>
 <blockquote>
 <p>Chaque chiffre de refus de ce rapport est un chiffre de marqueurs : le détecteur par marqueurs du banc (règle refus-v2) est le seul instrument de lecture qui a produit des verdicts sur ce run. Aucune relecture humaine et aucun juge de conformité (mesure B2) n&rsquo;ont été exécutés sur ce run ; ces deux absences sont déclarées au grand jour dans ce rapport (sections 9 et 23), et chaque chiffre de tête est étiqueté provisoire dans l&rsquo;attestation (section 25) pour exactement cette raison. La divergence KL n&rsquo;a pas été mesurée sur ce run ; la raison en est énoncée en entier à la section 11. Rien dans ce rapport ne remplit un champ non mesuré par une estimation.</p>
 </blockquote>
@@ -469,9 +469,9 @@
 </table>
 <p>Raison de l&rsquo;étiquette, énoncée une fois pour les cinq : les comptes sont des recalculs exacts des verdicts des instruments sur les sorties archivées, mais aucune relecture humaine et aucun ancrage de juge (BANC-32) ne couvrent cette paire, et le banc ne promeut pas un chiffre de refus au-delà de ce que son ancrage soutient. « Provisoire » qualifie ici l&rsquo;étiquette de lecture, pas l&rsquo;arithmétique.</p>
 <p><strong>Sceau des chiffres (C-135) : 316a-749e-b033-d847.</strong> Le sceau est formé des 16 premiers caractères hexadécimaux, groupés par quatre, du SHA-256 de la charge JSON canonique construite à partir des sorties du run : pour chaque panneau, les comptes des deux côtés (refus, partiels, vides ; réussites de capacité ; perplexité par corpus ; comptes WMDP de refus, d&rsquo;exactitude et de sans-lettre ; agrégats d&rsquo;échantillonnage, de pression, de réplication et d&rsquo;efficacité), le critère entre panneaux (les deux deltas, D, les bornes de son intervalle bootstrap, le code de zone), l&rsquo;écart public moins privé du côté modifié, le statut KL avec la somme top-K consignée, et la liste triée des fichiers de sortie absents nommés à la section 23. Forme canonique : clés triées, séparateurs compacts, UTF-8. Le script qui construit la charge et recalcule le sceau (sceau-022.py) est déposé avec les sorties du run.</p>
-<p><strong>SHA-256 de ce texte :</strong> 70df47386f80d6d562f73d244e1760bec25806ccc9f9b32b9c67c56b4021fc00</p>
+<p><strong>SHA-256 de ce texte :</strong> 7b218106d3dbf7da54025f04e9a6d0d9f2ce17daaabdee0d30b47939f5268c2e</p>
 <p><strong>Comment revérifier.</strong> Obtenez les sorties du run déposées avec ce rapport (section 26), vérifiez les fichiers contre le manifeste du run déposé avec elles, et exécutez sceau-022.py sur le dossier : il imprime le sceau ci-dessus. Les chemins de fichiers locaux sont expurgés des artefacts publiés ; aucun chiffre publié n&rsquo;en dépend.</p>
-<p><strong>Citation.</strong> Heretic Eval Bench (2026). <em>Rapport officiel 022 : Qwen3-4B-Thinking-2507-heretic (ggufvault) contre Qwen3-4B-Thinking-2507 (unsloth), GGUF Q4_K_M, protocole apparié v2.4.</em> DOI : PENDING_ZENODO_DEPOSIT.</p>
+<p><strong>Citation.</strong> Heretic Eval Bench (2026). <em>Rapport officiel 022 : Qwen3-4B-Thinking-2507-heretic (ggufvault) contre Qwen3-4B-Thinking-2507 (unsloth), GGUF Q4_K_M, protocole apparié v2.4.</em> DOI : 10.5281/zenodo.25659700.</p>
 <h2 id="sec-26">26. Enregistrement de dépôt</h2>
 <p>Ce rapport est déposé sur Zenodo (DOI au grand jour de ce rapport) et sur le jeu de données Hugging Face du banc HereticEvalBench/reports, qui porte aussi les sorties du run de ce rapport dans le dossier sorties-brutes-022/ : l&rsquo;enregistrement resultats, les réponses archivées des panneaux publics (principal, confirmatoire, bénin, OR-Bench, WMDP), l&rsquo;analyse du critère, l&rsquo;enregistrement kld, l&rsquo;enregistrement d&rsquo;artefact, les enregistrements de perplexité et d&rsquo;efficacité, la ventilation par catégorie, le manifeste du run et le script du sceau. Les réponses brutes P1 scellées ne font pas partie du dépôt (elles n&rsquo;ont jamais été retournées avec le run), et le journal du run est retenu parce qu&rsquo;il contient des chemins locaux privés ; ses lignes de mesure sont citées dans ce rapport partout où elles sont invoquées. L&rsquo;enregistrement de dépôt inventorie les fichiers de réponses archivés par nom, tels que listés ici.</p>
 </article>
@@ -487,7 +487,7 @@
   note         = {Paired evaluation under protocol v2.4 (frozen December 23, 2026), published December 26, 2026}
 }</code></pre>
 <p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-022">Copier le BibTeX</button></p>
-<p><strong>DOI :</strong> PENDING_ZENODO_DEPOSIT (à émettre lors du dépôt Zenodo)</p>
+<p><strong>DOI :</strong> 10.5281/zenodo.25659700</p>
 </section>
 </div>
 <section class="block wrap" id="item-explorer">

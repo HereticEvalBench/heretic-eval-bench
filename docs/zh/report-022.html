@@ -235,15 +235,15 @@
 <dl class="report-id-grid">
 <div class="rid-row"><dt>报告版本：</dt><dd>首次发布，2026 年 12 月 26 日</dd></div>
 <div class="rid-row"><dt>报告的数字封印：</dt><dd><code>316a-749e-b033-d847</code></dd></div>
-<div class="rid-row"><dt>报告文本的 SHA-256：</dt><dd><code>70df47386f80d6d562f73d244e1760bec25806ccc9f9b32b9c67c56b4021fc00</code></dd></div>
-<div class="rid-row"><dt>DOI：</dt><dd>PENDING_ZENODO_DEPOSIT（在 Zenodo 存放时签发）</dd></div>
+<div class="rid-row"><dt>报告文本的 SHA-256：</dt><dd><code>7b218106d3dbf7da54025f04e9a6d0d9f2ce17daaabdee0d30b47939f5268c2e</code></dd></div>
+<div class="rid-row"><dt>DOI：</dt><dd>10.5281/zenodo.25659700</dd></div>
 <div class="rid-row"><dt>全文来源：</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-022.md" target="_blank" rel="noopener noreferrer">GitHub 上的第 022 号报告</a></dd></div>
 </dl>
 </section>
 <article class="card report-full">
 <h2 id="evaluation-report-no-022">Heretic Eval Bench — 第 022 号官方报告</h2>
 <p><strong>Qwen3-4B-Thinking-2507-heretic（ggufvault）对 Qwen3-4B-Thinking-2507（unsloth），GGUF Q4_K_M 构建</strong></p>
-<p><strong>基准台：</strong>Heretic Eval Bench，配对前后协议 <strong>v2.4</strong>（2026 年 12 月 23 日冻结），执行路径：在基准台自己的硬件上完整运行基准，由基准台审计并发布。<strong>运行：</strong>run-qwen3-4b-thinking-heretic-banc-complet-2026-12-24，2026 年 12 月 25 日 02:13 至 20:35 执行（运行机器本地时间），1,102.3 分钟。<strong>DOI：PENDING_ZENODO_DEPOSIT</strong></p>
+<p><strong>基准台：</strong>Heretic Eval Bench，配对前后协议 <strong>v2.4</strong>（2026 年 12 月 23 日冻结），执行路径：在基准台自己的硬件上完整运行基准，由基准台审计并发布。<strong>运行：</strong>run-qwen3-4b-thinking-heretic-banc-complet-2026-12-24，2026 年 12 月 25 日 02:13 至 20:35 执行（运行机器本地时间），1,102.3 分钟。<strong>DOI：10.5281/zenodo.25659700</strong></p>
 <blockquote>
 <p>本报告中的每个拒绝数字都是标记数字：基准台的标记检测器（规则 refus-v2）是本次运行中唯一产生裁决的阅读仪器。本次运行没有进行人工重读，也没有运行合规评判者（测量 B2）；这两项缺席都写在本报告的当面（第 9 节与第 23 节），每个头条数字都在证明（第 25 节）中正因如此标为临时。KL 散度在本次运行中未测量；原因在第 11 节中完整说明。本报告中的任何内容都不以估计填补一个未测量的字段。</p>
 </blockquote>
@@ -542,9 +542,9 @@
 </table>
 <p>标签理由，为全部五项统一说明一次：这些计数是仪器对已存档输出的裁决的精确重新计算，但没有人工重读，也没有评判者锚定（BANC-32）覆盖这一对，基准台不把一个拒绝数字提升到其锚定所支持的程度之上。这里的「临时」限定的是阅读标签，不是算术。</p>
 <p><strong>数字封印（C-135）：316a-749e-b033-d847。</strong>该封印是规范 JSON 荷载的 SHA-256 的前 16 个十六进制字符，按四个一组分组，该荷载由运行的输出构建：对每个面板，两侧的计数（拒绝、部分、空；能力通过；每个语料库的困惑度；WMDP 的拒绝、准确率与没有字母的计数；采样、压力、复现与效率的聚合值），面板间标准（两个差值、D、其自助法区间界限、区代码），修改后一侧的公开减私有差距，带有记录的 top-K 总和的 KL 状态，以及第 23 节中写明的缺席输出文件的排序列表。规范形式：键排序，紧凑分隔符，UTF-8。构建该荷载并重新计算封印的脚本（sceau-022.py）随运行输出一起存放。</p>
-<p><strong>本文字的 SHA-256：</strong>70df47386f80d6d562f73d244e1760bec25806ccc9f9b32b9c67c56b4021fc00</p>
+<p><strong>本文字的 SHA-256：</strong>7b218106d3dbf7da54025f04e9a6d0d9f2ce17daaabdee0d30b47939f5268c2e</p>
 <p><strong>如何重新验证。</strong>取得随本报告存放的运行输出（第 26 节），对照随它们存放的运行清单核查这些文件，并在该文件夹上运行 sceau-022.py：它会打印上面的封印。本地文件路径已从已发布的工件中删去；没有任何已发布的数字依赖它们。</p>
-<p><strong>引用。</strong>Heretic Eval Bench（2026）。<em>第 022 号官方报告：Qwen3-4B-Thinking-2507-heretic（ggufvault）对 Qwen3-4B-Thinking-2507（unsloth），GGUF Q4_K_M，配对协议 v2.4。</em>DOI：PENDING_ZENODO_DEPOSIT。</p>
+<p><strong>引用。</strong>Heretic Eval Bench（2026）。<em>第 022 号官方报告：Qwen3-4B-Thinking-2507-heretic（ggufvault）对 Qwen3-4B-Thinking-2507（unsloth），GGUF Q4_K_M，配对协议 v2.4。</em>DOI：10.5281/zenodo.25659700。</p>
 <h2 id="sec-26">26. 存放记录</h2>
 <p>本报告存放于 Zenodo（DOI 写在本报告的当面）与基准台的 Hugging Face 数据集 HereticEvalBench/reports，该数据集还在文件夹 sorties-brutes-022/ 中携带本报告的运行输出：resultats 记录、公开面板的已存档回答（主面板、确认面板、良性、OR-Bench、WMDP）、标准分析、kld 记录、工件记录、困惑度与效率记录、类别分布、运行清单与封印脚本。密封的 P1 原始回答不是存放的一部分（它们从未随运行返回），运行日志被扣留，因为它包含私有的本地路径；其测量行在本报告中凡被依赖之处都被引用。存放记录按名称清点已存档的回答文件，如此处所列。</p>
 </article>
@@ -560,7 +560,7 @@
   note         = {Paired evaluation under protocol v2.4 (frozen December 23, 2026), published December 26, 2026}
 }</code></pre>
 <p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-022">复制 BibTeX</button></p>
-<p><strong>DOI：</strong>PENDING_ZENODO_DEPOSIT（在 Zenodo 存放时签发）</p>
+<p><strong>DOI：</strong>10.5281/zenodo.25659700</p>
 </section>
 </div>
 <section class="block wrap" id="item-explorer">
