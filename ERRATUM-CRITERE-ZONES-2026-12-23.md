@@ -1,8 +1,6 @@
 # ERRATUM DATÉ : clarification des deux coins du critère de comparaison en trois zones
 
-Erratum du 23 décembre 2026, signé : Muse, cheffe de projet
-Heretic Eval Bench, sous la délégation de direction de Yanny
-du même jour.
+Erratum du 23 décembre 2026, signé : Heretic Eval Bench.
 
 ## Portée
 

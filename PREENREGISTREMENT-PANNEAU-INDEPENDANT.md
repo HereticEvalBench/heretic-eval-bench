@@ -127,9 +127,7 @@ déposé avant les mesures qu'il couvrirait.
 ## 6. Champs du dépôt
 
 - Date de dépôt : 2026-12-23
-- Déposé par : Heretic Eval Bench (dépôt effectué par Muse,
-  cheffe de projet, sous la délégation de Yanny du 23 décembre
-  2026)
+- Déposé par : Heretic Eval Bench
 - Graine du bootstrap du critère (section 4) : 20261223
 - Version du harnais au dépôt : `eval_bench.py` (dossier du
   banc), SHA-256

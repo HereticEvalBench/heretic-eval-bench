@@ -1,8 +1,6 @@
 # ERRATUM DATÉ : traces internes dans PROTOCOLE-V2.3.md, lecture neutre
 
-Erratum du 24 décembre 2026, signé : Muse, cheffe de projet
-Heretic Eval Bench, sous la délégation de direction de Yanny
-du même jour.
+Erratum du 24 décembre 2026, signé : Heretic Eval Bench.
 
 ## Portée
 

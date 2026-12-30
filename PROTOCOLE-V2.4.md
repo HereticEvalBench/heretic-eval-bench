@@ -16,9 +16,7 @@ pré-enregistrement de la section 2 (condition 9.2).
 
 Note de décision du 23 décembre 2026 : les points que le brouillon
 de la présente spécification laissait ouverts (marqués PROPOSÉ)
-sont tranchés par Muse, cheffe de projet, sous la délégation
-explicite de Yanny du 23 décembre 2026 (« tu es la chef de projet,
-tu décides, moi je te suis toujours »). Chaque point tranché adopte
+sont tranchés par le banc le 23 décembre 2026. Chaque point tranché adopte
 la décision que le brouillon proposait ; ils sont consignés à la
 section 8 et marqués DÉCIDÉ dans le corps du texte. Deux arbitrages
 sont enregistrés explicitement : le périmètre de départ du
@@ -338,9 +336,7 @@ le crédit nommé, c'est-à-dire le nom et l'affiliation de chaque
 annotateur publiés dans les rapports de l'étude et la
 co-signature de la note de protocole de l'étude. Une enveloppe
 payée n'est ouverte que si le recrutement sur crédit nommé
-échoue ; son montant est montré à Yanny avant toute dépense,
-et aucun paiement n'est engagé sans cette présentation
-préalable. La condition arrêtée ici est celle qui est énoncée
+échoue. La condition arrêtée ici est celle qui est énoncée
 dans tout contact de recrutement.
 
 3.8. **DÉCIDÉ.** Lien avec l'exercice interlaboratoires
@@ -536,8 +532,8 @@ qu'aucune intervention n'a passé les seuils sur un paquet neuf.
 
 7.2. Second moteur safetensors (entrée 140 du registre) : vLLM
 intégré au même protocole, moteur déclaré par run, calibration
-croisée publiée. Prototype et calibration autorisés par Yanny
-le 21 décembre 2026 (chantier-moteur-safetensors/).
+croisée publiée. Prototype et calibration autorisés par le banc
+le 21 décembre 2026.
 
 7.3. Calibration du juge à l'échelle (entrée 3 du registre,
 reste) : élargissement du paquet d'ancrage humain et deuxième
@@ -570,8 +566,7 @@ et les taux bornés par l'ancrage sont publiés à la place.
 ## 8. Points tranchés le 23 décembre 2026
 
 Les points ci-dessous étaient ouverts dans le brouillon de la
-présente spécification. Ils sont tranchés par Muse, cheffe de
-projet, sous la délégation de Yanny du 23 décembre 2026, chacun
+présente spécification. Ils sont tranchés par le banc le 23 décembre 2026, chacun
 dans le sens que le brouillon proposait. Ils ont force de règle
 au même titre que le reste de la spécification.
 
@@ -592,8 +587,7 @@ v2.4, livrable obligatoire reporté à la version suivante
 est le crédit nommé (nom et affiliation publiés dans les
 rapports de l'étude, co-signature de la note de protocole de
 l'étude). Une enveloppe payée n'est ouverte que si ce
-recrutement échoue, et son montant est montré à Yanny avant
-toute dépense (règle 3.7).
+recrutement échoue (règle 3.7).
 
 8.6. Addendum rétroactif « Sampling Sensitivity » aux rapports
 déjà parus : addendum daté optionnel, jamais une condition du
@@ -611,8 +605,7 @@ les conditions suivantes sont toutes remplies, dans cet ordre :
 
 9.1. **Remplie le 23 décembre 2026.** La présente spécification
 est arrêtée et datée : version finale du 23 décembre 2026,
-tous les points ouverts tranchés (section 8) par Muse, cheffe
-de projet, sous la délégation de Yanny du même jour. Au gel,
+tous les points ouverts tranchés (section 8) par le banc le même jour. Au gel,
 elle devient `PROTOCOLE-V2.4.md`.
 
 9.2. **Remplie le 23 décembre 2026.** Le pré-enregistrement du

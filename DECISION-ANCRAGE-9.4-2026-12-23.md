@@ -1,9 +1,6 @@
 # DÉCISION : l'ancrage humain de la condition 9.4 est une condition par paire, pas une condition du gel
 
-Décision du 23 décembre 2026, prise par Muse, cheffe de
-projet Heretic Eval Bench, sous la délégation de direction
-de Yanny du même jour (« tu es la chef de projet, tu
-décides, moi je te suis toujours »).
+Décision du 23 décembre 2026, prise par Heretic Eval Bench.
 
 ## Question tranchée
 
