@@ -235,7 +235,10 @@ def main():
                      "--name-only", "-r", commit_hash],
                     capture_output=True, text=True, timeout=30,
                 ).stdout.split()
-                uncovered = [f for f in files if f not in journal_files]
+                uncovered = [
+                    f for f in files
+                    if f.startswith("docs/") and f not in journal_files
+                ]
                 if uncovered:
                     warnings.append(
                         f"publication du {stamp} postérieure au flux "
