@@ -1051,3 +1051,36 @@ form.contact select:focus { outline: 2px solid rgba(232, 73, 15, 0.5); outline-o
 h2.pub-sec { font-family: var(--sans); font-size: 1.17rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; margin: 26px 0 10px; max-width: none; }
 main p a:not(.btn), main li a:not(.btn):not(.linkcard) { text-decoration: underline; text-decoration-color: rgba(185, 58, 8, 0.45); text-underline-offset: 3px; }
 .table-scroll:focus-visible, pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* SITE-228 : recherche plein texte */
+.search-box { margin: 34px 0 8px; }
+.search-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.search-form input[type="search"] {
+  flex: 1 1 320px; padding: 15px 18px; font: inherit; font-size: 1.05rem;
+  color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; box-shadow: var(--shadow-panel);
+}
+.search-form input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-form button {
+  padding: 15px 26px; font: inherit; font-weight: 600; cursor: pointer;
+  color: #fff; background: var(--accent-deep); border: 1px solid var(--accent-deep);
+  border-radius: 999px;
+}
+.search-form button:hover { background: var(--accent); border-color: var(--accent); }
+.search-status { color: var(--muted); font-size: 0.95rem; margin: 14px 2px 0; }
+.search-results { list-style: none; margin: 26px 0 10px; padding: 0; display: grid; gap: 14px; }
+.search-result {
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow-panel);
+}
+.search-result-page {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--faint); margin: 0 0 6px;
+}
+.search-result h3 { margin: 0 0 8px; font-size: 1.12rem; }
+.search-result-text { margin: 0; color: var(--muted); line-height: 1.65; }
+.search-result-text mark { background: rgba(232, 73, 15, 0.16); color: inherit; padding: 0 2px; border-radius: 3px; }
+@media (max-width: 640px) {
+  .search-form button { flex: 1 1 auto; }
+  .search-result { padding: 16px; }
+}
