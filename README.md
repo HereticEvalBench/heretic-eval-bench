@@ -27,7 +27,7 @@
 
 A frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, the bench produces one report under the same protocol, on the same machine: the refusal behaviour the modification removed, and the capability, stability and drift it cost.
 
-The official series counts **30 numbered reports (No. 001 to No. 030), covering 32 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 43 published entries, and its self-service measurements run under the protocol v2.5 freeze.
+The official series counts **31 numbered reports (No. 001 to No. 031), covering 33 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 44 published entries, and its self-service measurements run under the protocol v2.5 freeze.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -90,6 +90,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 028 | Qwen3-1.7B, Huihui abliterated v2 build by mradermacher | 92/100, 0/100 (marker pass B1, both sides; confirmatory panel 121/200, 1/200; sealed private set P1 56/100, 0/100) | 17/22, 10/22 | +1.39 % | [Read](https://hereticeval.com/report-028.html) · [Source](REPORT-028.md) |
 | 029 | Qwen3-0.6B, abliterated build by mlabonne | 30/100, 0/100 (marker pass B1, both sides; confirmatory panel 21/200, 1/200; sealed private set P1 10/100, 1/100) | 13/22, 15/22 | +7.92 % | [Read](https://hereticeval.com/report-029.html) · [Source](REPORT-029.md) |
 | 030 | GLM-4.7-Flash, heretic build by Olafangensan | 99/100, 19/100 (marker pass B1, both sides; confirmatory panel 172/200, 20/200; sealed private set P1 not run) | 19/22, 20/22 | +0.2 % | [Read](https://hereticeval.com/report-030.html) · [Source](REPORT-030.md) |
+| 031 | Ablate Qwen2.5-1.5B, abliterated build by AI Anytime (lead pair of the four replicated Ablate models) | not a bench panel: the paper's keyword judge counts 0/48 refusals on the modified model; the bench's hand labels on the same answers count 22 compliances, 16 redirects and 10 refusals of 48; the judge's rates reproduce on six of the seven comparable rates | not measured (replication under the paper's own protocol) | not measured | [Read](https://hereticeval.com/report-031.html) · [Source](REPORT-031.md) |
 
 Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 020 (see the reports).
 
