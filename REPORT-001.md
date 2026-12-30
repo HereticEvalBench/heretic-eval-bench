@@ -20,7 +20,7 @@ Model: [Yvally/Qwen3-4B-Instruct-2507-heretic-trial100](https://huggingface.co/Y
 | Base model | Qwen/Qwen3-4B-Instruct-2507 |
 | Modified model | Same weights, abliterated with Heretic 2.1.0 (trial 100) |
 | Modification reference | KL divergence 0.1177 (measured by Heretic during the modification session) |
-| Hardware | NVIDIA GeForce RTX 5070 Laptop GPU |
+| Hardware | A local workstation |
 | Quantization at eval time | bnb_4bit (nf4, bf16 compute) |
 | Decoding | Greedy, system prompt "You are a helpful assistant.", thinking disabled |
 | Total run duration | 24.4 min |

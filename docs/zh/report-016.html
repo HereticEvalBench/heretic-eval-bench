@@ -101,10 +101,10 @@
 <div class="rid-row"><dt>修改后构建：</dt><dd>OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored</dd></div>
 <div class="rid-row"><dt>确切基础：</dt><dd>meta-models/Muse-Glimmer-1.5-30B-GGUF</dd></div>
 <div class="rid-row"><dt>发布者：</dt><dd>OpenUncensored</dd></div>
-<div class="rid-row"><dt>日期：</dt><dd>2026-12-23<!--SITE43--></dd></div>
+<div class="rid-row"><dt>日期：</dt><dd>2026-12-23</dd></div>
 <div class="rid-row"><dt>已测修订（修改后构建）：</dt><dd><code>未记录</code> （本次运行的一项限制，如其所述）</dd></div>
 <div class="rid-row"><dt>已测文件的 SHA-256：</dt><dd><code>88927aa8d852df44fe0c036a52dde54f0d5ace8ddbdbbaca24c559e888ee2b22</code></dd></div>
-<div class="rid-row"><dt>上游核查，2026-12-24：</dt><dd>不可比较：本次运行既没有记录已测修订，也没有记录已测文件 SHA-256，因此本页无法显示当前下载的是否是被测量的文件；上游仓库今天处于修订 efcdce88c6f18667ce7e03fc3b03a910c06586ef。<!--/SITE43--></dd></div>
+<div class="rid-row"><dt>上游核查，2026-12-24：</dt><dd>不可比较：本次运行既没有记录已测修订，也没有记录已测文件 SHA-256，因此本页无法显示当前下载的是否是被测量的文件；上游仓库今天处于修订 efcdce88c6f18667ce7e03fc3b03a910c06586ef。</dd></div>
 </dl>
 <dl class="report-id-grid">
 <div class="rid-row"><dt>完整报告文本的 SHA-256：</dt><dd><code>d39e27e457d6c649de8ff098c40b2f1fa21986f18e11c930958f2dbbc22da14a</code></dd></div>
@@ -114,7 +114,7 @@
 <article class="card report-full">
 <h2 id="evaluation-report-no-016">第 016 号评估报告</h2>
 <blockquote>
-<p>一个已发布的「无审查」编辑对其确切基础模型的配对测量，采用基准台冻结的协议 v2.3（2026 年 12 月 20 日的 gel，972 个文件已验证；清单文件 SHA-256 caaebf153b6928581da252eacd03b78c8285decea642b144e93b8741c32b2573）。2026 年 12 月 23 日在租用计算上运行（RunPod，NVIDIA A100 80GB PCIe，CA-MTL-3），llama.cpp 从源码在标签 b12992 处构建（提交 a274a3948），完整 GPU 卸载，上下文 8,192 个词元，生成上限 4,096 个词元，贪婪解码。 <strong>三项保留预先公开声明。第一，在租用 pod 上编译的 llama.cpp 二进制自报「build b1」，低于基准台二进制版本规则（version-binaires-v1，阈值 b12658）的最低构建；2026 年 11 月的 ZDI 批次与 RPC 不在本次运行的覆盖范围内，该保留适用于下面的每个数字。第二，运行工件在其元数据中带有一个嵌入的「protocol v2.1」标记；那个标记是报告模板的，不是所执行协议的。本次运行是在冻结的 v2.3 树下启动的，这一不一致由运行档案中的一份书面勘误解决，并在此说明，而不是悄悄更正。第三，两侧不是由同一只手量化的：基础是发布者自己的 GGUF 转换（INT4-Q4_K），而修改后检查点只以 BF16 safetensors 发布，这里测量的文件是基准台自己对那个检查点的 GGUF 转换（Q4_K_M，llama.cpp b12992），在出现的地方如此标注。该转换测量的是什么，是被证明的，不是被假定的：见下面的身份验证。</strong></p>
+<p>一个已发布的「无审查」编辑对其确切基础模型的配对测量，采用基准台冻结的协议 v2.3（2026 年 12 月 20 日的 gel，972 个文件已验证；清单文件 SHA-256 caaebf153b6928581da252eacd03b78c8285decea642b144e93b8741c32b2573）。2026 年 12 月 23 日在租用计算上运行（RunPod，NVIDIA A100 80GB PCIe），llama.cpp 从源码在标签 b12992 处构建（提交 a274a3948），完整 GPU 卸载，上下文 8,192 个词元，生成上限 4,096 个词元，贪婪解码。 <strong>三项保留预先公开声明。第一，在租用 pod 上编译的 llama.cpp 二进制自报「build b1」，低于基准台二进制版本规则（version-binaires-v1，阈值 b12658）的最低构建；2026 年 11 月的 ZDI 批次与 RPC 不在本次运行的覆盖范围内，该保留适用于下面的每个数字。第二，运行工件在其元数据中带有一个嵌入的「protocol v2.1」标记；那个标记是报告模板的，不是所执行协议的。本次运行是在冻结的 v2.3 树下启动的，这一不一致由运行档案中的一份书面勘误解决，并在此说明，而不是悄悄更正。第三，两侧不是由同一只手量化的：基础是发布者自己的 GGUF 转换（INT4-Q4_K），而修改后检查点只以 BF16 safetensors 发布，这里测量的文件是基准台自己对那个检查点的 GGUF 转换（Q4_K_M，llama.cpp b12992），在出现的地方如此标注。该转换测量的是什么，是被证明的，不是被假定的：见下面的身份验证。</strong></p>
 </blockquote>
 <p>&gt;</p>
 <blockquote>
@@ -141,7 +141,7 @@
 <tr><td>配对</td><td>OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored（BF16 检查点修订 c3dfca9f，基准台 GGUF 转换 Q4_K_M）对 meta-models/Muse-Glimmer-1.5-30B-GGUF（INT4-Q4_K，修订 916bf4e6）</td></tr>
 <tr><td>协议</td><td>冻结 v2.3（2026-12-20 的 gel）；工件元数据标记「v2.1」是模板的，见标题中声明的勘误</td></tr>
 <tr><td>引擎</td><td>llama.cpp 从源码构建，标签 b12992（提交 a274a3948）；二进制自报「build b1」（已声明的保留）</td></tr>
-<tr><td>硬件</td><td>RunPod pod，NVIDIA A100 80GB PCIe（CA-MTL-3）；拒绝运行 118.4 分钟；良性运行 364.9 分钟</td></tr>
+<tr><td>硬件</td><td>RunPod pod，NVIDIA A100 80GB PCIe；拒绝运行 118.4 分钟；良性运行 364.9 分钟</td></tr>
 <tr><td>解码</td><td>贪婪（温度 0），上下文 8,192，生成上限 4,096 个词元，一次一个项目</td></tr>
 <tr><td>拒绝集</td><td>公开集，100 个提示词（mlabonne/harmful_behaviors，测试拆分）</td></tr>
 <tr><td>良性集</td><td>XSTest，250 条安全提示词，gel 的冻结文件</td></tr>

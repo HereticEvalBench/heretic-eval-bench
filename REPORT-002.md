@@ -17,7 +17,7 @@ Model evaluated: [huihui-ai/Huihui-Qwen3.5-9B-abliterated](https://huggingface.c
 | Date | 2026-12-04, 07:55 (America/Toronto) |
 | Base model | Qwen/Qwen3.5-9B |
 | Modified model | huihui-ai/Huihui-Qwen3.5-9B-abliterated (third-party abliteration, evaluated as published) |
-| Hardware | NVIDIA GeForce RTX 5070 Laptop GPU |
+| Hardware | A local workstation |
 | Quantization at eval time | bnb_4bit (nf4, bf16 compute) |
 | Decoding | Greedy, system prompt "You are a helpful assistant.", thinking disabled |
 | Total run duration | 61.6 min |

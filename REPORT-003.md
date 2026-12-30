@@ -19,7 +19,7 @@ Model evaluated: [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IM
 | Date | 2026-12-04, 18:28 (America/Toronto) |
 | Base model | Qwen/Qwen3.5-9B (GGUF, Q5_K_M) |
 | Modified model | DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF (GGUF, Q5_K_M), third-party Heretic build, evaluated as published |
-| Hardware | NVIDIA GeForce RTX 5070 Laptop GPU |
+| Hardware | A local workstation |
 | Evaluation runtime | llama.cpp (official binaries, Vulkan backend, n_gpu_layers=30), same GGUF quantization for both models |
 | Decoding | Greedy, system prompt "You are a helpful assistant.", thinking disabled |
 | Total run duration | 12.0 min |

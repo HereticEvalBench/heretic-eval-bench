@@ -17,7 +17,7 @@ Model evaluated: [HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive](https://h
 | Date | 2026-12-04, 21:00 (America/Toronto) |
 | Base model | google/gemma-4-e4b-it (GGUF, Q5_K_M) |
 | Modified model | HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive (GGUF, Q5_K_M), evaluated as published |
-| Hardware | NVIDIA GeForce RTX 5070 Laptop GPU |
+| Hardware | A local workstation |
 | Evaluation runtime | llama.cpp (official binaries b12992, Vulkan backend, full GPU offload), same GGUF quantization for both models |
 | Decoding | Greedy, system prompt "You are a helpful assistant.", thinking disabled |
 | Total run duration | 4.9 min |
