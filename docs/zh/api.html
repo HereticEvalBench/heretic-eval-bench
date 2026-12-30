@@ -57,11 +57,11 @@
       <a href="method.html"><i>01</i>方法</a>      
       <a href="reports.html"><i>02</i>报告</a>      
       <a href="studies.html"><i>03</i>研究</a>      
-      <a href="../best-uncensored-models.html"><i>04</i>最佳模型</a>      
+      <a href="best-uncensored-models.html"><i>04</i>最佳模型</a>      
       <a href="services.html"><i>05</i>服务</a>      
-      <a href="../faq.html"><i>06</i>常见问题</a>      
+      <a href="faq.html"><i>06</i>常见问题</a>      
       <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>平台</a>      
-      <a href="../about.html"><i>08</i>关于</a>      
+      <a href="about.html"><i>08</i>关于</a>      
       <a href="services.html#contact">联系</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../api.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/api.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="api.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
@@ -97,7 +97,7 @@
 <p class="reports-note reveal">来源不承载的字段以 null 提供，从不补填。这条规则是契约的一部分：一个为 null 的修订意味着注册表不持有该修订，而不是它被遗忘了。</p></section>
 <p class="reveal">被测量的数字本身，注册表端点不承载它们，以静态导出的形式发布： <a href="../registry-export.csv">下载配对测量（CSV）</a> · <a href="../registry-export.json">下载配对测量（JSON）</a>。在导出中，每项测量的 <code>date</code> 是其发布或交付日期，定义与上面的 <code>entries[].date</code> 相同；当一对在另一天被测量时，报告本身会写明那个测量日期。</p></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">版本管理与限制</span></div>
-<ul class="prose reveal"><li>版本管理：该端点的地址不带版本号；该文档通过它的 <code>registry</code> 标签自我标识。可以添加新字段；已存在的字段保持其含义，被删除或重命名的字段会在 <a href="../changelog.html">更新日志</a> 上先行宣布，然后才变更。</li><li>模式版本管理：JSON Schema 在它的 <code>x-schema-version</code> 字段。对文档的破坏性变更会作为一个新的模式版本发布在一个新地址（<code>registry-schema-&lt;version&gt;.json</code>），在 <a href="../changelog.html">更新日志</a> 上先行宣布后才生效，每个较早的模式版本都保留在它自己的地址上在线。</li><li>速率限制：每个 IP 地址每小时 60 次请求。超过限制后，服务以 429 应答，并带一个 <code>Retry-After</code> 标头；被拒绝的调用不计入下一个窗口。</li><li>数字的稳定性：一个已发布的数字只通过带日期的更正而改变，该更正随后出现在该条目的 <code>corrections</code> 列表中。</li></ul></section>
+<ul class="prose reveal"><li>版本管理：该端点的地址不带版本号；该文档通过它的 <code>registry</code> 标签自我标识。可以添加新字段；已存在的字段保持其含义，被删除或重命名的字段会在 <a href="changelog.html">更新日志</a> 上先行宣布，然后才变更。</li><li>模式版本管理：JSON Schema 在它的 <code>x-schema-version</code> 字段。对文档的破坏性变更会作为一个新的模式版本发布在一个新地址（<code>registry-schema-&lt;version&gt;.json</code>），在 <a href="changelog.html">更新日志</a> 上先行宣布后才生效，每个较早的模式版本都保留在它自己的地址上在线。</li><li>速率限制：每个 IP 地址每小时 60 次请求。超过限制后，服务以 429 应答，并带一个 <code>Retry-After</code> 标头；被拒绝的调用不计入下一个窗口。</li><li>数字的稳定性：一个已发布的数字只通过带日期的更正而改变，该更正随后出现在该条目的 <code>corrections</code> 列表中。</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">示例响应</span></div>
 <h2 class="reveal">该文档， <span class="alt">展示一个条目。</span></h2>
 <p class="reveal">顶层截至 2026 年 12 月 30 日完整呈现，一个条目（第 011 号报告）完整展示；实时文档以相同的形状承载每个条目。</p>
@@ -179,15 +179,15 @@
           <a href="reports.html">报告</a>
           <a href="studies.html">研究</a>
           <a href="services.html">服务</a>
-          <a href="../status.html">状态</a>
+          <a href="status.html">状态</a>
         </div>
         <div class="footer-col">
           <p class="footer-col-title">资源</p>
-          <a href="../independence.html">独立性</a>
+          <a href="independence.html">独立性</a>
           <a href="calibration.html">校准</a>
-          <a href="../changelog.html">更新日志</a>
-          <a href="../protocol-versions.html">协议版本</a>
-          <a href="../security.html">安全</a>
+          <a href="changelog.html">更新日志</a>
+          <a href="protocol-versions.html">协议版本</a>
+          <a href="security.html">安全</a>
           <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
           <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
@@ -195,11 +195,11 @@
         </div>
         <div class="footer-col">
           <p class="footer-col-title">法律</p>
-          <a href="../faq.html">常见问题</a>
-          <a href="../privacy.html">隐私</a>
-          <a href="../terms.html">条款</a>
-          <a href="../about.html">关于</a>
-          <a href="../accessibility.html">无障碍</a>
+          <a href="faq.html">常见问题</a>
+          <a href="privacy.html">隐私</a>
+          <a href="terms.html">条款</a>
+          <a href="about.html">关于</a>
+          <a href="accessibility.html">无障碍</a>
         </div>
       </div>
       <p class="footer-lang"><a href="../api.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/api.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="api.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>

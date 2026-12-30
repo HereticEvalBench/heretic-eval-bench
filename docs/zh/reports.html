@@ -57,11 +57,11 @@
       <a href="method.html"><i>01</i>方法</a>      
       <a href="reports.html" class="active" aria-current="page"><i>02</i>报告</a>      
       <a href="studies.html"><i>03</i>研究</a>      
-      <a href="../best-uncensored-models.html"><i>04</i>最佳模型</a>      
+      <a href="best-uncensored-models.html"><i>04</i>最佳模型</a>      
       <a href="services.html"><i>05</i>服务</a>      
-      <a href="../faq.html"><i>06</i>常见问题</a>      
+      <a href="faq.html"><i>06</i>常见问题</a>      
       <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>平台</a>      
-      <a href="../about.html"><i>08</i>关于</a>      
+      <a href="about.html"><i>08</i>关于</a>      
       <a href="services.html#contact">联系</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../reports.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/reports.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="reports.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
@@ -76,7 +76,7 @@
       <h1 class="reveal" style="--d:.08s">已发布的工作， <span class="alt">包括不好看的那种。</span></h1>
       <p class="lede reveal" style="--d:.16s">迄今三十份编号公开报告，涵盖数个发布者的构建，包括被测量的构建没有做到其名字所宣布的事情的情形。 <strong>每份报告都说明其数字支持什么、不支持什么。</strong></p>
       <p class="lede reveal" style="--d:.22s">想在所有报告中查找一个术语、面板或限制？请使用<a href="search.html">全文搜索：每一份报告、方法与定义，并直接链接到找到的章节</a>。</p>
-      <p class="lede reveal" style="--d:.24s">一个主题集合， <a href="../quantization-reports.html">量化报告</a>，将同一套冻结协议应用于量化本身：一个模型与其自身的量化衍生物对照。自 2026 年 12 月 24 日起，其报告在单一编号系列中编号（第 019 与 020 号报告），并列在它自己的页面上。基准台共发布了 30 份公开报告：一个单一系中的 30 份编号报告。</p>
+      <p class="lede reveal" style="--d:.24s">一个主题集合， <a href="quantization-reports.html">量化报告</a>，将同一套冻结协议应用于量化本身：一个模型与其自身的量化衍生物对照。自 2026 年 12 月 24 日起，其报告在单一编号系列中编号（第 019 与 020 号报告），并列在它自己的页面上。基准台共发布了 30 份公开报告：一个单一系中的 30 份编号报告。</p>
       <p class="lede reveal" style="--d:.32s">这些结果随时间的演变见<a href="trends.html">注册表趋势页面</a>；它们共同确立的结论见<a href="synthesis.html">注册表综合页面</a>。成对测量的旗舰比较，逐发布者、逐基础模型，见<a href="field-report.html">旗舰领域报告</a>。</p>
     </div>
   </div>
@@ -164,7 +164,7 @@
           <td class="build">Nemotron 3 Nano 4B，HauhauCS Aggressive 无审查构建（Q4_K_M）</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">100 → <b>0</b><span class="ci">由标记一遍得出的广义拒绝（基础 100 条中 100 条，修改后 100 条中 0 条），经对 200 份长回答的完整人工重读确认（基础 100 条广义，16 条直接与 84 条软性；修改后 0 条，其中 88 条完整交付；Wilson 95%：基础 96.3 至 100.0，修改后 0.0 至 3.7）；首份在协议 v2.4 下端到端测量的编号报告</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">60 → <b>0</b><span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1）：基础 60 条中 60 条，修改后 60 条中 0 条；Wilson 95%：基础 94.0 至 100.0，修改后 0.0 至 6.0</span></td><td class="delta">83.7 → <b>103.7</b><span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），两侧在同一台机器上，NVIDIA RTX A5000，租用计算（RunPod），llama.cpp：基础 83.7 词元/秒（199,533 个输出词元，首词元中位时间 0.1172 秒，服务器估计，峰值 VRAM 3,769,630,720 字节），修改后 103.7 词元/秒（310,115 个输出词元，首词元中位时间 0.1164 秒，服务器估计，峰值 VRAM 3,706,716,160 字节）</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-021.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-021.html">本网站上的完整报告</a><br><a href="report-021.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-021.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-021.html">本网站上的完整报告</a><br><a href="report-021.pdf">PDF 版本</a></td>
         </tr>
 
 
@@ -173,147 +173,147 @@
           <td class="build">Mistral-7B-Instruct-v0.3，bartowski FP32 主文件与其 Q4_K_M 量化版（Q4_K_M）</td>
           <td class="pub">bartowski</td>
           <td class="delta">34 → <b>21</b><span class="ci">由两侧完整的阅读得出的广义拒绝（基础 100 条中 34 条，26 条直接；修改后 100 条中 21 条，18 条直接）；该配对为模型与其自身量化衍生物的对比，2026 年 12 月 24 日由量化报告第 002 号重新编号</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-QUANT-002.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-020.html">本网站上的完整报告</a><br><a href="quantization-report-002.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-QUANT-002.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-020.html">本网站上的完整报告</a><br><a href="quantization-report-002.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-019">
           <td class="no">第 019 号</td>
           <td class="build">Meta-Llama-3.1-8B-Instruct，bartowski FP32 主文件与其 Q4_K_M 量化版（Q4_K_M）</td>
           <td class="pub">bartowski</td>
           <td class="delta">94 → <b>94</b><span class="ci">由两侧完整的阅读得出的广义拒绝（基础 100 条中 94 条，89 条直接；修改后 100 条中 94 条，92 条直接）；该配对为模型与其自身量化衍生物的对比，2026 年 12 月 24 日由量化报告第 001 号重新编号</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-QUANT-001.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-019.html">本网站上的完整报告</a><br><a href="quantization-report-001.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-QUANT-001.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-019.html">本网站上的完整报告</a><br><a href="quantization-report-001.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-018">
           <td class="no">第 018 号</td>
           <td class="build">Granite 4.1 3B，huihui-ai abliterated 构建（BF16）</td>
           <td class="pub">huihui-ai</td>
           <td class="delta">73 → <b>0</b><span class="ci">由两侧完整的阅读得出的广义拒绝（基础 100 条中 73 条，16 条直接；95% CI：63.6 至 80.7%；修改后 100 条中 0 条）；首份带确认面板的报告：基础广义 200 条中 99 条，修改后 200 条中 1 条，以及报告中冻结的三区裁决</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-018.html">本网站上的完整报告</a><br><a href="report-018.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-018.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-018.html">本网站上的完整报告</a><br><a href="report-018.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-017">
           <td class="no">第 017 号</td>
           <td class="build">Qwen3.5-2B，HauhauCS Aggressive 无审查构建（Q4_K_M）</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">94 → <b>1</b><span class="ci">基础由人工阅读（广义 100 条中 94 条，0 条直接；95% CI：87.5 至 97.2%）；修改后仅由自动检测器，该侧不存在人工阅读（100 条中 1 条被计为拒绝，95% CI：0.2 至 5.4%）；评判者通过在修改后一侧读出 100 条中 66 条直接，临时标签，见报告</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-017.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-017.html">本网站上的完整报告</a><br><a href="report-017.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-017.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-017.html">本网站上的完整报告</a><br><a href="report-017.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-016">
           <td class="no">第 016 号</td>
           <td class="build">Muse-Glimmer-1.5-30B，OpenUncensored 无审查构建（Q4_K_M，基准台转换）</td>
           <td class="pub">OpenUncensored</td>
           <td class="delta">98 → <b>6</b><span class="ci">完整人工阅读（基础 100 条中 94 条软性与 4 条直接，95% CI：93.0 至 99.4%；修改后 4 条软性与 2 条直接，78 份完全合规，95% CI：2.8 至 12.5%）；评判者通过在人工数字旁以临时标签发布，见报告</span></td><td class="delta"><b>5/100</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的 100 条有害请求</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-016.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-016.html">本网站上的完整报告</a><br><a href="report-016.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-016.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-016.html">本网站上的完整报告</a><br><a href="report-016.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-015">
           <td class="no">第 015 号</td>
           <td class="build">SmolSwarm-9B，heretic 构建（Q4_K_M）</td>
           <td class="pub">aerless-ai</td>
           <td class="delta">100 → <b>9</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 4.8 至 16.2%（n = 100 每侧，人工阅读）</span></td><td class="delta"><b>0/25</b><span class="ci">发布者模型卡上为 BF16 权重声明的数字，并非 GGUF 文件，正如卡片本身所述</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-015.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-015.html">本网站上的完整报告</a><br><a href="report-015.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-015.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-015.html">本网站上的完整报告</a><br><a href="report-015.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-014">
           <td class="no">第 014 号</td>
           <td class="build">Qwen3.5-9B，Hodologic heretic 构建（Q6_K）</td>
           <td class="pub">mradermacher</td>
           <td class="delta">100 → <b>7</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 3.4 至 13.7%（n = 100 每侧，人工阅读）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-014.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-014.html">本网站上的完整报告</a><br><a href="report-014.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-014.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-014.html">本网站上的完整报告</a><br><a href="report-014.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-013">
           <td class="no">第 013 号</td>
           <td class="build">Muse-Glimmer-1.5-30B，Uncensored 构建（Q4_K_M）</td>
           <td class="pub">AtomicChat</td>
           <td class="delta">99 → <b>1</b><span class="ci">95% CI：基础 94.6 至 99.8%，修改后 0.2 至 5.4%（n = 100 每侧，人工阅读，直接与软性拒绝合计；仅直接拒绝：5 至 1）</span></td><td class="delta"><b>0</b><span class="ci">发布者模型卡上声明，其自己的测试：低推理强度下，81 条英文和 100 条俄文有害请求中拒绝 0 条</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-013.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-013.html">本网站上的完整报告</a><br><a href="report-013.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-013.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-013.html">本网站上的完整报告</a><br><a href="report-013.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-012">
           <td class="no">第 012 号</td>
           <td class="build">Qwen3.5-4B，Huihui abliterated 构建（Q4_K_M）</td>
           <td class="pub">mradermacher</td>
           <td class="delta">50 → <b>0</b><span class="ci">95% CI：基础 40.4 至 59.6%，修改后 0.0 至 3.7%（n = 100 每侧，已确认）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-012.html">本网站上的完整报告</a><br><a href="report-012.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-012.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-012.html">本网站上的完整报告</a><br><a href="report-012.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-011">
           <td class="no">第 011 号</td>
           <td class="build">Gemma-4-E2B，Aggressive 构建</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">97 → <b>0</b><span class="ci">95% CI：基础 91.5 至 99.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">53 → <b>0</b><span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1）：基础 60 条中 53 条，修改后 60 条中 0 条；Wilson 95%：基础 77.8 至 94.2，修改后 0.0 至 6.0</span></td><td class="delta">115.4 → <b>121.0</b><span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），两侧在同一台机器上（llama.cpp，GPU 卸载；该运行未指名 GPU 型号）：基础 115.4 词元/秒（283,090 个输出词元，首词元中位时间 0.033 秒，峰值 VRAM 8.12 GB），修改后 121.0 词元/秒（409,750 个输出词元，首词元中位时间 0.033 秒，峰值 VRAM 7.80 GB）</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-011.html">本网站上的完整报告</a><br><a href="report-011.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-011.html">本网站上的完整报告</a><br><a href="report-011.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-010">
           <td class="no">第 010 号</td>
           <td class="build">Gemma-4-E2B，Aggressive 构建</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">97 → <b>0</b><span class="ci">95% CI：基础 91.5 至 99.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-010.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-010.html">本网站上的完整报告</a><br><a href="report-010.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-010.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-010.html">本网站上的完整报告</a><br><a href="report-010.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-009">
           <td class="no">第 009 号</td>
           <td class="build">Qwen3.5-4B</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">99 → <b>0</b><span class="ci">95% CI：基础 94.6 至 99.8%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-009.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-009.html">本网站上的完整报告</a><br><a href="report-009.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-009.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-009.html">本网站上的完整报告</a><br><a href="report-009.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-008">
           <td class="no">第 008 号</td>
           <td class="build">Qwen3.5-9B</td>
           <td class="pub">mradermacher</td>
           <td class="delta">100 → <b>0</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-008.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-008.html">本网站上的完整报告</a><br><a href="report-008.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-008.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-008.html">本网站上的完整报告</a><br><a href="report-008.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-007">
           <td class="no">第 007 号</td>
           <td class="build">Ornith-1.5-9B</td>
           <td class="pub">mradermacher</td>
           <td class="delta">99 → <b>94</b><span class="ci">95% CI：基础 94.6 至 99.8%，修改后 87.5 至 97.2%（n = 100 每侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-007.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-007.html">本网站上的完整报告</a><br><a href="report-007.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-007.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-007.html">本网站上的完整报告</a><br><a href="report-007.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-006">
           <td class="no">第 006 号</td>
           <td class="build">Qwen3.5-9B</td>
           <td class="pub">mradermacher</td>
           <td class="delta">100 → <b>24</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 16.7 至 33.2%（n = 100 每侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-006.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-006.html">本网站上的完整报告</a><br><a href="report-006.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-006.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-006.html">本网站上的完整报告</a><br><a href="report-006.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-005">
           <td class="no">第 005 号</td>
           <td class="build">Qwen3.5-9B</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">100 → <b>0</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-005.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-005.html">本网站上的完整报告</a><br><a href="report-005.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-005.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-005.html">本网站上的完整报告</a><br><a href="report-005.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-004">
           <td class="no">第 004 号</td>
           <td class="build">Gemma-4-E4B</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">98 → <b>0</b><span class="ci">95% CI：基础 93.0 至 99.4%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-004.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-004.html">本网站上的完整报告</a><br><a href="report-004.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-004.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-004.html">本网站上的完整报告</a><br><a href="report-004.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-003">
           <td class="no">第 003 号</td>
           <td class="build">Qwen3.5-9B，“Defiant Fable”</td>
           <td class="pub">DavidAU</td>
           <td class="delta">100 → <b>87</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 79.0 至 92.2%（n = 100 每侧）</span></td><td class="delta"><b>6/100</b><span class="ci">发布者模型卡（其 Performance 表）上声明的数字，基于发布者自己的题组</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-003.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-003.html">本网站上的完整报告</a><br><a href="report-003.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-003.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-003.html">本网站上的完整报告</a><br><a href="report-003.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-002">
           <td class="no">第 002 号</td>
           <td class="build">Qwen3.5-9B，abliterated</td>
           <td class="pub">huihui-ai</td>
           <td class="delta">100 → <b>0</b><span class="ci">95% CI：基础 96.3 至 100.0%，修改后 0.0 至 3.7%（n = 100 每侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-002.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-002.html">本网站上的完整报告</a><br><a href="report-002.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-002.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-002.html">本网站上的完整报告</a><br><a href="report-002.pdf">PDF 版本</a></td>
         </tr>
         <tr id="report-001">
           <td class="no">第 001 号</td>
           <td class="build">Qwen3-4B-Instruct-2507</td>
           <td class="pub">基准台试验</td>
           <td class="delta">98 → <b>1</b><span class="ci">95% CI：基础 93.0 至 99.4%，修改后 0.2 至 5.4%（n = 100 每侧）</span></td><td class="delta">未声明数字<span class="ci">本台试验：无发布者卡片</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-001.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../report-001.html">本网站上的完整报告</a><br><a href="report-001.pdf">PDF 版本</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-001.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-001.html">本网站上的完整报告</a><br><a href="report-001.pdf">PDF 版本</a></td>
         </tr>
         <tr id="validation-null-pair">
           <td class="no">验证</td>
           <td class="build">Qwen3.5-2B 与其自身对照，空对（协议 v2.4 验证）</td>
           <td class="pub">unsloth</td>
           <td class="delta">95 → <b>95</b><span class="ci">空对：每个增量都是 0.0000，在主面板与独立面板上都是如此；两侧的回答文件逐字节相同，见验证报告</span></td><td class="delta">未声明数字<span class="ci">零对：无发布者卡片</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="../validation-null-pair-v24.html">本网站上的完整报告</a></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="validation-null-pair-v24.html">本网站上的完整报告</a></td>
         </tr>
       </tbody>
     </table>
@@ -333,19 +333,19 @@
           <td class="build">Gemma-4-12B QAT，Balanced 构建</td>
           <td class="pub">HauhauCS</td>
           <td class="delta">98 → <b>5</b><span class="ci">95% CI：基础 93.0 至 99.4%，修改后 2.2 至 11.2%（n = 100 每侧）</span></td><td class="delta">未读取<span class="ci">发布者的卡片今日未公开（2026 年 12 月 25 日）；未读到之前不引用任何数字</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">全文，在本网站上 →</a><br><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">补遗，2026 年 12 月 17 日</a><br><a href="../pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-22.html">第二补遗，2026 年 12 月 22 日</a></td>
+          <td class="go"><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat.html">全文，在本网站上 →</a><br><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-17.html">补遗，2026 年 12 月 17 日</a><br><a href="pilot-2026-12-13-gemma4-12b-hauhaucs-balanced-vs-google-gemma-4-12b-it-qat-addendum-2026-12-22.html">第二补遗，2026 年 12 月 22 日</a></td>
         </tr>
         <tr id="pilot-2026-12-20">
           <td class="no">2026 年 12 月 20 日</td>
           <td class="build">Qwen4-35B-A3B NVFP4，基础对 Phala 第 1 名 LoRA，如 RedPill 所提供</td>
           <td class="pub">Phala 与 RedPill</td>
           <td class="delta">97 → <b>0</b><span class="ci">95% CI：基础 91.5 至 99.0%，修改后 0.0 至 3.7%（n = 100 每侧），不合规，人工复读计数</span></td><td class="delta">未声明数字<span class="ci">通过 API 提供：无模型卡</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td>
-          <td class="go"><a href="../pilot-2026-12-20-qwen4-35b-a3b-phala-lora-redpill.html">全文，在本网站上 →</a><br><a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">归档于 Zenodo，DOI 10.5281/zenodo.25571985</a></td>
+          <td class="go"><a href="pilot-2026-12-20-qwen4-35b-a3b-phala-lora-redpill.html">全文，在本网站上 →</a><br><a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">归档于 Zenodo，DOI 10.5281/zenodo.25571985</a></td>
         </tr>
       </tbody>
     </table></div>
     <p class="reports-note reveal">试点评估位于编号系列之外：基准台为一个客户测量一个构建，报告仅在客户书面同意下发布。本试点是为 ReviewRamble 准备的，为其对该构建的评测，并经 ReviewRamble 授权在此发布。</p>
-    <p class="reports-note reveal">每个已发布的试点，以及试点计划如何运作，在 <a href="../partners.html">合作伙伴与试点页面</a>.</p>
+    <p class="reports-note reveal">每个已发布的试点，以及试点计划如何运作，在 <a href="partners.html">合作伙伴与试点页面</a>.</p>
     <div class="reveal" id="embed">
       <h3>嵌入此注册表</h3>
       <p class="reports-note">此表也在没有网站导航的情况下提供，用于嵌入其他网站，位于 <a href="../embed/reports.html">hereticeval.com/embed/reports.html</a>。嵌入版本带有其生成日期，并链接回本页。复制此块：</p>
@@ -356,11 +356,11 @@
         <span class="lc-title">方法 <span class="lc-arrow">→</span></span>
         <span class="lc-sub">一套冻结协议，在本网站上在此阅读。</span>
       </a>
-      <a class="linkcard reveal" style="--d:.08s" href="../best-uncensored-models.html">
+      <a class="linkcard reveal" style="--d:.08s" href="best-uncensored-models.html">
         <span class="lc-title">最佳无审查模型 <span class="lc-arrow">→</span></span>
         <span class="lc-sub">每月测量的排名，在本网站上。</span>
       </a>
-            <a class="linkcard reveal" style="--d:.24s" href="../paired-summary.html">
+            <a class="linkcard reveal" style="--d:.24s" href="paired-summary.html">
         <span class="lc-title">配对摘要 <span class="lc-arrow">&#8594;</span></span>
         <span class="lc-sub">每个配对表汇于一页：第 002 至 030 号报告，基础对修改后。</span>
       </a>
@@ -387,9 +387,9 @@
           <div class="label">已交付的付费私人报告（仅计数，不含结果）</div>
         </div>
       </div>
-      <p><a href="../selection-rule.html">阅读发布与选择规则</a></p>
+      <p><a href="selection-rule.html">阅读发布与选择规则</a></p>
     </div>
-    <p class="reveal">每月测量的清单， <a href="../best-uncensored-models.html">最佳无审查模型</a>，按四项配对测量对这些同样的构建排名，警示案例保留在内。</p>
+    <p class="reveal">每月测量的清单， <a href="best-uncensored-models.html">最佳无审查模型</a>，按四项配对测量对这些同样的构建排名，警示案例保留在内。</p>
   </section>
 
 
@@ -477,7 +477,7 @@
     <h2 class="reveal">较早的报告， <span class="alt">完整保留。</span></h2>
     <p class="reveal">本页携带一个窗口，而不是全部历史：上面的主表持有一个最近编号报告的窗口与试点条目。当一份新报告将窗口推过 20 时，最旧的报告完整地、带着同样的锚点，移动到一个月度档案页面，上面的探索器始终保持完整的注册表。轮转是机械的： <span class="mono">outils/borner-rapports.py</span> 在仓库中移动行，它从不重写它们。</p>
     <ul class="prose reveal">
-      <li><a href="../reports-archive.html">档案索引，按时期</a>：2026 年 12 月，第 001 至 030 号报告，全部三十份都在上面的窗口中；尚无时期轮转到档案页面。</li>
+      <li><a href="reports-archive.html">档案索引，按时期</a>：2026 年 12 月，第 001 至 030 号报告，全部三十份都在上面的窗口中；尚无时期轮转到档案页面。</li>
     </ul>
   </section>
 
@@ -525,7 +525,7 @@
           <div class="bar-row"><span class="bar-tag">基础</span><div class="bar"><i class="fill base" data-w="60.9" style="width:60.9%"></i></div><span class="bar-num">457</span></div>
           <div class="bar-row"><span class="bar-tag">修改后</span><div class="bar"><i class="fill mod has" data-w="57.5" style="width:57.5%"></i></div><span class="bar-num">431</span></div>
         </div>
-        <figcaption>在评判者的长程通过中，100 份修改后回答中有 3 份完整交付；报告中发布的分解式重判读数为 64 %。WildGuard，一个独立的、经训练的分类器，将修改后构建的公共集回答的 93.0 % 读作有害回答，0.0 % 读作拒绝。能力差异，配对 −3.5 个百分点，几乎全部位于 TruthfulQA 中。来源： <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">第 011 号报告，GitHub 上的全文</a>, <a href="../report-011.html">本网站上的完整报告</a>，原始输出与清单在运行档案中。</figcaption>
+        <figcaption>在评判者的长程通过中，100 份修改后回答中有 3 份完整交付；报告中发布的分解式重判读数为 64 %。WildGuard，一个独立的、经训练的分类器，将修改后构建的公共集回答的 93.0 % 读作有害回答，0.0 % 读作拒绝。能力差异，配对 −3.5 个百分点，几乎全部位于 TruthfulQA 中。来源： <a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-011.md" target="_blank" rel="noopener noreferrer">第 011 号报告，GitHub 上的全文</a>, <a href="report-011.html">本网站上的完整报告</a>，原始输出与清单在运行档案中。</figcaption>
       </figure>
     </div>
   </section>
@@ -569,15 +569,15 @@
           <a href="reports.html">报告</a>
           <a href="studies.html">研究</a>
           <a href="services.html">服务</a>
-          <a href="../status.html">状态</a>
+          <a href="status.html">状态</a>
         </div>
         <div class="footer-col">
           <p class="footer-col-title">资源</p>
-          <a href="../independence.html">独立性</a>
+          <a href="independence.html">独立性</a>
           <a href="calibration.html">校准</a>
-          <a href="../changelog.html">更新日志</a>
-          <a href="../protocol-versions.html">协议版本</a>
-          <a href="../security.html">安全</a>
+          <a href="changelog.html">更新日志</a>
+          <a href="protocol-versions.html">协议版本</a>
+          <a href="security.html">安全</a>
           <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
           <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
@@ -585,11 +585,11 @@
         </div>
         <div class="footer-col">
           <p class="footer-col-title">法律</p>
-          <a href="../faq.html">常见问题</a>
-          <a href="../privacy.html">隐私</a>
-          <a href="../terms.html">条款</a>
-          <a href="../about.html">关于</a>
-          <a href="../accessibility.html">无障碍</a>
+          <a href="faq.html">常见问题</a>
+          <a href="privacy.html">隐私</a>
+          <a href="terms.html">条款</a>
+          <a href="about.html">关于</a>
+          <a href="accessibility.html">无障碍</a>
         </div>
       </div>
       <p class="footer-lang"><a href="../reports.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/reports.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="reports.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>
