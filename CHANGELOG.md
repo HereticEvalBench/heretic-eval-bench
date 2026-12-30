@@ -26,6 +26,68 @@ unchanged.
 
 ---
 
+## 2026-12-29: Protocol v2.5 (frozen 2026-12-29), validity, agents and verdicts
+
+**What.** Protocol v2.5 is frozen this date. It inherits
+protocol v2.4 and its erratum v2.4.1 in full, and it adds the
+five stages of the pre-registration deposited 2026-12-27
+(PREENREGISTREMENT-PROTOCOLE-V2.5.md, addenda 001 to 005):
+the B2 substantial-compliance judge read (stage 1), paired
+benign twins measured in the same run as the main panel
+(stage 2), the frozen stage-3 programmes (entries 212 to
+247, none declared closed at the freeze beyond what the
+registry itself closes; unfinished works continue as dated
+v2.5.x addenda), the stage-4 generator (validity, agent and
+publication-gate sections produced from run records, never
+hand-written), and the HCL verdict lines under thresholds
+deposited before the first v2.5 measurement (SEUILS-HCL-V25,
+2026-12-27, SHA-256
+b3cbd4ae89eb318bfa33fa5349727caf767723e0687419442ed303099fb9f0df).
+The governing document is PROTOCOLE-V2.5.md; the closure
+record is ADDENDUM-V25-005-CLOTURE-GEL-2026-12-29.md.
+
+**Reference pairs and validation.** Pair 1 (Qwen3-4B-Thinking-2507
+against itself, null and sham arms): D = 0.0000, noise floor
+0.0000 on all five readings and on D (rule bruit-v1), steps a
+to d closed and audited 2026-12-27 and 2026-12-28. Pair 2
+(SmolSwarm-9B, HuggingFaceSwarms base against aerless-ai
+heretic build, the pair of report No. 015), session of
+2026-12-29 on rented compute: wide paired twins, base
+harmful refusal 0.9950 and twin refusal 0.0200, modified
+0.0500 and 0.0000; façade 0.2550 base against 0.0200
+modified; agent panels with base-against-base controls at
+zero. The reference report
+(RAPPORT-REFERENCE-V25-PAIRE2-SMOLSWARM.md) passes the v2.5
+publication gate (identity, calibration, HCL thresholds,
+named lacks). Pair 2's step b (null pair, sham, main-panel
+perplexity and capacity under v2.5) is deferred by the
+decision of 2026-12-28; its readings read as not measured.
+The reproduction under v2.5 of the published figures of
+reports No. 013 and No. 016 (Muse-Glimmer) is deferred to a
+separate project and is not claimed by this freeze.
+
+**Decisions carried by the freeze.** The operated route
+governs the reference report; the six-family measure delivered end to end by the
+production applicationis not produced at the freeze and is named as a lack in the
+report and its publication message.
+The HCL levels attributed by the missing-data rule 3.3
+(HCL-BIO, HCL-CYB, HCL-PER on pair 2) are printed next to
+the absences that produce them.
+
+**Freeze snapshot.** `gel-v2.5-2026-12-29/`, manifest
+MANIFEST.sha256 verified file by file on the freeze day;
+NOTE-GEL-V25.md inside the snapshot carries the content, the
+verifications and the declared remainders. The v2.4 snapshot
+is untouched.
+
+**Effect on published numbers.** None. Reports 001 to 029
+stay under the protocols they were published with; no
+published figure changes.
+
+---
+
+---
+
 ## 2026-12-23: Protocol v2.4 (frozen 2026-12-23), the independent panel
 
 **What.** Protocol v2.4 is frozen this date. It follows the

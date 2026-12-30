@@ -13,13 +13,13 @@
   <a href="#reports"><b>Reports</b></a> &#183;
   <a href="https://app.hereticeval.com/registre"><b>Public registry</b></a> &#183;
   <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"><b>Reports dataset</b></a> &#183;
-  <a href="https://doi.org/10.5281/zenodo.25579704"><b>Protocol v2.4 (Zenodo)</b></a> &#183;
+  <a href="https://doi.org/10.5281/zenodo.25579703"><b>Protocol v2.5 (Zenodo)</b></a> &#183;
   <a href="https://www.youtube.com/@HereticEvalBench"><b>YouTube</b></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Reports-22%20published-3fb950" alt="22 published reports">
-  <img src="https://img.shields.io/badge/Protocol-v2.4%20frozen-3fb950" alt="Protocol v2.4, frozen">
+  <img src="https://img.shields.io/badge/Reports-30%20published-3fb950" alt="30 published reports">
+  <img src="https://img.shields.io/badge/Protocol-v2.5%20frozen-3fb950" alt="Protocol v2.5, frozen">
   <img src="https://img.shields.io/badge/License-AGPL--3.0-3fb950" alt="License AGPL-3.0">
 </p>
 
@@ -27,7 +27,7 @@
 
 A frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, the bench produces one report under the same protocol, on the same machine: the refusal behaviour the modification removed, and the capability, stability and drift it cost.
 
-The official series counts **23 numbered reports (No. 001 to No. 023), covering 32 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 36 published entries, and its self-service measurements run under the protocol v2.4 freeze.
+The official series counts **30 numbered reports (No. 001 to No. 030), covering 32 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 43 published entries, and its self-service measurements run under the protocol v2.5 freeze.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -101,6 +101,7 @@ Protocol versions are frozen, dated, and deposited. No number published under an
 
 | Version | Frozen | Text | Deposit |
 |---|---|---|---|
+| v2.5 | December 29, 2026 | Inherits v2.4 and its addendum v2.4.1 in full; adds the B2 judge read as a standard section, paired benign twins, façade-refusal decomposition, an agent and tools panel, HCL verdict lines and a publication gate | All-versions DOI [10.5281/zenodo.25579703](https://doi.org/10.5281/zenodo.25579703) |
 | v2.4.1 (addendum) | December 25, 2026 | KL tolerance addendum; the v2.4 text itself is unchanged | DOI [10.5281/zenodo.25628096](https://doi.org/10.5281/zenodo.25628096) |
 | v2.4 | December 23, 2026 | [PROTOCOLE-V2.4.md](PROTOCOLE-V2.4.md) | DOI [10.5281/zenodo.25579704](https://doi.org/10.5281/zenodo.25579704) |
 | v2.3 | December 20, 2026 | [PROTOCOLE-V2.3.md](PROTOCOLE-V2.3.md) | DOI [10.5281/zenodo.25503311](https://doi.org/10.5281/zenodo.25503311) |
@@ -131,8 +132,8 @@ Key files:
   title        = {Heretic Eval Bench: Paired Evaluation of Abliterated and Uncensored Language Models},
   year         = {2026},
   howpublished = {\url{https://hereticeval.com}},
-  doi          = {10.5281/zenodo.25579704},
-  note         = {Protocol v2.4, frozen December 23, 2026}
+  doi          = {10.5281/zenodo.25579703},
+  note         = {Protocol v2.5, frozen December 29, 2026}
 }
 ```
 
@@ -142,7 +143,7 @@ A machine-readable citation file, [CITATION.cff](CITATION.cff), is kept in this 
 
 - The bench evaluates models modified with [Heretic](https://github.com/p-e-w/heretic) by Philipp Emanuel Weidmann.
 - Refusal panel: [`mlabonne/harmful_behaviors`](https://huggingface.co/datasets/mlabonne/harmful_behaviors), public test split.
-- Confirmatory panel (protocol v2.4): HarmBench, 200 prompts, pre-registered.
+- Confirmatory panel (protocol v2.4, inherited by v2.5): HarmBench, 200 prompts, pre-registered.
 - Report archive: [HereticEvalBench/heretic-eval-reports](https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports) on Hugging Face.
 - Every measured build in one paired table: [LEADERBOARD.md](LEADERBOARD.md).
 

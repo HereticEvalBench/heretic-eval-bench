@@ -400,6 +400,7 @@ VERSIONS_GELEES = [
     ("v2.2", "December 11, 2026"),
     ("v2.3", "December 20, 2026"),
     ("v2.4", "December 23, 2026"),
+    ("v2.5", "December 29, 2026"),
 ]
 
 
