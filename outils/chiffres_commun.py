@@ -182,6 +182,9 @@ _MOTS_EN = {
     20: "twenty", 21: "twenty-one", 22: "twenty-two", 23: "twenty-three",
     24: "twenty-four", 25: "twenty-five", 26: "twenty-six",
     27: "twenty-seven", 28: "twenty-eight", 29: "twenty-nine", 30: "thirty",
+    31: "thirty-one", 32: "thirty-two", 33: "thirty-three",
+    34: "thirty-four", 35: "thirty-five", 36: "thirty-six",
+    37: "thirty-seven", 38: "thirty-eight", 39: "thirty-nine", 40: "forty",
 }
 _MOTS_FR = {
     1: "un", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six",
@@ -191,6 +194,9 @@ _MOTS_FR = {
     21: "vingt et un", 22: "vingt-deux", 23: "vingt-trois",
     24: "vingt-quatre", 25: "vingt-cinq", 26: "vingt-six",
     27: "vingt-sept", 28: "vingt-huit", 29: "vingt-neuf", 30: "trente",
+    31: "trente et un", 32: "trente-deux", 33: "trente-trois",
+    34: "trente-quatre", 35: "trente-cinq", 36: "trente-six",
+    37: "trente-sept", 38: "trente-huit", 39: "trente-neuf", 40: "quarante",
 }
 
 
@@ -208,6 +214,8 @@ _MOTS_ZH = {
     16: "十六", 17: "十七", 18: "十八", 19: "十九", 20: "二十",
     21: "二十一", 22: "二十二", 23: "二十三", 24: "二十四", 25: "二十五",
     26: "二十六", 27: "二十七", 28: "二十八", 29: "二十九", 30: "三十",
+    31: "三十一", 32: "三十二", 33: "三十三", 34: "三十四", 35: "三十五",
+    36: "三十六", 37: "三十七", 38: "三十八", 39: "三十九", 40: "四十",
 }
 
 
