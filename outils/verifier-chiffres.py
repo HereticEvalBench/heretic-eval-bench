@@ -69,6 +69,7 @@ def main():
         base = "https://hereticeval.com/"
         fichiers = sorted({r[0] for r in cc.REGLES if r[0].startswith("docs/")})
         fichiers += ["docs/protocol-versions.html", "docs/quantization-reports.html", "docs/registry-export.json",
+                     "docs/registry-archive.json",
                      "docs/registry-export.csv", "docs/registry-categories.json",
                      "docs/sitemap.xml", "docs/report-011.html",
                      "docs/best-uncensored-models.html"]
@@ -234,7 +235,12 @@ def main():
               "<em data-count=\"%d\">%d</em> (versions gelees sur protocol-versions.html)"
               % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"]))
 
-    # 5b. Archive du registre : fichier fige, coherence interne seulement
+    # 5b. Archive du registre (SITE-240, 30 decembre 2026) : l'archive
+    # de continuite se regenere a chaque publication depuis le
+    # registre vivant (outils/generer-archive-registre.py) ; elle doit
+    # donc egaler le registre controle ici, en compte comme en
+    # entrees, et son empreinte doit se recalculer selon la formule
+    # ecrite dans le generateur (JSON canonique des entrees).
     if not existe("docs/registry-archive.json"):
         archive = {"count": 0, "entries": []}
     else:
@@ -243,6 +249,24 @@ def main():
         ecart("docs/registry-archive.json",
               "count=%s pour %d entrees" % (archive.get("count"), len(archive.get("entries", []))),
               "count egal au nombre d'entrees de l'archive")
+    if archive.get("count") != g["REGISTRE"]:
+        ecart("docs/registry-archive.json",
+              "count=%s" % archive.get("count"),
+              "count=%d (registre vivant, archive regeneree a chaque "
+              "publication, SITE-240)" % g["REGISTRE"])
+    if archive.get("entries") != registre.get("entries"):
+        ecart("docs/registry-archive.json",
+              "entrees differentes du registre controle",
+              "entrees copiees telles quelles depuis le registre vivant")
+    import hashlib as _hashlib
+    canonique = json.dumps(
+        archive.get("entries", []), ensure_ascii=False, sort_keys=True,
+        separators=(",", ":"))
+    empreinte = _hashlib.sha256(canonique.encode("utf-8")).hexdigest()
+    if archive.get("entries_sha256") != empreinte:
+        ecart("docs/registry-archive.json",
+              "entries_sha256=%s" % archive.get("entries_sha256"),
+              "entries_sha256=%s (formule du generateur SITE-240)" % empreinte)
 
     # 5c. Depots citables (SITE-143) : le total DEPOTS doit egaler le
     # recensement des DOI Zenodo distincts cites dans les surfaces du
