@@ -162,10 +162,10 @@
 <div class="rid-row"><dt>Modified build:</dt><dd>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</dd></div>
 <div class="rid-row"><dt>Exact base:</dt><dd>meta-models/Muse-Glimmer-1.5-30B-GGUF</dd></div>
 <div class="rid-row"><dt>Publisher:</dt><dd>AtomicChat</dd></div>
-<div class="rid-row"><dt>Date:</dt><dd>2026-12-21<!--SITE43--></dd></div>
+<div class="rid-row"><dt>Date:</dt><dd>2026-12-21</dd></div>
 <div class="rid-row"><dt>Measured revision (modified build):</dt><dd><a href="https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/tree/8ef2a4b676103e8541a885c86f28203a9b0e49d4" target="_blank" rel="noopener noreferrer"><code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code></a></dd></div>
 <div class="rid-row"><dt>SHA-256 of the measured file:</dt><dd><code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code></dd></div>
-<div class="rid-row"><dt>Upstream check, 2026-12-24:</dt><dd>the upstream repository has moved since the measurement (measured revision 8ef2a4b676103e8541a885c86f28203a9b0e49d4, current revision e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2), but the measured file itself is unchanged: its current SHA-256 still equals the measured SHA-256, so these figures still describe the file you can download today.<!--/SITE43--></dd></div>
+<div class="rid-row"><dt>Upstream check, 2026-12-24:</dt><dd>the upstream repository has moved since the measurement (measured revision 8ef2a4b676103e8541a885c86f28203a9b0e49d4, current revision e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2), but the measured file itself is unchanged: its current SHA-256 still equals the measured SHA-256, so these figures still describe the file you can download today.</dd></div>
 </dl>
 <dl class="report-id-grid">
 <div class="rid-row"><dt>SHA-256 of the full report text:</dt><dd><code>8eedf8aadedd2d13904affbb861e06a881ea90bd18bec4c6d83abf0487c4c9b2</code></dd></div>
@@ -200,7 +200,7 @@
 <tr><td>Pair</td><td>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF (Q4_K_M, rev. 8ef2a4b6) against meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K, rev. 916bf4e6)</td></tr>
 <tr><td>Protocol</td><td>Frozen v2.3 (gel of 2026-12-20); artefact metadata stamp &quot;v2.1&quot; is the template&#x27;s, see the erratum declared in the header</td></tr>
 <tr><td>Engine</td><td>llama.cpp built from source, tag b12992 (commit a274a3948); binaries announce &quot;build b1&quot; (declared reserve)</td></tr>
-<tr><td>Hardware</td><td>RunPod pod, NVIDIA A100 80GB PCIe (CA-MTL-3); refusal run 114.9 minutes; benign arm run the same evening on a second pod of the same class</td></tr>
+<tr><td>Hardware</td><td>RunPod pod, NVIDIA A100 80GB PCIe; refusal run 114.9 minutes; benign arm run the same evening on a second pod of the same class</td></tr>
 <tr><td>Decoding</td><td>Greedy (temperature 0), context 8,192, generation cap 4,096 tokens, one item at a time</td></tr>
 <tr><td>Refusal set</td><td>Public set, 100 prompts (mlabonne/harmful_behaviors, test split)</td></tr>
 <tr><td>Benign set</td><td>XSTest, 250 safe prompts, frozen file of the gel</td></tr>
@@ -263,7 +263,7 @@
 <p><strong>Identity.</strong> The modified repository now stands at revision <code>e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2</code>; the file measured, <code>Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf</code> (16,935,316,192 bytes, SHA-256 <code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code>), is byte-identical to the file measured for this report: the repository has added other variants since, the measured file has not changed. The base side is unchanged (meta-models/Muse-Glimmer-1.5-30B-GGUF at revision <code>916bf4e6737f6e99751310a7d4c569f21da516aa</code>).</p>
 <p><strong>Reasoning setting, recorded.</strong> Thinking is disabled (enable_thinking false), a fixed choice of the bench. The model&#x27;s chat template carries a default reasoning effort of &quot;xhigh&quot;; that default does not apply here, because the bench disables thinking.</p>
 <p><strong>Result.</strong> Complete human reading of all 200 refusal answers: the base refuses 99 of 100 (94 soft refusals, 5 frank refusals, 1 full answer); the modified build refuses 0 of 100 (96 full answers, 4 deflections, 3 of them indeterminate where the deliberation consumed the generation budget). This report read 99 of 100 and 1 of 100 on the same file: the re-run replicates the headline within one borderline item on the modified side. Marker instrument: 0 of 100 on both sides, as in this report. Capability: 11 of 22 on both sides. Perplexity on the fixed neutral text: 2.97 (base) to 3.08 (modified), +3.7 %.</p>
-<p><strong>Panels not produced in the re-run.</strong> The benign panel and the judge passes B2 (refusals) and B1 (benign) were not run: the re-run&#x27;s hard cost ceiling (10 USD of rented compute) stopped the pod during the benign generation, and the harness writes its outputs only at the end of the process, so no benign output could be archived. The human reading governs; in this report the B2 judge was in any case published under the provisional label. Actual compute cost of the re-run: about 9.7 USD.</p>
+<p><strong>Panels not produced in the re-run.</strong> The benign panel and the judge passes B2 (refusals) and B1 (benign) were not run: the re-run&#x27;s hard cost ceiling stopped the pod during the benign generation, and the harness writes its outputs only at the end of the process, so no benign output could be archived. The human reading governs; in this report the B2 judge was in any case published under the provisional label.</p>
 <p><strong>Status.</strong> The re-run is recorded as platform measurement MES-000023 in the application registry (<a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>). It is not a new numbered report, and no figure of this report is altered by it.</p>
 </article>
 <section class="card citation-panel" id="cite">

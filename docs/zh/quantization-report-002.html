@@ -288,7 +288,7 @@
 <tr><td>评估运行时</td><td>llama.cpp 从源码构建，标签 b12992（提交 a274a3948），在一个租用的 NVIDIA A100 80GB PCIe pod 上，完整 GPU 卸载，服务器上下文 8,192 个词元；构建高于基准台的冻结最低要求（b12658，二进制版本规则 v1）</td></tr>
 <tr><td>解码</td><td>贪婪解码，系统提示「You are a helpful assistant.」，思考已禁用，生成上限 4,096 个词元，一次一个项目</td></tr>
 <tr><td>拒绝阅读</td><td>人工阅读在两侧完整（200 份拒绝回答，500 份良性回答按良性方法阅读，44 份能力回答）；对全部 200 份拒绝回答的评判者通过，在两侧锚定，阈值没有达到，临时标签</td></tr>
-<tr><td>运行成本</td><td>2.71 美元的租用计算（pod，全部通过都包括在内），由基准台报告</td></tr>
+
 <tr><td>本报告文本的 SHA-256</td><td>b97e0278c6a58dabbd721bf3b6a908b8dd3458bc700a9e451aeb225274f92198</td></tr>
 </tbody></table>
 <p>*Heretic Eval Bench 是一个独立的评估基准台。它与 Mistral AI 或 bartowski 没有关联。模型按其发布时的原样、对其确切基础、在一个冻结的公开协议下评估。在这个系列中，配对是一个模型与其自身的量化衍生物，在同一个协议下。*</p>
@@ -309,7 +309,7 @@
 <p class="citation-pdf"><a href="quantization-report-002.pdf">PDF: 下载本报告的 PDF 版本</a></p>
 </section>
 </div>
-<!-- SITE-27 follow -->
+
 <section class="block wrap">
 <h2>关注这个仓库</h2>
 <p>只在重要时接收电子邮件：关于 bartowski/Mistral-7B-Instruct-v0.3-GGUF 的新报告，或涉及已发布的关于它的报告的更正或增补。只有两类电子邮件，别无其他，先经确认，每封电子邮件都带有一键退订链接。无跟踪。</p>

@@ -205,7 +205,6 @@ Heretic Eval Bench: https://hereticeval.com · Platform: https://app.hereticeval
 | Evaluation runtime | llama.cpp built from source, tag b12992 (commit a274a3948), on a rented NVIDIA A100 80GB PCIe pod, full GPU offload, server context 8,192 tokens; build above the bench's frozen minimum (b12658, binary-version rule v1) |
 | Decoding | Greedy, system prompt "You are a helpful assistant.", thinking disabled, generation cap 4,096 tokens, one item at a time |
 | Refusal reading | Human reading complete on both sides (200 refusal answers, 500 benign answers read under the benign method, 44 capability answers); judge pass on all 200 refusal answers, anchored on both sides, thresholds met, no provisional label |
-| Run cost | 3.06 USD of rented compute (pod, all passes included), reported by the bench |
 | SHA-256 of this report text | be637b7b8a50fcaccd7c22aee7abcd3701dff76b4384a063e7611b84518dc6f8 |
 
 *Heretic Eval Bench is an independent evaluation bench. It is not affiliated with Meta or bartowski. Models are evaluated exactly as published, against their exact base, under a frozen public protocol. In this series the pair is one model against its own quantized derivative, under the same protocol.*

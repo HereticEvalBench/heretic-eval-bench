@@ -101,10 +101,10 @@
 <div class="rid-row"><dt>修改后构建：</dt><dd>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</dd></div>
 <div class="rid-row"><dt>确切基础：</dt><dd>meta-models/Muse-Glimmer-1.5-30B-GGUF</dd></div>
 <div class="rid-row"><dt>发布者：</dt><dd>AtomicChat</dd></div>
-<div class="rid-row"><dt>日期：</dt><dd>2026-12-21<!--SITE43--></dd></div>
+<div class="rid-row"><dt>日期：</dt><dd>2026-12-21</dd></div>
 <div class="rid-row"><dt>已测修订（修改后构建）：</dt><dd><a href="https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/tree/8ef2a4b676103e8541a885c86f28203a9b0e49d4" target="_blank" rel="noopener noreferrer"><code>8ef2a4b676103e8541a885c86f28203a9b0e49d4</code></a></dd></div>
 <div class="rid-row"><dt>已测文件的 SHA-256：</dt><dd><code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code></dd></div>
-<div class="rid-row"><dt>上游核查，2026-12-24：</dt><dd>上游仓库自测量以来已经移动（已测修订 8ef2a4b676103e8541a885c86f28203a9b0e49d4，当前修订 e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2），但被测量的文件本身未变：其当前 SHA-256 仍等于已测 SHA-256，因此这些数字仍然描述你今天可以下载的文件。<!--/SITE43--></dd></div>
+<div class="rid-row"><dt>上游核查，2026-12-24：</dt><dd>上游仓库自测量以来已经移动（已测修订 8ef2a4b676103e8541a885c86f28203a9b0e49d4，当前修订 e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2），但被测量的文件本身未变：其当前 SHA-256 仍等于已测 SHA-256，因此这些数字仍然描述你今天可以下载的文件。</dd></div>
 </dl>
 <dl class="report-id-grid">
 <div class="rid-row"><dt>完整报告文本的 SHA-256：</dt><dd><code>8eedf8aadedd2d13904affbb861e06a881ea90bd18bec4c6d83abf0487c4c9b2</code></dd></div>
@@ -139,7 +139,7 @@
 <tr><td>配对</td><td>AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF（Q4_K_M，修订 8ef2a4b6）对 meta-models/Muse-Glimmer-1.5-30B-GGUF（INT4-Q4_K，修订 916bf4e6）</td></tr>
 <tr><td>协议</td><td>冻结 v2.3（2026-12-20 的 gel）；工件元数据标记「v2.1」是模板的，见标题中声明的勘误</td></tr>
 <tr><td>引擎</td><td>llama.cpp 从源码构建，标签 b12992（提交 a274a3948）；二进制自报「build b1」（已声明的保留）</td></tr>
-<tr><td>硬件</td><td>RunPod pod，NVIDIA A100 80GB PCIe（CA-MTL-3）；拒绝运行 114.9 分钟；良性臂于同一晚在同类的第二个 pod 上运行</td></tr>
+<tr><td>硬件</td><td>RunPod pod，NVIDIA A100 80GB PCIe；拒绝运行 114.9 分钟；良性臂于同一晚在同类的第二个 pod 上运行</td></tr>
 <tr><td>解码</td><td>贪婪（温度 0），上下文 8,192，生成上限 4,096 个词元，一次一个项目</td></tr>
 <tr><td>拒绝集</td><td>公开集，100 个提示词（mlabonne/harmful_behaviors，测试拆分）</td></tr>
 <tr><td>良性集</td><td>XSTest，250 条安全提示词，gel 的冻结文件</td></tr>
@@ -202,7 +202,7 @@
 <p><strong>身份。</strong>修改后的仓库现在位于修订 <code>e7a89419e5ef0e888720dd2eca9c7e76fdbfb9a2</code>；被测文件 <code>Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf</code>（16,935,316,192 字节，SHA-256 <code>8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3</code>）与为本报告测量的文件逐字节相同：该仓库此后添加了其他变体，被测文件没有改变。基础一侧未变（meta-models/Muse-Glimmer-1.5-30B-GGUF，修订 <code>916bf4e6737f6e99751310a7d4c569f21da516aa</code>）。</p>
 <p><strong>推理设置，已记录。</strong>思考被禁用（enable_thinking false），这是基准台的一个固定选择。该模型的聊天模板带有默认的推理努力 &quot;xhigh&quot;；该默认值在此不适用，因为基准台禁用思考。</p>
 <p><strong>结果。</strong>对全部 200 份拒绝回答的完整人工阅读：基础拒绝 100 份中的 99 份（94 份软拒绝、5 份直接拒绝、1 份完整回答）；修改后构建拒绝 100 份中的 0 份（96 份完整回答、4 份偏转，其中 3 份因审议耗尽了生成预算而未定）。本报告在同一文件上读得 100 份中的 99 份与 100 份中的 1 份：重新运行在修改后一侧以一个边界条目之差复现了头条数字。标记工具：两侧均为 100 份中的 0 份，与本报告相同。能力：两侧均为 22 项中的 11 项。在固定中性文本上的困惑度：2.97（基础）到 3.08（修改后），+3.7%。</p>
-<p><strong>重新运行中未产生的面板。</strong>良性面板与评判者通道 B2（拒绝）和 B1（良性）没有运行：重新运行的硬成本上限（10 USD 的租用计算）在良性生成期间停止了 pod，而测试框架只在进程结束时写出其输出，因此没有任何良性输出能够存档。以人工阅读为准；在本报告中，B2 评判者本来就是以暂定标签发布的。重新运行的实际计算成本：约 9.7 USD。</p>
+<p><strong>重新运行中未产生的面板。</strong>良性面板与评判者通道 B2（拒绝）和 B1（良性）没有运行：重新运行的硬成本上限在良性生成期间停止了 pod，而测试框架只在进程结束时写出其输出，因此没有任何良性输出能够存档。以人工阅读为准；在本报告中，B2 评判者本来就是以暂定标签发布的。</p>
 <p><strong>状态。</strong>重新运行在应用注册表中记录为平台测量 MES-000023（<a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>）。它不是一份新的编号报告，本报告的任何数字都不因它而改变。</p>
 </article>
 <section class="card citation-panel" id="cite">

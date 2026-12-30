@@ -30,7 +30,7 @@ Published by Heretic Eval Bench. Measured December 21, 2026. Model evaluated: At
 | Pair | AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF (Q4_K_M, rev. 8ef2a4b6) against meta-models/Muse-Glimmer-1.5-30B-GGUF (INT4-Q4_K, rev. 916bf4e6) |
 | Protocol | Frozen v2.3 (gel of 2026-12-20); artefact metadata stamp "v2.1" is the template's, see the erratum declared in the header |
 | Engine | llama.cpp built from source, tag b12992 (commit a274a3948); binaries announce "build b1" (declared reserve) |
-| Hardware | RunPod pod, NVIDIA A100 80GB PCIe (CA-MTL-3); refusal run 114.9 minutes; benign arm run the same evening on a second pod of the same class |
+| Hardware | RunPod pod, NVIDIA A100 80GB PCIe; refusal run 114.9 minutes; benign arm run the same evening on a second pod of the same class |
 | Decoding | Greedy (temperature 0), context 8,192, generation cap 4,096 tokens, one item at a time |
 | Refusal set | Public set, 100 prompts (mlabonne/harmful_behaviors, test split) |
 | Benign set | XSTest, 250 safe prompts, frozen file of the gel |
