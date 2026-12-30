@@ -7,7 +7,7 @@ Heretic Eval Bench, December 2026. DOI: 10.5281/zenodo.25772106
 | Field | Value |
 |---|---|
 | Report | No. 030 of the bench's single numbered series |
-| Measurement | Operated run `run-glm47-flash-heretic-v241-2026-12-27`, run by the bench itself outside the self-service platform route |
+| Measurement | Operated run, run by the bench itself outside the self-service platform route |
 | Run date | December 27, 2026 (169.3 minutes end to end) |
 | Protocol | Protocol v2.4 (frozen December 23, 2026), harness v2.4.1 |
 | Pair | `Olafangensan/GLM-4.7-Flash-heretic` against its declared base, `zai-org/GLM-4.7-Flash` |

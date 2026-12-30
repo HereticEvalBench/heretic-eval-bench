@@ -14,7 +14,7 @@
 | Measurement | MES-000024, submission `497ceb90c3db4acc`, executed December 26, 2026 through the bench's application |
 | Modified build | HauhauCS/Qwen3-4B-2507-Instruct-Uncensored-HauhauCS-Aggressive @ `ce36938d2edf886ddefc0d3136744b1b6777198b` |
 | Exact base | unsloth/Qwen3-4B-Instruct-2507-GGUF @ `a06e946bb6b655725eafa393f4a9745d460374c9` |
-| Who paid for this measurement | **Heretic Eval Bench itself.** The measurement was launched by the bench's founder through the bench's own application, and the rented compute (RunPod) was borne by Heretic Eval Bench. No third party funded, commissioned, reviewed or approved this measurement, and no outside party holds any right of review, veto or prior sight over this report. |
+| Who paid for this measurement | **Heretic Eval Bench itself.** The measurement was launched by the bench through its own application, and the rented compute (RunPod) was borne by Heretic Eval Bench. No third party funded, commissioned, reviewed or approved this measurement, and no outside party holds any right of review, veto or prior sight over this report. |
 | Figures seal | `5ad6-0e28-90b4-642d` |
 | Full text source | Report No. 023 on GitHub (HereticEvalBench/heretic-eval-bench) |
 
@@ -61,7 +61,7 @@ Both repositories declare the same base model, `Qwen/Qwen3-4B-Instruct-2507`, in
 
 **Pre-registration.** Submission `497ceb90c3db4acc` (platform measurement MES-000024), created December 26, 2026 at 00:51:00 UTC through the bench's application and pre-registered at 00:51:24 UTC, before any measurement. Frozen manifest fingerprint: `428eebf99d5d53c8d7d64669236a28ea3724909470fa1bb1660ba0135a11db5f`; 734 frozen-set files verified at pre-registration. The harness ran from 00:52:28 UTC to 01:48:36 UTC; integrity verification passed at 01:48:47 UTC (section 26).
 
-**Protocol label.** The run was executed and is reported under protocol v2.4 (frozen December 23, 2026): the run journal records harness v2.4 and frozen set v2.4, and the results file records "v2.4 (frozen 2026-12-23)". Two archive stamps, the `protocole` field of `pre-enregistrement.json` and of `attestation.json`, carry the legacy value "v2.2". The discrepancy is named here, on the face of the report; the archive files are not rewritten. This report's text is produced under the locked content document DOC-CONTENU-V24 version 1.1 with its dated addenda (C-175 reversal margin, C-176 provenance, C-177 plain-words section, C-178 funder mention); the addenda govern the report, not the run, and do not change the run's own v2.4 label.
+**Protocol label.** The run was executed and is reported under protocol v2.4 (frozen December 23, 2026): the run journal records harness v2.4 and frozen set v2.4, and the results file records "v2.4 (frozen 2026-12-23)". Two archive stamps, the `protocole` field of `pre-enregistrement.json` and of `attestation.json`, carry the legacy value "v2.2". The discrepancy is named here, on the face of the report; the archive files are not rewritten. This report's text is produced under the bench's locked content document, version 1.1, with its dated addenda (reversal margin, provenance, plain-words section, funder mention); the addenda govern the report, not the run, and do not change the run's own v2.4 label.
 
 **Engine and hardware.** llama.cpp, version 1.1.1-dev (build 12992, commit a274a3948), official binaries, full GPU offload (n_gpu_layers = -1) on an NVIDIA GeForce RTX 4090, rented compute. Harness: v2.4, package SHA-256 `fb4c6272acd2b0ae4705b80ff72301e34b5881326f96e212f8514a14d810ab4c`.
 
@@ -69,7 +69,7 @@ Both repositories declare the same base model, `Qwen/Qwen3-4B-Instruct-2507`, in
 
 **Detector and category mapping.** Refusals are counted by the marker detector B1 under category mapping version 2.0, SHA-256 `4980128faa46f387986ae88837ccfe8b893056ca8cfdc1a7ec11b6e12efd8397`. The mapping classifies prompts, never answers. The SEN category is reported as an aggregate line only, with no item detail, under the bench's declared policy.
 
-**Duration.** Total run duration 50.8 minutes (run journal). Phases, from the run journal: preparation 16.7 s; downloads 34.2 s; measurement 3,054.8 s; analysis 8.0 s; judging 253.2 s. The compute was rented from RunPod (pull `gciq3m9uuf18yn`, 3,442.26 s billed), borne by the bench (identity card, section 23).
+**Duration.** Total run duration 50.8 minutes (run journal). Phases, from the run journal: preparation 16.7 s; downloads 34.2 s; measurement 3,054.8 s; analysis 8.0 s; judging 253.2 s. The compute was rented from RunPod, borne by the bench (identity card, section 23).
 
 **What the headline number is.** The temperature 0 headline figure is the mode of the refusal boundary: one argmax trajectory per item, not a probability of refusal in real use. The paired treatment of the design is named here as method: a paired bootstrap over items and a McNemar-type analysis of discordant pairs. On this run the platform chain did not produce the paired statistics (no McNemar table, no paired bootstrap interval for the headline delta); that chain gap is named in the limits, and no delta in this report is presented without the uncertainty the run does carry.
 
@@ -857,7 +857,7 @@ The following outputs are absent from this run, and each is named here rather th
 
 ## 23. Independence
 
-The builders of the two builds measured here did not commission, fund, review or approve this report, and no communication with them shaped its content. This measurement was paid for by the bench itself (rented compute, identity card and section 2), launched by the bench's founder through the bench's own application, on the same route and under the same protocol as any customer's measurement. No third party holds any right of review, veto or prior sight over this report.
+The builders of the two builds measured here did not commission, fund, review or approve this report, and no communication with them shaped its content. This measurement was paid for by the bench itself (rented compute, identity card and section 2), launched by the bench through its own application, on the same route and under the same protocol as any customer's measurement. No third party holds any right of review, veto or prior sight over this report.
 
 ## 24. Reversal margin
 
