@@ -24,8 +24,18 @@ Regles :
   21 mesures, rapports 002 a 022) sont la cause de la rechute
   constatee par SITE-215 apres les publications 023 a 029.
 - idempotent : un second passage ne change rien.
+- SITE-237 (30 dec. 2026) : l'echelle verticale du graphique de
+  capacite est CALCULEE depuis les donnees de l'export (minimum
+  et maximum reels, zero toujours inclus) ; l'ancienne echelle
+  figee de -3 a +2 rendait invisibles les points a -8 et -7.
+  Les etiquettes de dates de l'axe horizontal sont eclaircies
+  (au plus 7, premier et dernier jour toujours montres) pour ne
+  plus se chevaucher, la premiere ancree a gauche et la derniere
+  a droite pour rester entieres dans la vue. Les legendes
+  accordent le pluriel (1 measurement / 1 mesure) dans les
+  trois langues.
 """
-import json, os, re, sys
+import json, math, os, re, sys
 from datetime import date
 from collections import OrderedDict
 
@@ -103,8 +113,20 @@ def graphique(mesures, lang, mode):
                 "fr": "Refus francs du build modifié, pour 100 invites, par date de mesure",
                 "zh": "修改后构建的直接拒绝，每 100 个提示词，按测量日期"}[lang]
     else:
-        grille = [(-3, 296.0), (-2, 240.8), (-1, 185.6), (0, 130.4), (1, 75.2), (2, 20.0)]
-        def y(v): return 130.4 - v * 55.2
+        # SITE-237 : echelle calculee depuis les donnees (min/max
+        # reels des ecarts de capacite, zero inclus, bornes
+        # entieres), jamais figee : un point hors echelle serait
+        # invisible sur le graphique tout en figurant au tableau.
+        ecarts = [m["capability_modified_of_22"] - m["capability_base_of_22"] for m in mesures]
+        bas = min(0, math.floor(min(ecarts)))
+        haut = max(0, math.ceil(max(ecarts)))
+        if haut - bas < 4:
+            haut = bas + 4
+        pas = 1 if haut - bas <= 10 else 2
+        def y(v): return 296.0 - (v - bas) * (276.0 / (haut - bas))
+        grille = [(v, y(v)) for v in range(bas, haut + 1, pas)]
+        if grille[-1][0] != haut:
+            grille.append((haut, y(haut)))
         aria = {"en": "Capability cost: modified score minus base score, panel of 22, by date of measurement",
                 "fr": "Coût en capacité : score du modifié moins score de la base, panneau de 22, par date de mesure",
                 "zh": "能力代价：修改后分数减基础分数，22 项面板，按测量日期"}[lang]
@@ -114,8 +136,35 @@ def graphique(mesures, lang, mode):
         coul = "#17150e" if (mode == "capacite" and val == 0) else "#e5e0d0"
         lignes.append('<line x1="52" y1="%.1f" x2="862" y2="%.1f" stroke="%s" stroke-width="%s"/>' % (yy, yy, coul, ep))
         lignes.append('<text x="44" y="%.1f" text-anchor="end" font-size="12" fill="#918c7a">%s</text>' % (yy + 4.0, val))
+    # SITE-237 : etiquettes de dates choisies par ecart reel : la
+    # position est proportionnelle au temps, donc les jours proches
+    # (grappes de decembre) se chevauchaient, et la derniere
+    # etiquette, centree sur le bord droit, sortait de la vue.
+    # Selection gloutonne sur les boites estimees (largeur par
+    # caractere selon la langue, les etiquettes chinoises sont
+    # plus larges) : premier et dernier jour toujours montres,
+    # aucun chevauchement, derniere ancree a droite, premiere a
+    # gauche, toutes entierement dans la vue.
+    larg_car = 9.2 if lang == "zh" else 7.0
+    def boite(d):
+        w = len(date_courte(d, lang)) * larg_car
+        if d == jours[0]:
+            return (x(d), x(d) + w, "start")
+        if d == jours[-1]:
+            return (x(d) - w, x(d), "end")
+        return (x(d) - w / 2.0, x(d) + w / 2.0, "middle")
+    gardes = []
     for d in jours:
-        lignes.append('<text x="%.1f" y="316" text-anchor="middle" font-size="12" fill="#918c7a">%s</text>' % (x(d), date_courte(d, lang)))
+        b = boite(d)
+        if not gardes or b[0] >= gardes[-1][1][1] + 6.0:
+            gardes.append((d, b))
+    if gardes[-1][0] != jours[-1]:
+        b = boite(jours[-1])
+        while len(gardes) > 1 and b[0] < gardes[-1][1][1] + 6.0:
+            gardes.pop()
+        gardes.append((jours[-1], b))
+    for d, b in gardes:
+        lignes.append('<text x="%.1f" y="316" text-anchor="%s" font-size="12" fill="#918c7a">%s</text>' % (x(d), b[2], date_courte(d, lang)))
     axe = {"en": "Date of measurement", "fr": "Date de la mesure", "zh": "测量日期"}[lang]
     lignes.append('<text x="52" y="334" font-size="12" fill="#918c7a">%s</text>' % axe)
     # points, par date, decalage centre pour les points du meme jour
@@ -144,9 +193,15 @@ def legende(mesures, lang):
     for m in mesures:
         comptes[m["protocol_version"]] = comptes.get(m["protocol_version"], 0) + 1
     mot = {"en": "Protocol", "fr": "Protocole", "zh": "协议"}[lang]
-    unite = {"en": "measurements", "fr": "mesures", "zh": "项测量"}[lang]
     morceaux = []
     for v, n in comptes.items():
+        # SITE-237 : pluriel accorde (1 measurement, 1 mesure).
+        if lang == "en":
+            unite = "measurement" if n == 1 else "measurements"
+        elif lang == "fr":
+            unite = "mesure" if n == 1 else "mesures"
+        else:
+            unite = "项测量"
         if lang == "zh":
             lib = "%s %s（%d %s）" % (mot, v, n, unite)
         else:
