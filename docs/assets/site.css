@@ -139,18 +139,18 @@ h1, h2, .stat .value, .direct-mail { text-wrap: balance; }
   position: sticky; top: 0; z-index: 40;
   backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 28px; flex-wrap: wrap; max-width: 1160px; margin: 0 auto; }
-.topbar-inner.wrap-wide { max-width: 1360px; }
-.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 24px; flex-wrap: nowrap; max-width: none; margin: 0; }
+.topbar-inner.wrap-wide { max-width: none; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); flex: none; }
 .brand:hover { text-decoration: none; }
-.brand svg { display: block; }
-.wordmark { font-family: var(--serif); font-size: 1.26rem; font-weight: 650; letter-spacing: 0.005em; line-height: 1.1; }
-.wordmark span { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin-top: 2px; }
-nav.main { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+.brand svg { display: block; width: 36px; height: 36px; }
+.wordmark { font-family: var(--serif); font-size: 1.18rem; font-weight: 650; letter-spacing: 0.005em; line-height: 1.1; }
+.wordmark span { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin-top: 2px; }
+nav.main { display: flex; gap: 20px; flex-wrap: nowrap; align-items: center; flex: none; }
 nav.main a {
-  position: relative;
-  color: var(--muted); font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.18em; text-transform: uppercase; padding-bottom: 4px;
+  position: relative; white-space: nowrap;
+  color: var(--muted); font-family: var(--mono); font-size: 0.70rem; font-weight: 500;
+  letter-spacing: 0.13em; text-transform: uppercase; padding-bottom: 4px;
   transition: color 0.25s ease;
 }
 nav.main a::after {
@@ -160,7 +160,7 @@ nav.main a::after {
 }
 nav.main a:hover { color: var(--ink); text-decoration: none; }
 nav.main a:hover::after { transform: scaleX(1); }
-nav.main a i { font-style: normal; color: var(--accent-deep); margin-right: 6px; }
+nav.main a i { font-style: normal; color: var(--accent-deep); margin-right: 5px; }
 nav.main a.active { color: var(--ink); }
 nav.main a.active::after { transform: scaleX(1); }
 /* The platform link is the standing primary action of every page.
@@ -831,63 +831,6 @@ html { scrollbar-width: thin; scrollbar-color: #d8d1ba transparent; }
   nav.main.ouvert a[href="https://app.hereticeval.com"]::after { display: inline-block; }
 }
 
-/* ==========================================================
-   NOEL 2026, temporaire, retrait le 12 janvier 2027
-   Retrait : supprimer ce bloc CSS, la scene .noel-sleigh
-   placee juste apres l'ouverture du body et le bandeau
-   .noel-banner (accueil seulement). Rien d'autre a toucher.
-   ========================================================== */
-:root {
-  --noel-gold: #b8860b;
-  --noel-gold-soft: rgba(184, 134, 11, 0.55);
-  --noel-red: #9e2b25;
-  --noel-pine: #2e5d3a;
-}
-header.topbar {
-  border-bottom: 1px solid var(--noel-gold-soft);
-  box-shadow: 0 1px 0 rgba(158, 43, 37, 0.16);
-}
-nav.main a::after { background: linear-gradient(90deg, var(--noel-gold), var(--noel-red)); }
-nav.main a i { color: var(--noel-pine); }
-nav.main a[href="https://app.hereticeval.com"] i { color: var(--noel-pine); }
-.badge-pill {
-  border-color: var(--noel-gold);
-  box-shadow: 0 0 0 1px rgba(184, 134, 11, 0.22), 0 10px 26px rgba(184, 134, 11, 0.12);
-}
-.badge-pill .bp-mark { background: linear-gradient(135deg, var(--noel-gold), var(--noel-red)); }
-.noel-banner {
-  position: relative; z-index: 2;
-  display: flex; align-items: center; justify-content: center; gap: 16px;
-  padding: 9px 18px; text-align: center;
-  background: linear-gradient(90deg, rgba(184, 134, 11, 0.10), rgba(158, 43, 37, 0.07), rgba(46, 93, 58, 0.08));
-  border-bottom: 1px solid var(--line-soft);
-}
-.noel-banner p {
-  margin: 0; font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2);
-}
-.noel-banner p em {
-  font-family: var(--serif); font-style: italic; text-transform: none;
-  letter-spacing: 0.01em; font-size: 0.88rem; color: var(--noel-red);
-}
-.noel-banner .nb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--noel-gold); flex: none; }
-.noel-sleigh { position: relative; height: 46px; overflow: hidden; line-height: 0; pointer-events: none; }
-.noel-sleigh-track {
-  position: absolute; top: 2px; left: 0; width: 196px;
-  animation: noel-cross 80s linear infinite;
-  will-change: transform;
-}
-.noel-sleigh-track svg { display: block; width: 100%; height: auto; }
-@keyframes noel-cross {
-  0% { transform: translate(-220px, 1px); }
-  25% { transform: translate(calc(25vw - 49px), -2px); }
-  50% { transform: translate(calc(50vw - 98px), 1px); }
-  75% { transform: translate(calc(75vw - 147px), -2px); }
-  100% { transform: translate(100vw, 1px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .noel-sleigh-track { animation: none; transform: none; left: 10px; }
-}
 
 /* Explorateur interactif du registre (reports.html) */
 .explorer-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 26px 0 6px; }
@@ -1034,7 +977,7 @@ form.contact select:focus { outline: 2px solid rgba(232, 73, 15, 0.5); outline-o
 /* ===== Sélecteur de langue premium (chantier langues, 25 déc. 2026) =====
    Pastille unique EN / FR / 中文, présente dans l'en-tête de toutes les
    pages ; la langue active est portée par la pastille pleine. */
-.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); box-shadow: 0 1px 2px rgba(22, 19, 12, 0.05), 0 8px 24px rgba(22, 19, 12, 0.06); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; }
+.lang-switch { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); box-shadow: 0 1px 2px rgba(22, 19, 12, 0.05), 0 8px 24px rgba(22, 19, 12, 0.06); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; }
 .lang-switch .lang-globe { width: 13px; height: 13px; margin: 0 2px 0 7px; color: var(--faint); flex: none; }
 .lang-switch .lang-opt { padding: 5px 10px; border-radius: 999px; color: var(--muted); text-decoration: none; line-height: 1; transition: color 0.18s ease, background 0.18s ease; }
 .lang-switch .lang-opt:hover { color: var(--ink); text-decoration: none; }
@@ -1083,4 +1026,51 @@ main p a:not(.btn), main li a:not(.btn):not(.linkcard) { text-decoration: underl
 @media (max-width: 640px) {
   .search-form button { flex: 1 1 auto; }
   .search-result { padding: 16px; }
+}
+
+/* ==========================================================
+   EN-TETE REFONDU (30 dec. 2026) : barre pleine largeur, logo
+   au bord gauche, langue au bord droit, menu sur une seule
+   ligne. Forme pleine au-dela de 1500 px ; forme compacte de
+   1241 a 1499 px (les numeros des entrees se retirent, la
+   rangee tient) ; bouton de menu a 1240 px et en dessous.
+   Comparaison et decision : chantier-entete-site-2026-12-30.
+   ========================================================== */
+@media (max-width: 1499px) {
+  .brand { gap: 10px; }
+  .brand svg { width: 34px; height: 34px; }
+  .wordmark { font-size: 1.12rem; }
+  .wordmark span { letter-spacing: 0.20em; }
+  nav.main { gap: 16px; }
+  nav.main a { font-size: 0.68rem; letter-spacing: 0.10em; }
+  nav.main a i { display: none; }
+  nav.main a[href="https://app.hereticeval.com"] { padding: 8px 14px 8px 12px; }
+  .lang-switch { font-size: 0.66rem; }
+}
+@media (max-width: 1240px) {
+  .topbar-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
+  .brand { order: 1; }
+  .lang-switch { order: 2; margin-left: auto; }
+  .menu-btn { display: flex; order: 3; margin-left: 0; }
+  nav.main { display: none; order: 4; }
+  nav.main.ouvert {
+    display: flex; flex-direction: column; align-items: stretch;
+    flex-basis: 100%; gap: 2px; padding: 10px 0 8px;
+  }
+  nav.main.ouvert a { padding: 13px 4px; font-size: 1.02rem; letter-spacing: 0.08em; border-top: 1px solid var(--line); white-space: normal; }
+  nav.main.ouvert a i { display: inline; }
+  nav.main.ouvert a::after { display: none; }
+  nav.main.ouvert a[href="https://app.hereticeval.com"] { text-align: center; margin-top: 8px; border-top: none; }
+  nav.main.ouvert a[href="https://app.hereticeval.com"]::after { display: inline-block; }
+}
+@media (max-width: 560px) {
+  .topbar-inner { padding-left: 16px; padding-right: 16px; }
+  .brand svg { width: 30px; height: 30px; }
+  .wordmark { font-size: 1.0rem; }
+  .wordmark span { display: none; }
+  .lang-switch { display: none; }
+  .topbar-inner:has(nav.main.ouvert) .lang-switch {
+    display: inline-flex; order: 5; flex-basis: 100%;
+    margin: 6px auto 10px; justify-content: center;
+  }
 }
