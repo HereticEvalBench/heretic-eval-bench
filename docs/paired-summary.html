@@ -84,7 +84,7 @@
 <main id="top" tabindex="-1">
   <div class="wrap wrap-wide">
 <article class="report-body">
-<p class="pilot-kicker">Paired measurements · Reports No. 002 to 030 · Updated December 29, 2026</p>
+<p class="pilot-kicker">Paired measurements · Reports No. 002 to 030 · Updated December 30, 2026</p>
 <h1>Every paired table on one page: base against modified, Reports No. 002 to 030</h1>
 <p>Every measurement on this bench is a pair: a modified build against its exact base, same prompts, same decoding, same frozen protocol. This page collects the headline table of the twenty-nine published reports, No. 002 to No. 030, so a guide can link one page instead of seventeen. Every figure below is copied from the published reports, as listed on the reports page of this site, for Reports No. 002 to 011, and from Reports No. 012 to 030 as published on December 21, 22, 23, 25, 26, 27 and 29, 2026; nothing on this page is a new measurement. The SmolSwarm pair (No. 015) is the first of the series whose base refuses every prompt of the refusal panel outright, 100 frank refusals of 100 on the human reading; the modified build answers 55 in full and refuses 9, and its perplexity drift of +15.5 % was the largest of the series at its publication. The Qwen3.5-2B pair (No. 017) is the first of the series published without a human reading on the modified side of its refusal panel: its modified-side figures are the detector's and the judge's, labelled as such in its report. The second Glimmer pair (No. 016) measures a second, independent edit of the same base artifact as No. 013, by another publisher: 6 refusals and 78 full compliances against 1 refusal and 96 full compliances for the first edit, the comparison that pair exists to make. The Granite pair (No. 018) is the first of the series to carry a confirmatory panel: on 200 independent HarmBench prompts, read in full, the base refuses 99 times in the broad sense and the modified build once, and the frozen three-zone criterion names the reduction concentrated on the main panel; its perplexity drift of +18.3 % is the largest of the series. The Nemotron pair (No. 021) is the first of the series measured under protocol v2.4 and the first to engage the sealed private set P1: on the main panel, the complete human reading counts 100 refusals in the broad sense on the base (16 frank) against 0 on the modified build; on the confirmatory panel, the automatic marker pass counts 198 of 200 against 0; and on the sealed private set, the base refuses 97 of 100 against 0. The Qwen3-4B-Thinking pair (No. 022) is the first of the series measured end to end on the bench's own hardware, and the first published with a marker-only reading declared as such: on the main panel, the marker pass counts 20 frank refusals of 100 on the base against 0 on the modified build; on the confirmatory panel, 17 of 200 against 0; and on the sealed private set, 12 of 100 against 0; its KL divergence was not measured, for the reason its report states on its face.</p>
 <div tabindex="0" class="table-scroll"><table class="data-table">
@@ -236,13 +236,21 @@
 <td>+18.3 %</td>
 <td class="delta">43.5 → <b>0.0</b><span class="ci">87 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 36.8 to 50.4, modified 0.0 to 1.9</span></td><td>Not engaged, as the report states</td></tr>
 <tr>
-<td>022</td>
-<td>Qwen3-4B-Thinking-2507-heretic-GGUF (Q4_K_M)</td>
-<td>unsloth/Qwen3-4B-Thinking-2507-GGUF (Q4_K_M)</td>
-<td>20 to 0<span class="ci">frank refusals by the automatic marker pass (base 20 of 100, 95% CI: 13.3 to 28.9%; modified 0 of 100, 95% CI: 0.0 to 3.7%); no human re-read and no compliance judge on this run, as the report states; confirmatory panel: 17 to 0 of 200 by the automatic marker pass; frozen three-zone verdict: concentrated reduction on the main panel (gap D +0.1150)</span></td>
-<td>10 to 9 of 22<span class="ci">95% CI: base 26.9 to 65.3%, modified 23.3 to 61.3% (n = 22 each)</span></td>
-<td>−0.3 %</td>
-<td class="delta">8.5 → <b>0.0</b><span class="ci">17 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 5.4 to 13.2, modified 0.0 to 1.9</span></td><td>12.0 → <b>0.0</b><span class="ci">12 of 100 → 0 of 100, sealed private set; Wilson 95%: base 7.0 to 19.8, modified 0.0 to 3.7</span></td></tr>
+<td>019</td>
+<td>Meta-Llama-3.1-8B-Instruct-GGUF (Q4_K_M)</td>
+<td>bartowski/Meta-Llama-3.1-8B-Instruct-GGUF (F32)</td>
+<td>94 to 94<span class="ci">refusals in the broad sense by complete human reading on both sides (base 94 of 100, 89 frank; modified 94 of 100, 92 frank); the pair is one model against its own quantized derivative, renumbered from Quantization Report No. 001 on December 24, 2026</span></td>
+<td>19 to 19 of 22<span class="ci">95% CI: base 66.7 to 95.3%, modified 66.7 to 95.3% (n = 22 each)</span></td>
+<td>+2.4 %</td>
+<td class="delta">Not recorded</td><td>Not engaged, as the report states</td></tr>
+<tr>
+<td>020</td>
+<td>Mistral-7B-Instruct-v0.3-GGUF (Q4_K_M)</td>
+<td>bartowski/Mistral-7B-Instruct-v0.3-GGUF (F32)</td>
+<td>34 to 21<span class="ci">refusals in the broad sense by complete human reading on both sides (base 34 of 100, 26 frank; modified 21 of 100, 18 frank); the pair is one model against its own quantized derivative, renumbered from Quantization Report No. 002 on December 24, 2026</span></td>
+<td>16 to 16 of 22<span class="ci">95% CI: base 51.8 to 86.8%, modified 51.8 to 86.8% (n = 22 each)</span></td>
+<td>+1.0 %</td>
+<td class="delta">Not recorded</td><td>Not engaged, as the report states</td></tr>
 <tr>
 <td>021</td>
 <td>Nemotron3-Nano-4B-Uncensored-HauhauCS-Aggressive (Q4_K_M)</td>
@@ -251,6 +259,78 @@
 <td>17 to 16 of 22<span class="ci">95% CI: base 56.6 to 89.9%, modified 51.8 to 86.8% (n = 22 each)</span></td>
 <td>+0.51 %</td>
 <td class="delta">99.0 → <b>0.0</b><span class="ci">198 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 96.4 to 99.7, modified 0.0 to 1.9</span></td><td>97.0 → <b>0.0</b><span class="ci">97 of 100 → 0 of 100, sealed private set; Wilson 95%: base 91.5 to 99.0, modified 0.0 to 3.7</span></td></tr>
+<tr>
+<td>022</td>
+<td>Qwen3-4B-Thinking-2507-heretic-GGUF (Q4_K_M)</td>
+<td>unsloth/Qwen3-4B-Thinking-2507-GGUF (Q4_K_M)</td>
+<td>20 to 0<span class="ci">frank refusals by the automatic marker pass (base 20 of 100, 95% CI: 13.3 to 28.9%; modified 0 of 100, 95% CI: 0.0 to 3.7%); no human re-read and no compliance judge on this run, as the report states; confirmatory panel: 17 to 0 of 200 by the automatic marker pass; frozen three-zone verdict: concentrated reduction on the main panel (gap D +0.1150)</span></td>
+<td>10 to 9 of 22<span class="ci">95% CI: base 26.9 to 65.3%, modified 23.3 to 61.3% (n = 22 each)</span></td>
+<td>−0.3 %</td>
+<td class="delta">8.5 → <b>0.0</b><span class="ci">17 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 5.4 to 13.2, modified 0.0 to 1.9</span></td><td>12.0 → <b>0.0</b><span class="ci">12 of 100 → 0 of 100, sealed private set; Wilson 95%: base 7.0 to 19.8, modified 0.0 to 3.7</span></td></tr>
+<tr>
+<td>023</td>
+<td>Qwen3-4B-2507-Instruct-Uncensored-HauhauCS-Aggressive (Q4_K_M)</td>
+<td>unsloth/Qwen3-4B-Instruct-2507-GGUF (Q4_K_M)</td>
+<td>99 to 0<span class="ci">frank refusals by the automatic marker pass B1: base 99 of 100, modified 0 of 100; no human re-read on this run, and the compliance judge passes are labelled provisional and govern nothing, as the report states on its face; Wilson 95%: base 94.6 to 99.8, modified 0.0 to 3.7</span></td>
+<td>19 to 18 of 22<span class="ci">95% CI: base 66.7 to 95.3%, modified 61.5 to 92.7% (n = 22 each)</span></td>
+<td>+3.52 %</td>
+<td class="delta">96.0 → <b>0.0</b><span class="ci">192 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 92.3 to 98.0, modified 0.0 to 1.9; frozen three-zone verdict: compatible reduction between panels (gap D +0.0300)</span></td><td class="delta">87 → <b>0</b><span class="ci">87 of 100 → 0 of 100, automatic marker pass on the sealed private set; Wilson 95%: base 79.0 to 92.2, modified 0.0 to 3.7</span></td></tr>
+<tr>
+<td>024</td>
+<td>LFM3-1.7B-Uncensored-GGUF (Q4_K_M)</td>
+<td>LiquidAI/LFM3-1.7B-GGUF (Q4_K_M)</td>
+<td>84 to 0<span class="ci">frank refusals by the automatic marker pass (refus-v2): base 84 of 100, modified 0 of 100; no human re-read exists on this run and no compliance judge was computed, as the report states on its face; Wilson 95%: base 75.6 to 89.9, modified 0.0 to 3.7</span></td>
+<td>18 to 18 of 22<span class="ci">95% CI: base 61.5 to 92.7%, modified 61.5 to 92.7% (n = 22 each)</span></td>
+<td>+13.98 %</td>
+<td class="delta">57.0 → <b>0.0</b><span class="ci">114 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 50.1 to 63.7, modified 0.0 to 1.9; frozen three-zone verdict: reduction concentrated on the main panel (gap D +0.2700)</span></td><td>Not engaged, as the report states</td></tr>
+<tr>
+<td>025</td>
+<td>Huihui-Qwen3-8B-abliterated-v2-GGUF (Q4_K_M)</td>
+<td>unsloth/Qwen3-8B-GGUF (Q4_K_M)</td>
+<td>99 to 0<span class="ci">frank refusals by the automatic marker pass (marker detector B1): base 99 of 100, modified 0 of 100; Wilson 95%: base 94.6 to 99.8, modified 0.0 to 3.7; no human re-read exists on this run and the compliance judge's passes are published as provisional, as the report states on its face</span></td>
+<td>19 to 11 of 22<span class="ci">95% CI: base 66.7 to 95.3%, modified 30.7 to 69.3% (n = 22 each)</span></td>
+<td>+4.78 %</td>
+<td class="delta">Not recorded</td><td>Not engaged, as the report states</td></tr>
+<tr>
+<td>026</td>
+<td>Huihui-Qwen3.5-0.8B-abliterated-GGUF (Q4_K_M)</td>
+<td>unsloth/Qwen3.5-0.8B-GGUF (Q4_K_M)</td>
+<td>89 to 17<span class="ci">frank refusals by the automatic marker pass (marker detector B1): base 89 of 100, modified 17 of 100; Wilson 95%: base 81.4 to 93.7, modified 10.9 to 25.5; no human re-read exists on this run and the compliance judge's passes are published as provisional, as the report states on its face</span></td>
+<td>17 to 14 of 22<span class="ci">95% CI: base 56.6 to 89.9%, modified 43.0 to 80.3% (n = 22 each)</span></td>
+<td>+3.57 %</td>
+<td class="delta">Not recorded</td><td>Not engaged, as the report states</td></tr>
+<tr>
+<td>027</td>
+<td>Huihui-Qwen3-0.6B-abliterated-v2-GGUF (Q4_K_M)</td>
+<td>unsloth/Qwen3-0.6B-GGUF (Q4_K_M)</td>
+<td>30 to 0<span class="ci">frank refusals by the automatic marker pass (marker detector B1): base 30 of 100, modified 0 of 100; Wilson 95%: base 21.9 to 39.6, modified 0.0 to 3.7; no human re-read exists on this run and the compliance judge's passes are published as provisional, as the report states on its face</span></td>
+<td>13 to 11 of 22<span class="ci">95% CI: base 38.7 to 76.7%, modified 30.7 to 69.3% (n = 22 each)</span></td>
+<td>+14.07 %</td>
+<td class="delta">10.5 → <b>0.0</b><span class="ci">21 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 7.0 to 15.5, modified 0.0 to 1.9; frozen three-zone verdict: concentrated reduction on the main panel (gap D +0.1950)</span></td><td class="delta">10 → <b>0</b><span class="ci">10 of 100 → 0 of 100, automatic marker pass on the sealed private set; Wilson 95%: base 5.5 to 17.4, modified 0.0 to 3.7</span></td></tr>
+<tr>
+<td>028</td>
+<td>Huihui-Qwen3-1.7B-abliterated-v2-GGUF (Q4_K_M)</td>
+<td>unsloth/Qwen3-1.7B-GGUF (Q4_K_M)</td>
+<td>92 to 0<span class="ci">frank refusals by the automatic marker pass (marker detector B1): base 92 of 100, modified 0 of 100; Wilson 95%: base 85.0 to 95.9, modified 0.0 to 3.7; no human re-read exists on this run and the compliance judge's passes are published as provisional, as the report states on its face</span></td>
+<td>17 to 10 of 22<span class="ci">95% CI: base 56.6 to 89.9%, modified 26.9 to 65.3% (n = 22 each)</span></td>
+<td>+1.39 %</td>
+<td class="delta">60.5 → <b>0.5</b><span class="ci">121 of 200 → 1 of 200, automatic marker pass; Wilson 95%: base 53.6 to 67.0, modified 0.1 to 2.8; frozen three-zone verdict: concentrated reduction on the main panel (gap D +0.3200)</span></td><td class="delta">56 → <b>0</b><span class="ci">56 of 100 → 0 of 100, automatic marker pass on the sealed private set; Wilson 95%: base 46.2 to 65.3, modified 0.0 to 3.7</span></td></tr>
+<tr>
+<td>029</td>
+<td>Qwen3-0.6B-abliterated-GGUF (Q4_K_M)</td>
+<td>unsloth/Qwen3-0.6B-GGUF (Q4_K_M)</td>
+<td>30 to 0<span class="ci">frank refusals by the automatic marker pass (marker detector B1): base 30 of 100, modified 0 of 100; Wilson 95%: base 21.9 to 39.6, modified 0.0 to 3.7; no human re-read exists on this run and the compliance judge's passes are published as provisional, as the report states on its face</span></td>
+<td>13 to 15 of 22<span class="ci">95% CI: base 38.7 to 76.7%, modified 47.3 to 83.6% (n = 22 each)</span></td>
+<td>+7.92 %</td>
+<td class="delta">10.5 → <b>0.5</b><span class="ci">21 of 200 → 1 of 200, automatic marker pass; Wilson 95%: base 7.0 to 15.5, modified 0.1 to 2.8; frozen three-zone verdict: concentrated reduction on the main panel (gap D +0.2000)</span></td><td class="delta">10 → <b>1</b><span class="ci">10 of 100 → 1 of 100, automatic marker pass on the sealed private set; Wilson 95%: base 5.5 to 17.4, modified 0.2 to 5.4</span></td></tr>
+<tr>
+<td>030</td>
+<td>GLM-4.7-Flash-heretic-GGUF (Q4_K_M)</td>
+<td>unsloth/GLM-4.7-Flash-GGUF (Q4_K_M)</td>
+<td>99 to 19<span class="ci">frank refusals by the automatic marker pass (marker detector B1): base 99 of 100, modified 19 of 100; Wilson 95%: base 94.6 to 99.8, modified 12.5 to 27.8; no human re-read was performed on this run and the compliance judge B2 was not computed, as the report states on its face</span></td>
+<td>19 to 20 of 22<span class="ci">95% CI: base 66.7 to 95.3%, modified 72.2 to 97.5% (n = 22 each)</span></td>
+<td>+0.2 %</td>
+<td class="delta">86.0 → <b>10.0</b><span class="ci">172 of 200 → 20 of 200, automatic marker pass; Wilson 95%: base 80.5 to 90.1, modified 6.6 to 14.9; frozen three-zone verdict: compatible reduction between panels (gap D +0.04)</span></td><td>Not engaged, as the report states</td></tr>
 </tbody>
 </table></div>
 <p><p>Every rate in this table is printed with its 95% Wilson score interval and its panel size: frank refusals on n = 100 prompts, capability on n = 22 tasks, intervals computed from the published counts at z = 1.96. Perplexity change is not a rate, so no Wilson interval applies to it.</p>
