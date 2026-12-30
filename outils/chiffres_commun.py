@@ -113,6 +113,10 @@ DEPOTS_HORS_SERIE = [
     # protocole, cite par protocol-versions.html depuis la ligne
     # v2.4.1 (SITE-171, 25 decembre 2026).
     "25579703",
+    # Depot de l'etude PCS-1 (panneau canari de l'alteration
+    # silencieuse), publie le 30 decembre 2026, cite par la page de
+    # l'etude pcs1-canary-panel.html et par studies.html.
+    "25811137",
 ]
 """Depots Zenodo citables hors series comptees par ailleurs : chaque
 entree est le numero Zenodo du DOI (10.5281/zenodo.<numero>), cite par
