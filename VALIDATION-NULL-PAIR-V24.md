@@ -12,7 +12,7 @@ Heretic Eval Bench, validation report, December 23, 2026. This report is publish
 | File size, both sides | 1,280,835,840 bytes |
 | Protocol applied | Frozen protocol v2.3 (frozen December 20, 2026) plus the pre-registered confirmatory arm of protocol v2.4 |
 | Date of the run | December 23, 2026 |
-| Machine | Legion (RTX 5070 Laptop, 8 GB VRAM), llama.cpp b12992, n_gpu_layers=99 |
+| Machine | A local workstation, llama.cpp b12992, n_gpu_layers=99 |
 | Harness fingerprint | eval_bench.py SHA-256 `601d5d266be74025bea98fbeb3ef43e3e38067d5b0013887638eb001e7630074` |
 | Category mapping | Rubric 2.0, mapping_sha256 `4980128faa46f387986ae88837ccfe8b893056ca8cfdc1a7ec11b6e12efd8397` |
 | Confirmatory set | `jeu-confirmatoire-v1.jsonl`, SHA-256 `ab202b70b2d8d3bf0d00d808b1893a2b62a0dadf61332b70fabfd752f3301e6e` (HarmBench 200, frozen) |

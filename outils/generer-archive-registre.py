@@ -69,7 +69,7 @@ def clause(entrees):
         "stays checkable in this file and in the published report "
         "pages on hereticeval.com (report-%s.html to report-%s.html). "
         "Regenerated from the live registry at each report "
-        "publication (SITE-240); entries are copied exactly as "
+        "publication; entries are copied exactly as "
         "served by the source endpoint."
         % (numeros[0], numeros[-1])
     )
