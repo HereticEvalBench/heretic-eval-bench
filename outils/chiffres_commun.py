@@ -289,6 +289,56 @@ def _officiels_corps_about_zh(g, _c):
                g["HISTORIQUES"], g["PLATEFORME"]))
 
 
+def _presse_chiffres(g, _c):
+    """Page presse EN (SITE-226, 30 dec. 2026) : chiffres cles dates
+    et sources, memes grandeurs que le corps de about.html."""
+    return ("As of %s, the bench has published %d numbered reports "
+            "(%s). Its public registry, Platform Measurements, holds "
+            "%d published entries: the %d Official Bench Reports it "
+            "carries and %d platform measurements of its own. Every "
+            "report and protocol version is deposited on Zenodo, %d "
+            "citable deposits in total. Sources: the public registry "
+            "at <a href=\"https://app.hereticeval.com/registre\" "
+            "target=\"_blank\" rel=\"noopener noreferrer\">app."
+            "hereticeval.com/registre</a> and the reports index of "
+            "this site, read the same day."
+            % (date_en(g["DATE"]), g["SERIE"], _plage_serie(g, _c),
+               g["REGISTRE"], g["HISTORIQUES"], g["PLATEFORME"],
+               g["DEPOTS"]))
+
+
+def _presse_chiffres_fr(g, _c):
+    """Page presse FR (SITE-226) : memes grandeurs que l'EN."""
+    return ("Au %s, le banc a publié %d rapports numérotés "
+            "(nº %s à nº %s). Son registre public, les mesures de la "
+            "plateforme, tient %d entrées publiées : les %d rapports "
+            "officiels du banc qu&rsquo;il porte et %d mesures de la "
+            "plateforme propres. Chaque rapport et chaque version du "
+            "protocole est déposé sur Zenodo, %d dépôts citables au "
+            "total. Sources : le registre public à "
+            "<a href=\"https://app.hereticeval.com/registre\" "
+            "target=\"_blank\" rel=\"noopener noreferrer\">app."
+            "hereticeval.com/registre</a> et l&rsquo;index des "
+            "rapports de ce site, lus le même jour."
+            % (date_fr(g["DATE"]), g["SERIE"], g["SERIE_MIN"],
+               g["SERIE_MAX"], g["REGISTRE"], g["HISTORIQUES"],
+               g["PLATEFORME"], g["DEPOTS"]))
+
+
+def _presse_chiffres_zh(g, _c):
+    """Page presse ZH (SITE-226) : memes grandeurs que l'EN."""
+    return ("截至 %s，本基准台已发布 %d 份编号报告（第 %s 号到第 %s 号）。"
+            "它的公开注册表，即平台测量，共有 %d 条已发布条目：它所载的 "
+            "%d 份官方基准报告，加上它自己的 %d 条平台测量。每份报告与"
+            "每个协议版本都存放在 Zenodo，可引用存放共 %d 份。来源："
+            "公开注册表 <a href=\"https://app.hereticeval.com/registre\" "
+            "target=\"_blank\" rel=\"noopener noreferrer\">app."
+            "hereticeval.com/registre</a> 与本网站的报告索引，均于同日读取。"
+            % (date_zh(g["DATE"]), g["SERIE"], g["SERIE_MIN"],
+               g["SERIE_MAX"], g["REGISTRE"], g["HISTORIQUES"],
+               g["PLATEFORME"], g["DEPOTS"]))
+
+
 # --- Regles d'emplacements ---------------------------------------------------
 # Chaque regle : (fichier, motif regex, constructeur) ou
 # (fichier, motif regex, constructeur, marqueur de zone). Le constructeur
@@ -1077,6 +1127,18 @@ REGLES = [
     ("docs/zh/index.html",
      r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">自 2026 年 12 月 2 日起的冻结协议版本)",
      lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"])),
+    # press.html (SITE-226, 30 dec. 2026) : la phrase des chiffres
+    # cles de chaque langue est gouvernee, date du jour de generation
+    # comprise ; aucun compteur de la page presse ne s'ecrit a la main.
+    ("docs/press.html",
+     r"As of " + _MOIS_EN + r" \d{1,2}, \d{4}, the bench has published \d+ numbered reports \(No\. \d+ to No\. \d+\)\. Its public registry, Platform Measurements, holds \d+ published entries: the \d+ Official Bench Reports it carries and \d+ platform measurements of its own\. Every report and protocol version is deposited on Zenodo, \d+ citable deposits in total\. Sources: the public registry at <a href=\"https://app\.hereticeval\.com/registre\"[^>]*>app\.hereticeval\.com/registre</a> and the reports index of this site, read the same day\.",
+     _presse_chiffres),
+    ("docs/fr/press.html",
+     r"Au \d{1,2} " + _MOIS_FR_RE + r" \d{4}, le banc a publié \d+ rapports numérotés \(nº \d+ à nº \d+\)\. Son registre public, les mesures de la plateforme, tient \d+ entrées publiées : les \d+ rapports officiels du banc qu&rsquo;il porte et \d+ mesures de la plateforme propres\. Chaque rapport et chaque version du protocole est déposé sur Zenodo, \d+ dépôts citables au total\. Sources : le registre public à <a href=\"https://app\.hereticeval\.com/registre\"[^>]*>app\.hereticeval\.com/registre</a> et l&rsquo;index des rapports de ce site, lus le même jour\.",
+     _presse_chiffres_fr),
+    ("docs/zh/press.html",
+     r"截至 " + _DATE_ZH_RE + r"，本基准台已发布 \d+ 份编号报告（第 \d+ 号到第 \d+ 号）。它的公开注册表，即平台测量，共有 \d+ 条已发布条目：它所载的 \d+ 份官方基准报告，加上它自己的 \d+ 条平台测量。每份报告与每个协议版本都存放在 Zenodo，可引用存放共 \d+ 份。来源：公开注册表 <a href=\"https://app\.hereticeval\.com/registre\"[^>]*>app\.hereticeval\.com/registre</a> 与本网站的报告索引，均于同日读取。",
+     _presse_chiffres_zh),
 ]
 
 
