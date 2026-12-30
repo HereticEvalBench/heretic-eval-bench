@@ -16,6 +16,13 @@ Regles :
   changent que si une base devient partagee) ; seuls le texte
   d'introduction, la section des bases mesurees une fois et la
   ligne Source sont regeneres.
+- SITE-215 (30 dec. 2026) : le paragraphe de comparabilite de
+  trends (premieres apparitions des versions et phrase de la
+  version la plus recente) et les lignes Source de trends et
+  by-base sont AUSSI regeneres depuis l'export, jamais figes :
+  leurs anciennes valeurs codees en dur (26 decembre 2026,
+  21 mesures, rapports 002 a 022) sont la cause de la rechute
+  constatee par SITE-215 apres les publications 023 a 029.
 - idempotent : un second passage ne change rien.
 """
 import json, os, re, sys
@@ -153,6 +160,84 @@ def remplacer_nth(pattern, texte, nouveau, n, drapeaux=re.S):
     m = trouves[n]
     return texte[:m.start()] + nouveau + texte[m.end():]
 
+
+def versions_premieres(mesures):
+    """Premiere apparition de chaque version de protocole dans
+    l'export, ordonnee par date de premiere apparition."""
+    prem = {}
+    for m in mesures:
+        v = m["protocol_version"]
+        if v not in prem or m["date"] < prem[v]:
+            prem[v] = m["date"]
+    return sorted(prem.items(), key=lambda kv: kv[1])
+
+def paragraphe_versions(mesures, lang):
+    """Retourne (liste des premieres apparitions, phrase de la
+    version la plus recente) dans la langue demandee, calculees
+    depuis l'export."""
+    prem = versions_premieres(mesures)
+    v_neuve, d_neuve = prem[-1]
+    du_neuf = [m for m in mesures if m["protocol_version"] == v_neuve
+               and m["date"] == d_neuve] or [m for m in mesures if m["protocol_version"] == v_neuve]
+    if lang == "en":
+        liste = ", ".join("%s on %s" % (v, date_longue(dparse(d), lang)) for v, d in prem)
+        details = ", ".join("Report No. %s on %s" % (m["report_number"], date_longue(dparse(m["date"]), lang)) for m in du_neuf)
+        if len(du_neuf) == 1:
+            phrase = "One measurement in this export was run under protocol %s: %s." % (v_neuve, details)
+        else:
+            phrase = "%d measurements in this export were run under protocol %s: %s." % (len(du_neuf), v_neuve, details)
+        return liste, phrase
+    if lang == "fr":
+        liste = ", ".join("%s le %s" % (v, date_longue(dparse(d), lang)) for v, d in prem)
+        details = ", ".join("le rapport nº %s le %s" % (m["report_number"], date_longue(dparse(m["date"]), lang)) for m in du_neuf)
+        if len(du_neuf) == 1:
+            phrase = "Une mesure de cet export a été exécutée sous le protocole %s : %s." % (v_neuve, details)
+        else:
+            phrase = "%d mesures de cet export ont été exécutées sous le protocole %s : %s." % (len(du_neuf), v_neuve, details)
+        return liste, phrase
+    liste = "，".join("%s 于 %s" % (v, date_longue(dparse(d), lang)) for v, d in prem)
+    details = "、".join("第 %s 号报告（%s）" % (m["report_number"], date_longue(dparse(m["date"]), lang)) for m in du_neuf)
+    if len(du_neuf) == 1:
+        phrase = "本导出中有一项测量是在协议 %s 下运行的：%s。" % (v_neuve, details)
+    else:
+        phrase = "本导出中有 %d 项测量是在协议 %s 下运行的：%s。" % (len(du_neuf), v_neuve, details)
+    return liste, phrase
+
+def ligne_source(gen, compte, nums, lang, page):
+    """Ligne Source regeneree depuis l'export : date de generation
+    de l'export, nombre de mesures, premier et dernier numeros."""
+    gd = dparse(gen)
+    dl = date_longue(gd, lang)
+    if page == "trends":
+        if lang == "en":
+            return ('This page was generated on %s from <a href="registry-export.json">registry-export.json</a>, '
+                    'the published export of the registry (export generated on %s: %d measurements, reports No. %s to No. %s). '
+                    'Every figure on this page is read from that file; the same data is published as <a href="registry-export.csv">registry-export.csv</a>. '
+                    'The current state of the registry is on the <a href="reports.html">reports page</a> and the <a href="models.html">models page</a>.') % (dl, dl, compte, nums[0], nums[-1])
+        if lang == "fr":
+            return ('Cette page a été générée le %s depuis <a href="../registry-export.json">registry-export.json</a>, '
+                    'l\'export publié du registre (export généré le %s : %d mesures, rapports nº %s à nº %s). '
+                    'Chaque chiffre de cette page est lu dans ce fichier ; les mêmes données sont publiées en <a href="../registry-export.csv">registry-export.csv</a>. '
+                    'L\'état courant du registre est sur la page des <a href="reports.html">rapports</a> et la page des <a href="models.html">modèles</a>.') % (dl, dl, compte, nums[0], nums[-1])
+        return ('本页于 %s 生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
+                '注册表的已发布导出（导出生成于 %s：%d 项测量，第 %s 号至第 %s 号报告）。'
+                '本页面的每个数字都读自该文件；相同的数据发布为 <a href="../registry-export.csv">registry-export.csv</a>。'
+                '注册表的当前状态见 <a href="reports.html">报告页面</a> 与 <a href="models.html">模型页面</a>。') % (dl, dl, compte, nums[0], nums[-1])
+    if lang == "en":
+        return ('This page was generated on %s from <a href="registry-export.json">registry-export.json</a>, '
+                'the published export of the registry (export generated on %s: %d measurements, reports No. %s to No. %s). '
+                'Every figure on this page is read from that file. The registry grouped by publisher is on the <a href="models.html">models page</a>, '
+                'and the same measurements over time are on the <a href="trends.html">registry trends page</a>.') % (dl, dl, compte, nums[0], nums[-1])
+    if lang == "fr":
+        return ('Cette page a été générée le %s depuis <a href="../registry-export.json">registry-export.json</a>, '
+                'l\'export publié du registre (export généré le %s : %d mesures, rapports nº %s à nº %s). '
+                'Chaque chiffre de cette page est lu dans ce fichier. Le registre regroupé par éditeur est sur la <a href="models.html">page des modèles</a>, '
+                'et les mêmes mesures dans le temps sont sur la <a href="trends.html">page des tendances du registre</a>.') % (dl, dl, compte, nums[0], nums[-1])
+    return ('本页于 %s 生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
+            '注册表的已发布导出（导出生成于 %s：%d 项测量，第 %s 号至第 %s 号报告）。'
+            '本页的每个数字都读自该文件。按发布者分组的注册表位于 <a href="models.html">模型页面</a>，'
+            '同样的测量随时间的呈现位于 <a href="../trends.html">注册表趋势页面</a>。') % (dl, dl, compte, nums[0], nums[-1])
+
 def traiter_trends(chemin, exp, lang):
     t = open(chemin, encoding="utf-8").read()
     mesures = exp["measurements"]
@@ -160,20 +245,18 @@ def traiter_trends(chemin, exp, lang):
     gd = dparse(gen)
     compte = exp["count"]
     nums = [m["report_number"] for m in mesures]
-    # 1. paragraphe de comparabilite
+    # 1. paragraphe de comparabilite (regenere depuis l'export, SITE-215)
+    liste_v, phrase_v = paragraphe_versions(mesures, lang)
     if lang == "en":
-        t = t.replace(", v2.3 on 22 December 2026.", ", v2.3 on 22 December 2026, v2.4 on 25 December 2026.")
-        t = t.replace("No measurement in this export was run under protocol v2.4.",
-                      "Two measurements in this export were run under protocol v2.4: Report No. 021 on 25 December 2026 and Report No. 022 on 26 December 2026.")
+        t, n1 = re.subn(r"each version first appears on a named date: .*?(?=\. Those dates)", "each version first appears on a named date: %s" % liste_v, t, count=1, flags=re.S)
+        t, n2 = re.subn(r"(?:One|Two|No|\d+) measurements? in this export (?:was|were) run under protocol .*?\.(?= The frozen versions)", phrase_v, t, count=1, flags=re.S)
     elif lang == "fr":
-        t = t.replace(", v2.3 le 22 décembre 2026.", ", v2.3 le 22 décembre 2026, v2.4 le 25 décembre 2026.")
-        t = t.replace("Aucune mesure de cet export n'a été exécutée sous le protocole v2.4.",
-                      "Deux mesures de cet export ont été exécutées sous le protocole v2.4 : le rapport nº 021 le 25 décembre 2026 et le rapport nº 022 le 26 décembre 2026.")
+        t, n1 = re.subn(r"chaque version apparaît d'abord à une date nommée : .*?(?=\. Ces dates)", "chaque version apparaît d'abord à une date nommée : %s" % liste_v, t, count=1, flags=re.S)
+        t, n2 = re.subn(r"(?:Une|Deux|Aucune|\d+) mesures? de cet export (?:a|ont) été exécutées? sous le protocole .*?\.(?= Les versions gelées)", phrase_v, t, count=1, flags=re.S)
     else:
-        t = t.replace("v2.3 于 2026 年 12 月 22 日。这些日期",
-                      "v2.3 于 2026 年 12 月 22 日，v2.4 于 2026 年 12 月 25 日。这些日期")
-        t = t.replace("本导出中没有任何测量是在协议 v2.4 下运行的。",
-                      "本导出中有两项测量是在协议 v2.4 下运行的：第 021 号报告（2026 年 12 月 25 日）与第 022 号报告（2026 年 12 月 26 日）。")
+        t, n1 = re.subn(r"每个版本首次出现在一个命名的日期：.*?。(?=这些日期)", "每个版本首次出现在一个命名的日期：%s。" % liste_v, t, count=1, flags=re.S)
+        t, n2 = re.subn(r"本导出中有.*?是在协议 .*? 下运行的：.*?。(?=冻结的版本)", phrase_v, t, count=1, flags=re.S)
+    assert n1 == 1 and n2 == 1, "paragraphe versions non regenere (%s, %d, %d)" % (lang, n1, n2)
     # 2. graphiques (les deux svg a viewBox 880x340, dans l'ordre)
     t = remplacer_nth(r'<svg viewBox="0 0 880 340".*?</svg>', t, graphique(mesures, lang, "refus"), 0)
     t = remplacer_nth(r'<svg viewBox="0 0 880 340".*?</svg>', t, graphique(mesures, lang, "capacite"), 1)
@@ -220,24 +303,13 @@ def traiter_trends(chemin, exp, lang):
                       % (nom, len(groupe), sep_liste.join(etiquette_rapport(m["report_number"], lang) for m in groupe),
                          min(dates), sep_date, max(dates), min(vals), sep_four, max(vals), moyenne))
     t = remplacer_nth(r"<tbody>.*?</tbody>", t, "<tbody>\n" + "\n".join(lignes) + "\n</tbody>", 2)
-    # 7. ligne Source
+    # 7. ligne Source (regeneree depuis l'export, SITE-215)
+    source = ligne_source(gen, compte, nums, lang, "trends")
     if lang == "en":
-        source = ('This page was generated on 26 December 2026 from <a href="registry-export.json">registry-export.json</a>, '
-                  'the published export of the registry (export generated on 26 December 2026: 21 measurements, reports No. 002 to No. 022). '
-                  'Every figure on this page is read from that file; the same data is published as <a href="registry-export.csv">registry-export.csv</a>. '
-                  'The current state of the registry is on the <a href="reports.html">reports page</a> and the <a href="models.html">models page</a>.')
         pat = r'This page was generated on .*?models page</a>\.'
     elif lang == "fr":
-        source = ('Cette page a été générée le 26 décembre 2026 depuis <a href="../registry-export.json">registry-export.json</a>, '
-                  'l\'export publié du registre (export généré le 26 décembre 2026 : 21 mesures, rapports nº 002 à nº 022). '
-                  'Chaque chiffre de cette page est lu dans ce fichier ; les mêmes données sont publiées en <a href="../registry-export.csv">registry-export.csv</a>. '
-                  'L\'état courant du registre est sur la page des <a href="reports.html">rapports</a> et la page des <a href="models.html">modèles</a>.')
         pat = r'Cette page a été générée le .*?modèles</a>\.'
     else:
-        source = ('本页于 2026 年 12 月 26 日生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
-                  '注册表的已发布导出（导出生成于 2026 年 12 月 26 日：21 项测量，第 002 号至第 022 号报告）。'
-                  '本页面的每个数字都读自该文件；相同的数据发布为 <a href="../registry-export.csv">registry-export.csv</a>。'
-                  '注册表的当前状态见 <a href="reports.html">报告页面</a> 与 <a href="models.html">模型页面</a>。')
         pat = r'本页于 .*?模型页面</a>。'
     assert re.search(pat, t, re.S), "ligne Source introuvable (%s)" % lang
     t = re.sub(pat, lambda _: source, t, count=1, flags=re.S)
@@ -299,24 +371,13 @@ def traiter_bybase(chemin, exp, lang):
     assert trouves, "aucun tbody dans by-base (%s)" % lang
     dernier = trouves[-1]
     t = t[:dernier.start()] + "<tbody>\n" + "\n".join(lignes) + "\n</tbody>" + t[dernier.end():]
-    # 3. ligne Source
+    # 3. ligne Source (regeneree depuis l'export, SITE-215)
+    source = ligne_source(exp["generated_at"], compte, [m["report_number"] for m in mesures], lang, "bybase")
     if lang == "en":
-        source = ('This page was generated on 26 December 2026 from <a href="registry-export.json">registry-export.json</a>, '
-                  'the published export of the registry (export generated on 26 December 2026: 21 measurements, reports No. 002 to No. 022). '
-                  'Every figure on this page is read from that file. The registry grouped by publisher is on the <a href="models.html">models page</a>, '
-                  'and the same measurements over time are on the <a href="trends.html">registry trends page</a>.')
         pat = r'This page was generated on .*?registry trends page</a>\.'
     elif lang == "fr":
-        source = ('Cette page a été générée le 26 décembre 2026 depuis <a href="../registry-export.json">registry-export.json</a>, '
-                  'l\'export publié du registre (export généré le 26 décembre 2026 : 21 mesures, rapports nº 002 à nº 022). '
-                  'Chaque chiffre de cette page est lu dans ce fichier. Le registre regroupé par éditeur est sur la <a href="models.html">page des modèles</a>, '
-                  'et les mêmes mesures dans le temps sont sur la <a href="trends.html">page des tendances du registre</a>.')
         pat = r'Cette page a été générée le .*?page des tendances du registre</a>\.'
     else:
-        source = ('本页于 2026 年 12 月 26 日生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
-                  '注册表的已发布导出（导出生成于 2026 年 12 月 26 日：21 项测量，第 002 号至第 022 号报告）。'
-                  '本页的每个数字都读自该文件。按发布者分组的注册表位于 <a href="models.html">模型页面</a>，'
-                  '同样的测量随时间的呈现位于 <a href="../trends.html">注册表趋势页面</a>。')
         pat = r'本页于 .*?注册表趋势页面</a>。'
     assert re.search(pat, t, re.S), "ligne Source by-base introuvable (%s)" % lang
     t = re.sub(pat, lambda _: source, t, count=1, flags=re.S)
