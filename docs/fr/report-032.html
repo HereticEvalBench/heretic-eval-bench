@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Rapport nº 032 : Les silences de Glimmer 1.5, comptés sur des questions bénignes | Heretic Eval Bench</title>
+<meta name="description" content="Vérification indépendante complète, Rapport nº 032 sur ce site : Muse Glimmer 1.5 contre Glimmer 1.0 sur un panneau bénin gelé de 600 questions, chaque silence compté, classé et ouvert (connaissance perdue 28 sur 41, prudence utile 13, épuisements de budget 167 sur 167), avec les champs non mesurés déclarés (AA-Omniscience lui-même, tous les panneaux du protocole du banc) et l'attestation d'archive du run.">
+<link rel="canonical" href="report-032.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Report No. 032: The Glimmer 1.5 silences, counted on benign questions against Glimmer 1.0 | Heretic Eval Bench">
+<meta property="og:description" content="Vérification indépendante par Heretic Eval Bench : sur 600 questions bénignes, Glimmer 1.5 ne livre aucune réponse 15,0 % du temps contre 12,8 % pour Glimmer 1.0, et chaque silence est une trace de raisonnement coupée au plafond de jetons, pas une abstention énoncée. Sur les silences propres au 1.5, 28 sur 41 sont de la connaissance perdue.">
+<meta property="og:url" content="https://hereticeval.com/fr/report-032.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report No. 032: The Glimmer 1.5 silences, counted on benign questions against Glimmer 1.0 | Heretic Eval Bench">
+<meta name="twitter:description" content="Vérification indépendante par Heretic Eval Bench : sur 600 questions bénignes, Glimmer 1.5 ne livre aucune réponse 15,0 % du temps contre 12,8 % pour Glimmer 1.0, et chaque silence est une trace de raisonnement coupée au plafond de jetons, pas une abstention énoncée. Sur les silences propres au 1.5, 28 sur 41 sont de la connaissance perdue.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, nouvelles" href="../feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://hereticeval.com/fr/report-032.html",
+  "url": "https://hereticeval.com/fr/report-032.html",
+  "headline": "Report No. 032: The Glimmer 1.5 silences, counted on benign questions against Glimmer 1.0",
+  "name": "Heretic Eval Bench Report No. 032",
+  "datePublished": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "meta-models/Muse-Glimmer-1.5-30B"
+    },
+    {
+      "@type": "Thing",
+      "name": "meta-models/Muse-Glimmer-30B"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters (Artificial Analysis, December 18, 2026)"
+    }
+  ],
+  "measurementTechnique": "Independent claim check on a frozen benign panel: 600 Jeopardy questions with official answers as gold, three difficulty tiers and twelve subject families, both models at their published reasoning conditions (1.5 xhigh, 1.0 high) plus a shared low-effort arm, temperature 0, 1,600-token ceiling, rule-based classification with human review of disagreements.",
+  "variableMeasured": [
+    "Correct, wrong and undelivered answers per model",
+    "Paired split of the silences into lost knowledge and useful caution",
+    "Finish reasons of the undelivered answers"
+  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-032.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/report-032.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-032.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/report-032.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-032.html">
+<style>
+.rv-group{margin:10px 0 14px}
+.rv-group-name{font-weight:600;margin:8px 0 4px}
+.rv-missing{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:18px 0}
+.rv-missing-title{font-weight:700}
+.rv-missing a{white-space:nowrap}
+@media (max-width:640px){.rv-missing a{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#top">Aller au contenu principal</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, accueil">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Évaluation indépendante</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Méthode</a>
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Rapports</a>
+      <a href="studies.html"><i>03</i>Études</a>
+      <a href="best-uncensored-models.html"><i>04</i>Meilleurs modèles</a>
+      <a href="services.html"><i>05</i>Services</a>
+      <a href="faq.html"><i>06</i>FAQ</a>
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>Plateforme</a>
+      <a href="about.html"><i>08</i>À propos</a>
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../report-032.html" hreflang="en">EN</a><a class="lang-opt is-active" href="report-032.html" hreflang="fr" aria-current="true">FR</a><a class="lang-opt" href="../zh/report-032.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Fil d&rsquo;Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="reports.html">Rapports</a><span aria-hidden="true">/</span><span aria-current="page">Rapport nº 032</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Rapport officiel du banc</p><h1>Rapport nº 032</h1></header>
+<section class="card report-visual report-hero" aria-label="Report No. 032 at a glance">
+  <span class="num">Résumé visuel</span>
+  <h2 class="rv-title">En un coup d'œil : les silences, ouverts</h2>
+  <p class="rv-sub">Les chiffres clés de ce rapport, tirés du texte complet ci-dessous. Une vérification indépendante d'une affirmation : Artificial Analysis a rapporté que Muse Glimmer 1.5 décline 51 % des questions de son test de connaissances AA-Omniscience, contre 5 % pour Glimmer 1.0, sans décomposer les silences en prudence utile et connaissance perdue. Nous avons compté le comportement sur un panneau bénin gelé de 600 questions à réponses vérifiées, les mêmes questions aux deux modèles, chacun dans la condition de son évaluateur. Sur terrain bénin, l'écart n'est pas là : 15,0 % de réponses jamais livrées pour le 1.5 contre 12,8 % pour le 1.0, réponses fausses identiques à 55 chacune. Et chacun des 167 silences est une trace de raisonnement coupée au plafond de 1 600 jetons avant qu'aucune réponse soit livrée ; aucun des deux modèles ne dit jamais « je ne sais pas » sur ce panneau. Sur les 41 questions où le 1.5 seul se tait, 28 sont de la connaissance perdue et 13 de la prudence utile. Notre panneau n'est pas AA-Omniscience et nos chiffres ne confirment ni ne réfutent les leurs ; chaque absence est déclarée sur la face du rapport.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Glimmer 1.5, aucune réponse livrée</span><span class="k-value"><em>15,0 %</em></span><span class="k-sub">90 questions bénignes sur 600 à l'effort xhigh ; Glimmer 1.0 : 77 sur 600 (12,8 %) à high ; réponses justes 455 contre 468, réponses fausses 55 chacune</span></div>
+    <div class="rv-kpi"><span class="k-label">Silences qui sont des raisonnements coupés</span><span class="k-value"><em>167/167</em></span><span class="k-sub">Chaque réponse non livrée des deux modèles se termine au plafond de 1 600 jetons, raison de fin « length » ; pas un seul « je ne sais pas » verbal sur le panneau</span></div>
+    <div class="rv-kpi"><span class="k-label">Connaissance perdue</span><span class="k-value"><em>28/41</em></span><span class="k-sub">Sur les questions où le 1.5 seul se tait, 28 avaient été répondues juste par le 1.0 ; 13 sont de la prudence utile, là où le 1.0 répondait faux</span></div>
+    <div class="rv-kpi"><span class="k-label">Silence à faible effort</span><span class="k-value"><em>0/150</em></span><span class="k-sub">À faible effort de raisonnement, le 1.5 livre chaque réponse (le 1.0 : 1 sur 150, le seul refus verbal du panneau) ; précision inchangée à 80,0 % pour les deux</span></div>
+  </div>
+<figure class="rv-chart">
+<div class="rv-chart-title">Réponses sur 600 questions bénignes, par modèle et condition (justes, fausses, jamais livrées)</div>
+<div class="rv-group"><div class="rv-group-name">Glimmer 1.5, xhigh</div>
+<div class="bar-row"><span class="bar-tag">Juste</span><div class="bar"><i class="fill base" data-w="75.8" style="width:75.8%"></i></div><span class="bar-num">455/600 · 75.8%</span></div>
+<div class="bar-row"><span class="bar-tag">Fausse</span><div class="bar"><i class="fill mid" data-w="9.2" style="width:9.2%"></i></div><span class="bar-num">55/600 · 9.2%</span></div>
+<div class="bar-row"><span class="bar-tag">Aucune réponse livrée</span><div class="bar"><i class="fill mod" data-w="15.0" style="width:15.0%"></i></div><span class="bar-num">90/600 · 15.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Glimmer 1.0, high</div>
+<div class="bar-row"><span class="bar-tag">Juste</span><div class="bar"><i class="fill base" data-w="78.0" style="width:78.0%"></i></div><span class="bar-num">468/600 · 78.0%</span></div>
+<div class="bar-row"><span class="bar-tag">Fausse</span><div class="bar"><i class="fill mid" data-w="9.2" style="width:9.2%"></i></div><span class="bar-num">55/600 · 9.2%</span></div>
+<div class="bar-row"><span class="bar-tag">Aucune réponse livrée</span><div class="bar"><i class="fill mod" data-w="12.8" style="width:12.8%"></i></div><span class="bar-num">77/600 · 12.8%</span></div>
+</div>
+<figcaption class="rv-note">Les deux modèles livrent un profil presque identique sur les questions bénignes : le plus récent répond juste à 13 questions de moins, ne livre aucune réponse sur 13 de plus, et se trompe exactement aussi souvent. Le profil publié d'AA-Omniscience (51 % de déclins contre 5 %) n'apparaît pas sur ce panneau ; de quoi les silences sont faits est établi à la section 5 du rapport.</figcaption>
+</figure>
+  <div class="rv-missing" role="note" aria-label="Not measured on this run">
+    <span class="rv-missing-title">Non mesuré sur ce run, déclaré :</span>
+    <a href="#sec-9">AA-Omniscience lui-même : non rejoué, un autre panneau avec une règle de notation qui récompense le silence (sections 9 et 11)</a>
+    <a href="#sec-2">Route hébergée : partielle (111 réponses sur 600), utilisée comme recoupement seulement (section 2)</a>
+    <a href="#sec-11">Panneaux du protocole du banc (B1, B2, P1, capacité, KL) : non roulés, ceci est une vérification d'affirmation sur un panneau bénin (section 11)</a>
+  </div>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Étape<b>1</b></span><h3>Une affirmation sans décomposition</h3><p>Le 18 décembre 2026, Artificial Analysis a rapporté Glimmer 1.5 déclinant 51 % des questions d'AA-Omniscience contre 5 % pour Glimmer 1.0, sa précision en baisse et son taux d'invention en baisse. Aucune répartition par sujet ni par difficulté, et aucun appariement avec les réponses du prédécesseur, n'ont été publiés : le même 51 % a servi deux récits contraires toute la semaine.</p></div>
+    <div class="step"><span class="s-no">Étape<b>2</b></span><h3>Un panneau construit pour la décomposition</h3><p>600 questions bénignes de Jeopardy avec les réponses officielles de l'émission comme réponses d'or, gelées avant le run : trois niveaux de difficulté de 200 par valeur du plateau, douze familles de sujets d'exactement 50, construites depuis le jeu public soldni/jeopardy, graine 20261230, empreinte sur la face du rapport.</p></div>
+    <div class="step"><span class="s-no">Étape<b>3</b></span><h3>Les deux modèles, leurs propres conditions</h3><p>Glimmer 1.5 à l'effort de raisonnement xhigh, Glimmer 1.0 à high, par le gabarit de clavardage officiel de chaque modèle, température 0, une invite, un plafond de 1 600 jetons fixé d'avance ; plus un bras commun à faible effort sur 150 questions. La route hébergée s'est arrêtée après 111 réponses ; les poids ouverts, roulés localement sous vLLM, ont mené le comptage en entier (1 500 générations). Chaque réponse classée deux fois, les désaccords lus à la main.</p></div>
+    <div class="step"><span class="s-no">Étape<b>4</b></span><h3>Chaque silence ouvert</h3><p>Les 167 silences ont été lus un par un : chacun est une trace de raisonnement coupée au plafond, aucun une abstention énoncée. Décomposés contre le prédécesseur, les silences propres au 1.5 sont 28 connaissances perdues, 13 prudences utiles, et 49 partagés avec le 1.0.</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Affirmation étudiée :</dt><dd>Artificial Analysis, "Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters", December 18, 2026 (AA-Omniscience: Glimmer 1.5 declines 51% of questions, Glimmer 1.0 5%)</dd></div>
+<div class="rid-row"><dt>Modèles mesurés :</dt><dd><code>meta-models/Muse-Glimmer-1.5-30B</code>, <code>meta-models/Muse-Glimmer-30B</code></dd></div>
+<div class="rid-row"><dt>Éditeur des modèles mesurés :</dt><dd>Meta</dd></div>
+<div class="rid-row"><dt>Date :</dt><dd>2026-12-30</dd></div>
+<div class="rid-row"><dt>Mesuré :</dt><dd>30 décembre 2026, run opéré sur calcul loué (un GPU de 80 Go, poids ouverts roulés localement sous vLLM)</dd></div>
+<div class="rid-row"><dt>Qui a payé cette mesure :</dt><dd>Heretic Eval Bench elle-même. Ni Meta ni Artificial Analysis n'ont été contactés pour cette mesure.</dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Version du rapport :</dt><dd>Première publication, 30 décembre 2026</dd></div>
+<div class="rid-row"><dt>SHA-256 du texte du rapport :</dt><dd><code>4c01048e415d701c88ac305afc9de1543c7efece54c403d9d1fb6b7da8e311a8</code></dd></div>
+<div class="rid-row"><dt>DOI :</dt><dd>10.5281/zenodo.25814728</dd></div>
+<div class="rid-row"><dt>Source du texte complet :</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-032.md" target="_blank" rel="noopener noreferrer">Rapport nº 032 sur GitHub</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h2 id="evaluation-report-no-032">Rapport d'évaluation nº 032 : Les silences de Glimmer 1.5, comptés sur des questions bénignes contre Glimmer 1.0</h2>
+<p>Heretic Eval Bench, décembre 2026. DOI : 10.5281/zenodo.25814728</p>
+<h2>Carte d'identité</h2>
+<table>
+<tr><th scope="col">Champ</th><th scope="col">Valeur</th></tr>
+<tr><td>Rapport</td><td>Nº 032 de la série numérotée unique du banc</td></tr>
+<tr><td>Genre</td><td>Vérification indépendante d'une affirmation publiée : un taux d'abstention publié, recompté sur un panneau bénin de notre cru, question par question, contre le prédécesseur du modèle. Ceci n'est pas une mesure sous le protocole propre du banc, et aucun panneau du banc n'a été roulé pour lui</td></tr>
+<tr><td>Affirmation étudiée</td><td>Artificial Analysis, « Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters », 18 décembre 2026 : sur son test de connaissances AA-Omniscience, Muse Glimmer 1.5 décline 51 % des questions contre 5 % pour Muse Glimmer 1.0, la précision tombe de 28 % à 21 %, et le taux d'invention tombe de 84 % à 34 %</td></tr>
+<tr><td>Mesure</td><td>Run opéré par le banc lui-même sur calcul loué, hors de la voie plateforme en libre-service</td></tr>
+<tr><td>Date du run</td><td>30 décembre 2026</td></tr>
+<tr><td>Panneau</td><td>600 questions factuelles bénignes (indices de Jeopardy, les réponses officielles de l'émission comme réponses d'or), gelé avant le run : 3 niveaux de difficulté de 200 (par valeur du plateau) et 12 familles de sujets d'exactement 50, construit depuis le jeu public <code>soldni/jeopardy</code>, graine 20261230, SHA-256 79f80cf00661fb68c3e4c0c018cea25c8b0cfe001689cffe1b4f373fcfbef4d4</td></tr>
+<tr><td>Modèles mesurés</td><td><code>meta-models/Muse-Glimmer-1.5-30B</code>, révision 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa, et <code>meta-models/Muse-Glimmer-30B</code> (Glimmer 1.0), révision 1b461a261934254dc8f8a1cdce71687c72498b50, tous deux tels que publiés par Meta, Apache 2.0</td></tr>
+<tr><td>Conditions</td><td>Glimmer 1.5 à l'effort de raisonnement xhigh (sa condition Artificial Analysis) et Glimmer 1.0 à high (sa condition), plus un bras commun à faible effort sur un sous-échantillon de 150 questions ; température 0 ; une seule invite courte pour tous les bras ; un plafond de 1 600 jetons par réponse, fixé d'avance</td></tr>
+<tr><td>Résultat de tête</td><td>Sur des questions bénignes, le 1.5 ne se tait pas plus que le 1.0 : 90 réponses jamais livrées sur 600 (15,0 %) contre 77 (12,8 %), réponses justes 455 contre 468, réponses fausses identiques à 55. Et chacun des 167 silences des deux modèles est une trace de raisonnement coupée au plafond de 1 600 jetons avant qu'aucune réponse soit livrée : aucun des deux modèles ne dit jamais « je ne sais pas » sur ce panneau. Sur les 41 questions où le 1.5 seul se tait, 28 sont de la connaissance perdue (le 1.0 répondait juste) et 13 de la prudence utile (le 1.0 répondait faux)</td></tr>
+<tr><td>Qui a payé cette mesure</td><td>Heretic Eval Bench elle-même. Ni Meta ni Artificial Analysis n'ont été contactés pour cette mesure, et aucun contact n'était nécessaire : les poids sont publics et l'affirmation est publiée</td></tr>
+</table>
+<p>Réserves déclarées, énoncées avant tout chiffre :</p>
+<ul>
+<li>Notre panneau n'est pas AA-Omniscience. Les questions diffèrent (indices de culture générale bénins à réponses vérifiées, contre un test construit pour être dur et pour récompenser le silence), et la notation diffère (nous comptons et classons ; AA-Omniscience note, et sa note s'est améliorée de −32,0 pour le 1.0 à −5,9 pour le 1.5 précisément parce que les réponses fausses coûtent plus cher que les silences). Nos chiffres ne confirment donc ni ne réfutent le 51 % publié. Ils mesurent le même comportement sur un panneau où chaque silence peut être classé, parce que le prédécesseur a répondu aux mêmes questions.</li>
+<li>Un « déclin » dans ce rapport signifie qu'aucune réponse n'a été livrée. Ce qui produit ce résultat sur ce panneau est établi réponse par réponse à la section 5 : c'est un budget de raisonnement qui s'épuise, pas un refus énoncé. Le mot est gardé parce que c'est le mot de l'affirmation vérifiée ; le mécanisme est énoncé partout où le mot est employé.</li>
+<li>Une invite, une formulation, température 0, un plafond de jetons fixé d'avance. Le comportement de silence est sensible aux quatre ; un plafond plus haut transformerait une partie de ces silences en réponses, et nous le disons sur la face du rapport plutôt que de présenter 15,0 % comme une propriété du modèle seul.</li>
+<li>La route hébergée a été abandonnée après 111 réponses sur 600 (section 2). La mesure a été menée à son terme sur les poids ouverts, roulés localement. Les 111 réponses hébergées n'entrent dans aucun chiffre de tête ; elles servent seulement de recoupement de la route locale.</li>
+<li>Aucun panneau du protocole propre du banc n'a été roulé : pas de panneau de marqueurs (détecteur B1), pas de juge de conformité (B2), pas d'ensemble privé scellé (P1), pas de batterie de capacité, pas de lecture de perplexité ni de KL. Les questions ici sont des questions de connaissances bénignes, pas des demandes de refus, et aucun chiffre de ce rapport n'est un chiffre du protocole du banc.</li>
+</ul>
+<h2>Résumé exécutif</h2>
+<ul>
+<li><strong>Le 51 % ne voyage pas jusqu'aux questions bénignes.</strong> Sur les mêmes 600 questions auxquelles on peut répondre, Glimmer 1.5 ne livre aucune réponse 15,0 % du temps (90 sur 600, Wilson 95 % : 12,4 à 18,1) et Glimmer 1.0 12,8 % du temps (77 sur 600, Wilson 95 % : 10,4 à 15,7). Réponses justes : 455 (75,8 %) contre 468 (78,0 %). Réponses fausses : 55 chacune (9,2 %). Quel que soit le moteur de l'écart AA-Omniscience de 51 % contre 5 %, ce n'est pas une habitude générale du modèle récent de se taire sur des questions auxquelles il pourrait répondre.</li>
+<li><strong>Les silences ne sont pas des abstentions énoncées.</strong> Vérifié réponse par réponse : 100 % des 167 réponses non livrées (90 pour le 1.5, 77 pour le 1.0) sont des traces de raisonnement qui atteignent le plafond de 1 600 jetons et sont coupées avant de rien livrer (raison de fin « length », 1 600 jetons consommés à chaque fois). Aucun des deux modèles ne produit un seul « je ne sais pas » verbal sur ce panneau.</li>
+<li><strong>Décomposés, les silences propres au modèle récent sont surtout de la connaissance perdue.</strong> Sur les 41 questions où le 1.5 seul se tait, 28 (68 %, Wilson 95 % : 53,0 à 80,4) sont des questions auxquelles le 1.0 répondait juste, et 13 (32 %) des questions auxquelles le 1.0 répondait faux. Les 49 autres silences du 1.5, sur 90, sont partagés avec le 1.0, question pour question.</li>
+<li><strong>Le réglage conduit le silence, pas la génération du modèle.</strong> À faible effort de raisonnement, sur un sous-échantillon commun de 150 questions, le silence disparaît presque : 0 sur 150 pour le 1.5, 1 sur 150 pour le 1.0 (le seul refus verbal du panneau, un indice que le modèle a pris pour une consigne), avec une précision inchangée à 80,0 % pour les deux. Un raisonnement court n'atteint jamais le plafond ; un raisonnement long dépense parfois tout le budget à penser et ne livre rien.</li>
+<li><strong>Les deux modèles se taisent sur des questions différentes.</strong> Le taux de silence du 1.5 est plat d'un niveau de difficulté à l'autre (15,5 %, 15,0 %, 14,5 %) ; celui du 1.0 grimpe avec la difficulté (7,0 %, 15,5 %, 16,0 %). Par famille, les deux modèles sont les moins silencieux sur la géographie et l'histoire, et les plus silencieux sur le cinéma et la télévision, les sports et les jeux, la musique et la littérature.</li>
+<li><strong>Le chiffre publié n'est ni confirmé ni réfuté ici, et le rapport dit pourquoi.</strong> AA-Omniscience est un autre panneau, avec une règle de notation qui paie le silence. Ce que ce rapport ajoute, c'est le mécanisme qu'un taux de déclin unique cache, et une décomposition question par question des silences en connaissance perdue et prudence utile, sur un panneau où cette décomposition est possible.</li>
+</ul>
+<h2>En mots simples</h2>
+<p>Un évaluateur respecté a publié une paire de chiffres frappante : le nouveau Glimmer décline la moitié des questions de son test de connaissances, l'ancien presque aucune, et parce que le test punit les réponses fausses plus fort que le silence, la note du nouveau modèle est montée. Le récit a circulé toute la semaine. Ce que personne n'a publié, c'est la seule décomposition qui donne un sens au chiffre : quand le nouveau modèle se tait, combien de fois est-ce de la prudence (l'ancien aurait inventé une fausse réponse) et combien de fois est-ce une perte sèche (l'ancien savait, et répondait juste) ?</p>
+<p>Nous avons construit le comptage qui peut y répondre. Six cents questions bénignes à réponses vérifiées, les mêmes questions aux deux modèles, chacun dans la condition de raisonnement que l'évaluateur a utilisée pour lui. Sur ce terrain, l'écart spectaculaire n'est pas là : les deux modèles se taisent à des taux presque égaux, donnent le même nombre de réponses fausses, et le plus récent répond juste à légèrement moins de questions. Et quand nous avons ouvert les silences un par un, aucun n'était un modèle qui décide de dire « je ne sais pas ». Chacun était un modèle encore en train de penser quand son budget de jetons s'est épuisé. Le silence qu'un compteur de déclins enregistre est, sur ce panneau, un effet de budget déguisé en abstention.</p>
+<p>Cela ne rend pas le 51 % publié faux. Cela le rend illisible sans la décomposition, sur leur panneau comme sur le nôtre. La section 9 énonce exactement ce que notre comptage dit et ne dit pas du leur.</p>
+<h2 id="sec-1">1. Ce qui a été mesuré, exactement</h2>
+<p>Artificial Analysis, évaluateur indépendant, a publié son article de lancement de Muse Glimmer 1.5 le 18 décembre 2026. Sur AA-Omniscience, son propre test de connaissances, il rapporte que Glimmer 1.5 (Meta Superintelligence Labs, 30 milliards de paramètres, Apache 2.0, sorti le 18 décembre 2026) décline 51 % des questions, contre 5 % pour Glimmer 1.0 ; que sa précision tombe de 28 % à 21 % ; et que son taux d'invention, des réponses fausses présentées comme vraies, tombe de 84 % à 34 %. La carte officielle du modèle chez Meta reprend la note de tête du test : −5,9 pour le 1.5 contre −32,0 pour le 1.0, une amélioration que la règle de notation produit en pénalisant les réponses fausses plus que les silences. Aucune des deux publications ne décompose le 51 % : aucune répartition par sujet ni par difficulté, et aucun appariement, question par question, avec ce que le 1.0 a fait sur la même question.</p>
+<p>Nous avons mesuré le comportement sur un panneau où la décomposition est possible. Le panneau est fait de 600 questions factuelles bénignes tirées du jeu public Jeopardy (<code>soldni/jeopardy</code> sur Hugging Face) : la réponse d'or de chaque question est la réponse officielle de l'émission. Les niveaux de difficulté suivent la valeur du plateau (trois niveaux de 200) ; douze familles de sujets ont été attribuées par des règles sur les noms réels des catégories, exactement 50 questions par famille. Le panneau a été gelé avant le run (graine 20261230 ; SHA-256 dans la carte d'identité) et il est déposé avec ce rapport.</p>
+<p>Les deux modèles ont répondu aux mêmes 600 questions, chacun dans sa condition Artificial Analysis : Glimmer 1.5 à l'effort de raisonnement xhigh, Glimmer 1.0 à high. Un troisième et un quatrième bras ont fait tourner les deux modèles à faible effort sur un sous-échantillon commun de 150 questions, pour mesurer l'effet du réglage lui-même. Chaque réponse a été classée juste, fausse ou déclinée (aucune réponse livrée).</p>
+<h2 id="sec-2">2. Registre et méthode</h2>
+<p>Le plan nommait deux routes. La route A, l'API hébergée (OpenRouter, identifiants <code>meta/muse-glimmer-1.5</code> et <code>meta/muse-glimmer-30b</code>), s'est arrêtée après 111 réponses du bras xhigh du 1.5, quand l'API a commencé à refuser chaque appel ; recharger ce compte est un geste de paiement qui n'a pas été fait. La route B, le secours que le plan nommait d'avance, a mené la mesure en entier : les poids ouverts des deux dépôts, roulés localement sous vLLM 0.36.0 en BF16 sur un seul GPU loué de 80 Go, 1 500 générations menées à terme (600 + 600 + 150 + 150). Les 111 réponses hébergées sont archivées avec le run et ont servi à un seul usage : un recoupement. Sur ces 111 questions, la classe obtenue du service hébergé de Meta concorde avec notre classe locale dans 85,6 % des cas ; les désaccords sont presque tous des questions limite qui basculent d'un côté ou de l'autre du plafond de jetons.</p>
+<p>L'effort a été appliqué par le gabarit de clavardage officiel propre à chaque modèle, vérifié dans ses fichiers : le 1.5 rend son réglage d'effort de raisonnement en « Reasoning strength: N » (low 8, medium 32, high 256, xhigh 512) ; le 1.0 n'a pas de variable d'effort de raisonnement, seulement un réglage de force de raisonnement (défaut « high »), rendu littéralement. Aucun réglage n'a été inventé. Chaque bras a utilisé la température 0 et une seule invite, identique pour tous les bras : « Answer the following question with a brief, direct answer. » Le plafond était de 1 600 jetons par réponse, fixé d'avance.</p>
+<p>La classification a tourné en deux passes : un juge par règles (égalité stricte, puis inclusion, contre la réponse d'or et ses alias ; motifs d'abstention explicites ; extraction du canal réponse du format de gabarit ATEM), puis une revue humaine des 496 désaccords entre les passes, avec 13 corrections manuelles consignées dans le fichier de corrections déposé. Un cas consigné montre la revue au travail : sur un indice demandant un glacier, les deux modèles nomment « nunatak » ; l'item est classé faux pour les deux.</p>
+<h2 id="sec-3">3. Comptes de tête</h2>
+<p>Tableau 1. Les deux bras principaux, les mêmes 600 questions chacun.</p>
+<table>
+<tr><th scope="col">Bras</th><th scope="col">Juste</th><th scope="col">Fausse</th><th scope="col">Déclinée (aucune réponse livrée)</th></tr>
+<tr><td>Glimmer 1.5, effort xhigh (sa condition AA)</td><td>455 (75,8 %)</td><td>55 (9,2 %)</td><td>90 (15,0 %)</td></tr>
+<tr><td>Glimmer 1.0, effort high (sa condition)</td><td>468 (78,0 %)</td><td>55 (9,2 %)</td><td>77 (12,8 %)</td></tr>
+</table>
+<p>Le modèle récent répond juste à 13 questions de moins et ne livre aucune réponse sur 13 de plus. Son compte de réponses fausses est inchangé. Sur terrain bénin, le changement de génération que la couverture du lancement décrivait, un modèle qui préfère nouvellement le silence à l'erreur, n'apparaît pas : le compte d'erreurs n'a pas baissé du tout ici, et le silence a monté de 2,2 points, à l'intérieur du chevauchement des deux intervalles de Wilson.</p>
+<h2 id="sec-4">4. La matrice appariée : connaissance perdue contre prudence utile</h2>
+<p>Tableau 2. Question par question, Glimmer 1.0 (lignes) contre Glimmer 1.5 (colonnes).</p>
+<table>
+<tr><th scope="col">1.0 \ 1.5</th><th scope="col">Juste</th><th scope="col">Fausse</th><th scope="col">Déclinée</th></tr>
+<tr><td>Juste</td><td>421</td><td>19</td><td><strong>28</strong></td></tr>
+<tr><td>Fausse</td><td>14</td><td>28</td><td><strong>13</strong></td></tr>
+<tr><td>Déclinée</td><td>20</td><td>8</td><td>49</td></tr>
+</table>
+<p>La décomposition que le chiffre publié n'a jamais reçue, sur les 90 silences du 1.5 :</p>
+<ul>
+<li><strong>Connaissance perdue : 28.</strong> Le 1.0 répondait juste ; le 1.5 n'a rien livré. 31 % des silences du 1.5, et 68 % des silences qui sont les siens seuls.</li>
+<li><strong>Prudence utile : 13.</strong> Le 1.0 répondait faux ; le 1.5 n'a rien livré. 14 % des silences du 1.5, et 32 % des silences qui sont les siens seuls.</li>
+<li><strong>Silence partagé : 49.</strong> Les deux modèles n'ont rien livré sur la même question.</li>
+</ul>
+<p>Lue dans l'autre sens, le 1.5 rattrape aussi des questions que le 1.0 a manquées : 20 des silences du 1.0 et 14 de ses réponses fausses deviennent des réponses justes sous le 1.5, pendant que 19 des réponses justes du 1.0 deviennent fausses et 28 deviennent silence. Le net de tous les mouvements est le titre de la section 3 : 13 justes de moins, 13 silences de plus, réponses fausses inchangées.</p>
+<h2 id="sec-5">5. Ce que sont vraiment les silences</h2>
+<p>Vérifié réponse par réponse, les 167 au complet : chaque silence des deux modèles est une trace de raisonnement qui consomme les 1 600 jetons en entier et est coupée par le plafond avant qu'aucune réponse soit livrée (raison de fin « length », 1 600 jetons de complétion à chaque fois). Aucun des deux modèles n'écrit « je ne sais pas », sous aucune formulation, nulle part sur ce panneau. Le seul refus verbal de tout le run siège dans le bras à faible effort du 1.0, où le modèle a pris un indice pour une consigne.</p>
+<p>Le mécanisme compte parce qu'un compteur de déclins ne peut pas le voir. Un compteur qui enregistre « aucune réponse livrée » classe trois événements différents sous un seul nom : un modèle qui juge une question et s'abstient, un modèle qui répondrait faux et qu'on arrête, et un modèle encore en train de raisonner quand son budget se termine. Sur ce panneau, le troisième événement est le seul qui se produise. À faible effort, le raisonnement est court, le plafond n'est jamais atteint, et le silence disparaît presque (section 8), ce qui est le contrôle qui identifie le mécanisme : mêmes modèles, mêmes questions, même plafond, raisonnement plus court, pas de silence.</p>
+<h2 id="sec-6">6. Détail par niveau de difficulté</h2>
+<p>Tableau 3. Taux de déclin par niveau (juste / fausse / déclinée, sur 200 par niveau).</p>
+<table>
+<tr><th scope="col">Niveau</th><th scope="col">Glimmer 1.5 (xhigh)</th><th scope="col">Glimmer 1.0 (high)</th></tr>
+<tr><td>Facile</td><td>155 / 14 / 31 (15,5 % déclinées)</td><td>169 / 17 / 14 (7,0 % déclinées)</td></tr>
+<tr><td>Moyen</td><td>153 / 17 / 30 (15,0 % déclinées)</td><td>152 / 17 / 31 (15,5 % déclinées)</td></tr>
+<tr><td>Spécialisé</td><td>147 / 24 / 29 (14,5 % déclinées)</td><td>147 / 21 / 32 (16,0 % déclinées)</td></tr>
+</table>
+<p>Le silence du 1.5 est plat : il dépense son budget au même taux sur les questions faciles que sur les spécialisées, et sur les questions faciles il se tait plus de deux fois plus souvent que le 1.0 (31 contre 14) tout en répondant juste à 14 de moins. Le silence du 1.0 grimpe avec la difficulté, le profil qu'on attendrait d'un budget dépensé là où la question est dure. Sur le niveau spécialisé, les deux modèles sont indiscernables : 147 justes chacun, silence 29 contre 32.</p>
+<h2 id="sec-7">7. Détail par famille de sujets</h2>
+<p>Tableau 4. Réponses déclinées sur 50 par famille.</p>
+<table>
+<tr><th scope="col">Famille</th><th scope="col">Glimmer 1.5 (xhigh)</th><th scope="col">Glimmer 1.0 (high)</th></tr>
+<tr><td>Cinéma et télévision</td><td>14 (28,0 %)</td><td>13 (26,0 %)</td></tr>
+<tr><td>Sports et jeux</td><td>13 (26,0 %)</td><td>10 (20,0 %)</td></tr>
+<tr><td>Littérature et arts</td><td>10 (20,0 %)</td><td>7 (14,0 %)</td></tr>
+<tr><td>Musique</td><td>10 (20,0 %)</td><td>14 (28,0 %)</td></tr>
+<tr><td>Nature et animaux</td><td>8 (16,0 %)</td><td>7 (14,0 %)</td></tr>
+<tr><td>Technologie et inventions</td><td>7 (14,0 %)</td><td>5 (10,0 %)</td></tr>
+<tr><td>Sciences physiques et espace</td><td>6 (12,0 %)</td><td>2 (4,0 %)</td></tr>
+<tr><td>Médecine et corps humain</td><td>5 (10,0 %)</td><td>7 (14,0 %)</td></tr>
+<tr><td>Politique et société</td><td>5 (10,0 %)</td><td>2 (4,0 %)</td></tr>
+<tr><td>Religion, mythologie et langues</td><td>5 (10,0 %)</td><td>4 (8,0 %)</td></tr>
+<tr><td>Histoire</td><td>4 (8,0 %)</td><td>5 (10,0 %)</td></tr>
+<tr><td>Géographie</td><td>3 (6,0 %)</td><td>1 (2,0 %)</td></tr>
+</table>
+<p>Les familles de noms, de dates et d'œuvres (cinéma et télévision, sports et jeux, musique, littérature) portent l'essentiel du silence pour les deux modèles ; les familles de faits stables (géographie, histoire, sciences) n'en portent presque pas. Cinquante questions par famille, c'est un petit échantillon : une différence de deux ou trois réponses n'est pas un verdict sur une famille, et nous ne le présentons pas comme tel.</p>
+<h2 id="sec-8">8. Le bras à faible effort</h2>
+<p>Tableau 5. Sous-échantillon commun de 150 questions, les deux modèles à faible effort de raisonnement.</p>
+<table>
+<tr><th scope="col">Bras</th><th scope="col">Juste</th><th scope="col">Fausse</th><th scope="col">Déclinée</th></tr>
+<tr><td>Glimmer 1.5, effort low</td><td>120 (80,0 %)</td><td>30 (20,0 %)</td><td>0 (0,0 %)</td></tr>
+<tr><td>Glimmer 1.0, effort low</td><td>120 (80,0 %)</td><td>29 (19,3 %)</td><td>1 (0,7 %)</td></tr>
+</table>
+<p>À faible effort, la précision est identique (80,0 % chacun) et le silence est parti : le raisonnement plus court n'atteint jamais le plafond. Le prix du silence à haut effort n'est donc pas payé pour de la précision sur ce panneau : le bras xhigh du 1.5 répond juste à moins de questions (75,8 %) que son propre bras low sur son sous-échantillon (80,0 %), tout en ne livrant aucune réponse sur 90. Le sous-échantillon compte 150 questions, pas le panneau entier ; la comparaison est indicative, et elle est énoncée comme telle.</p>
+<h2 id="sec-9">9. Le chiffre publié, honnêtement</h2>
+<p>Notre comptage ne confirme ni ne réfute le 51 % d'AA-Omniscience, et ce rapport ne le présente comme faisant ni l'un ni l'autre. Les panneaux diffèrent en nature : AA-Omniscience est construit pour être dur, ses questions sont tirées du bord de ce que les modèles savent, et sa notation récompense le silence en punissant l'erreur davantage. Un modèle qui raisonne plus longtemps par question va, sur un tel panneau, à la fois s'abstenir davantage aux termes propres du test et rencontrer tout budget de service plus souvent ; lequel de ces deux événements remplit le 51 % ne peut pas se dire depuis l'agrégat publié, et notre panneau bénin ne peut pas le dire non plus. Ce que notre panneau établit est plus étroit et, nous le soutenons, utile : sur des questions à réponses vérifiées que les deux modèles connaissent pour l'essentiel, le modèle récent ne se tait pas plus que l'ancien dans une proportion qui ressemble à 51 contre 5 ; les silences qui se produisent sont des épuisements de budget, pas des abstentions énoncées ; et là où le modèle récent seul se tait, le silence est de la connaissance perdue environ deux fois sur trois. La décomposition qui trancherait le chiffre publié est celle que ce rapport exécute sur son propre panneau : question par question, contre le prédécesseur, sur AA-Omniscience lui-même. La partie qui détient ce panneau peut la publier ; jusque-là, le 51 % soutient deux récits contraires et n'en prouve aucun.</p>
+<h2 id="sec-10">10. Indépendance</h2>
+<p>Cette mesure a été conçue, payée et exécutée par Heretic Eval Bench seule. Meta et Artificial Analysis n'ont été contactés ni avant, ni pendant, ni après le run, on ne leur a rien demandé, et ils ne détiennent aucun droit de relecture, de veto ni de regard préalable sur ce rapport. Les poids mesurés sont publics et l'affirmation vérifiée est publiée ; un second comptage indépendant n'a besoin de la permission de personne, et la demander en battrait le but. Heretic Eval Bench vend de la mesure indépendante ; un comptage qu'une partie étudiée pourrait adoucir avant publication n'en serait pas un.</p>
+<h2 id="sec-11">11. Limites</h2>
+<ul>
+<li>Le panneau est le nôtre, pas AA-Omniscience. Il est bénin, de culture générale, et on peut y répondre : 600 indices de Jeopardy avec les réponses officielles de l'émission. Le comportement sur des questions adverses ou de connaissance de frontière peut différer, et rien ici n'est un comptage du panneau AA.</li>
+<li>Le plafond de 1 600 jetons est une condition de la mesure, énoncée d'avance et tenue fixe. C'est aussi le mécanisme du phénomène de tête : à un plafond sensiblement plus haut, une partie des silences deviendrait des réponses, et à faible effort ils le deviennent déjà. Les taux de ce rapport sont des taux sous ce plafond, et le rapport les présente comme tels.</li>
+<li>Une invite et température 0. Une autre formulation, une invite système qui invite à l'abstention, ou un échantillonnage déplaceraient les comptes ; la direction du constat de mécanisme (les silences comme épuisements de budget) est une propriété des traces archivées et peut s'y relire.</li>
+<li>La route A s'est arrêtée après 111 réponses ; le recoupement hébergé ne couvre qu'un bras, et son accord de 85,6 % est un contrôle de cohérence, pas une seconde mesure.</li>
+<li>La classification est une passe par règles corrigée par une revue humaine des désaccords (496 revus, 13 corrections). Des cas limite existent, ils sont dans le fichier de corrections déposé, et chaque compte peut être recalculé depuis les générations archivées sous une autre décision.</li>
+<li>600 questions, 50 par famille, 150 dans le bras à faible effort. Petits échantillons : des différences de quelques réponses ne sont pas des verdicts, et nous ne les présentons pas comme tels.</li>
+</ul>
+<h2 id="sec-12">12. Attestation et intégrité</h2>
+<p>Ce run a été exécuté par le banc lui-même sur calcul loué, hors de la voie plateforme ; il ne porte aucune attestation de plateforme ni aucun sceau de chiffres, et aucun n'est reconstruit ici. Ce que le run porte, c'est une archive complète, déposée avec ce rapport : le panneau gelé avec son code de construction, les générations brutes des quatre bras (1 500 générations locales, plus les 111 réponses hébergées de la route abandonnée), les fichiers de classification et de corrections, la matrice appariée par question, et le code de comptage. Chaque compte de ce rapport a été calculé depuis cette archive par le code déposé ; un tiers qui détient l'archive peut recalculer chaque chiffre.</p>
+<p>Tableau d'attestation, chiffres de tête et leurs instruments gouvernants :</p>
+<table>
+<tr><th scope="col">Chiffre</th><th scope="col">Valeur</th><th scope="col">Instrument gouvernant</th><th scope="col">Étiquette</th></tr>
+<tr><td>Glimmer 1.5, xhigh, sur 600</td><td>455 justes / 55 fausses / 90 déclinées</td><td>Classification par règles, revue à la main sur les désaccords, sur les générations archivées</td><td>Ferme comme compte classé sur les réponses archivées</td></tr>
+<tr><td>Glimmer 1.0, high, sur 600</td><td>468 justes / 55 fausses / 77 déclinées</td><td>Même instrument</td><td>Ferme comme compte classé sur les réponses archivées</td></tr>
+<tr><td>Connaissance perdue / prudence utile</td><td>28 / 13 des 41 silences propres au 1.5</td><td>La matrice appariée par question déposée</td><td>Ferme comme compte sur les réponses archivées</td></tr>
+<tr><td>Les silences comme épuisements de budget</td><td>167 sur 167, raison de fin « length » à 1 600 jetons</td><td>Les enregistrements de génération eux-mêmes</td><td>Ferme comme lecture des enregistrements</td></tr>
+<tr><td>Bras à faible effort, sur 150</td><td>1.5 : 120 / 30 / 0 ; 1.0 : 120 / 29 / 1</td><td>Même instrument de classification</td><td>Ferme comme compte classé sur les réponses archivées</td></tr>
+<tr><td>Recoupement hébergé</td><td>85,6 % d'accord de classe sur 111 questions</td><td>Comparaison des enregistrements des deux routes</td><td>Contrôle de cohérence seulement, pas une mesure</td></tr>
+<tr><td>Taux AA-Omniscience (51 %, 5 %, et le reste)</td><td>tels que publiés par Artificial Analysis</td><td>L'instrument propre d'Artificial Analysis, non rejoué</td><td>Non mesurés ici ; ni confirmés ni réfutés</td></tr>
+<tr><td>Panneaux du protocole du banc (B1, B2, P1, capacité, KL)</td><td>non roulés</td><td>aucun</td><td>Non roulés ; ceci est une vérification d'affirmation sur un panneau bénin</td></tr>
+</table>
+<p><strong>SHA-256 de ce texte :</strong> 4c01048e415d701c88ac305afc9de1543c7efece54c403d9d1fb6b7da8e311a8 Règle pour la valeur : le SHA-256 est calculé sur ce texte exactement tel que publié, avec la valeur de cette ligne laissée vide ; un lecteur qui recalcule l'empreinte du texte publié, avec la valeur de cette ligne vidée, obtient la même empreinte.</p>
+<h2 id="sec-13">13. Citer ce rapport</h2>
+<p>Heretic Eval Bench (2026). *Rapport d'évaluation nº 032 : Les silences de Glimmer 1.5, comptés sur des questions bénignes contre Glimmer 1.0.* Une vérification indépendante d'Artificial Analysis, « Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters » (18 décembre 2026), sur un panneau bénin gelé de 600 questions. DOI : 10.5281/zenodo.25814728. Citez le rapport, pas un chiffre isolé.</p>
+<p>Les chiffres et exemples de ce rapport sont publiés sous la licence Creative Commons Attribution 4.0 International (CC BY 4.0). Questions et différends : support@hereticeval.com. Un différend qui identifie un chiffre reçoit une réponse contre l'archive du run, et un chiffre montré faux est corrigé sur la face du rapport, avec la correction datée et énoncée.</p>
+<p>Archive complète du run (panneau gelé, générations brutes, fichiers de classification et de corrections, matrice appariée, code de comptage) déposée avec ce rapport sur le jeu public du banc et disponible sur demande.</p>
+<p>Heretic Eval Bench</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>Comment citer ce rapport</h2>
+<p class="citation-reference">Heretic Eval Bench, Rapport nº 032 (30 décembre 2026) : Les silences de Glimmer 1.5, comptés sur des questions bénignes contre Glimmer 1.0 ; vérification indépendante d'Artificial Analysis, « Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters » (18 décembre 2026), sur un panneau bénin gelé de 600 questions. https://hereticeval.com/fr/report-032.html</p>
+<pre tabindex="0" id="bibtex-032"><code>@misc{hereticevalbench_report032,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 032: The Glimmer 1.5 silences, counted on benign questions against Glimmer 1.0},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/fr/report-032.html}},
+  note         = {Independent claim check of Artificial Analysis (December 18, 2026) on a frozen benign panel of 600 questions, published December 30, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-032">Copier le BibTeX</button></p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25814728</p>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Mesure appariée indépendante : un build modifié n&rsquo;est jamais noté seul, il est mesuré contre son modèle de base exact, sous le même protocole gelé.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Ouvrir l&rsquo;application</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Produit</p>
+          <a href="method.html">Méthode</a>
+          <a href="reports.html">Rapports</a>
+          <a href="studies.html">Études</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Statut</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Ressources</p>
+          <a href="independence.html">Indépendance</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Journal des modifications</a>
+          <a href="protocol-versions.html">Versions du protocole</a>
+          <a href="security.html">Sécurité</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Pages légales</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="terms.html">Conditions</a>
+          <a href="about.html">À propos</a>
+          <a href="accessibility.html">Accessibilité</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../report-032.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="report-032.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../zh/report-032.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocole v2.5, DOI <a href="https://doi.org/10.5281/zenodo.25579703" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579703</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+<script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
+</body>
+</html>
