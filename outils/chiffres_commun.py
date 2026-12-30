@@ -320,6 +320,8 @@ def _alternance(mots, capitale=False):
 _ALTERN_EN = _alternance(_MOTS_EN)
 _ALTERN_EN_CAP = _alternance(_MOTS_EN, capitale=True)
 _ALTERN_FR = _alternance(_MOTS_FR)
+_ALTERN_FR_CAP = _alternance(_MOTS_FR, capitale=True)
+_ALTERN_ZH = _alternance(_MOTS_ZH)
 _MOIS_EN = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 
 
@@ -333,6 +335,11 @@ def _serie_mot(g, _c):
 
 def _serie_mot_fr(g, _c):
     return mot_fr(g["SERIE"])
+
+
+def _serie_mot_fr_cap(g, _c):
+    m = mot_fr(g["SERIE"])
+    return m[:1].upper() + m[1:]
 
 
 def _plage_serie(g, _c):
@@ -968,6 +975,107 @@ REGLES = [
     ("docs/zh/reports.html",
      r'(<div class="value"><em data-count=")(\d+)(">)(\d+)(</em></div>\s*<div class="label">已交付的付费私人报告（仅计数，不含结果）</div>)',
      _selection_g3),
+    # Lot miroirs du 30 decembre 2026 (SITE-229 a SITE-234) : les
+    # emplacements miroirs ci-dessous n'etaient gouvernes que pour
+    # l'anglais ; a chaque publication, les miroirs restaient a la
+    # valeur precedente (compteurs en toutes lettres figes a 29
+    # rapports apres le rapport 030, perimetres 002 a 029, totaux
+    # de reports.html, statistique des versions gelees des
+    # accueils). Memes grandeurs que l'EN, libelles propres a
+    # chaque langue, comme les regles miroirs du 27 et 28 dec.
+    # method.html et replicate.html miroirs : serie en toutes lettres
+    ("docs/fr/method.html",
+     _ALTERN_FR_CAP + r" rapports publics numérotés",
+     lambda g, c: "%s rapports publics numérotés" % _serie_mot_fr_cap(g, c)),
+    ("docs/fr/replicate.html",
+     _ALTERN_FR_CAP + r" rapports publics numérotés",
+     lambda g, c: "%s rapports publics numérotés" % _serie_mot_fr_cap(g, c)),
+    ("docs/zh/method.html",
+     _ALTERN_ZH + r"份编号公开报告",
+     lambda g, c: "%s份编号公开报告" % mot_zh(g["SERIE"])),
+    ("docs/zh/replicate.html",
+     _ALTERN_ZH + r"份编号的公开报告",
+     lambda g, c: "%s份编号的公开报告" % mot_zh(g["SERIE"])),
+    # services.html ZH : serie en toutes lettres (le mot est dans
+    # un lien, comme l'EN et le FR, deja gouvernes)
+    ("docs/zh/services.html",
+     _ALTERN_ZH + r"份编号公开报告",
+     lambda g, c: "%s份编号公开报告" % mot_zh(g["SERIE"])),
+    # paired-summary.html miroirs : plage des apparies des titres,
+    # metas, donnees structurees, bandeau et h1 (zone bornee au
+    # paragraphe d'introduction, qui porte les plages figees de
+    # provenance), puis compte et plage du paragraphe d'introduction
+    ("docs/fr/paired-summary.html",
+     r"rapports nº 002 à \d+",
+     lambda g, c: "rapports nº 002 à %s" % g["SERIE_MAX"],
+     "<p>Chaque mesure sur ce banc est une paire"),
+    ("docs/fr/paired-summary.html",
+     r"Rapports nº 002 à \d+",
+     lambda g, c: "Rapports nº 002 à %s" % g["SERIE_MAX"],
+     "<p>Chaque mesure sur ce banc est une paire"),
+    ("docs/fr/paired-summary.html",
+     r"des " + _ALTERN_FR + r" rapports publiés, nº 002 à nº \d+",
+     lambda g, c: "des %s rapports publiés, nº 002 à nº %s"
+                  % (mot_fr(g["APPAIRES"]), g["SERIE_MAX"])),
+    ("docs/zh/paired-summary.html",
+     r"第 002 至 \d+ 号报告",
+     lambda g, c: "第 002 至 %s 号报告" % g["SERIE_MAX"],
+     "<p>本基准台的每项测量都是一对"),
+    ("docs/zh/paired-summary.html",
+     _ALTERN_ZH + r"份已发布报告的头条表格，第 002 号到第 \d+ 号",
+     lambda g, c: "%s份已发布报告的头条表格，第 002 号到第 %s 号"
+                  % (mot_zh(g["APPAIRES"]), g["SERIE_MAX"])),
+    # best-uncensored-models.html miroirs : couverture (rapports
+    # apparies), memes formes que les regles EN
+    ("docs/fr/best-uncensored-models.html",
+     r"Covers reports 002 to \d+",
+     lambda g, c: "Covers reports %s" % _plage_appaires(g, c)),
+    ("docs/fr/best-uncensored-models.html",
+     r"Couverture : rapports nº 002 à \d+",
+     lambda g, c: "Couverture : rapports nº 002 à %s" % g["SERIE_MAX"]),
+    ("docs/zh/best-uncensored-models.html",
+     r"覆盖范围：第 002 至 \d+ 号报告",
+     lambda g, c: "覆盖范围：第 002 至 %s 号报告" % g["SERIE_MAX"]),
+    # reports.html miroirs : total public decompose du paragraphe
+    # de la serie soeur, paragraphe Platform Measurements
+    # (registre de l'application decompose), carte du resume
+    # apparie et legende de la figure (plages des apparies)
+    ("docs/fr/reports.html",
+     r"le banc a publié \d+ rapports publics : \d+ rapports numérotés en une seule série",
+     lambda g, c: "le banc a publié %d rapports publics : %d "
+                  "rapports numérotés en une seule série"
+                  % (g["TOTAL_PUBLICS"], g["SERIE"])),
+    ("docs/fr/reports.html",
+     r"contient \d+ entrées publiées : les \d+ rapports officiels du banc qu&rsquo;il porte, plus \d+ mesures propres",
+     lambda g, c: "contient %d entrées publiées : les %d rapports "
+                  "officiels du banc qu&rsquo;il porte, plus %d "
+                  "mesures propres"
+                  % (g["REGISTRE"], g["HISTORIQUES"], g["PLATEFORME"])),
+    ("docs/fr/reports.html",
+     r"Chaque tableau apparié sur une seule page : rapports nº 002 à \d+",
+     lambda g, c: "Chaque tableau apparié sur une seule page : "
+                  "rapports nº 002 à %s" % g["SERIE_MAX"]),
+    ("docs/fr/reports.html",
+     r"Un point par rapport apparié, rapports nº 002 à \d+",
+     lambda g, c: "Un point par rapport apparié, rapports nº 002 "
+                  "à %s" % g["SERIE_MAX"]),
+    ("docs/zh/reports.html",
+     r"共发布了 \d+ 份公开报告：一个单一系列中的 \d+ 份编号报告",
+     lambda g, c: "共发布了 %d 份公开报告：一个单一系中的 %d 份编号报告"
+                  % (g["TOTAL_PUBLICS"], g["SERIE"])),
+    ("docs/zh/reports.html",
+     r"\d+ 条已发布条目：它所携带的 \d+ 份官方基准报告，外加 \d+ 条它自己的测量",
+     lambda g, c: "%d 条已发布条目：它所携带的 %d 份官方基准报告，外加 %d 条它自己的测量"
+                  % (g["REGISTRE"], g["HISTORIQUES"], g["PLATEFORME"])),
+    # accueils miroirs : statistique des versions de protocole
+    # gelees (grandeur PROTOCOLES_GELES, regle EN existante sans
+    # pendant miroir avant ce lot)
+    ("docs/fr/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">Versions du protocole gelées depuis le 2 décembre 2026)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"])),
+    ("docs/zh/index.html",
+     r"<em data-count=\"\d+\">\d+</em>(?=\s*</div>\s*<div class=\"label\">自 2026 年 12 月 2 日起的冻结协议版本)",
+     lambda g, c: "<em data-count=\"%d\">%d</em>" % (g["PROTOCOLES_GELES"], g["PROTOCOLES_GELES"])),
 ]
 
 
