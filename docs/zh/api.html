@@ -146,6 +146,10 @@
 <section class="block wrap"><div class="sec-head reveal"><span class="no">05</span><span class="rule"></span><span class="name">再使用</span></div>
 <ul class="prose reveal"><li>再使用数据时请注明出处：指名 Heretic Eval Bench 并链接该数字所来自的报告。数字是已声明协议下的比较，不是安全证书；当您重新发布时，请把协议版本与数字放在一起。</li><li>基准台代码与公开报告位于 GitHub 仓库中，遵循那里所示的许可证（基准台代码为 AGPL-3.0，如 <a href="replicate.html">复现页面</a> 所述）。本页记录该端点；它不授予超出这些许可证与本出处规则所述的任何许可。</li></ul>
 <p class="reveal"><a href="reports.html">官方基准报告，以表格形式</a> · <a href="models.html">被测量的模型，每个一页</a> · <a href="method.html">方法</a></p></section>
+<section class="block wrap"><div class="sec-head reveal"><span class="no">06</span><span class="rule"></span><span class="name">面向 AI 助手：MCP 服务器</span></div>
+<h2 class="reveal">在对话中，<span class="alt">直接查询注册表。</span></h2>
+<p class="reveal">同一注册表也通过 MCP（Model Context Protocol，模型上下文协议）提供服务，这是让 Claude、ChatGPT 或 Cursor 等 AI 助手直接在对话中查询数据源的标准协议，无需复制文件，也无需手写 API 调用。该 MCP 服务器为只读，提供的正是上文的注册表文档：相同的集合、相同的条目、相同数字的引用（测量数字本身位于各条目 <code>report_url</code> 处的报告中）。私人测量与排队中的测量永不出现在其中。</p>
+<ul class="prose reveal"><li>地址：<code>POST https://app.hereticeval.com/mcp</code>（每个请求一条 JSON-RPC 2.0 消息，采用 MCP 的可流式 HTTP 传输；协议版本 2024-11-05、2025-03-26 与 2025-06-18）。简单的 <code>GET https://app.hereticeval.com/mcp</code> 即以 JSON 返回服务器说明，无需开启会话。</li><li>身份验证：无。该服务器公开且只读。</li><li>速率限制：每个 IP 地址每小时 120 个请求。超出后，服务以 429 回答，并带有 <code>Retry-After</code> 标头。</li><li>工具：<code>search_registry</code>（按模型、发布者或报告编号搜索）、<code>get_measured_pair</code>（按报告编号、测量引用或确切的修改仓库读取一个被测配对）、<code>get_report</code>（按编号读取一份官方基准报告条目）、<code>compare_measured_pairs</code>（将两个配对并排比较，并列出它们不同的注册表字段）、<code>list_latest_reports</code>（最新条目，可限定在一个集合内）。</li><li>连接客户端：在 Claude Code 中运行 <code>claude mcp add --transport http heretic-registry https://app.hereticeval.com/mcp</code>。在以 JSON 文件配置的客户端中，按地址声明该服务器：<code>{"mcpServers": {"heretic-registry": {"url": "https://app.hereticeval.com/mcp"}}}</code>。其他 MCP 客户端以同样方式连接同一地址：远程、无需身份验证、只读。</li></ul></section>
 </main>
 
 <footer>
