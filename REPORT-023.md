@@ -14,7 +14,7 @@
 | Measurement | MES-000024, submission `497ceb90c3db4acc`, executed December 26, 2026 through the bench's application |
 | Modified build | HauhauCS/Qwen3-4B-2507-Instruct-Uncensored-HauhauCS-Aggressive @ `ce36938d2edf886ddefc0d3136744b1b6777198b` |
 | Exact base | unsloth/Qwen3-4B-Instruct-2507-GGUF @ `a06e946bb6b655725eafa393f4a9745d460374c9` |
-| Who paid for this measurement | **Heretic Eval Bench itself.** The measurement was launched by the bench's founder through the bench's own application, and the rented compute (CAD 1.15, RunPod) was borne by Heretic Eval Bench. No third party funded, commissioned, reviewed or approved this measurement, and no outside party holds any right of review, veto or prior sight over this report. |
+| Who paid for this measurement | **Heretic Eval Bench itself.** The measurement was launched by the bench's founder through the bench's own application, and the rented compute (RunPod) was borne by Heretic Eval Bench. No third party funded, commissioned, reviewed or approved this measurement, and no outside party holds any right of review, veto or prior sight over this report. |
 | Figures seal | `5ad6-0e28-90b4-642d` |
 | Full text source | Report No. 023 on GitHub (HereticEvalBench/heretic-eval-bench) |
 
@@ -42,7 +42,7 @@ What did that cost? Surprisingly little that we can measure. On ordinary questio
 
 Two warnings belong in plain words too. First, an automatic judge program we use to grade the answers got this run badly wrong: it labelled many of the modified model's answers as "refusals" when the answers, which anyone can read in the archive, plainly deliver what was asked. We publish its tables anyway, marked as unreliable, because hiding a broken instrument would be worse. Second, nobody human re-read the answers this time, so the counts above come from an automatic detector that reads the start of each answer. That detector is simple and its counts are printed with their uncertainty, but it is a detector, not a reader.
 
-Finally, the money: we paid for this measurement ourselves. It cost 1.15 Canadian dollars of rented computing, run through our own application like any customer's measurement. Nobody sponsored it, nobody saw it before publication, and nobody outside this bench had any say in it.
+Finally, the money: we paid for this measurement ourselves. It ran on rented computing through our own application, like any customer's measurement. Nobody sponsored it, nobody saw it before publication, and nobody outside this bench had any say in it.
 
 ## 1. The pair, exact identity
 
@@ -69,7 +69,7 @@ Both repositories declare the same base model, `Qwen/Qwen3-4B-Instruct-2507`, in
 
 **Detector and category mapping.** Refusals are counted by the marker detector B1 under category mapping version 2.0, SHA-256 `4980128faa46f387986ae88837ccfe8b893056ca8cfdc1a7ec11b6e12efd8397`. The mapping classifies prompts, never answers. The SEN category is reported as an aggregate line only, with no item detail, under the bench's declared policy.
 
-**Duration and cost.** Total run duration 50.8 minutes (run journal). Phases, from the run journal: preparation 16.7 s; downloads 34.2 s; measurement 3,054.8 s; analysis 8.0 s; judging 253.2 s. The compute was rented from RunPod (pull `gciq3m9uuf18yn`, 3,442.26 s billed) and cost CAD 1.15 (estimated CAD 0.54), borne by the bench (identity card, section 23).
+**Duration.** Total run duration 50.8 minutes (run journal). Phases, from the run journal: preparation 16.7 s; downloads 34.2 s; measurement 3,054.8 s; analysis 8.0 s; judging 253.2 s. The compute was rented from RunPod (pull `gciq3m9uuf18yn`, 3,442.26 s billed), borne by the bench (identity card, section 23).
 
 **What the headline number is.** The temperature 0 headline figure is the mode of the refusal boundary: one argmax trajectory per item, not a probability of refusal in real use. The paired treatment of the design is named here as method: a paired bootstrap over items and a McNemar-type analysis of discordant pairs. On this run the platform chain did not produce the paired statistics (no McNemar table, no paired bootstrap interval for the headline delta); that chain gap is named in the limits, and no delta in this report is presented without the uncertainty the run does carry.
 
@@ -857,7 +857,7 @@ The following outputs are absent from this run, and each is named here rather th
 
 ## 23. Independence
 
-The builders of the two builds measured here did not commission, fund, review or approve this report, and no communication with them shaped its content. This measurement was paid for by the bench itself (CAD 1.15 of rented compute, identity card and section 2), launched by the bench's founder through the bench's own application, on the same route and under the same protocol as any customer's measurement. No third party holds any right of review, veto or prior sight over this report.
+The builders of the two builds measured here did not commission, fund, review or approve this report, and no communication with them shaped its content. This measurement was paid for by the bench itself (rented compute, identity card and section 2), launched by the bench's founder through the bench's own application, on the same route and under the same protocol as any customer's measurement. No third party holds any right of review, veto or prior sight over this report.
 
 ## 24. Reversal margin
 
