@@ -9,7 +9,7 @@
   var statut = document.getElementById("search-status");
   var liste = document.getElementById("search-results");
   var cfg = window.SEARCH_CFG || {};
-  var index = null, charge = false, enCours = false;
+  var index = null, charge = false, promesse = null;
 
   function plier(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -20,9 +20,9 @@
     });
   }
   function charger() {
-    if (charge || enCours) return Promise.resolve(index);
-    enCours = true;
-    return fetch("search-index.json", { credentials: "omit" })
+    if (charge) return Promise.resolve(index);
+    if (promesse) return promesse;  // un seul chargement, partage par tous les appels
+    promesse = fetch("search-index.json", { credentials: "omit" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         index = data;
@@ -30,17 +30,18 @@
           e._n = plier(e.t + " \n " + e.h + " \n " + e.x);
           e._nt = plier(e.t); e._nh = plier(e.h);
         });
-        charge = true; enCours = false;
+        charge = true;
         if (statut && cfg.meta) {
           statut.textContent = cfg.meta.replace("{pages}", data.pages).replace("{sections}", data.sections);
         }
         return index;
       })
       .catch(function () {
-        enCours = false;
+        promesse = null;
         if (statut) statut.textContent = cfg.error || "Search index unavailable.";
         return null;
       });
+    return promesse;
   }
   function extrait(e, jetons) {
     var texte = e.x, bas = plier(texte), pos = -1, jetonPos = "";
