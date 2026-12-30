@@ -23,6 +23,14 @@ Contrôles EN seulement :
   7. Retard de publication : les commits git touchant docs/ dont la
      date est postérieure à la plus récente entrée du journal sont
      listés comme avertissement (une publication sans entrée).
+  8. Retard le jour même : le contrôle 7 compare des dates, donc une
+     publication de l'après-midi reste invisible quand le journal
+     porte déjà une entrée du matin datée du même jour (cas réel du
+     30 déc. 2026 : sept commits après l'entrée du matin). Ce contrôle
+     compare l'horodatage du flux à celui des commits : tout commit
+     touchant docs/ après l'updated du flux, et touchant au moins un
+     fichier qui n'est pas un fichier du journal (changelog, flux,
+     sitemap exclus), est listé comme avertissement.
 
 Sortie : code 0 si tout passe, 1 sinon. Les avertissements du point 7
 font échouer le contrôle seulement avec --strict.
@@ -194,6 +202,50 @@ def main():
                     break
         except Exception as e:  # git absent : avertissement seulement
             warnings.append(f"contrôle git impossible : {e}")
+    # Retard le jour même (horodatage du flux contre commits)
+    feed_updated_raw = None
+    try:
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        feed_updated_raw = ET.parse(DOCS / "feed.xml").getroot().findtext(
+            "a:updated", namespaces=ns
+        )
+    except Exception:
+        feed_updated_raw = None
+    if feed_updated_raw:
+        journal_files = {
+            "docs/changelog.html", "docs/changelog-2026-12.html",
+            "docs/fr/changelog.html", "docs/fr/changelog-2026-12.html",
+            "docs/zh/changelog.html", "docs/zh/changelog-2026-12.html",
+            "docs/feed.xml", "docs/sitemap.xml",
+        }
+        try:
+            out = subprocess.run(
+                ["git", "-C", str(ROOT), "log", "--format=%aI %H %s",
+                 "--", "docs/"],
+                capture_output=True, text=True, timeout=30,
+            ).stdout
+            feed_norm = feed_updated_raw.replace("Z", "+00:00")
+            for line in out.splitlines():
+                stamp, _, rest = line.partition(" ")
+                if stamp <= feed_norm:
+                    break
+                commit_hash, _, subject = rest.partition(" ")
+                files = subprocess.run(
+                    ["git", "-C", str(ROOT), "diff-tree", "--no-commit-id",
+                     "--name-only", "-r", commit_hash],
+                    capture_output=True, text=True, timeout=30,
+                ).stdout.split()
+                uncovered = [f for f in files if f not in journal_files]
+                if uncovered:
+                    warnings.append(
+                        f"publication du {stamp} postérieure au flux "
+                        f"({feed_updated_raw}) et hors journal : "
+                        f"{commit_hash[:7]} {subject[:60]} "
+                        f"(par ex. {uncovered[0]})"
+                    )
+                    break
+        except Exception as e:  # git absent : avertissement seulement
+            warnings.append(f"contrôle git du jour même impossible : {e}")
     for w in warnings:
         print(f"AVERTISSEMENT: {w}")
     for f in failures:
