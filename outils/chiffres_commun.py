@@ -125,7 +125,16 @@ DEPOTS_HORS_SERIE = [
     # Depot de l'etude PCS-1 (panneau canari de l'alteration
     # silencieuse), publie le 30 decembre 2026, cite par la page de
     # l'etude pcs1-canary-panel.html et par studies.html.
+    # Rectification SITE-285 (31 decembre 2026) : 25811137 est le
+    # DOI de la version 1 du depot ; studies.html cite desormais la
+    # version finale v2 (25812086, entree suivante), et la v1 reste
+    # citee par la page de l'etude elle-meme.
     "25811137",
+    # Version finale v2 du depot de l'etude PCS-1, publiee le
+    # 30 decembre 2026 (concept DOI commun 10.5281/zenodo.25811136),
+    # citee par la carte PCS-1 de studies.html depuis le correctif
+    # SITE-285 du 31 decembre 2026.
+    "25812086",
     # Depot Zenodo du banc TrustContrast v2.0.0 (Samed Saka,
     # Universite Erciyes), objet du rapport 033 : depot tiers,
     # cite par la page du rapport 033 (trois langues) comme la
