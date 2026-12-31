@@ -97,7 +97,7 @@
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">Prepare the pair</span></div>
     <h2 class="reveal">The exact pair, <span class="alt">nothing else.</span></h2>
     <p class="prose reveal">A measurement is always a pair, never a model alone. Before you write, have these four things ready: the Hugging Face repository of your modified build and its exact revision; the repository of the base model it derives from and its exact revision. If a repository holds several files, name the exact file to measure on each side. A pair that names the same artefact twice is refused, and a pair whose two sides cannot derive from one another is refused before anything is charged: both refusals come back with the reason.</p>
-    <p class="prose reveal">Builds beyond 40B, formats other than GGUF and private weights are not self-service scope: say so in your message, and those runs are handled by our operators, scoped in writing before anything starts.</p>
+    <p class="prose reveal">Self-service covers GGUF builds up to 40B, served by llama.cpp. FP8 and NVFP4 safetensors builds, builds beyond 40B and private weights are measured by our operators: say so in your message, and those runs are scoped in writing before anything starts.</p>
   </section>
 
   <section class="block wrap" id="send">
