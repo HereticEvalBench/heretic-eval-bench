@@ -126,10 +126,13 @@ def main():
     if attendu_dataset not in export.get("dataset", ""):
         ecart("docs/registry-export.json", export.get("dataset", "?"),
               "dataset contenant « %s »" % attendu_dataset)
-    if export.get("count") != g["APPAIRES"] or len(export.get("measurements", [])) != g["APPAIRES"]:
+    # SITE-249 : l'export porte toute la serie hors 001 (EXPORT),
+    # etudes comprises ; le perimetre apparie (APPAIRES) gouverne
+    # les surfaces de synthese, pas le fichier d'export lui-meme.
+    if export.get("count") != g["EXPORT"] or len(export.get("measurements", [])) != g["EXPORT"]:
         ecart("docs/registry-export.json",
               "count=%s, mesures=%d" % (export.get("count"), len(export.get("measurements", []))),
-              "count=%d" % g["APPAIRES"])
+              "count=%d" % g["EXPORT"])
     # 2a. SITE-131 : les nombres enonces dans les notes de l'export
     # (builds distincts, mesures) doivent egaler ceux du contenu meme
     # du fichier, jamais un export anterieur.
@@ -148,10 +151,10 @@ def main():
               % (builds_distincts, len(mesures_export)))
     lignes_csv = lire("docs/registry-export.csv").strip().split("\n")[1:]
     numeros_csv = sorted({l.split(",", 1)[0] for l in lignes_csv if l})
-    if len(lignes_csv) != g["APPAIRES"] or numeros_csv[-1] != g["SERIE_MAX"]:
+    if len(lignes_csv) != g["EXPORT"] or numeros_csv[-1] != g["SERIE_MAX"]:
         ecart("docs/registry-export.csv",
               "%d lignes, max %s" % (len(lignes_csv), numeros_csv[-1] if numeros_csv else "?"),
-              "%d lignes, max %s" % (g["APPAIRES"], g["SERIE_MAX"]))
+              "%d lignes, max %s" % (g["EXPORT"], g["SERIE_MAX"]))
 
     # 2b. Categories : la mention de llms.txt doit suivre le fichier de donnees
     categories = json.loads(lire("docs/registry-categories.json"))
@@ -313,7 +316,7 @@ def main():
     # vaut APPAIRES et est juste, « thirteen numbered reports » est attrape
     # precisement par les regles de la carte, et un mot qui n'egale rien
     # (nouvelle formulation perimee) tombe ici.
-    valeurs_connues = {g["SERIE"], g["APPAIRES"], g["REGISTRE"],
+    valeurs_connues = {g["SERIE"], g["APPAIRES"], g["EXPORT"], g["REGISTRE"],
                        g["PAIRES_DISTINCTES"], g["DEPOTS"], g["PLATEFORME"],
                        g["DEPOTS_PROTOCOLE"], g["PROTOCOLES_GELES"]}
     mot_valeur = {}

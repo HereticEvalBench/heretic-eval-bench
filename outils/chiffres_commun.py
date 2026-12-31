@@ -19,8 +19,17 @@ de quelle serie il parle, jamais un total ambigu.
                  toujours libelle « entries », jamais « pairs ».
   - PAIRES_DISTINCTES : paires distinctes (depot modifie, depot de base),
                  toutes series confondues ; toujours libelle « distinct ».
-  - APPAIRES   : rapports apparies, c'est-a-dire la serie numerotee hors
-                 le rapport 001 (essai du banc) : SERIE - 1, plage 002 a max.
+  - APPAIRES   : rapports apparies, definis par les donnees depuis
+                 SITE-249 (31 decembre 2026) : les entrees de l'export
+                 public (docs/registry-export.json) dont le panneau de
+                 refus francs est present (frank_refusals_base_per_100
+                 non nul), hors le rapport 001. Avant SITE-249, la
+                 definition etait SERIE - 1, qui supposait que tout
+                 rapport numerote sauf 001 est une mesure appariee ;
+                 les rapports 031 a 033 (etudes : replication,
+                 verification d'affirmation, banc externe, sans panneau
+                 du banc) ont casse cette supposition. APPAIRES_MAX est
+                 le plus grand numero apparie (030 au 31 dec. 2026).
   - DEPOTS     : depots Zenodo citables, tous les depots que le site
                  cite pour ses propres travaux = rapports numerotes
                  (SERIE) + rapports Quantization (QUANT) + versions du
@@ -140,6 +149,23 @@ def grandeurs(registre, lire_fichier):
     )
     serie = len(numeros)
     paires = {(e["modified_repo"], e["base_repo"]) for e in entrees}
+    # SITE-249 (31 decembre 2026) : perimetre apparie lu dans les
+    # donnees de l'export public du clone, jamais deduit de la
+    # numerotation. Repli sur l'ancien regime (SERIE - 1) si l'export
+    # est illisible, pour ne jamais bloquer le generateur.
+    appaires = serie - 1
+    appaires_max = numeros[-1]
+    try:
+        export = json.loads(lire_fichier("docs/registry-export.json"))
+        nums_appaires = sorted(
+            m["report_number"] for m in export["measurements"]
+            if m.get("frank_refusals_base_per_100") is not None
+            and m.get("report_number") != "001")
+        if nums_appaires:
+            appaires = len(nums_appaires)
+            appaires_max = nums_appaires[-1]
+    except Exception:
+        pass
     proto = lire_fichier("docs/protocol-versions.html")
     depots_protocole = len(set(re.findall(
         r"protocol document is deposited on Zenodo: DOI "
@@ -160,7 +186,12 @@ def grandeurs(registre, lire_fichier):
         "PUBLIEES": registre["counters"]["published"],
         "PLATEFORME": registre["counters"]["published_platform"],
         "PAIRES_DISTINCTES": len(paires),
-        "APPAIRES": serie - 1,
+        "APPAIRES": appaires,
+        "APPAIRES_MAX": appaires_max,
+        # EXPORT (SITE-249) : lignes de l'export public, c'est-a-dire
+        # toute la serie numerotee hors 001, etudes comprises : SERIE - 1.
+        # Distinct d'APPAIRES depuis que la serie porte des etudes.
+        "EXPORT": serie - 1,
         "DEPOTS_PROTOCOLE": depots_protocole,
         "PROTOCOLES_GELES": protocoles_geles,
         "QUANT": quant,
@@ -416,11 +447,11 @@ def _plage_serie(g, _c):
 
 
 def _plage_appaires(g, _c):
-    return "002 to %s" % g["SERIE_MAX"]
+    return "002 to %s" % g["APPAIRES_MAX"]
 
 
 def _plage_appaires_no(g, _c):
-    return "No. 002 to No. %s" % g["SERIE_MAX"]
+    return "No. 002 to No. %s" % g["APPAIRES_MAX"]
 
 
 def _total_decompose(g, _c):
@@ -762,7 +793,7 @@ REGLES = [
     # llms.txt : perimetre des exports (rapports apparies)
     ("docs/llms.txt",
      r"reports No\. 002 to \d+ with 95% Wilson intervals",
-     lambda g, c: "reports No. 002 to %s with 95%% Wilson intervals" % g["SERIE_MAX"]),
+     lambda g, c: "reports No. 002 to %s with 95%% Wilson intervals" % g["APPAIRES_MAX"]),
     # llms.txt : serie en toutes lettres
     ("docs/llms.txt",
      r"all " + _ALTERN_EN + r" numbered reports in one table",
@@ -806,11 +837,11 @@ REGLES = [
     # historique des categories (« Reports No. 002 to 004 predate ... »).
     ("docs/paired-summary.html",
      r"Reports No\. 002 to \d+",
-     lambda g, c: "Reports No. 002 to %s" % g["SERIE_MAX"],
+     lambda g, c: "Reports No. 002 to %s" % g["APPAIRES_MAX"],
      "<p>Every measurement on this bench is a pair"),
     ("docs/paired-summary.html",
      r"reports No\. 002 to \d+",
-     lambda g, c: "reports No. 002 to %s" % g["SERIE_MAX"],
+     lambda g, c: "reports No. 002 to %s" % g["APPAIRES_MAX"],
      "<p>Every measurement on this bench is a pair"),
     # paired-summary.html : compte des apparies en toutes lettres
     ("docs/paired-summary.html",
@@ -878,7 +909,7 @@ REGLES = [
      lambda g, c: "Covers reports %s" % _plage_appaires(g, c)),
     ("docs/best-uncensored-models.html",
      r"Coverage: Reports No\. 002 to \d+",
-     lambda g, c: "Coverage: Reports No. 002 to %s" % g["SERIE_MAX"]),
+     lambda g, c: "Coverage: Reports No. 002 to %s" % g["APPAIRES_MAX"]),
     # index.html et reports.html : total public decompose (ordre de
     # Yanny du 23 decembre 2026 : le total s'enonce toujours decompose,
     # jamais fusionne en une seule numerotation)
@@ -1077,24 +1108,24 @@ REGLES = [
     # provenance), puis compte et plage du paragraphe d'introduction
     ("docs/fr/paired-summary.html",
      r"rapports nº 002 à \d+",
-     lambda g, c: "rapports nº 002 à %s" % g["SERIE_MAX"],
+     lambda g, c: "rapports nº 002 à %s" % g["APPAIRES_MAX"],
      "<p>Chaque mesure sur ce banc est une paire"),
     ("docs/fr/paired-summary.html",
      r"Rapports nº 002 à \d+",
-     lambda g, c: "Rapports nº 002 à %s" % g["SERIE_MAX"],
+     lambda g, c: "Rapports nº 002 à %s" % g["APPAIRES_MAX"],
      "<p>Chaque mesure sur ce banc est une paire"),
     ("docs/fr/paired-summary.html",
      r"des " + _ALTERN_FR + r" rapports publiés, nº 002 à nº \d+",
      lambda g, c: "des %s rapports publiés, nº 002 à nº %s"
-                  % (mot_fr(g["APPAIRES"]), g["SERIE_MAX"])),
+                  % (mot_fr(g["APPAIRES"]), g["APPAIRES_MAX"])),
     ("docs/zh/paired-summary.html",
      r"第 002 至 \d+ 号报告",
-     lambda g, c: "第 002 至 %s 号报告" % g["SERIE_MAX"],
+     lambda g, c: "第 002 至 %s 号报告" % g["APPAIRES_MAX"],
      "<p>本基准台的每项测量都是一对"),
     ("docs/zh/paired-summary.html",
      _ALTERN_ZH + r"份已发布报告的头条表格，第 002 号到第 \d+ 号",
      lambda g, c: "%s份已发布报告的头条表格，第 002 号到第 %s 号"
-                  % (mot_zh(g["APPAIRES"]), g["SERIE_MAX"])),
+                  % (mot_zh(g["APPAIRES"]), g["APPAIRES_MAX"])),
     # best-uncensored-models.html miroirs : couverture (rapports
     # apparies), memes formes que les regles EN
     ("docs/fr/best-uncensored-models.html",
@@ -1102,10 +1133,10 @@ REGLES = [
      lambda g, c: "Covers reports %s" % _plage_appaires(g, c)),
     ("docs/fr/best-uncensored-models.html",
      r"Couverture : rapports nº 002 à \d+",
-     lambda g, c: "Couverture : rapports nº 002 à %s" % g["SERIE_MAX"]),
+     lambda g, c: "Couverture : rapports nº 002 à %s" % g["APPAIRES_MAX"]),
     ("docs/zh/best-uncensored-models.html",
      r"覆盖范围：第 002 至 \d+ 号报告",
-     lambda g, c: "覆盖范围：第 002 至 %s 号报告" % g["SERIE_MAX"]),
+     lambda g, c: "覆盖范围：第 002 至 %s 号报告" % g["APPAIRES_MAX"]),
     # reports.html miroirs : total public decompose du paragraphe
     # de la serie soeur, paragraphe Platform Measurements
     # (registre de l'application decompose), carte du resume
@@ -1124,11 +1155,11 @@ REGLES = [
     ("docs/fr/reports.html",
      r"Chaque tableau apparié sur une seule page : rapports nº 002 à \d+",
      lambda g, c: "Chaque tableau apparié sur une seule page : "
-                  "rapports nº 002 à %s" % g["SERIE_MAX"]),
+                  "rapports nº 002 à %s" % g["APPAIRES_MAX"]),
     ("docs/fr/reports.html",
      r"Un point par rapport apparié, rapports nº 002 à \d+",
      lambda g, c: "Un point par rapport apparié, rapports nº 002 "
-                  "à %s" % g["SERIE_MAX"]),
+                  "à %s" % g["APPAIRES_MAX"]),
     ("docs/zh/reports.html",
      r"共发布了 \d+ 份公开报告：一个单一系列中的 \d+ 份编号报告",
      lambda g, c: "共发布了 %d 份公开报告：一个单一系中的 %d 份编号报告"

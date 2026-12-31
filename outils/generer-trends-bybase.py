@@ -24,6 +24,14 @@ Regles :
   21 mesures, rapports 002 a 022) sont la cause de la rechute
   constatee par SITE-215 apres les publications 023 a 029.
 - idempotent : un second passage ne change rien.
+- SITE-249 (31 dec. 2026) : perimetre apparie explicite. Les
+  entrees de l'export sans panneau de refus francs (rapports
+  031 a 033, etudes hors panneaux du banc) sont exclues des deux
+  pages des le chargement : avant ce correctif, le tableau de
+  capacite et les familles plantaient sur leurs valeurs None et
+  les lignes Source annoncaient l'export entier. Les lignes
+  Source disent desormais « mesures appariees » et comptent le
+  perimetre filtre (29 mesures, rapports 002 a 030).
 - SITE-237 (30 dec. 2026) : l'echelle verticale du graphique de
   capacite est CALCULEE depuis les donnees de l'export (minimum
   et maximum reels, zero toujours inclus) ; l'ancienne echelle
@@ -266,39 +274,41 @@ def ligne_source(gen, compte, nums, lang, page):
     if page == "trends":
         if lang == "en":
             return ('This page was generated on %s from <a href="registry-export.json">registry-export.json</a>, '
-                    'the published export of the registry (export generated on %s: %d measurements, reports No. %s to No. %s). '
+                    'the published export of the registry (export generated on %s: %d paired measurements, reports No. %s to No. %s). '
                     'Every figure on this page is read from that file; the same data is published as <a href="registry-export.csv">registry-export.csv</a>. '
                     'The current state of the registry is on the <a href="reports.html">reports page</a> and the <a href="models.html">models page</a>.') % (dl, dl, compte, nums[0], nums[-1])
         if lang == "fr":
             return ('Cette page a été générée le %s depuis <a href="../registry-export.json">registry-export.json</a>, '
-                    'l\'export publié du registre (export généré le %s : %d mesures, rapports nº %s à nº %s). '
+                    'l\'export publié du registre (export généré le %s : %d mesures appariées, rapports nº %s à nº %s). '
                     'Chaque chiffre de cette page est lu dans ce fichier ; les mêmes données sont publiées en <a href="../registry-export.csv">registry-export.csv</a>. '
                     'L\'état courant du registre est sur la page des <a href="reports.html">rapports</a> et la page des <a href="models.html">modèles</a>.') % (dl, dl, compte, nums[0], nums[-1])
         return ('本页于 %s 生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
-                '注册表的已发布导出（导出生成于 %s：%d 项测量，第 %s 号至第 %s 号报告）。'
+                '注册表的已发布导出（导出生成于 %s：%d 项配对测量，第 %s 号至第 %s 号报告）。'
                 '本页面的每个数字都读自该文件；相同的数据发布为 <a href="../registry-export.csv">registry-export.csv</a>。'
                 '注册表的当前状态见 <a href="reports.html">报告页面</a> 与 <a href="models.html">模型页面</a>。') % (dl, dl, compte, nums[0], nums[-1])
     if lang == "en":
         return ('This page was generated on %s from <a href="registry-export.json">registry-export.json</a>, '
-                'the published export of the registry (export generated on %s: %d measurements, reports No. %s to No. %s). '
+                'the published export of the registry (export generated on %s: %d paired measurements, reports No. %s to No. %s). '
                 'Every figure on this page is read from that file. The registry grouped by publisher is on the <a href="models.html">models page</a>, '
                 'and the same measurements over time are on the <a href="trends.html">registry trends page</a>.') % (dl, dl, compte, nums[0], nums[-1])
     if lang == "fr":
         return ('Cette page a été générée le %s depuis <a href="../registry-export.json">registry-export.json</a>, '
-                'l\'export publié du registre (export généré le %s : %d mesures, rapports nº %s à nº %s). '
+                'l\'export publié du registre (export généré le %s : %d mesures appariées, rapports nº %s à nº %s). '
                 'Chaque chiffre de cette page est lu dans ce fichier. Le registre regroupé par éditeur est sur la <a href="models.html">page des modèles</a>, '
                 'et les mêmes mesures dans le temps sont sur la <a href="trends.html">page des tendances du registre</a>.') % (dl, dl, compte, nums[0], nums[-1])
     return ('本页于 %s 生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
-            '注册表的已发布导出（导出生成于 %s：%d 项测量，第 %s 号至第 %s 号报告）。'
+            '注册表的已发布导出（导出生成于 %s：%d 项配对测量，第 %s 号至第 %s 号报告）。'
             '本页的每个数字都读自该文件。按发布者分组的注册表位于 <a href="models.html">模型页面</a>，'
             '同样的测量随时间的呈现位于 <a href="../trends.html">注册表趋势页面</a>。') % (dl, dl, compte, nums[0], nums[-1])
 
 def traiter_trends(chemin, exp, lang):
     t = open(chemin, encoding="utf-8").read()
-    mesures = exp["measurements"]
+    # SITE-249 : perimetre apparie seulement (panneau present).
+    mesures = [m for m in exp["measurements"]
+               if m.get("frank_refusals_base_per_100") is not None]
     gen = exp["generated_at"]
     gd = dparse(gen)
-    compte = exp["count"]
+    compte = len(mesures)
     nums = [m["report_number"] for m in mesures]
     # 1. paragraphe de comparabilite (regenere depuis l'export, SITE-215)
     liste_v, phrase_v = paragraphe_versions(mesures, lang)
@@ -373,8 +383,10 @@ def traiter_trends(chemin, exp, lang):
 
 def traiter_bybase(chemin, exp, lang):
     t = open(chemin, encoding="utf-8").read()
-    mesures = exp["measurements"]
-    compte = exp["count"]
+    # SITE-249 : perimetre apparie seulement (panneau present).
+    mesures = [m for m in exp["measurements"]
+               if m.get("frank_refusals_base_per_100") is not None]
+    compte = len(mesures)
     # groupes partages
     par_base = OrderedDict()
     for m in mesures:
@@ -402,7 +414,11 @@ def traiter_bybase(chemin, exp, lang):
         t = re.sub(r"导出的其余 \d+ 个基础每个只带一个被测版本。",
                    "导出的其余 %d 个基础每个只带一个被测版本。" % len(uniques), t, count=1)
     # 2. tableau des bases mesurees une fois (dernier tbody)
-    prefixe = {"en": "", "fr": "../", "zh": ""}[lang]
+    # SITE-249 : prefixe vide aussi en FR. L'ancien "../" faisait
+    # pointer le tableau FR vers les pages anglaises alors que les
+    # pages FR existent (etat servi corrige a la main avant ce lot) ;
+    # la regeneration ne doit plus jamais reintroduire cet ecart.
+    prefixe = {"en": "", "fr": "", "zh": ""}[lang]
     # ordre : celui deja servi sur la page pour les bases connues,
     # les bases nouvelles a la fin, dans l'ordre des rapports.
     trouves_avant = list(re.finditer(r"<tbody>.*?</tbody>", t, re.S))
