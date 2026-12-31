@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>if(window.self===window.top){window.location.replace("../reports.html");}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../../logo.svg">
@@ -40,51 +41,6 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 .lang-switch .lang-opt { padding:5px 10px; border-radius:999px; color:#55503f; text-decoration:none; line-height:1; }
 .lang-switch .lang-opt:hover { color:#17150e; text-decoration:none; }
 .lang-switch .lang-opt.is-active { background:#17150e; color:#faf8f3; font-weight:700; }
-
-/* SITE-272 : l'en-tete standard du site, revele seulement
-   en affichage autonome (voir le script en fin de page). */
-.site-head { margin: -20px -18px 18px; padding: 12px 18px;
-  border-bottom: 1px solid #e7e2d6; background: #faf8f3; }
-.site-head[hidden] { display: none; }
-.site-head-inner { display: flex; align-items: center;
-  gap: 18px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; }
-.site-head .brand { display: flex; align-items: center; gap: 10px;
-  margin: 0; text-decoration: none; color: #17150e; }
-.site-head .brand img, .site-head .brand svg { flex: none; }
-.site-head .wordmark { font-family: Fraunces, Georgia, serif;
-  font-weight: 600; font-size: 19px; line-height: 1.1;
-  letter-spacing: normal; text-transform: none; }
-.site-head .wordmark span { display: block;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 10px; font-weight: 400; letter-spacing: .14em;
-  text-transform: uppercase; color: #6f6a5e; }
-.site-head nav.main { display: flex; gap: 4px; flex-wrap: wrap;
-  margin-left: auto; }
-.site-head nav.main a { padding: 7px 9px; border-radius: 999px;
-  color: #17150e; text-decoration: none;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
-.site-head nav.main a i { font-style: normal; color: #e8490f;
-  margin-right: 5px; }
-.site-head nav.main a:hover { background: #f1ecdf; }
-.site-head nav.main a.active { background: #17150e; color: #faf8f3; }
-.site-head .lang-switch { display: inline-flex; align-items: center;
-  gap: 2px; padding: 3px; border: 1px solid #e3dcc8;
-  border-radius: 999px; background: #ffffff;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px; letter-spacing: .1em; margin: 0; }
-.site-head .lang-switch .lang-globe { width: 13px; height: 13px;
-  margin: 0 2px 0 7px; color: #666250; flex: none; }
-.site-head .lang-switch .lang-opt { padding: 5px 10px;
-  border-radius: 999px; color: #55503f; text-decoration: none;
-  line-height: 1; }
-.site-head .lang-switch .lang-opt:hover { color: #17150e; }
-.site-head .lang-switch .lang-opt.is-active { background: #17150e;
-  color: #faf8f3; font-weight: 700; }
-body.autonome > .lang-switch, body.autonome > .brand { display: none; }
-@media (max-width: 700px) {
-  .site-head nav.main { margin-left: 0; }
-}
 </style>
 
   <link rel="alternate" hreflang="en" href="https://hereticeval.com/embed/reports.html">
@@ -92,29 +48,6 @@ body.autonome > .lang-switch, body.autonome > .brand { display: none; }
   <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/embed/reports.html">
 </head>
 <body>
-<header class="site-head" hidden>
-  <div class="site-head-inner">
-    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, accueil">
-      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
-        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
-        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
-        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
-        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
-        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
-        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
-        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
-        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span class="wordmark">Heretic Eval Bench<span>Évaluation indépendante</span></span>
-    </a>
-    <nav class="main" aria-label="Menu">
-      <a href="method.html"><i>01</i>Méthode</a><a href="reports.html" class="active" aria-current="page"><i>02</i>Rapports</a><a href="studies.html"><i>03</i>Études</a><a href="best-uncensored-models.html"><i>04</i>Meilleurs modèles</a><a href="services.html"><i>05</i>Services</a><a href="faq.html"><i>06</i>FAQ</a><a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>Plateforme</a><a href="about.html"><i>08</i>À propos</a><a href="services.html#contact">Contact</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../../embed/reports.html" hreflang="en">EN</a><a class="lang-opt is-active" href="reports.html" hreflang="fr" aria-current="true">FR</a></div>
-  </div>
-</header>
-
 <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../../embed/reports.html" hreflang="en">EN</a><a class="lang-opt is-active" href="reports.html" hreflang="fr" aria-current="true">FR</a></div>
 <div class="brand"><img src="../../logo.svg" alt="Logo de Heretic Eval Bench" width="28" height="28"><span>Heretic Eval Bench</span></div>
 <p class="eyebrow">Heretic Eval Bench · Intégration</p>
@@ -363,12 +296,5 @@ body.autonome > .lang-switch, body.autonome > .brand { display: none; }
 <p class="foot">Page complète, méthode et chaque rapport : <a href="../reports.html" target="_blank" rel="noopener">hereticeval.com/reports.html</a> · Intégration générée le 24 décembre 2026.</p>
 <p class="footer-lang"><a href="../../embed/reports.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="reports.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a></p>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
-<script>
-if (window.self === window.top) {
-  var h = document.querySelector(".site-head");
-  if (h) { h.hidden = false; }
-  document.body.classList.add("autonome");
-}
-</script>
 </body>
 </html>
