@@ -558,6 +558,12 @@ REGLES = [
     ("docs/replicate.html",
      _ALTERN_EN_CAP + r" numbered public reports",
      lambda g, c: "%s numbered public reports" % mot_en(g["SERIE"], capitale=True)),
+    # llms-full.txt : en-tete du fichier, perimetre de la serie
+    # numerotee qu'il reproduit (ajout SITE-281, 31 decembre 2026 :
+    # l'en-tete etait reste a 033 alors que le corpus porte 034).
+    ("docs/llms-full.txt",
+     r"the numbered series, No\. 001 to No\. \d+, including the two reports first published in the sister Quantization Reports series",
+     lambda g, c: "the numbered series, No. 001 to No. %s, including the two reports first published in the sister Quantization Reports series" % g["SERIE_MAX"]),
     # llms-full.txt : reproduction du texte de la methode
     ("docs/llms-full.txt",
      _ALTERN_EN_CAP + r" public reports apply this protocol",
@@ -790,10 +796,21 @@ REGLES = [
     ("docs/zh/api.html",
      r"&quot;withdrawn&quot;: \d+",
      lambda g, c: "&quot;withdrawn&quot;: %d" % g["COMPTEURS"]["withdrawn"]),
-    # llms.txt : perimetre des exports (rapports apparies)
+    # llms.txt : perimetre des exports. Les fichiers d'export portent
+    # toute la serie numerotee hors 001, etudes comprises (grandeur
+    # EXPORT, SITE-249) : leur borne haute est donc SERIE_MAX, pas
+    # APPAIRES_MAX, qui ne gouverne que les surfaces appariees
+    # (correction SITE-281, 31 decembre 2026 : l'export couvre
+    # 002 a 034 alors que la regle disait 030).
     ("docs/llms.txt",
      r"reports No\. 002 to \d+ with 95% Wilson intervals",
-     lambda g, c: "reports No. 002 to %s with 95%% Wilson intervals" % g["APPAIRES_MAX"]),
+     lambda g, c: "reports No. 002 to %s with 95%% Wilson intervals" % g["SERIE_MAX"]),
+    # llms.txt : description de llms-full.txt, qui porte toute la
+    # serie numerotee (ajout SITE-281, 31 decembre 2026 : la phrase
+    # n'etait gouvernee par aucune regle et etait restee a 033).
+    ("docs/llms.txt",
+     r"the complete text of the public reports \(001 to \d+\)",
+     lambda g, c: "the complete text of the public reports (001 to %s)" % g["SERIE_MAX"]),
     # llms.txt : serie en toutes lettres
     ("docs/llms.txt",
      r"all " + _ALTERN_EN + r" numbered reports in one table",
