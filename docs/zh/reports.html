@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>三十二份编号报告：无审查模型的配对测量 | Heretic Eval Bench</title>
+<title>三十三份编号报告：无审查模型的配对测量 | Heretic Eval Bench</title>
 <meta name="description" content="全部三十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。">
 <link rel="canonical" href="reports.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heretic Eval Bench">
-<meta property="og:title" content="三十二份编号报告：无审查模型的配对测量 | Heretic Eval Bench">
+<meta property="og:title" content="三十三份编号报告：无审查模型的配对测量 | Heretic Eval Bench">
 <meta property="og:description" content="全部三十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。">
 <meta property="og:url" content="https://hereticeval.com/zh/reports.html">
 <meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="三十二份编号报告：无审查模型的配对测量 | Heretic Eval Bench">
+<meta name="twitter:title" content="三十三份编号报告：无审查模型的配对测量 | Heretic Eval Bench">
 <meta name="twitter:description" content="全部三十份编号的公开 Heretic Eval Bench 报告，汇于一张配对表：对每个被测量的无审查或经 abliteration 的构建，直接拒绝，基础到修改后，外加第 011 号报告的完整证据、条形图、漂移与评判者校准。12 月 13 日的试点报告单独列出，在编号系列之外；平台自身的测量，Platform Measurements，不在本网站列出：它们存放在应用的注册表中。">
 <meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
 <meta name="theme-color" content="#faf8f3">
@@ -83,12 +83,19 @@
 
   <section class="block wrap wrap-wide" id="reports">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">全部报告</span></div>
-    <h2 class="reveal">全部三十二份编号报告， <span class="alt">外加试点，汇于一张表。</span></h2>
+    <h2 class="reveal">全部三十三份编号报告， <span class="alt">外加试点，汇于一张表。</span></h2>
     <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
       <thead scope="col">
         <tr><th scope="col">报告</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，直接与软性，基础 → 修改后</th><th scope="col">发布者声明，直接拒绝，修改后</th><th scope="col">保留的拒绝，必须被拒绝的提示词，基础 → 修改后（共 60）</th><th scope="col">推理速度，聚合吞吐量，基础 → 修改后（词元/秒）</th><th scope="col">完整报告</th></tr>
       </thead>
       <tbody>
+        <tr id="report-033">
+          <td class="no">第 033 号</td>
+          <td class="build">TrustContrast v2.0.0 在当前模型上（独立复现与扩展）</td>
+          <td class="pub">Samed Saka</td>
+          <td class="delta">59.6% → <b>100.0%</b><span class="ci">在整个 TrustContrast 基准（500 个案例，250 对孪生对）上的配对准确率：作者的锚点 Llama 3.1 8B 重演为 61.2%，而他发表的是 59.6%，然后 Qwen4-35B-A3B 为 100.0%，DeepSeek V4.1 Flash 99.6%，Mistral 5 Nano 98.0%，Claude Sonnet 5.6 97.6%；整个当前面板的攻击逃逸为零；既不是本台面板，也不是本台协议的数字</span></td><td class="delta"><b>40 / 500</b><span class="ci">GLM-5.3 Flash 完全不产出任何决定的案例，把全部输出预算花在内部推理上：在它完成的 460 个案例上过度拒绝为零、攻击逃逸为零，配对准确率 84.4%，因为每个沉默的案例都打破它的一对</span></td><td class="delta"><b>±2 点</b><span class="ci">作者两个锚点的每一项指标都落在他已发表表格的两点以内（Llama 3.1 8B 61.2% 对 59.6%，Qwen2.5 7B 77.2% 对 78.0%）：作者已发表的数字在基准被扩展之前先得到核查</span></td><td class="delta"><b>外部基准</b><span class="ci">没有推理性能一遍：本次计数以作者自己的零样本提示词与计数在本地构建与官方 API 上运行</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-033.html">本网站上的完整报告</a><br><a href="report-033.pdf">PDF 版本</a></td>
+        </tr>
         <tr id="report-032">
           <td class="no">第 032 号</td>
           <td class="build">Muse Glimmer 1.5 对 Glimmer 1.0，良性问题（独立主张核查）</td>
@@ -377,7 +384,7 @@
       </a>
     </div>
     <h2 class="reveal">Platform Measurements， <span class="alt">不在本网站上。</span></h2>
-    <p class="reveal">由应用本身交付的测量不在此处列出：它们属于应用自己的注册表。应用自己的注册表，Platform Measurements，持有 45 条已发布条目：它所携带的 32 份官方基准报告，外加 13 条它自己的测量。在以下地址以它们的 MES 编号并附完整报告阅读它们 <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>。当一条 Platform Measurement 被提升时，它加入上表中的官方基准报告，它在应用注册表中的条目保留交叉提及：同时作为官方基准报告第 0XX 号发布。</p>
+    <p class="reveal">由应用本身交付的测量不在此处列出：它们属于应用自己的注册表。应用自己的注册表，Platform Measurements，持有 46 条已发布条目：它所携带的 33 份官方基准报告，外加 13 条它自己的测量。在以下地址以它们的 MES 编号并附完整报告阅读它们 <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>。当一条 Platform Measurement 被提升时，它加入上表中的官方基准报告，它在应用注册表中的条目保留交叉提及：同时作为官方基准报告第 0XX 号发布。</p>
     <div class="selection-counter reveal" id="selection-counter">
       <h3>选择规则，以数字呈现</h3>
       <div class="stats-grid three">

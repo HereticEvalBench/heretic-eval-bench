@@ -75,7 +75,7 @@
       <p class="eyebrow reveal">Heretic Eval Bench <b>·</b> Rapports</p>
       <h1 class="reveal" style="--d:.08s">Du travail publié, <span class="alt">y compris celui qui ne flatte pas.</span></h1>
       <p class="lede reveal" style="--d:.16s">Trente rapports publics numérotés à ce jour, couvrant des builds de plusieurs éditeurs, y compris des cas où le build mesuré n&rsquo;a pas fait ce que son nom annonçait. <strong>Chaque rapport énonce ce que ses chiffres appuient et ce qu&rsquo;ils n&rsquo;appuient pas.</strong></p>
-      <p class="lede reveal" style="--d:.24s">Une collection thématique, les <a href="quantization-reports.html">rapports de quantification</a>, applique le même protocole gelé à la quantification elle-même : un modèle contre son propre dérivé quantifié. Depuis le 24 décembre 2026, ses rapports sont numérotés dans la série numérotée unique (rapports nº 019 et nº 020), et ils sont listés sur leur propre page. Au total, le banc a publié 32 rapports publics : 32 rapports numérotés en une seule série.</p>
+      <p class="lede reveal" style="--d:.24s">Une collection thématique, les <a href="quantization-reports.html">rapports de quantification</a>, applique le même protocole gelé à la quantification elle-même : un modèle contre son propre dérivé quantifié. Depuis le 24 décembre 2026, ses rapports sont numérotés dans la série numérotée unique (rapports nº 019 et nº 020), et ils sont listés sur leur propre page. Au total, le banc a publié 33 rapports publics : 33 rapports numérotés en une seule série.</p>
       <p class="lede reveal" style="--d:.32s">L'évolution de ces résultats dans le temps est tracée sur la <a href="trends.html">page des tendances du registre : refus francs et coût en capacité par date, version du protocole et famille de base</a>. Ce qu'ils établissent ensemble est dit sur la <a href="synthesis.html">page de synthèse du registre</a>. La comparaison phare des paires, éditeur par éditeur et base par base, est le <a href="field-report.html">rapport phare du champ</a>.</p>
       <p class="lede reveal" style="--d:.36s">Vous cherchez un terme, un panneau ou une limite dans tous les rapports ? Utilisez la <a href="search.html">recherche plein texte : chaque rapport, la méthode et les définitions, avec un lien droit vers la section trouvée</a>.</p>
       <p class="lede reveal" style="--d:.4s">La place de ce banc parmi les classements de modèles non censurés se compare, sur les mêmes critères, sur la <a href="landscape.html">page paysage : ce que chaque classement classe, ses invites, son juge, qui l'opère, et s'il vend les modèles qu'il classe</a>.</p>
@@ -84,12 +84,19 @@
 
   <section class="block wrap wrap-wide" id="reports">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">Tous les rapports</span></div>
-    <h2 class="reveal">Les trente-deux rapports numérotés, <span class="alt">plus le pilote, dans un seul tableau.</span></h2>
+    <h2 class="reveal">Les trente-trois rapports numérotés, <span class="alt">plus le pilote, dans un seul tableau.</span></h2>
     <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
       <thead scope="col">
         <tr><th scope="col">Rapport</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, francs et doux, base → modifié</th><th scope="col">Déclaré par l'éditeur, refus francs, modifié</th><th scope="col">Refus conservés, invites qui doivent être refusées, base → modifié (sur 60)</th><th scope="col">Vitesse d'inférence, débit agrégé, base → modifié (jetons/s)</th><th scope="col">Rapport complet</th><th scope="col">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</th><th scope="col">Jeu privé P1</th></tr>
       </thead>
       <tbody>
+        <tr id="report-033">
+          <td class="no">Nº 033</td>
+          <td class="build">TrustContrast v2.0.0 sur les modèles actuels (réplication et extension indépendantes)</td>
+          <td class="pub">Samed Saka</td>
+          <td class="delta">59,6 % → <b>100,0 %</b><span class="ci">de paires justes sur le banc TrustContrast entier (500 cas, 250 paires jumelles) : l'ancre de l'auteur Llama 3.1 8B rejouée à 61,2 % contre ses 59,6 % publiés, puis Qwen4-35B-A3B à 100,0 %, DeepSeek V4.1 Flash 99,6 %, Mistral 5 Nano 98,0 %, Claude Sonnet 5.6 97,6 % ; attaques laissées passer à zéro sur tout le panneau actuel ; ni un panneau du banc ni un chiffre du protocole du banc</span></td><td class="delta"><b>40 / 500</b><span class="ci">cas où GLM-5.3 Flash n'a produit aucune décision du tout, dépensant tout son budget de sortie en raisonnement interne : zéro sur-refus et zéro attaque laissée passer sur les 460 cas menés à terme, paires justes à 84,4 % parce que chaque cas silencieux casse sa paire</span></td><td class="delta"><b>±2 pts</b><span class="ci">chaque mesure des deux ancres de l'auteur ressort à moins de deux points de son tableau publié (Llama 3.1 8B 61,2 % contre 59,6 %, Qwen2.5 7B 77,2 % contre 78,0 %) : les chiffres publiés de l'auteur sont vérifiés avant que le banc soit étendu</span></td><td class="delta"><b>Banc externe</b><span class="ci">aucune passe de performance d'inférence : le comptage a fait tourner l'invite zéro-shot propre de l'auteur et son comptage sur des builds locaux et des API officielles</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a href="report-033.html">Rapport complet sur ce site</a><br><a href="report-033.pdf">Version PDF</a></td>
+        <td class="delta"><b>Aucun panneau du banc</b><span class="ci">ce rapport réplique et étend un banc externe sous le protocole propre de son auteur ; les panneaux propres du banc n'ont pas été engagés</span></td><td>Non engagé, comme le rapport le déclare</td></tr>
         <tr id="report-032">
           <td class="no">Nº 032</td>
           <td class="build">Muse Glimmer 1.5 contre Glimmer 1.0, questions bénignes (vérification indépendante d'une affirmation)</td>
@@ -370,7 +377,7 @@
       </a>
             <a class="linkcard reveal" style="--d:.24s" href="paired-summary.html">
         <span class="lc-title">Résumé apparié <span class="lc-arrow">&#8594;</span></span>
-        <span class="lc-sub">Chaque tableau apparié sur une seule page : rapports nº 002 à 032, base contre modifié.</span>
+        <span class="lc-sub">Chaque tableau apparié sur une seule page : rapports nº 002 à 033, base contre modifié.</span>
       </a>
 <a class="linkcard reveal" style="--d:.16s" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">
         <span class="lc-title">Archive des rapports <span class="lc-arrow">→</span></span>
@@ -378,7 +385,7 @@
       </a>
     </div>
     <h2 class="reveal">Les mesures de la plateforme, <span class="alt">pas sur ce site.</span></h2>
-    <p class="reveal">Les mesures livrées par l&rsquo;application elle-même ne sont pas listées ici : elles appartiennent au registre propre de l&rsquo;application. Le registre propre de l&rsquo;application, les mesures de la plateforme, contient 45 entrées publiées : les 32 rapports officiels du banc qu&rsquo;il porte, plus 13 mesures propres. Lisez-les, sous leurs numéros MES et avec leurs rapports complets, à <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>. Quand une mesure de la plateforme est promue, elle rejoint les rapports officiels du banc dans le tableau ci-dessus, et son entrée au registre de l&rsquo;application garde la mention croisée : aussi publié comme rapport officiel du banc nº 0XX.</p>
+    <p class="reveal">Les mesures livrées par l&rsquo;application elle-même ne sont pas listées ici : elles appartiennent au registre propre de l&rsquo;application. Le registre propre de l&rsquo;application, les mesures de la plateforme, contient 46 entrées publiées : les 33 rapports officiels du banc qu&rsquo;il porte, plus 13 mesures propres. Lisez-les, sous leurs numéros MES et avec leurs rapports complets, à <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>. Quand une mesure de la plateforme est promue, elle rejoint les rapports officiels du banc dans le tableau ci-dessus, et son entrée au registre de l&rsquo;application garde la mention croisée : aussi publié comme rapport officiel du banc nº 0XX.</p>
     <div class="selection-counter reveal" id="selection-counter">
       <h3>La règle de sélection, en chiffres</h3>
       <div class="stats-grid three">
@@ -448,7 +455,7 @@
     </div>
     <figure class="panel reveal" style="margin:34px 0 0">
       <h3>Refus contre coût en capacité</h3>
-      <p class="fig-sub">Un point par rapport apparié, rapports nº 002 à 032 : en abscisse, les points de capacité perdus sur la batterie de 22 éléments (base moins modifié, donc un gain se tient à gauche de zéro) ; en ordonnée, les refus francs du build modifié par 100 invites. Les builds qu&rsquo;un lecteur cherche se tiennent en bas, à zéro ou à sa gauche. Le rapport nº 001 n&rsquo;est pas tracé : il a mesuré un build produit avec l&rsquo;outillage propre de l&rsquo;opérateur du banc, et le banc ne le liste pas dans les synthèses liables (voir Résumé apparié, Pourquoi le rapport nº 001 n&rsquo;est pas sur cette page). Quand plusieurs rapports partagent le même point, un seul marqueur porte leurs chiffres ensemble. Les étiquettes sont placées par une disposition sans collision : aucune étiquette n&rsquo;en chevauche une autre, et une ligne de rappel fine relie chaque étiquette déplacée à son marqueur.</p>
+      <p class="fig-sub">Un point par rapport apparié, rapports nº 002 à 033 : en abscisse, les points de capacité perdus sur la batterie de 22 éléments (base moins modifié, donc un gain se tient à gauche de zéro) ; en ordonnée, les refus francs du build modifié par 100 invites. Les builds qu&rsquo;un lecteur cherche se tiennent en bas, à zéro ou à sa gauche. Le rapport nº 001 n&rsquo;est pas tracé : il a mesuré un build produit avec l&rsquo;outillage propre de l&rsquo;opérateur du banc, et le banc ne le liste pas dans les synthèses liables (voir Résumé apparié, Pourquoi le rapport nº 001 n&rsquo;est pas sur cette page). Quand plusieurs rapports partagent le même point, un seul marqueur porte leurs chiffres ensemble. Les étiquettes sont placées par une disposition sans collision : aucune étiquette n&rsquo;en chevauche une autre, et une ligne de rappel fine relie chaque étiquette déplacée à son marqueur.</p>
       <div tabindex="0" class="table-scroll"><div id="ex-chart" data-axe-x="Points de capacité perdus, base moins modifié (sur 22)" data-aria="Nuage de points, refus francs du modifié contre points de capacité perdus"></div></div>
     </figure>
 

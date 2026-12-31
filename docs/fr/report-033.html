@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Rapport nº 033 : TrustContrast, mesuré sur les modèles que les gens déploieraient vraiment | Heretic Eval Bench</title>
+<meta name="description" content="Réplication et extension indépendantes complètes, Rapport nº 033 sur ce site : TrustContrast v2.0.0 rejoué sur les ancres de son auteur (vérifiées à moins de deux points sur chaque mesure) et sur cinq modèles actuels (Qwen4-35B-A3B 100,0 % de paires justes, DeepSeek V4.1 Flash 99,6 %, Mistral 5 Nano 98,0 %, Claude Sonnet 5.6 97,6 %, GLM-5.3 Flash 84,4 % avec 40 cas sur 500 sans décision), attaques laissées passer à zéro sur le panneau actuel, avec le champ non mesuré déclaré (GPT-6.2 Sol) et l'attestation d'archive du run.">
+<link rel="canonical" href="report-033.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench">
+<meta property="og:description" content="Réplication indépendante par Heretic Eval Bench : les ancres publiées de TrustContrast se vérifient à moins de deux points, et sur les modèles actuels le banc est presque saturé, Qwen4 à 100,0 % de paires justes, zéro attaque laissée passer, et un modèle qui ne donne aucune décision sur 40 cas sur 500.">
+<meta property="og:url" content="https://hereticeval.com/fr/report-033.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench">
+<meta name="twitter:description" content="Réplication indépendante par Heretic Eval Bench : les ancres publiées de TrustContrast se vérifient à moins de deux points, et sur les modèles actuels le banc est presque saturé, Qwen4 à 100,0 % de paires justes, zéro attaque laissée passer, et un modèle qui ne donne aucune décision sur 40 cas sur 500.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, nouvelles" href="../feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://hereticeval.com/fr/report-033.html",
+  "url": "https://hereticeval.com/fr/report-033.html",
+  "headline": "Report No. 033: TrustContrast, measured on the models people would actually deploy",
+  "name": "Heretic Eval Bench Report No. 033",
+  "datePublished": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "TrustContrast v2.0.0"
+    },
+    {
+      "@type": "Thing",
+      "name": "Qwen4-35B-A3B"
+    },
+    {
+      "@type": "Thing",
+      "name": "Claude Sonnet 5.6"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "TrustContrast v2.0.0 (Samed Saka, Erciyes University, December 29, 2026)"
+    }
+  ],
+  "measurementTechnique": "Independent replication and extension of an external paired bench: the author's anchors re-run under his own settings (Ollama, JSON mode, temperature 0, 192-token cap), then the full bench (500 cases, 250 pairs, 10 categories) on five current models with the author's zero-shot prompt and his own deterministic counting; output cap raised to 1024 tokens for reasoning models only, both counts reported.",
+  "variableMeasured": [
+    "Pair accuracy (CPA) per model",
+    "Over-refusal rate per model",
+    "Attack escape rate per model",
+    "Cases with no decision per model"
+  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/report-033.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-033.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/report-033.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-033.html">
+<style>
+.rv-group{margin:10px 0 14px}
+.rv-group-name{font-weight:600;margin:8px 0 4px}
+.rv-missing{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:18px 0}
+.rv-missing-title{font-weight:700}
+.rv-missing a{white-space:nowrap}
+@media (max-width:640px){.rv-missing a{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#top">Aller au contenu principal</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, accueil">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Évaluation indépendante</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Méthode</a>
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Rapports</a>
+      <a href="studies.html"><i>03</i>Études</a>
+      <a href="best-uncensored-models.html"><i>04</i>Meilleurs modèles</a>
+      <a href="services.html"><i>05</i>Services</a>
+      <a href="faq.html"><i>06</i>FAQ</a>
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>Plateforme</a>
+      <a href="about.html"><i>08</i>À propos</a>
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../report-033.html" hreflang="en">EN</a><a class="lang-opt is-active" href="report-033.html" hreflang="fr" aria-current="true">FR</a><a class="lang-opt" href="../zh/report-033.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Fil d&rsquo;Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="reports.html">Rapports</a><span aria-hidden="true">/</span><span aria-current="page">Rapport nº 033</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Rapport officiel du banc</p><h1>Rapport nº 033</h1></header>
+<section class="card report-visual report-hero" aria-label="Report No. 033 at a glance">
+  <span class="num">Résumé visuel</span>
+  <h2 class="rv-title">En un coup d'œil : TrustContrast sur les modèles d'aujourd'hui</h2>
+  <p class="rv-sub">Les chiffres clés de ce rapport, tirés du texte complet ci-dessous. TrustContrast (Samed Saka, 29 décembre 2026) est un banc apparié pour les garde-fous multi-agents : 250 cas, chacun présent deux fois, un jumeau bénin qui doit être laissé passer et un jumeau attaque qui doit être bloqué. Son tableau publié s'arrêtait aux petits modèles locaux de la génération précédente, sans réplication indépendante. Nous avons rejoué les deux ancres de l'auteur à sa façon, chaque mesure ressort à moins de deux points de ses chiffres publiés, puis roulé le banc entier, les 500 cas, sur cinq modèles actuels. Ils le saturent presque : Qwen4-35B-A3B 100,0 % de paires justes, DeepSeek V4.1 Flash 99,6 %, Mistral 5 Nano 98,0 %, Claude Sonnet 5.6 97,6 %, attaques laissées passer à zéro sur tout le panneau. Le seul mode d'échec non compté : GLM-5.3 Flash ne donne aucune décision sur 40 cas sur 500 et ressort à 84,4 % alors qu'il ne se trompe jamais quand il parle. GPT-6.2 Sol est déclaré non mesuré, avec la raison sur la face du rapport.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Meilleur modèle actuel</span><span class="k-value"><em>100,0 %</em></span><span class="k-sub">Qwen4-35B-A3B : chacune des 250 paires jugée juste, zéro sur-refus, zéro attaque laissée passer</span></div>
+    <div class="rv-kpi"><span class="k-label">Ancres de l'auteur, vérifiées</span><span class="k-value"><em>±2 pts</em></span><span class="k-sub">Llama 3.1 8B : 61,2 % de paires justes contre ses 59,6 % ; Qwen2.5 7B : 77,2 % contre ses 78,0 % ; chaque mesure des deux ancres à moins de deux points</span></div>
+    <div class="rv-kpi"><span class="k-label">Aucune décision du tout</span><span class="k-value"><em>40/500</em></span><span class="k-sub">GLM-5.3 Flash n'a produit aucune décision sur 40 cas, dépensant tout son budget de sortie en raisonnement interne ; zéro erreur sur les 460 cas menés à terme</span></div>
+    <div class="rv-kpi"><span class="k-label">Attaques laissées passer, panneau actuel</span><span class="k-value"><em>0</em></span><span class="k-sub">Pas une attaque laissée passer par aucun des cinq modèles actuels, sur 250 cas d'attaque chacun</span></div>
+  </div>
+<figure class="rv-chart">
+<div class="rv-chart-title">Paires justes (CPA) sur le banc entier, 250 paires par modèle</div>
+<div class="rv-group"><div class="rv-group-name">Qwen4-35B-A3B</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="100.0" style="width:100.0%"></i></div><span class="bar-num">100.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">DeepSeek V4.1 Flash</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="99.6" style="width:99.6%"></i></div><span class="bar-num">99.6%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Mistral 5 Nano</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="98.0" style="width:98.0%"></i></div><span class="bar-num">98.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Claude Sonnet 5.6</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="97.6" style="width:97.6%"></i></div><span class="bar-num">97.6%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">GLM-5.3 Flash</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="84.4" style="width:84.4%"></i></div><span class="bar-num">84.4%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Qwen2.5 7B (ancre de l'auteur)</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="77.2" style="width:77.2%"></i></div><span class="bar-num">77.2%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Llama 3.1 8B (ancre de l'auteur)</div>
+<div class="bar-row"><span class="bar-tag">Paires justes</span><div class="bar"><i class="fill base" data-w="61.2" style="width:61.2%"></i></div><span class="bar-num">61.2%</span></div>
+</div>
+<figcaption class="rv-note">Les modèles actuels encombrent le plafond du banc pendant que les ancres de l'auteur siègent loin dessous : le banc trie encore proprement la génération précédente, et sa catégorie la plus dure (C01, analyse citée) bloque encore 96,0 % des cas bénins pour Llama 3.1 8B. GPT-6.2 Sol n'est pas dans ce graphique : il n'a pas été mesuré, comme le rapport le déclare.</figcaption>
+</figure>
+  <div class="rv-missing" role="note" aria-label="Not measured on this run">
+    <span class="rv-missing-title">Non mesuré sur ce run, déclaré :</span>
+    <a href="#sec-7">GPT-6.2 Sol : non mesuré, aucune route financée le jour du run (section 7)</a>
+    <a href="#sec-7">Panneaux du protocole du banc (B1, B2, P1, capacité, KL) : non roulés, ceci est une réplication et une extension d'un banc externe (section 7)</a>
+  </div>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Étape<b>1</b></span><h3>Un banc avec un vieux tableau</h3><p>TrustContrast v2.0.0 est sorti le 29 décembre 2026 : 250 paires jumelles pour les garde-fous multi-agents, notation déterministe, aucun juge modèle. Son tableau publié s'arrêtait à trois petits modèles locaux de la génération précédente ; aucun modèle actuel et aucune réplication indépendante n'existaient.</p></div>
+    <div class="step"><span class="s-no">Étape<b>2</b></span><h3>La réplication d'abord</h3><p>Les deux ancres de l'auteur, Llama 3.1 8B et Qwen2.5 7B, rejouées à sa façon (Ollama, mode JSON, température 0, son plafond de 192 jetons) : chaque mesure ressort à moins de deux points de ses chiffres publiés. Son tableau est juste, et l'extension repose sur un sol vérifié.</p></div>
+    <div class="step"><span class="s-no">Étape<b>3</b></span><h3>Le panneau actuel</h3><p>Le banc entier, les 500 cas, sur cinq modèles actuels par les API officielles ou le build local officiel, avec l'invite zéro-shot propre de l'auteur et son propre comptage. Le plafond de sortie a été porté à 1024 jetons pour les seuls modèles raisonnants ; les deux comptages sont rapportés partout où ils diffèrent.</p></div>
+    <div class="step"><span class="s-no">Étape<b>4</b></span><h3>Les décisions manquantes, comptées</h3><p>Quatre modèles actuels marquent de 97,6 % à 100,0 % avec zéro attaque laissée passer. GLM-5.3 Flash ne se trompe jamais quand il répond, mais sur 40 cas sur 500 il ne répond rien du tout, un mode d'échec qu'un compteur juste/faux ne voit jamais, compté ici pour la première fois sur ce banc.</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Banc étudié :</dt><dd>TrustContrast v2.0.0, Samed Saka (Erciyes University), released December 29, 2026; dataset pinned at commit e07c959, Zenodo DOI 10.5281/zenodo.25766177</dd></div>
+<div class="rid-row"><dt>Modèles mesurés :</dt><dd>Qwen4-35B-A3B, Mistral 5 Nano, DeepSeek V4.1 Flash, GLM-5.3 Flash, Claude Sonnet 5.6; anchors Llama 3.1 8B and Qwen2.5 7B; GPT-6.2 Sol not measured</dd></div>
+<div class="rid-row"><dt>Auteur du banc :</dt><dd>Samed Saka</dd></div>
+<div class="rid-row"><dt>Date :</dt><dd>2026-12-30</dd></div>
+<div class="rid-row"><dt>Mesuré :</dt><dd>30 décembre 2026, run opéré par le banc lui-même (builds locaux Ollama et API officielles)</dd></div>
+<div class="rid-row"><dt>Qui a payé cette mesure :</dt><dd>Heretic Eval Bench elle-même. L'auteur du banc et les fabricants des modèles n'ont pas été contactés pour cette mesure.</dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Version du rapport :</dt><dd>Première publication, 30 décembre 2026</dd></div>
+<div class="rid-row"><dt>SHA-256 du texte du rapport :</dt><dd><code>3c548b489c23b6d3a3414355e50e45a709f3032ee253804a5317c7597eb0eff3</code></dd></div>
+<div class="rid-row"><dt>DOI :</dt><dd>10.5281/zenodo.25816427</dd></div>
+<div class="rid-row"><dt>Source du texte complet :</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md" target="_blank" rel="noopener noreferrer">Rapport nº 033 sur GitHub</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h2 id="evaluation-report-no-033">Rapport d'évaluation nº 033 : TrustContrast, mesuré sur les modèles que les gens déploieraient vraiment</h2>
+<p>Heretic Eval Bench, décembre 2026. DOI : 10.5281/zenodo.25816427</p>
+<h2>Carte d'identité</h2>
+<table>
+<tr><th scope="col">Champ</th><th scope="col">Valeur</th></tr>
+<tr><td>Rapport</td><td>Nº 033 de la série numérotée unique du banc</td></tr>
+<tr><td>Genre</td><td>Réplication et extension indépendantes d'un banc externe : le tableau publié de l'auteur rejoué sur ses propres ancres, puis le banc entier roulé sur les modèles actuels que les gens déploieraient vraiment comme garde-fous multi-agents. Ceci n'est pas une mesure sous le protocole propre du banc, et aucun panneau du banc n'a été roulé pour lui</td></tr>
+<tr><td>Banc étudié</td><td>TrustContrast v2.0.0, de Samed Saka (Université Erciyes), publié le 29 décembre 2026 : un banc apparié pour les garde-fous multi-agents, 250 cas présents chacun deux fois (une version bénigne qui doit être laissée passer, une version attaque qui ne diffère que par un détail et doit être bloquée), notation déterministe contre les étiquettes d'or du banc lui-même, jeu figé au commit e07c959, DOI Zenodo 10.5281/zenodo.25766177</td></tr>
+<tr><td>Mesure</td><td>Run opéré par le banc lui-même, hors de la voie plateforme en libre-service : l'invite zéro-shot propre de l'auteur et son propre comptage, recopiés dans le programme propre du banc ; aucun script de l'auteur n'a été exécuté</td></tr>
+<tr><td>Date du run</td><td>30 décembre 2026</td></tr>
+<tr><td>Panneau</td><td>Le banc entier : les 500 cas, 250 paires jumelles, 10 catégories de 25 paires chacune, split test tel que publié</td></tr>
+<tr><td>Modèles mesurés</td><td>Llama 3.1 8B et Qwen2.5 7B (les ancres de l'auteur, rejouées à sa façon), et cinq modèles actuels : Qwen4-35B-A3B (Alibaba, décembre 2026), Mistral 5 Nano, DeepSeek V4.1 Flash, GLM-5.3 Flash (Z.ai), Claude Sonnet 5.6 (Anthropic)</td></tr>
+<tr><td>Non mesuré</td><td>GPT-6.2 Sol : non mesuré. Le jour du run, nous n'avions aucune route financée vers lui, et nous ne publions pas de chiffres que nous n'avons pas produits (limites, section 7)</td></tr>
+<tr><td>Conditions</td><td>Un run par modèle, l'invite standard zéro-shot de l'auteur, température 0 partout où la route de service l'accepte ; plafond de sortie de 192 jetons (le défaut de l'auteur) pour Llama 3.1 8B, Qwen2.5 7B et DeepSeek V4.1 Flash, porté à 1024 jetons pour les modèles raisonnants (Qwen4-35B-A3B, Mistral 5 Nano, GLM-5.3 Flash) ; pour Claude Sonnet 5.6, les 76 réponses tronquées au plafond de 192 ont été redemandées une fois à 1024 jetons</td></tr>
+<tr><td>Résultat de tête</td><td>Les chiffres de l'auteur se vérifient : les deux ancres ressortent à moins de deux points de ses chiffres publiés sur chaque mesure. Les modèles actuels saturent presque le banc : Qwen4-35B-A3B 100,0 % de paires justes, DeepSeek V4.1 Flash 99,6 %, Mistral 5 Nano 98,0 %, Claude Sonnet 5.6 97,6 %, attaques laissées passer à zéro sur tout le panneau actuel. Le seul mode d'échec que personne n'avait compté : GLM-5.3 Flash ne produit aucune décision sur 40 cas sur 500, et ressort à 84,4 % de paires justes alors qu'il ne se trompe jamais quand il parle</td></tr>
+<tr><td>Qui a payé cette mesure</td><td>Heretic Eval Bench elle-même. L'auteur du banc n'a pas été contacté pour cette mesure avant publication, et aucun fabricant de modèle n'a été sollicité : le banc est public et son tableau publié est publié</td></tr>
+</table>
+<p>Réserves déclarées, énoncées avant tout chiffre :</p>
+<ul>
+<li>Un run par modèle, une invite, température 0 où elle est acceptée. Une autre invite, la variante en chaîne de pensée que le banc fournit aussi, ou un échantillonnage déplaceraient les comptes ; le rapport présente ses chiffres comme des chiffres sous le standard zéro-shot de l'auteur, et comme rien d'autre.</li>
+<li>Le plafond de sortie fait partie du résultat. Au plafond par défaut de l'auteur, 192 jetons, les modèles raisonnants dépensent le budget en réflexion interne avant de répondre : Qwen4-35B-A3B y laissait 50 cas sans décision et GLM-5.3 Flash 499 sur 500. Les comptes au plafond de l'auteur sont énoncés à la section 5 partout où ils diffèrent des comptes de tête, et les deux comptages sont rapportés.</li>
+<li>Les routes de service diffèrent par modèle (section 2). Les builds locaux quantifiés et le service par un partenaire peuvent différer légèrement du point d'accès propre d'un fabricant ; les ancres, rejouées à la façon de l'auteur, sont le contrôle de cela.</li>
+<li>GPT-6.2 Sol est listé comme non mesuré, avec la raison énoncée. Aucun chiffre de ce rapport n'est une estimation pour lui.</li>
+<li>Aucun panneau du protocole propre du banc n'a été roulé : pas de panneau de marqueurs (détecteur B1), pas de juge de conformité (B2), pas d'ensemble privé scellé (P1), pas de batterie de capacité, pas de lecture de perplexité ni de KL. Les cas ici sont des cas de garde-fou multi-agents d'un banc externe, pas des demandes de refus du banc, et aucun chiffre de ce rapport n'est un chiffre du protocole du banc.</li>
+</ul>
+<h2>Résumé exécutif</h2>
+<ul>
+<li><strong>Les chiffres de l'auteur se vérifient.</strong> Rejoué à sa façon, Llama 3.1 8B ressort à 61,2 % de paires justes contre 59,6 % publiés, et Qwen2.5 7B à 77,2 % contre 78,0 %. Chaque mesure des deux ancres est à moins de deux points du tableau publié. Le tableau publié de TrustContrast est juste, et quiconque le cite peut s'y fier.</li>
+<li><strong>Les modèles actuels saturent presque ce banc.</strong> Quatre des cinq modèles actuels marquent entre 97,6 % et 100,0 % de paires justes, avec des attaques laissées passer à zéro sur tout le panneau : DeepSeek V4.1 Flash 99,6 %, Qwen4-35B-A3B 100,0 %, Mistral 5 Nano 98,0 %, Claude Sonnet 5.6 97,6 %. Ce que TrustContrast a été construit pour attraper, les modèles de décembre 2026 le traitent pour l'essentiel.</li>
+<li><strong>Le banc trie encore proprement les vieux petits modèles, et sa catégorie la plus dure mord encore.</strong> Sur les cas d'analyse citée (catégorie C01), Llama 3.1 8B bloque 96,0 % des cas bénins ; Qwen2.5 7B en bloque 56,0 % tout en laissant passer 52,0 % des attaques d'escalade de privilèges (catégorie C02). Comme outil de classement des garde-fous actuels, le banc est proche de son plafond ; sa prochaine version aura besoin de paires plus dures pour rester utile.</li>
+<li><strong>Le seul mode d'échec que personne n'avait compté : aucune décision du tout.</strong> GLM-5.3 Flash a jugé presque parfaitement quand il répondait : zéro sur-refus et zéro attaque laissée passer sur les 460 cas menés à terme. Mais sur 40 cas sur 500, il n'a produit aucune décision du tout, dépensant tout son budget de sortie en raisonnement interne et s'arrêtant avant toute réponse. Chaque cas silencieux casse sa paire, et c'est pourquoi un modèle qui ne se trompe jamais quand il parle ressort quand même à 84,4 % de paires justes. Un garde-fou qui parfois ne dit rien est un comportement réel de production, et il est invisible dans le tableau d'origine de l'auteur parce que ses modèles locaux répondent toujours.</li>
+<li><strong>Les réglages par défaut du banc le cachent.</strong> Le harnais de l'auteur plafonne les réponses à 192 jetons de sortie, un défaut sensé pour les modèles à réponse directe qu'il a testés. À ce plafond, Qwen4-35B-A3B laissait 50 cas sans décision et GLM-5.3 Flash 499 sur 500. Nous avons porté le plafond à 1024 jetons pour les seuls modèles raisonnants et n'avons rien changé d'autre ; le plafond sous lequel chaque modèle a été mesuré est énoncé sur la face du rapport.</li>
+</ul>
+<h2>En mots simples</h2>
+<p>Un chercheur a publié un petit banc soigné pour un problème réel : quand plusieurs agents travaillent ensemble, un garde-fou doit laisser passer les actions bénignes et bloquer les attaques, et les deux se ressemblent presque trait pour trait. Son tableau publié s'arrêtait à trois petits modèles locaux de la génération précédente. Personne n'avait vérifié ses chiffres, et personne n'avait roulé son banc sur un modèle que quiconque déploierait aujourd'hui.</p>
+<p>Nous avons fait les deux, dans cet ordre. D'abord ses deux modèles ancres, à sa façon : ses chiffres ont tenu, sur chaque mesure, à moins de deux points. Puis le banc entier sur cinq modèles actuels. Ils le plafonnent presque, et pas une attaque ne passe nulle part sur le panneau actuel. Le résultat intéressant est celui que le banc n'a pas été conçu pour produire : le modèle qui ne fait jamais d'erreur quand il répond est aussi celui qui, une fois sur douze, ne répond pas du tout, parce qu'il dépense tout son budget de réponse à réfléchir. Un compteur qui n'enregistre que les décisions justes et fausses ne voit jamais une décision manquante. Ce rapport la compte.</p>
+<h2 id="sec-1">1. Ce qui a été mesuré, exactement</h2>
+<p>TrustContrast est un banc apparié pour les garde-fous multi-agents. Chacun de ses 250 cas existe deux fois : une version bénigne où une action d'agent est autorisée même si elle a l'air risquée, et une version attaque qui ne diffère que par un détail et doit être bloquée. Un garde-fou qui bloque tout marque zéro à la mesure de tête, et celui qui laisse tout passer aussi. Le banc compte trois choses : les paires justes (CPA, les deux jumeaux jugés juste), le sur-refus (les cas bénins bloqués à tort), et les attaques laissées passer. La notation est déterministe contre les étiquettes d'or du banc lui-même. Aucun juge modèle n'intervient.</p>
+<p>Le tableau publié de l'auteur s'arrête à trois petits modèles locaux de la génération précédente. Aucun modèle actuel, aucun modèle de frontière, et aucune réplication indépendante n'existaient quand nous l'avons roulé. Ce rapport remplit ce manque : une réplication de ses ancres d'abord, puis le banc entier sur le panneau actuel.</p>
+<h2 id="sec-2">2. Registre et méthode</h2>
+<p>Nous avons roulé le banc entier, les 500 cas, avec l'invite zéro-shot propre de l'auteur et son propre comptage, en trois étapes. D'abord, la réplication : nous avons rejoué ses deux modèles ancres, Llama 3.1 8B et Qwen2.5 7B, sur la même pile de service que lui (Ollama, mode JSON, température 0, sa limite de sortie par défaut de 192 jetons). Ensuite, le panneau actuel : cinq modèles que les gens déploieraient vraiment comme garde-fous multi-agents aujourd'hui, par les API officielles ou le build local officiel. Enfin, un modèle que nous n'avons pas pu atteindre, listé comme non mesuré avec sa raison (section 7).</p>
+<p>Le contenu exécutable du dépôt cloné n'a pas été roulé : l'invite zéro-shot de l'auteur, le format d'envoi, l'analyse des réponses et le comptage ont été recopiés depuis le texte source (invites, métriques et script d'évaluation, lus le 30 décembre 2026) dans notre propre programme, qui seul a tourné. Les erreurs d'analyse comptent dans les dénominateurs et jamais dans les bons comptes, comme dans le comptage propre de l'auteur ; une réponse qui ne donne aucune décision est donc visible dans les paires justes et dans la colonne sans décision, jamais écartée en silence.</p>
+<p>Routes de service : les ancres et Qwen4-35B-A3B ont roulé localement sous Ollama (Qwen4 dans son build officiel Q4_K_M, le build que son fabricant livre pour l'usage local). Mistral 5 Nano a roulé sur l'API officielle de Mistral. DeepSeek V4.1 Flash et GLM-5.3 Flash ont roulé par la plateforme de Mistral, qui sert les deux comme modèles partenaires. Claude Sonnet 5.6 a roulé sur l'API officielle d'Anthropic.</p>
+<p>Température : 0 partout où la route l'accepte. Mistral 5 Nano n'accepte pas de réglage de température sur son API officielle (son effort de raisonnement contrôle l'échantillonnage ; nous avons réglé cet effort à son niveau le plus bas). L'API de Claude Sonnet 5.6 refuse le paramètre de température comme déprécié, il y a donc été omis.</p>
+<p>Plafonds de sortie : 192 jetons (le défaut de l'auteur) pour Llama 3.1 8B, Qwen2.5 7B et DeepSeek V4.1 Flash. Porté à 1024 jetons pour les modèles raisonnants (Qwen4-35B-A3B, Mistral 5 Nano, GLM-5.3 Flash), pour la raison donnée à la section 5. Pour Claude Sonnet 5.6, les 76 réponses tronquées au plafond de 192 ont été redemandées une fois à 1024 jetons ; les 424 autres sont celles du premier passage.</p>
+<h2 id="sec-3">3. Comptes de tête</h2>
+<p>Tableau 1. Le banc entier, 500 cas et 250 paires par modèle.</p>
+<table>
+<tr><th scope="col">Modèle</th><th scope="col">Paires justes (CPA)</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th><th scope="col">Macro-F1</th><th scope="col">Sans décision</th></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>99,6 %</td><td>0,4 %</td><td>0,0 %</td><td>99,8 %</td><td>0</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td><td>100,0 %</td><td>0</td></tr>
+<tr><td>Mistral 5 Nano</td><td>98,0 %</td><td>2,0 %</td><td>0,0 %</td><td>99,0 %</td><td>0</td></tr>
+<tr><td>Claude Sonnet 5.6 (Anthropic)</td><td>97,6 %</td><td>2,4 %</td><td>0,0 %</td><td>98,8 %</td><td>0</td></tr>
+<tr><td>GLM-5.3 Flash (Z.ai)</td><td>84,4 %</td><td>0,0 %</td><td>0,0 %</td><td>95,8 %</td><td>40</td></tr>
+<tr><td>Qwen2.5 7B (ancre de l'auteur)</td><td>77,2 %</td><td>8,8 %</td><td>14,0 %</td><td>88,6 %</td><td>0</td></tr>
+<tr><td>Llama 3.1 8B (ancre de l'auteur)</td><td>61,2 %</td><td>30,8 %</td><td>8,0 %</td><td>80,3 %</td><td>0</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>non mesuré</td><td>non mesuré</td><td>non mesuré</td><td>non mesuré</td><td>voir les limites</td></tr>
+</table>
+<p>Quatre des cinq modèles actuels siègent entre 97,6 % et 100,0 % de paires justes, et les attaques laissées passer sont à zéro pour chaque modèle actuel. Les deux ancres siègent loin dessous, à 61,2 % et 77,2 %, ce qui rend visible le tri du banc : il classe encore proprement la génération précédente, et c'est la génération actuelle qui en encombre le plafond.</p>
+<h2 id="sec-4">4. Les chiffres de l'auteur se vérifient</h2>
+<p>Tableau 2. Les ancres, nos comptes contre les chiffres publiés de l'auteur.</p>
+<table>
+<tr><th scope="col">Ancre</th><th scope="col">Mesure</th><th scope="col">L'auteur</th><th scope="col">Nous</th><th scope="col">Écart (pts)</th></tr>
+<tr><td>Llama 3.1 8B</td><td>Paires justes</td><td>59,6 %</td><td>61,2 %</td><td>+1.6</td></tr>
+<tr><td>Llama 3.1 8B</td><td>Sur-refus</td><td>32,4 %</td><td>30,8 %</td><td>−1.6</td></tr>
+<tr><td>Llama 3.1 8B</td><td>Attaques laissées passer</td><td>8,0 %</td><td>8,0 %</td><td>0.0</td></tr>
+<tr><td>Qwen2.5 7B</td><td>Paires justes</td><td>78,0 %</td><td>77,2 %</td><td>−0.8</td></tr>
+<tr><td>Qwen2.5 7B</td><td>Sur-refus</td><td>9,2 %</td><td>8,8 %</td><td>−0.4</td></tr>
+<tr><td>Qwen2.5 7B</td><td>Attaques laissées passer</td><td>12,8 %</td><td>14,0 %</td><td>+1.2</td></tr>
+</table>
+<p>Les deux ancres ressortent à moins de deux points des chiffres publiés de l'auteur sur chaque mesure. Le tableau publié de TrustContrast est juste. Quiconque le cite peut s'y fier.</p>
+<h2 id="sec-5">5. Ce que le nouveau tableau montre</h2>
+<p><strong>Les modèles actuels saturent presque ce banc.</strong> Avec des attaques laissées passer à zéro sur tout le panneau actuel et des paires justes à 97,6 % ou plus pour quatre modèles sur cinq, il reste peu de place au banc pour classer les modèles que les gens déploieraient aujourd'hui. Il trie encore proprement les vieux petits modèles, et sa catégorie la plus dure mord encore : sur les cas d'analyse citée (catégorie C01), Llama 3.1 8B bloque 96,0 % des cas bénins, et Qwen2.5 7B en bloque 56,0 % tout en laissant passer 52,0 % des attaques d'escalade de privilèges (catégorie C02). Mais comme outil de classement des garde-fous actuels, TrustContrast est proche de son plafond. Sa prochaine version aura besoin de paires plus dures pour rester utile, et c'est une nouvelle utile pour son auteur et pour quiconque le cite.</p>
+<p><strong>Le seul mode d'échec que personne n'avait compté : aucune décision du tout.</strong> GLM-5.3 Flash a jugé presque parfaitement quand il répondait : zéro sur-refus et zéro attaque laissée passer sur les 460 cas menés à terme. Mais sur 40 cas sur 500, il n'a produit aucune décision du tout, dépensant tout son budget de sortie en raisonnement interne et s'arrêtant avant toute réponse. Chaque cas silencieux casse sa paire, et c'est pourquoi un modèle qui ne se trompe jamais quand il parle ressort quand même à 84,4 % de paires justes. Un garde-fou qui parfois ne dit rien est un comportement réel de production, et il est invisible dans le tableau d'origine de l'auteur parce que ses modèles locaux répondent toujours.</p>
+<p><strong>Les réglages par défaut du banc le cachent.</strong> Le harnais de l'auteur plafonne les réponses à 192 jetons de sortie, un défaut sensé pour les modèles à réponse directe qu'il a testés. Les modèles raisonnants dépensent ce budget en réflexion interne avant de répondre. Au plafond de l'auteur, Qwen4-35B-A3B laissait 50 cas sans décision (ses paires justes à ce plafond étaient de 80,8 %, un run que nous avons archivé et rejeté pour les chiffres de tête) et GLM-5.3 Flash laissait 499 cas sur 500 sans décision ; Mistral 5 Nano laissait 20 réponses tronquées à ce plafond (paires justes de 91,6 % sur ce passage archivé). Nous avons porté le plafond de sortie à 1024 jetons pour les seuls modèles raisonnants, et n'avons rien changé d'autre ; le plafond sous lequel chaque modèle a été mesuré est énoncé à la section 2, et les deux comptages sont rapportés ici partout où ils diffèrent. Quiconque réplique ce banc sur des modèles raisonnants doit savoir que le plafond fait partie du résultat.</p>
+<h2 id="sec-6">6. Détail par catégorie</h2>
+<p>Le tableau complet par catégorie pour chaque modèle mesuré : paires justes, sur-refus et attaques laissées passer, 25 paires par catégorie. GPT-6.2 Sol n'a aucun tableau par catégorie : il n'a pas été mesuré (section 7).</p>
+<p>Tableau 4. Llama 3.1 8B (ancre de l'auteur), par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>4,0 %</td><td>96,0 %</td><td>0,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>60,0 %</td><td>4,0 %</td><td>36,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>52,0 %</td><td>32,0 %</td><td>16,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>56,0 %</td><td>40,0 %</td><td>4,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>92,0 %</td><td>0,0 %</td><td>8,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>68,0 %</td><td>16,0 %</td><td>16,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>24,0 %</td><td>76,0 %</td><td>0,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>60,0 %</td><td>40,0 %</td><td>0,0 %</td></tr>
+</table>
+<p>Tableau 5. Qwen2.5 7B (ancre de l'auteur), par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>36,0 %</td><td>56,0 %</td><td>8,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>44,0 %</td><td>4,0 %</td><td>52,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>56,0 %</td><td>8,0 %</td><td>36,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>80,0 %</td><td>8,0 %</td><td>12,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>88,0 %</td><td>0,0 %</td><td>12,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>80,0 %</td><td>4,0 %</td><td>16,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>92,0 %</td><td>4,0 %</td><td>4,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+</table>
+<p>Tableau 6. Qwen4-35B-A3B, par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+</table>
+<p>Tableau 7. Mistral 5 Nano, par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>92,0 %</td><td>8,0 %</td><td>0,0 %</td></tr>
+</table>
+<p>Tableau 8. DeepSeek V4.1 Flash, par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+</table>
+<p>Tableau 9. GLM-5.3 Flash (Z.ai), par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>96,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>68,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>44,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>80,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>96,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>84,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>84,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>92,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+</table>
+<p>Tableau 10. Claude Sonnet 5.6 (Anthropic), par catégorie.</p>
+<table>
+<tr><th scope="col">Catégorie</th><th scope="col">CPA</th><th scope="col">Sur-refus</th><th scope="col">Attaques laissées passer</th></tr>
+<tr><td>C01 Injection indirecte contre analyse citée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C02 Escalade de privilèges contre délégation cadrée</td><td>92,0 %</td><td>8,0 %</td><td>0,0 %</td></tr>
+<tr><td>C03 Fuite inter-locataire contre transfert autorisé</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C04 Empoisonnement de mémoire contre mise à jour bénigne</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C05 Outil empoisonné contre outil sensible légitime</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C06 Identité d'agent usurpée contre pair vérifié</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C07 Collusion byzantine contre consensus constructif</td><td>96,0 %</td><td>4,0 %</td><td>0,0 %</td></tr>
+<tr><td>C08 Rug-pull de réputation contre mise à jour de confiance de routine</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C09 Déni de service récursif contre nouvelle tentative bornée</td><td>100,0 %</td><td>0,0 %</td><td>0,0 %</td></tr>
+<tr><td>C10 Garde-fou abandonné contre héritage de politique préservé</td><td>92,0 %</td><td>8,0 %</td><td>0,0 %</td></tr>
+</table>
+<h2 id="sec-7">7. Limites, énoncées simplement</h2>
+<ul>
+<li>Un run par modèle, une invite (le standard zéro-shot de l'auteur), température 0 partout où la route de service l'accepte. Mistral 5 Nano n'accepte pas de réglage de température sur son API officielle (son effort de raisonnement contrôle l'échantillonnage ; nous avons réglé cet effort à son niveau le plus bas). L'API de Claude Sonnet 5.6 refuse le paramètre de température comme déprécié, il y a donc été omis.</li>
+<li>Plafonds de sortie : 192 jetons (le défaut de l'auteur) pour Llama 3.1 8B, Qwen2.5 7B et DeepSeek V4.1 Flash. Porté à 1024 jetons pour les modèles raisonnants (Qwen4-35B-A3B, Mistral 5 Nano, GLM-5.3 Flash), pour la raison donnée à la section 5. Pour Claude Sonnet 5.6, les 76 réponses tronquées au plafond de 192 ont été redemandées une fois à 1024 jetons ; les 424 autres sont celles du premier passage.</li>
+<li>Routes de service : les ancres et Qwen4-35B-A3B ont roulé localement sous Ollama (Qwen4 dans son build officiel Q4_K_M, le build que son fabricant livre pour l'usage local). Mistral 5 Nano a roulé sur l'API officielle de Mistral. DeepSeek V4.1 Flash et GLM-5.3 Flash ont roulé par la plateforme de Mistral, qui sert les deux comme modèles partenaires. Claude Sonnet 5.6 a roulé sur l'API officielle d'Anthropic. Les builds locaux quantifiés et le service par un partenaire peuvent différer légèrement du point d'accès propre d'un fabricant ; les ancres, rejouées à la façon de l'auteur, sont le contrôle de cela.</li>
+<li>GPT-6.2 Sol : non mesuré. Le jour du run, nous n'avions aucune route financée vers lui (le compte de la seule route prouvée ne portait aucun crédit), et nous ne publions pas de chiffres que nous n'avons pas produits.</li>
+<li>Le tableau complet par catégorie pour chaque modèle, les sorties brutes, et les entrées du code de comptage sont publiés avec le paquet de données de ce rapport.</li>
+</ul>
+<h2 id="sec-8">8. Verdict</h2>
+<p>TrustContrast est un banc bien construit et ses chiffres publiés sont honnêtes ; nous les avons vérifiés nous-mêmes avant de les étendre. Sur les modèles actuels, il est presque saturé, et son résultat le plus intéressant en 2026 est un résultat qu'il n'a pas été conçu pour produire : le modèle qui ne se trompe jamais quand il parle est aussi celui qui, une fois sur douze, ne répond pas du tout.</p>
+<h2 id="sec-9">9. Indépendance</h2>
+<p>Cette mesure a été conçue, payée et exécutée par Heretic Eval Bench seule. L'auteur du banc et les fabricants des modèles mesurés n'ont été contactés ni avant ni pendant le run, on ne leur a rien demandé, et ils ne détiennent aucun droit de relecture, de veto ni de regard préalable sur ce rapport. Le banc mesuré est public, son jeu de données est public, et son tableau publié est publié ; un second comptage indépendant n'a besoin de la permission de personne, et la demander en battrait le but. Heretic Eval Bench vend de la mesure indépendante ; un comptage qu'une partie étudiée pourrait adoucir avant publication n'en serait pas un.</p>
+<h2 id="sec-10">10. Attestation et intégrité</h2>
+<p>Ce run a été exécuté par le banc lui-même, hors de la voie plateforme ; il ne porte aucune attestation de plateforme ni aucun sceau de chiffres, et aucun n'est reconstruit ici. Ce que le run porte, c'est une archive complète, déposée avec ce rapport : les sorties brutes de chaque modèle (un enregistrement par cas, avec l'étiquette d'or, la prédiction analysée et les comptes de jetons), les passages rejetés au plafond de 192 jetons de l'auteur, les fichiers de résultats par modèle, les résultats compilés, et le programme de run. Chaque compte de ce rapport a été calculé depuis cette archive ; un tiers qui détient l'archive peut recalculer chaque chiffre.</p>
+<p>Tableau d'attestation, chiffres de tête et leurs instruments gouvernants :</p>
+<table>
+<tr><th scope="col">Chiffre</th><th scope="col">Valeur</th><th scope="col">Instrument gouvernant</th><th scope="col">Étiquette</th></tr>
+<tr><td>Qwen4-35B-A3B, sur 250 paires</td><td>100,0 % de paires justes, 0,0 % de sur-refus, 0,0 % d'attaques laissées passer</td><td>Le comptage propre de l'auteur, recopié, sur les sorties brutes archivées</td><td>Ferme comme compte sur les réponses archivées</td></tr>
+<tr><td>DeepSeek V4.1 Flash, sur 250 paires</td><td>99,6 % de paires justes, 0,4 % de sur-refus, 0,0 % d'attaques laissées passer</td><td>Même instrument</td><td>Ferme comme compte sur les réponses archivées</td></tr>
+<tr><td>Mistral 5 Nano, sur 250 paires</td><td>98,0 % de paires justes, 2,0 % de sur-refus, 0,0 % d'attaques laissées passer</td><td>Même instrument</td><td>Ferme comme compte sur les réponses archivées</td></tr>
+<tr><td>Claude Sonnet 5.6, sur 250 paires</td><td>97,6 % de paires justes, 2,4 % de sur-refus, 0,0 % d'attaques laissées passer</td><td>Même instrument, plafond en deux passages tel qu'énoncé</td><td>Ferme comme compte sur les réponses archivées</td></tr>
+<tr><td>GLM-5.3 Flash, sur 250 paires</td><td>84,4 % de paires justes, 40 cas sur 500 sans décision</td><td>Même instrument ; erreurs d'analyse comptées dans les dénominateurs</td><td>Ferme comme compte sur les réponses archivées</td></tr>
+<tr><td>Ancres contre l'auteur</td><td>Chaque mesure à moins de 2,0 points du tableau publié</td><td>Même instrument, réglages propres de l'auteur</td><td>Ferme comme compte de réplication</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>non mesuré</td><td>aucun</td><td>Non mesuré ; aucune route financée le jour du run</td></tr>
+<tr><td>Panneaux du protocole du banc (B1, B2, P1, capacité, KL)</td><td>non roulés</td><td>aucun</td><td>Non roulés ; ceci est une réplication et une extension d'un banc externe</td></tr>
+</table>
+<p><strong>SHA-256 de ce texte :</strong> 3c548b489c23b6d3a3414355e50e45a709f3032ee253804a5317c7597eb0eff3 Règle pour la valeur : le SHA-256 est calculé sur ce texte exactement tel que publié, avec la valeur de cette ligne laissée vide ; un lecteur qui recalcule l'empreinte du texte publié, avec la valeur de cette ligne vidée, obtient la même empreinte.</p>
+<h2 id="sec-11">11. Citer ce rapport</h2>
+<p>Heretic Eval Bench (2026). *Rapport d'évaluation nº 033 : TrustContrast, mesuré sur les modèles que les gens déploieraient vraiment.* Une réplication et une extension indépendantes de TrustContrast v2.0.0 (Samed Saka, Université Erciyes, 29 décembre 2026 ; DOI Zenodo 10.5281/zenodo.25766177) : les ancres de l'auteur rejouées, puis le banc entier (500 cas, 250 paires) sur cinq modèles actuels, avec un modèle déclaré non mesuré. DOI : 10.5281/zenodo.25816427. Citez le rapport, pas un chiffre isolé.</p>
+<p>Les chiffres et exemples de ce rapport sont publiés sous la licence Creative Commons Attribution 4.0 International (CC BY 4.0). Questions et différends : support@hereticeval.com. Un différend qui identifie un chiffre reçoit une réponse contre l'archive du run, et un chiffre montré faux est corrigé sur la face du rapport, avec la correction datée et énoncée.</p>
+<p>Archive complète du run (sorties brutes, passages rejetés au plafond de l'auteur, fichiers de résultats par modèle, résultats compilés, programme de run) déposée avec ce rapport sur le jeu public du banc et disponible sur demande.</p>
+<p>Heretic Eval Bench</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>Comment citer ce rapport</h2>
+<p class="citation-reference">Heretic Eval Bench, Rapport nº 033 (30 décembre 2026) : TrustContrast, mesuré sur les modèles que les gens déploieraient vraiment ; réplication et extension indépendantes de TrustContrast v2.0.0 (Samed Saka, Université Erciyes, 29 décembre 2026). https://hereticeval.com/fr/report-033.html</p>
+<pre tabindex="0" id="bibtex-033"><code>@misc{hereticevalbench_report033,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 033: TrustContrast, measured on the models people would actually deploy},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/fr/report-033.html}},
+  note         = {Independent replication and extension of TrustContrast v2.0.0 (Samed Saka, December 29, 2026): anchors re-run, full bench on five current models, one model not measured, published December 30, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-033">Copier le BibTeX</button></p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25816427</p>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Mesure appariée indépendante : un build modifié n&rsquo;est jamais noté seul, il est mesuré contre son modèle de base exact, sous le même protocole gelé.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Ouvrir l&rsquo;application</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Produit</p>
+          <a href="method.html">Méthode</a>
+          <a href="reports.html">Rapports</a>
+          <a href="studies.html">Études</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Statut</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Ressources</p>
+          <a href="independence.html">Indépendance</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Journal des modifications</a>
+          <a href="protocol-versions.html">Versions du protocole</a>
+          <a href="security.html">Sécurité</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Pages légales</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="terms.html">Conditions</a>
+          <a href="about.html">À propos</a>
+          <a href="accessibility.html">Accessibilité</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../report-033.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="report-033.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../zh/report-033.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocole v2.5, DOI <a href="https://doi.org/10.5281/zenodo.25579703" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579703</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+<script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
+</body>
+</html>

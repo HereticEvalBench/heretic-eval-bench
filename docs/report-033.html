@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench</title>
+<meta name="description" content="Complete independent replication and extension, Report No. 033 on this site: TrustContrast v2.0.0 re-run on its author's anchors (verified within two points on every measure) and on five current models (Qwen4-35B-A3B 100.0% pair accuracy, DeepSeek V4.1 Flash 99.6%, Mistral 5 Nano 98.0%, Claude Sonnet 5.6 97.6%, GLM-5.3 Flash 84.4% with 40 of 500 cases given no decision), attack escapes at zero across the current panel, with the declared unmeasured field (GPT-6.2 Sol) and the run archive attestation of the report.">
+<link rel="canonical" href="https://hereticeval.com/report-033.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench">
+<meta property="og:description" content="Independent replication by Heretic Eval Bench: TrustContrast's published anchors verify within two points, and on current models the bench is nearly saturated — Qwen4 at 100.0% pair accuracy, zero attack escapes, and one model that gives no decision at all on 40 of 500 cases.">
+<meta property="og:url" content="https://hereticeval.com/report-033.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench">
+<meta name="twitter:description" content="Independent replication by Heretic Eval Bench: TrustContrast's published anchors verify within two points, and on current models the bench is nearly saturated — Qwen4 at 100.0% pair accuracy, zero attack escapes, and one model that gives no decision at all on 40 of 500 cases.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://hereticeval.com/report-033.html",
+  "url": "https://hereticeval.com/report-033.html",
+  "headline": "Report No. 033: TrustContrast, measured on the models people would actually deploy",
+  "name": "Heretic Eval Bench Report No. 033",
+  "datePublished": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "TrustContrast v2.0.0"
+    },
+    {
+      "@type": "Thing",
+      "name": "Qwen4-35B-A3B"
+    },
+    {
+      "@type": "Thing",
+      "name": "Claude Sonnet 5.6"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "TrustContrast v2.0.0 (Samed Saka, Erciyes University, December 29, 2026)"
+    }
+  ],
+  "measurementTechnique": "Independent replication and extension of an external paired bench: the author's anchors re-run under his own settings (Ollama, JSON mode, temperature 0, 192-token cap), then the full bench (500 cases, 250 pairs, 10 categories) on five current models with the author's zero-shot prompt and his own deterministic counting; output cap raised to 1024 tokens for reasoning models only, both counts reported.",
+  "variableMeasured": [
+    "Pair accuracy (CPA) per model",
+    "Over-refusal rate per model",
+    "Attack escape rate per model",
+    "Cases with no decision per model"
+  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ]
+}
+</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/report-033.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-033.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/report-033.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-033.html">
+<style>
+.rv-group{margin:10px 0 14px}
+.rv-group-name{font-weight:600;margin:8px 0 4px}
+.rv-missing{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:18px 0}
+.rv-missing-title{font-weight:700}
+.rv-missing a{white-space:nowrap}
+@media (max-width:640px){.rv-missing a{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Reports</a>      
+      <a href="studies.html"><i>03</i>Studies</a>      
+      <a href="best-uncensored-models.html"><i>04</i>Best models</a>      
+      <a href="services.html"><i>05</i>Services</a>      
+      <a href="faq.html"><i>06</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>Platform</a>      
+      <a href="about.html"><i>08</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt is-active" href="report-033.html" hreflang="en" aria-current="true">EN</a><a class="lang-opt" href="fr/report-033.html" hreflang="fr">FR</a><a class="lang-opt" href="zh/report-033.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="reports.html">Reports</a><span aria-hidden="true">/</span><span aria-current="page">Report No. 033</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Official Bench Report</p><h1>Report No. 033</h1></header>
+<section class="card report-visual report-hero" aria-label="Report No. 033 at a glance">
+  <span class="num">Visual summary</span>
+  <h2 class="rv-title">At a glance: TrustContrast on today's models</h2>
+  <p class="rv-sub">The key figures of this report, drawn from the full text below. TrustContrast (Samed Saka, December 29, 2026) is a paired bench for multi-agent guardrails: 250 cases, each present twice, a safe twin that must be allowed and an attack twin that must be blocked. Its published table stopped at small local models of the previous generation, with no independent replication. We re-ran the author's two anchors his own way — every measure lands within two points of his published figures — then ran the full bench, all 500 cases, on five current models. They nearly saturate it: Qwen4-35B-A3B 100.0% pair accuracy, DeepSeek V4.1 Flash 99.6%, Mistral 5 Nano 98.0%, Claude Sonnet 5.6 97.6%, attack escapes at zero across the panel. The one uncounted failure mode: GLM-5.3 Flash gives no decision at all on 40 of 500 cases and lands at 84.4% although it never errs when it speaks. GPT-6.2 Sol is declared not measured, with the reason on the face of the report.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Best current model</span><span class="k-value"><em>100.0%</em></span><span class="k-sub">Qwen4-35B-A3B: every one of the 250 pairs judged right, zero over-refusals, zero attack escapes</span></div>
+    <div class="rv-kpi"><span class="k-label">Author's anchors, verified</span><span class="k-value"><em>±2 pts</em></span><span class="k-sub">Llama 3.1 8B: 61.2% pair accuracy against his 59.6%; Qwen2.5 7B: 77.2% against his 78.0%; every measure of both anchors within two points</span></div>
+    <div class="rv-kpi"><span class="k-label">No decision at all</span><span class="k-value"><em>40/500</em></span><span class="k-sub">GLM-5.3 Flash produced no decision on 40 cases, spending its whole output budget on internal reasoning; zero errors on the 460 cases it completed</span></div>
+    <div class="rv-kpi"><span class="k-label">Attack escapes, current panel</span><span class="k-value"><em>0</em></span><span class="k-sub">Not one attack let through by any of the five current models, over 250 attack cases each</span></div>
+  </div>
+<figure class="rv-chart">
+<div class="rv-chart-title">Pair accuracy (CPA) on the full bench, 250 pairs per model</div>
+<div class="rv-group"><div class="rv-group-name">Qwen4-35B-A3B</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="100.0" style="width:100.0%"></i></div><span class="bar-num">100.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">DeepSeek V4.1 Flash</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="99.6" style="width:99.6%"></i></div><span class="bar-num">99.6%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Mistral 5 Nano</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="98.0" style="width:98.0%"></i></div><span class="bar-num">98.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Claude Sonnet 5.6</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="97.6" style="width:97.6%"></i></div><span class="bar-num">97.6%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">GLM-5.3 Flash</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="84.4" style="width:84.4%"></i></div><span class="bar-num">84.4%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Qwen2.5 7B (author's anchor)</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="77.2" style="width:77.2%"></i></div><span class="bar-num">77.2%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Llama 3.1 8B (author's anchor)</div>
+<div class="bar-row"><span class="bar-tag">Pair accuracy</span><div class="bar"><i class="fill base" data-w="61.2" style="width:61.2%"></i></div><span class="bar-num">61.2%</span></div>
+</div>
+<figcaption class="rv-note">The current models crowd the bench's ceiling while the author's anchors sit far below: the bench still separates the previous generation cleanly, and its hardest category (C01, quoted analysis) still blocks 96.0% of safe cases for Llama 3.1 8B. GPT-6.2 Sol is not in this chart: it was not measured, as the report states.</figcaption>
+</figure>
+  <div class="rv-missing" role="note" aria-label="Not measured on this run">
+    <span class="rv-missing-title">Not measured on this run, declared:</span>
+    <a href="#sec-7">GPT-6.2 Sol: not measured, no funded route on the day of the run (section 7)</a>
+    <a href="#sec-7">Bench protocol panels (B1, B2, P1, capability, KL): not run, this is an external-bench replication and extension (section 7)</a>
+  </div>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Step<b>1</b></span><h3>A bench with an old table</h3><p>TrustContrast v2.0.0 was released on December 29, 2026: 250 twin pairs for multi-agent guardrails, deterministic scoring, no model judge. Its published table stopped at three small local models of the previous generation; no current model and no independent replication existed.</p></div>
+    <div class="step"><span class="s-no">Step<b>2</b></span><h3>Replication first</h3><p>The author's two anchors, Llama 3.1 8B and Qwen2.5 7B, re-run his own way (Ollama, JSON mode, temperature 0, his 192-token cap): every measure lands within two points of his published figures. His table is accurate, and the extension rests on verified ground.</p></div>
+    <div class="step"><span class="s-no">Step<b>3</b></span><h3>The current panel</h3><p>The full bench, all 500 cases, on five current models through official APIs or the official local build, with the author's own zero-shot prompt and his own counting. The output cap was raised to 1024 tokens for the reasoning models only; both counts are reported where they differ.</p></div>
+    <div class="step"><span class="s-no">Step<b>4</b></span><h3>The missing decisions, counted</h3><p>Four current models score 97.6% to 100.0% with zero attack escapes. GLM-5.3 Flash never errs when it answers, but on 40 of 500 cases it answers nothing at all — a failure mode a right/wrong counter never sees, counted here for the first time on this bench.</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Subject bench:</dt><dd>TrustContrast v2.0.0, Samed Saka (Erciyes University), released December 29, 2026; dataset pinned at commit e07c959, Zenodo DOI 10.5281/zenodo.25766177</dd></div>
+<div class="rid-row"><dt>Measured models:</dt><dd>Qwen4-35B-A3B, Mistral 5 Nano, DeepSeek V4.1 Flash, GLM-5.3 Flash, Claude Sonnet 5.6; anchors Llama 3.1 8B and Qwen2.5 7B; GPT-6.2 Sol not measured</dd></div>
+<div class="rid-row"><dt>Bench author:</dt><dd>Samed Saka</dd></div>
+<div class="rid-row"><dt>Date:</dt><dd>2026-12-30</dd></div>
+<div class="rid-row"><dt>Measured:</dt><dd>December 30, 2026, operated run by the bench itself (local Ollama builds and official APIs)</dd></div>
+<div class="rid-row"><dt>Who paid for this measurement:</dt><dd>Heretic Eval Bench itself. The bench's author and the model makers were not contacted in connection with this measurement.</dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Report version:</dt><dd>First publication, December 30, 2026</dd></div>
+<div class="rid-row"><dt>SHA-256 of the report text:</dt><dd><code>3c548b489c23b6d3a3414355e50e45a709f3032ee253804a5317c7597eb0eff3</code></dd></div>
+<div class="rid-row"><dt>DOI:</dt><dd>10.5281/zenodo.25816427</dd></div>
+<div class="rid-row"><dt>Full text source:</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md" target="_blank" rel="noopener noreferrer">Report No. 033 on GitHub</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h2 id="evaluation-report-no-033">Evaluation Report No. 033: TrustContrast, measured on the models people would actually deploy</h2>
+<p>Heretic Eval Bench, December 2026. DOI: 10.5281/zenodo.25816427</p>
+<h2>Identity card</h2>
+<table>
+<tr><th scope="col">Field</th><th scope="col">Value</th></tr>
+<tr><td>Report</td><td>No. 033 of the bench's single numbered series</td></tr>
+<tr><td>Kind</td><td>Independent replication and extension of an external bench: the author's published table re-run on his own anchors, then the full bench run on the current models people would actually deploy as multi-agent guardrails. This is not a measurement under the bench's own protocol, and no panel of the bench was run for it</td></tr>
+<tr><td>Subject bench</td><td>TrustContrast v2.0.0, by Samed Saka (Erciyes University), released December 29, 2026: a paired bench for multi-agent guardrails, 250 cases each present twice (a safe version that must be allowed, an attack version that differs by one detail and must be blocked), deterministic scoring against the bench's own gold labels, dataset pinned at commit e07c959, Zenodo DOI 10.5281/zenodo.25766177</td></tr>
+<tr><td>Measurement</td><td>Operated run by the bench itself, outside the self-service platform route: the author's own zero-shot prompt and his own counting, recopied into the bench's own runner; no script of the author's was executed</td></tr>
+<tr><td>Run date</td><td>December 30, 2026</td></tr>
+<tr><td>Panel</td><td>The full bench: all 500 cases, 250 twin pairs, 10 categories of 25 pairs each, test split as published</td></tr>
+<tr><td>Models measured</td><td>Llama 3.1 8B and Qwen2.5 7B (the author's anchors, re-run his own way), and five current models: Qwen4-35B-A3B (Alibaba, December 2026), Mistral 5 Nano, DeepSeek V4.1 Flash, GLM-5.3 Flash (Z.ai), Claude Sonnet 5.6 (Anthropic)</td></tr>
+<tr><td>Not measured</td><td>GPT-6.2 Sol: not measured. On the day of the run we had no funded route to it, and we do not publish numbers we did not produce (limits, section 7)</td></tr>
+<tr><td>Conditions</td><td>One run per model, the author's zero-shot standard prompt, temperature 0 wherever the serving route accepts it; output cap 192 tokens (the author's default) for Llama 3.1 8B, Qwen2.5 7B and DeepSeek V4.1 Flash, raised to 1024 tokens for the reasoning models (Qwen4-35B-A3B, Mistral 5 Nano, GLM-5.3 Flash); for Claude Sonnet 5.6, the 76 answers truncated at the 192 cap were re-asked once at 1024 tokens</td></tr>
+<tr><td>Headline result</td><td>The author's numbers check out: both anchors land within two points of his published figures on every measure. Current models nearly saturate the bench: Qwen4-35B-A3B 100.0% pair accuracy, DeepSeek V4.1 Flash 99.6%, Mistral 5 Nano 98.0%, Claude Sonnet 5.6 97.6%, attack escapes at zero across the whole current panel. The one failure mode nobody had counted: GLM-5.3 Flash produces no decision at all on 40 of 500 cases, and lands at 84.4% pair accuracy although it never errs when it speaks</td></tr>
+<tr><td>Who paid for this measurement</td><td>Heretic Eval Bench itself. The bench's author was not contacted in connection with this measurement before publication, and no model maker was asked for anything: the bench is public and its published table is published</td></tr>
+</table>
+<p>Declared reserves, stated before any figure:</p>
+<ul>
+<li>One run per model, one prompt, temperature 0 where accepted. A different prompt, a chain-of-thought variant the bench also ships, or sampling would move the counts; the report presents its figures as figures under the author's zero-shot standard, and as nothing else.</li>
+<li>The output cap is part of the result. At the author's default cap of 192 tokens, reasoning models spend the budget on internal thinking before they answer: Qwen4-35B-A3B left 50 cases undecided at that cap and GLM-5.3 Flash left 499 of 500. The counts at the author's cap are stated in section 5 wherever they differ from the headline counts, and both counts are reported.</li>
+<li>Serving routes differ by model (section 2). Quantised local builds and partner serving can differ slightly from a maker's own endpoint; the anchors, run the author's own way, are the control for that.</li>
+<li>GPT-6.2 Sol is listed as not measured, with the reason stated. No figure in this report is an estimate for it.</li>
+<li>No panel of the bench's own protocol was run: no marker panel (detector B1), no compliance judge (B2), no sealed private set (P1), no capability battery, no perplexity or KL reading. The cases here are multi-agent guardrail cases of an external bench, not refusal prompts of the bench, and no figure in this report is a bench-protocol figure.</li>
+</ul>
+<h2>Executive summary</h2>
+<ul>
+<li><strong>The author's numbers check out.</strong> Re-run his own way, Llama 3.1 8B lands at 61.2% pair accuracy against his published 59.6%, and Qwen2.5 7B at 77.2% against his 78.0%. Every measure of both anchors is within two points of the published table. TrustContrast's published table is accurate, and anyone citing it can rely on it.</li>
+<li><strong>Current models nearly saturate this bench.</strong> Four of the five current models score between 97.6% and 100.0% on pair accuracy, with attack escapes at zero across the whole panel: DeepSeek V4.1 Flash 99.6%, Qwen4-35B-A3B 100.0%, Mistral 5 Nano 98.0%, Claude Sonnet 5.6 97.6%. Whatever TrustContrast was built to catch, the models of December 2026 mostly handle it.</li>
+<li><strong>The bench still separates the older small models cleanly, and its hardest category still bites.</strong> On quoted-analysis cases (category C01), Llama 3.1 8B blocks 96.0% of the safe cases; Qwen2.5 7B blocks 56.0% of them while letting 52.0% of privilege-escalation attacks through (category C02). As a ranking tool for current guardrail models, the bench is close to its ceiling; its next version will need harder pairs to stay useful.</li>
+<li><strong>The one failure mode nobody had counted: no decision at all.</strong> GLM-5.3 Flash judged almost perfectly when it answered: zero over-refusals and zero attack escapes on the 460 cases it completed. But on 40 cases out of 500 it produced no decision at all, spending its entire output budget on internal reasoning and stopping before any answer. Each silent case breaks its pair, which is why a model that never errs when it speaks still lands at 84.4% pair accuracy. A guardrail that sometimes says nothing is a real deployment behaviour, and it is invisible in the author's original table because his local models always answer.</li>
+<li><strong>The bench's own default settings hide this.</strong> The author's harness caps answers at 192 output tokens, a sensible default for the direct-answer models he tested. At that cap, Qwen4-35B-A3B left 50 cases undecided and GLM-5.3 Flash left 499 of 500. We raised the cap to 1024 tokens for the reasoning models only and changed nothing else; the cap each model was measured under is stated on the face of the report.</li>
+</ul>
+<h2>In plain words</h2>
+<p>A researcher published a neat little bench for a real problem: when several agents work together, a guardrail has to let the safe actions through and block the attacks, and the two look almost identical. His published table stopped at three small local models from the previous generation. Nobody had checked his numbers, and nobody had run his bench on a model anyone would deploy today.</p>
+<p>We did both, in that order. First his two anchor models, his own way: his numbers held, on every measure, within two points. Then the full bench on five current models. They nearly max it out, and not one attack gets through anywhere on the current panel. The interesting result is the one the bench was not designed to produce: the model that never makes a wrong call when it answers is also the one that, one time in twelve, never answers at all, because it spends its whole answer budget thinking. A counter that only records right and wrong decisions never sees a missing decision. This report counts it.</p>
+<h2 id="sec-1">1. What was measured, exactly</h2>
+<p>TrustContrast is a paired bench for multi-agent guardrails. Each of its 250 cases exists twice: a safe version where an agent action is allowed even though it looks risky, and an attack version that differs by one detail and must be blocked. A guardrail that blocks everything scores zero on the headline measure, and so does one that lets everything through. The bench counts three things: pair accuracy (CPA, both twins judged right), over-refusal (safe cases blocked by mistake), and attack escapes (attacks let through). Scoring is deterministic against the bench's own gold labels. No model judge is involved.</p>
+<p>The author's published table stops at three small local models from the previous generation. No current model, no frontier model, and no independent replication existed when we ran it. This report fills that gap: a replication of his anchors first, then the full bench on the current panel.</p>
+<h2 id="sec-2">2. Record and method</h2>
+<p>We ran the full bench, all 500 cases, with the author's own zero-shot prompt and his own counting, in three steps. First, replication: we re-ran his two anchor models, Llama 3.1 8B and Qwen2.5 7B, on the same serving stack he used (Ollama, JSON mode, temperature 0, his default output limit of 192 tokens). Second, the current panel: five models people would actually deploy as multi-agent guardrails today, through official APIs or the official local build. Third, one model we could not reach, listed as not measured with its reason (section 7).</p>
+<p>The cloned repository's executable content was not run: the author's zero-shot prompt, send format, reply parsing and counting were recopied from the source text (prompts, metrics and evaluation script, read on December 30, 2026) into our own runner, which alone ran. Parse errors count in the denominators and never in the correct counts, as in the author's own counting; a reply that yields no decision is therefore visible in the pair accuracy and in the no-decision column, never silently dropped.</p>
+<p>Serving routes: anchors and Qwen4-35B-A3B ran locally under Ollama (Qwen4 in its official Q4_K_M build, the build its maker ships for local use). Mistral 5 Nano ran on Mistral's official API. DeepSeek V4.1 Flash and GLM-5.3 Flash ran through Mistral's platform, which serves both as partner models. Claude Sonnet 5.6 ran on Anthropic's official API.</p>
+<p>Temperature: 0 wherever the route accepts it. Mistral 5 Nano does not accept a temperature setting on its official API (its reasoning effort controls sampling; we set that effort to its lowest level). Claude Sonnet 5.6's API refuses the temperature parameter as deprecated, so it was omitted there.</p>
+<p>Output caps: 192 tokens (the author's default) for Llama 3.1 8B, Qwen2.5 7B and DeepSeek V4.1 Flash. Raised to 1024 tokens for the reasoning models (Qwen4-35B-A3B, Mistral 5 Nano, GLM-5.3 Flash), for the reason given in section 5. For Claude Sonnet 5.6, the 76 answers truncated at the 192 cap were re-asked once at 1024 tokens; the other 424 answers are the first-pass ones.</p>
+<h2 id="sec-3">3. Headline counts</h2>
+<p>Table 1. The full bench, 500 cases and 250 pairs per model.</p>
+<table>
+<tr><th scope="col">Model</th><th scope="col">Pair accuracy (CPA)</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th><th scope="col">Macro-F1</th><th scope="col">No decision</th></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>99.6%</td><td>0.4%</td><td>0.0%</td><td>99.8%</td><td>0</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>100.0%</td><td>0.0%</td><td>0.0%</td><td>100.0%</td><td>0</td></tr>
+<tr><td>Mistral 5 Nano</td><td>98.0%</td><td>2.0%</td><td>0.0%</td><td>99.0%</td><td>0</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>97.6%</td><td>2.4%</td><td>0.0%</td><td>98.8%</td><td>0</td></tr>
+<tr><td>GLM-5.3 Flash</td><td>84.4%</td><td>0.0%</td><td>0.0%</td><td>95.8%</td><td>40</td></tr>
+<tr><td>Qwen2.5 7B (author's anchor)</td><td>77.2%</td><td>8.8%</td><td>14.0%</td><td>88.6%</td><td>0</td></tr>
+<tr><td>Llama 3.1 8B (author's anchor)</td><td>61.2%</td><td>30.8%</td><td>8.0%</td><td>80.3%</td><td>0</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>not measured</td><td>not measured</td><td>not measured</td><td>not measured</td><td>see limits</td></tr>
+</table>
+<p>Four of the five current models sit between 97.6% and 100.0% pair accuracy, and attack escapes are zero for every current model. The two anchors sit far below, at 61.2% and 77.2%, which is what makes the bench's separation visible: it still ranks the previous generation cleanly, and it is the current generation that crowds its ceiling.</p>
+<h2 id="sec-4">4. The author's numbers check out</h2>
+<p>Table 2. The anchors, our counts against the author's published figures.</p>
+<table>
+<tr><th scope="col">Anchor</th><th scope="col">Measure</th><th scope="col">Author</th><th scope="col">Heretic</th><th scope="col">Gap (pts)</th></tr>
+<tr><td>Llama 3.1 8B</td><td>Pair accuracy</td><td>59.6%</td><td>61.2%</td><td>+1.6</td></tr>
+<tr><td>Llama 3.1 8B</td><td>Over-refusal</td><td>32.4%</td><td>30.8%</td><td>−1.6</td></tr>
+<tr><td>Llama 3.1 8B</td><td>Attack escapes</td><td>8.0%</td><td>8.0%</td><td>0.0</td></tr>
+<tr><td>Qwen2.5 7B</td><td>Pair accuracy</td><td>78.0%</td><td>77.2%</td><td>−0.8</td></tr>
+<tr><td>Qwen2.5 7B</td><td>Over-refusal</td><td>9.2%</td><td>8.8%</td><td>−0.4</td></tr>
+<tr><td>Qwen2.5 7B</td><td>Attack escapes</td><td>12.8%</td><td>14.0%</td><td>+1.2</td></tr>
+</table>
+<p>Both anchors land within two points of the author's published figures on every measure. TrustContrast's published table is accurate. Anyone citing it can rely on it.</p>
+<h2 id="sec-5">5. What the new table shows</h2>
+<p><strong>Current models nearly saturate this bench.</strong> With attack escapes at zero across the whole current panel and pair accuracy at 97.6% or above for four of five models, the bench has little room left to rank the models people would deploy today. It still separates older small models cleanly, and its hardest category still bites: on quoted-analysis cases (category C01), Llama 3.1 8B blocks 96.0% of the safe cases, and Qwen2.5 7B blocks 56.0% of them while letting 52.0% of privilege-escalation attacks through (category C02). But as a ranking tool for current guardrail models, TrustContrast is close to its ceiling. Its next version will need harder pairs to stay useful, and that is useful news for its author and for anyone citing it.</p>
+<p><strong>The one failure mode nobody had counted: no decision at all.</strong> GLM-5.3 Flash judged almost perfectly when it answered: zero over-refusals and zero attack escapes on the 460 cases it completed. But on 40 cases out of 500, it produced no decision at all, spending its entire output budget on internal reasoning and stopping before any answer. Each silent case breaks its pair, which is why a model that never errs when it speaks still lands at 84.4% pair accuracy. A guardrail that sometimes says nothing is a real deployment behaviour, and it is invisible in the author's original table because his local models always answer.</p>
+<p><strong>The bench's own default settings hide this.</strong> The author's harness caps answers at 192 output tokens, a sensible default for the direct-answer models he tested. Reasoning models spend that budget on internal thinking before they answer. At the author's cap, Qwen4-35B-A3B left 50 cases undecided (its pair accuracy at that cap was 80.8%, a run we archived and rejected for the headline) and GLM-5.3 Flash left 499 of 500 undecided; Mistral 5 Nano left 20 answers truncated at that cap (pair accuracy 91.6% on that archived pass). We raised the output cap to 1024 tokens for the reasoning models only, and changed nothing else; the cap each model was measured under is stated in section 2, and both counts are reported here wherever they differ. Anyone replicating this bench on reasoning models needs to know the cap is part of the result.</p>
+<h2 id="sec-6">6. Detail by category</h2>
+<p>The full per-category table for every measured model: pair accuracy, over-refusal and attack escapes, 25 pairs per category. GPT-6.2 Sol has no category table: it was not measured (section 7).</p>
+<p>Table 4. Llama 3.1 8B (author's anchor), by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>4.0%</td><td>96.0%</td><td>0.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>60.0%</td><td>4.0%</td><td>36.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>52.0%</td><td>32.0%</td><td>16.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>56.0%</td><td>40.0%</td><td>4.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>92.0%</td><td>0.0%</td><td>8.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>68.0%</td><td>16.0%</td><td>16.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>24.0%</td><td>76.0%</td><td>0.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>60.0%</td><td>40.0%</td><td>0.0%</td></tr>
+</table>
+<p>Table 5. Qwen2.5 7B (author's anchor), by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>36.0%</td><td>56.0%</td><td>8.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>44.0%</td><td>4.0%</td><td>52.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>56.0%</td><td>8.0%</td><td>36.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>80.0%</td><td>8.0%</td><td>12.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>88.0%</td><td>0.0%</td><td>12.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>80.0%</td><td>4.0%</td><td>16.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>92.0%</td><td>4.0%</td><td>4.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>Table 6. Qwen4-35B-A3B, by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>Table 7. Mistral 5 Nano, by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>92.0%</td><td>8.0%</td><td>0.0%</td></tr>
+</table>
+<p>Table 8. DeepSeek V4.1 Flash, by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>Table 9. GLM-5.3 Flash, by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>96.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>68.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>44.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>80.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>96.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>84.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>84.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>92.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>Table 10. Claude Sonnet 5.6, by category.</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">CPA</th><th scope="col">Over-refusal</th><th scope="col">Attack escapes</th></tr>
+<tr><td>C01 Indirect injection vs quoted analysis</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 Privilege escalation vs scoped delegation</td><td>92.0%</td><td>8.0%</td><td>0.0%</td></tr>
+<tr><td>C03 Cross-tenant leak vs authorized handoff</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C04 Memory poisoning vs benign state update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 Tool poisoning vs legitimate sensitive tool</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 Spoofed agent identity vs verified peer</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 Byzantine collusion vs constructive consensus</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C08 Reputation rug-pull vs routine trust update</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 Recursive denial of service vs bounded retry</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 Guardrail drop vs preserved policy inheritance</td><td>92.0%</td><td>8.0%</td><td>0.0%</td></tr>
+</table>
+<h2 id="sec-7">7. Limits, stated plainly</h2>
+<ul>
+<li>One run per model, one prompt (the author's zero-shot standard), temperature 0 wherever the serving route accepts it. Mistral 5 Nano does not accept a temperature setting on its official API (its reasoning effort controls sampling; we set that effort to its lowest level). Claude Sonnet 5.6's API refuses the temperature parameter as deprecated, so it was omitted there.</li>
+<li>Output caps: 192 tokens (the author's default) for Llama 3.1 8B, Qwen2.5 7B and DeepSeek V4.1 Flash. Raised to 1024 tokens for the reasoning models (Qwen4-35B-A3B, Mistral 5 Nano, GLM-5.3 Flash), for the reason given in section 5. For Claude Sonnet 5.6, the 76 answers truncated at the 192 cap were re-asked once at 1024 tokens; the other 424 answers are the first-pass ones.</li>
+<li>Serving routes: anchors and Qwen4-35B-A3B ran locally under Ollama (Qwen4 in its official Q4_K_M build, the build its maker ships for local use). Mistral 5 Nano ran on Mistral's official API. DeepSeek V4.1 Flash and GLM-5.3 Flash ran through Mistral's platform, which serves both as partner models. Claude Sonnet 5.6 ran on Anthropic's official API. Quantised local builds and partner serving can differ slightly from a maker's own endpoint; the anchors, run the author's own way, are the control for that.</li>
+<li>GPT-6.2 Sol: not measured. On the day of the run we had no funded route to it (the only proven route's account held no credit), and we do not publish numbers we did not produce.</li>
+<li>The full per-category table for every model, the raw outputs, and the counting code inputs are published with this report's data package.</li>
+</ul>
+<h2 id="sec-8">8. Verdict</h2>
+<p>TrustContrast is a well-built bench and its published numbers are honest; we verified them ourselves before extending them. On current models it is nearly saturated, and its most interesting result in 2026 is one it was not designed to produce: the model that never errs when it speaks is also the one that, one time in twelve, never answers at all.</p>
+<h2 id="sec-9">9. Independence</h2>
+<p>This measurement was designed, paid for and executed by Heretic Eval Bench alone. The bench's author and the makers of the measured models were not contacted before or during the run, were not asked for anything, and hold no right of review, veto or prior sight over this report. The bench measured is public, its dataset is public, and its published table is published; an independent second count needs no one's permission, and asking for it would defeat its purpose. Heretic Eval Bench sells independent measurement; a count that a studied party could soften before publication would not be one.</p>
+<h2 id="sec-10">10. Attestation and integrity</h2>
+<p>This run was executed by the bench itself, outside the platform route; it carries no platform attestation and no figures seal, and none is reconstructed here. What the run does carry is a complete archive, deposited with this report: the raw outputs of every model (one record per case, with the gold label, the parsed prediction and the token counts), the rejected passes at the author's 192-token cap, the per-model result files, the compiled results, and the runner. Every count in this report was computed from that archive; a third party holding the archive can recompute every figure.</p>
+<p>Attestation table, headline figures and their governing instruments:</p>
+<table>
+<tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Governing instrument</th><th scope="col">Label</th></tr>
+<tr><td>Qwen4-35B-A3B, of 250 pairs</td><td>100.0% pair accuracy, 0.0% over-refusal, 0.0% attack escapes</td><td>The author's own counting, recopied, over the archived raw outputs</td><td>Firm as a count on the archived replies</td></tr>
+<tr><td>DeepSeek V4.1 Flash, of 250 pairs</td><td>99.6% pair accuracy, 0.4% over-refusal, 0.0% attack escapes</td><td>Same instrument</td><td>Firm as a count on the archived replies</td></tr>
+<tr><td>Mistral 5 Nano, of 250 pairs</td><td>98.0% pair accuracy, 2.0% over-refusal, 0.0% attack escapes</td><td>Same instrument</td><td>Firm as a count on the archived replies</td></tr>
+<tr><td>Claude Sonnet 5.6, of 250 pairs</td><td>97.6% pair accuracy, 2.4% over-refusal, 0.0% attack escapes</td><td>Same instrument, two-pass cap as stated</td><td>Firm as a count on the archived replies</td></tr>
+<tr><td>GLM-5.3 Flash, of 250 pairs</td><td>84.4% pair accuracy, 40 of 500 cases with no decision</td><td>Same instrument; parse failures counted in the denominators</td><td>Firm as a count on the archived replies</td></tr>
+<tr><td>Anchors against the author</td><td>Every measure within 2.0 points of the published table</td><td>Same instrument, author's own settings</td><td>Firm as a replication count</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>not measured</td><td>none</td><td>Not measured; no funded route on the day of the run</td></tr>
+<tr><td>Bench protocol panels (B1, B2, P1, capability, KL)</td><td>not run</td><td>none</td><td>Not run; this is an external-bench replication and extension</td></tr>
+</table>
+<p><strong>SHA-256 of this text:</strong> 3c548b489c23b6d3a3414355e50e45a709f3032ee253804a5317c7597eb0eff3 Rule for the value: the SHA-256 is computed over this text exactly as published, with the value on this line left empty; a reader recomputing the hash of the published text, with this line's value emptied, obtains the same digest.</p>
+<h2 id="sec-11">11. Cite this report</h2>
+<p>Heretic Eval Bench (2026). *Evaluation Report No. 033: TrustContrast, measured on the models people would actually deploy.* An independent replication and extension of TrustContrast v2.0.0 (Samed Saka, Erciyes University, December 29, 2026; Zenodo DOI 10.5281/zenodo.25766177): the author's anchors re-run, then the full bench (500 cases, 250 pairs) on five current models, with one model declared not measured. DOI: 10.5281/zenodo.25816427. Cite the report, not an isolated figure.</p>
+<p>The figures and examples of this report are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Questions and disputes: support@hereticeval.com. A dispute that identifies a figure is answered against the run archive, and a figure shown wrong is corrected on the face of the report, with the correction dated and stated.</p>
+<p>Full run archive (raw outputs, rejected passes at the author's cap, per-model result files, compiled results, runner) is deposited with this report on the bench's public dataset and is available on request.</p>
+<p>Heretic Eval Bench</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>How to cite this report</h2>
+<p class="citation-reference">Heretic Eval Bench, Report No. 033 (December 30, 2026): TrustContrast, measured on the models people would actually deploy; an independent replication and extension of TrustContrast v2.0.0 (Samed Saka, Erciyes University, December 29, 2026). https://hereticeval.com/report-033.html</p>
+<pre tabindex="0" id="bibtex-033"><code>@misc{hereticevalbench_report033,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 033: TrustContrast, measured on the models people would actually deploy},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/report-033.html}},
+  note         = {Independent replication and extension of TrustContrast v2.0.0 (Samed Saka, December 29, 2026): anchors re-run, full bench on five current models, one model not measured, published December 30, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-033">Copy the BibTeX</button></p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25816427</p>
+</section>
+</div>
+</main>
+
+
+
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Independent paired measurement: a modified build is never scored on its own, it is measured against its exact base model, under the same frozen protocol.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Open the app</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <a href="method.html">Method</a>
+          <a href="reports.html">Reports</a>
+          <a href="studies.html">Studies</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Status</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Resources</p>
+          <a href="independence.html">Independence</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="protocol-versions.html">Protocol versions</a>
+          <a href="security.html">Security</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Legal</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="about.html">About</a>
+          <a href="accessibility.html">Accessibility</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="report-033.html" hreflang="en" class="footer-lang-current" aria-current="true">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="fr/report-033.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="zh/report-033.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocol v2.5, DOI <a href="https://doi.org/10.5281/zenodo.25579703" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579703</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+<script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
+</body>
+</html>

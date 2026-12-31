@@ -8,7 +8,7 @@ texte extrait), ajouter le lien PDF au panneau de citation et au tableau
 de reports.html dans les trois langues, et joindre le PDF au depot Zenodo
 du rapport en plus du Markdown. Voir plateforme/ETAT-BRANCHEMENT.md.
 
-Pour chaque rapport 001 a 032 (019 et 020 = quantization-report-001/002,
+Pour chaque rapport 001 a 033 (019 et 020 = quantization-report-001/002,
 leur page canonique) et chaque langue (EN racine, fr/, zh/) :
 - extrait le titre, le DOI (panneau de citation) et l'article de la page
   HTML publiee ;
@@ -26,7 +26,7 @@ CLONE = pathlib.Path(__file__).resolve().parent.parent
 DOCS = CLONE / "docs"
 
 PAGES = []
-for n in range(1, 33):
+for n in range(1, 34):
     if n == 19:
         PAGES.append((19, "quantization-report-001"))
     elif n == 20:

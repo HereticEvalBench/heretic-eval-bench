@@ -117,6 +117,13 @@ DEPOTS_HORS_SERIE = [
     # silencieuse), publie le 30 decembre 2026, cite par la page de
     # l'etude pcs1-canary-panel.html et par studies.html.
     "25811137",
+    # Depot Zenodo du banc TrustContrast v2.0.0 (Samed Saka,
+    # Universite Erciyes), objet du rapport 033 : depot tiers,
+    # cite par la page du rapport 033 (trois langues) comme la
+    # source du banc replique. Il entre au recensement parce
+    # que le site le cite, nomme comme tiers ; ajoute le
+    # 30 decembre 2026, jour de la publication du rapport 033.
+    "25766177",
 ]
 """Depots Zenodo citables hors series comptees par ailleurs : chaque
 entree est le numero Zenodo du DOI (10.5281/zenodo.<numero>), cite par

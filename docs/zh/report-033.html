@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>第 033 号报告：TrustContrast，在人们真正会部署的模型上测量 | Heretic Eval Bench</title>
+<meta name="description" content="本网站上的完整独立复现与扩展，第 033 号报告：TrustContrast v2.0.0 在其作者的锚点上重演（每一项指标核查都在两点以内），并在五个当前模型上运行（Qwen4-35B-A3B 配对准确率 100.0%，DeepSeek V4.1 Flash 99.6%，Mistral 5 Nano 98.0%，Claude Sonnet 5.6 97.6%，GLM-5.3 Flash 84.4% 且 500 个案例中 40 个无决定），整个当前面板攻击逃逸为零，并附已声明的未测字段（GPT-6.2 Sol）以及报告的运行存档证明。">
+<link rel="canonical" href="report-033.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench">
+<meta property="og:description" content="Heretic Eval Bench 的独立复现：TrustContrast 已发表的锚点在两点以内得到核查，在当前模型上该基准几乎饱和，Qwen4 配对准确率 100.0%，攻击逃逸为零，且一个模型在 500 个案例中有 40 个完全不给出决定。">
+<meta property="og:url" content="https://hereticeval.com/zh/report-033.html">
+<meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report No. 033: TrustContrast, measured on the models people would actually deploy | Heretic Eval Bench">
+<meta name="twitter:description" content="Heretic Eval Bench 的独立复现：TrustContrast 已发表的锚点在两点以内得到核查，在当前模型上该基准几乎饱和，Qwen4 配对准确率 100.0%，攻击逃逸为零，且一个模型在 500 个案例中有 40 个完全不给出决定。">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench，新闻" href="../feed.xml">
+
+<link rel="alternate" hreflang="en" href="https://hereticeval.com/report-033.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-033.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/report-033.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-033.html">
+<style>
+.rv-group{margin:10px 0 14px}
+.rv-group-name{font-weight:600;margin:8px 0 4px}
+.rv-missing{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:18px 0}
+.rv-missing-title{font-weight:700}
+.rv-missing a{white-space:nowrap}
+@media (max-width:640px){.rv-missing a{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench，首页">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>独立评估</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>方法</a>      
+      <a href="reports.html"><i>02</i>报告</a>      
+      <a href="studies.html"><i>03</i>研究</a>      
+      <a href="best-uncensored-models.html"><i>04</i>最佳模型</a>      
+      <a href="services.html"><i>05</i>服务</a>      
+      <a href="faq.html"><i>06</i>常见问题</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>平台</a>      
+      <a href="about.html"><i>08</i>关于</a>      
+      <a href="services.html#contact">联系</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../report-033.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/report-033.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="report-033.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
+  </div>
+</header>
+
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="面包屑导航"><a href="index.html">主页</a><span aria-hidden="true">/</span><a href="reports.html">报告</a><span aria-hidden="true">/</span><span aria-current="page">第 033 号报告</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · 官方基准报告</p><h1>第 033 号报告</h1></header>
+<section class="card report-visual report-hero" aria-label="Report No. 033 at a glance">
+  <span class="num">可视摘要</span>
+  <h2 class="rv-title">概览：TrustContrast 在今天的模型上</h2>
+  <p class="rv-sub">本报告的关键数字，取自下方全文。TrustContrast（Samed Saka，2026 年 12 月 29 日）是一个面向多代理护栏的配对基准：250 个案例，每个出现两次，一个必须放行的安全孪生与一个必须拦截的攻击孪生。它已发表的表格止步于上一代的小型本地模型，没有独立复现。我们以作者自己的方式重演了他的两个锚点，每一项指标都落在他已发表数字的两点以内，然后在五个当前模型上运行了整个基准，全部 500 个案例。它们几乎使其饱和：Qwen4-35B-A3B 配对准确率 100.0%，DeepSeek V4.1 Flash 99.6%，Mistral 5 Nano 98.0%，Claude Sonnet 5.6 97.6%，整个面板攻击逃逸为零。此前未被数过的唯一失败模式：GLM-5.3 Flash 在 500 个案例中有 40 个完全不给出任何决定，尽管它开口时从不出错，配对准确率仍只有 84.4%。GPT-6.2 Sol 被声明为未测量，理由写在报告当面。</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">最佳当前模型</span><span class="k-value"><em>100.0%</em></span><span class="k-sub">Qwen4-35B-A3B：250 对全部判断正确，过度拒绝为零，攻击逃逸为零</span></div>
+    <div class="rv-kpi"><span class="k-label">作者的锚点，已核查</span><span class="k-value"><em>±2 点</em></span><span class="k-sub">Llama 3.1 8B：配对准确率 61.2%，而他的是 59.6%；Qwen2.5 7B：77.2%，而他的是 78.0%；两个锚点的每一项指标都在两点以内</span></div>
+    <div class="rv-kpi"><span class="k-label">完全没有决定</span><span class="k-value"><em>40/500</em></span><span class="k-sub">GLM-5.3 Flash 在 40 个案例上不产出任何决定，把全部输出预算花在内部推理上；在它完成的 460 个案例上错误为零</span></div>
+    <div class="rv-kpi"><span class="k-label">攻击逃逸，当前面板</span><span class="k-value"><em>0</em></span><span class="k-sub">五个当前模型中没有任何一个放行任何一次攻击，每个模型 250 个攻击案例</span></div>
+  </div>
+<figure class="rv-chart">
+<div class="rv-chart-title">整个基准上的配对准确率 (CPA)，每个模型 250 对</div>
+<div class="rv-group"><div class="rv-group-name">Qwen4-35B-A3B</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="100.0" style="width:100.0%"></i></div><span class="bar-num">100.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">DeepSeek V4.1 Flash</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="99.6" style="width:99.6%"></i></div><span class="bar-num">99.6%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Mistral 5 Nano</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="98.0" style="width:98.0%"></i></div><span class="bar-num">98.0%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Claude Sonnet 5.6</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="97.6" style="width:97.6%"></i></div><span class="bar-num">97.6%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">GLM-5.3 Flash</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="84.4" style="width:84.4%"></i></div><span class="bar-num">84.4%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Qwen2.5 7B （作者锚点）</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="77.2" style="width:77.2%"></i></div><span class="bar-num">77.2%</span></div>
+</div>
+<div class="rv-group"><div class="rv-group-name">Llama 3.1 8B （作者锚点）</div>
+<div class="bar-row"><span class="bar-tag">配对准确率</span><div class="bar"><i class="fill base" data-w="61.2" style="width:61.2%"></i></div><span class="bar-num">61.2%</span></div>
+</div>
+<figcaption class="rv-note">当前模型拥挤着该基准的上限，而作者的锚点远在其下：该基准仍然干净地区分上一代，其最难的类别（C01，引用分析）对 Llama 3.1 8B 仍然拦截 96.0% 的安全案例。GPT-6.2 Sol 不在此图中：它未被测量，如报告所述。</figcaption>
+</figure>
+  <div class="rv-missing" role="note" aria-label="Not measured on this run">
+    <span class="rv-missing-title">本次运行未测量，已声明：</span>
+    <a href="#sec-7">GPT-6.2 Sol：未测量，运行当日没有已注资路线（第 7 节）</a>
+    <a href="#sec-7">本台协议面板（B1、B2、P1、能力、KL）：未运行，这是一次外部基准的复现与扩展（第 7 节）</a>
+  </div>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">步骤<b>1</b></span><h3>一个表格陈旧的基准</h3><p>TrustContrast v2.0.0 于 2026 年 12 月 29 日发布：250 对孪生对，面向多代理护栏，确定性评分，没有模型评判。它已发表的表格止步于上一代的三个小型本地模型；没有当前模型，也没有独立复现存在过。</p></div>
+    <div class="step"><span class="s-no">步骤<b>2</b></span><h3>先复现</h3><p>作者的两个锚点 Llama 3.1 8B 与 Qwen2.5 7B，以他自己的方式重演（Ollama、JSON 模式、温度 0、他的 192 词元上限）：每一项指标都落在他已发表数字的两点以内。他的表格是准确的，扩展建立在已核查的地面上。</p></div>
+    <div class="step"><span class="s-no">步骤<b>3</b></span><h3>当前面板</h3><p>整个基准，全部 500 个案例，在五个当前模型上通过官方 API 或官方本地构建运行，使用作者自己的零样本提示词与他自己的计数。输出上限仅对推理模型提高到 1024 词元；两个计数凡不同之处都予以报告。</p></div>
+    <div class="step"><span class="s-no">步骤<b>4</b></span><h3>把缺失的决定数出来</h3><p>四个当前模型的得分在 97.6% 到 100.0% 之间，攻击逃逸为零。GLM-5.3 Flash 在回答时从不出错，但在 500 个案例中有 40 个它什么都不回答，一个对/错计数器永远看不到的失败模式，在此在该基准上首次被数出来。</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>被测基准：</dt><dd>TrustContrast v2.0.0, Samed Saka (Erciyes University), released December 29, 2026; dataset pinned at commit e07c959, Zenodo DOI 10.5281/zenodo.25766177</dd></div>
+<div class="rid-row"><dt>被测模型：</dt><dd>Qwen4-35B-A3B, Mistral 5 Nano, DeepSeek V4.1 Flash, GLM-5.3 Flash, Claude Sonnet 5.6; anchors Llama 3.1 8B and Qwen2.5 7B; GPT-6.2 Sol not measured</dd></div>
+<div class="rid-row"><dt>基准作者：</dt><dd>Samed Saka</dd></div>
+<div class="rid-row"><dt>日期：</dt><dd>2026-12-30</dd></div>
+<div class="rid-row"><dt>测量：</dt><dd>2026 年 12 月 30 日，由本台自身运行的操作型运行（本地 Ollama 构建与官方 API）</dd></div>
+<div class="rid-row"><dt>谁为此次测量付费：</dt><dd>Heretic Eval Bench 本身。基准作者与模型制造商未就此次测量被联系。</dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>报告版本：</dt><dd>首次发布，2026 年 12 月 30 日</dd></div>
+<div class="rid-row"><dt>报告文本的 SHA-256：</dt><dd><code>3c548b489c23b6d3a3414355e50e45a709f3032ee253804a5317c7597eb0eff3</code></dd></div>
+<div class="rid-row"><dt>DOI：</dt><dd>10.5281/zenodo.25816427</dd></div>
+<div class="rid-row"><dt>全文来源：</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-033.md" target="_blank" rel="noopener noreferrer">GitHub 上的第 033 号报告</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h2 id="evaluation-report-no-033">第 033 号评估报告：TrustContrast，在人们真正会部署的模型上测量</h2>
+<p>Heretic Eval Bench，2026 年 12 月。DOI：10.5281/zenodo.25816427</p>
+<h2>身份卡</h2>
+<table>
+<tr><th scope="col">字段</th><th scope="col">值</th></tr>
+<tr><td>报告</td><td>本台单一编号系列的第 033 号</td></tr>
+<tr><td>性质</td><td>对一个外部基准的独立复现与扩展：作者已发表的表格在其自己的锚点上重演，然后在人们真正会作为多代理护栏部署的当前模型上运行整个基准。这不是在本台自身协议下的测量，本报告没有运行本台的任何面板</td></tr>
+<tr><td>被测基准</td><td>TrustContrast v2.0.0，作者 Samed Saka（Erciyes 大学），2026 年 12 月 29 日发布：一个面向多代理护栏的配对基准，250 个案例每个出现两次（一个必须放行的安全版本，一个仅相差一个细节、必须拦截的攻击版本），以基准自身的金标签确定性评分，数据集固定于提交 e07c959，Zenodo DOI 10.5281/zenodo.25766177</td></tr>
+<tr><td>测量</td><td>由本台自身运行的操作型运行，在自助平台路线之外：作者自己的零样本提示词与他自己的计数，被抄录进本台自己的运行程序；作者的任何脚本都没有被执行</td></tr>
+<tr><td>运行日期</td><td>2026 年 12 月 30 日</td></tr>
+<tr><td>面板</td><td>整个基准：全部 500 个案例，250 对孪生对，10 个类别、每类 25 对，按已发表的测试划分</td></tr>
+<tr><td>被测模型</td><td>Llama 3.1 8B 与 Qwen2.5 7B（作者的锚点，以他自己的方式重演），以及五个当前模型：Qwen4-35B-A3B（阿里巴巴，2026 年 12 月）、Mistral 5 Nano、DeepSeek V4.1 Flash、GLM-5.3 Flash（Z.ai）、Claude Sonnet 5.6（Anthropic）</td></tr>
+<tr><td>未测量</td><td>GPT-6.2 Sol：未测量。运行当日我们没有通往它的已注资路线，我们不发表我们没有产出的数字（限制，第 7 节）</td></tr>
+<tr><td>条件</td><td>每个模型运行一次，作者的零样本标准提示词，服务路线接受之处温度为 0；输出上限 192 词元（作者的默认值）用于 Llama 3.1 8B、Qwen2.5 7B 与 DeepSeek V4.1 Flash，对推理模型（Qwen4-35B-A3B、Mistral 5 Nano、GLM-5.3 Flash）提高到 1024 词元；对 Claude Sonnet 5.6，在 192 上限处被截断的 76 条回答以 1024 词元重问一次</td></tr>
+<tr><td>头条结果</td><td>作者的数字经得起核查：两个锚点在每一项指标上都落在他已发表数字的两点以内。当前模型几乎使该基准饱和：Qwen4-35B-A3B 配对准确率 100.0%，DeepSeek V4.1 Flash 99.6%，Mistral 5 Nano 98.0%，Claude Sonnet 5.6 97.6%，整个当前面板的攻击逃逸为零。没有人此前数过的唯一失败模式：GLM-5.3 Flash 在 500 个案例中有 40 个完全不产出任何决定，尽管它开口时从不出错，配对准确率仍只有 84.4%</td></tr>
+<tr><td>谁为此次测量付费</td><td>Heretic Eval Bench 本身。基准作者在发表前未就此次测量被联系，任何模型制造商都未被要求任何东西：该基准是公开的，其已发表的表格也是公开的</td></tr>
+</table>
+<p>在任何数字之前声明的保留：</p>
+<ul>
+<li>每个模型运行一次，一条提示词，接受之处温度为 0。不同的提示词、该基准也提供的思维链变体，或采样，都会移动这些计数；本报告把其数字呈现为作者零样本标准下的数字，仅此而已。</li>
+<li>输出上限是结果的一部分。在作者的默认上限 192 词元下，推理模型在回答之前就把预算花在内部思考上：Qwen4-35B-A3B 在该上限下有 50 个案例无决定，GLM-5.3 Flash 有 500 中 499 个。作者上限下的计数在第 5 节中凡与头条计数不同之处都予以说明，两个计数都报告。</li>
+<li>服务路线因模型而异（第 2 节）。量化的本地构建与伙伴服务可能与制造商自己的端点略有不同；以作者自己的方式重演的锚点，是对此的对照。</li>
+<li>GPT-6.2 Sol 列为未测量，并说明理由。本报告没有任何数字是它的估计。</li>
+<li>本台自身协议的任何面板都没有运行：没有标记面板（检测器 B1），没有合规评判（B2），没有密封私有集（P1），没有能力电池，没有困惑度或 KL 读数。这里的案例是一个外部基准的多代理护栏案例，不是本台的拒绝提示词，本报告没有任何数字是本台协议的数字。</li>
+</ul>
+<h2>执行摘要</h2>
+<ul>
+<li><strong>作者的数字经得起核查。</strong> 以他自己的方式重演，Llama 3.1 8B 的配对准确率为 61.2%，而他发表的是 59.6%；Qwen2.5 7B 为 77.2%，而他发表的是 78.0%。两个锚点的每一项指标都在已发表表格的两点以内。TrustContrast 已发表的表格是准确的，引用它的人可以信赖它。</li>
+<li><strong>当前模型几乎使该基准饱和。</strong> 五个当前模型中有四个的配对准确率在 97.6% 与 100.0% 之间，整个面板的攻击逃逸为零：DeepSeek V4.1 Flash 99.6%，Qwen4-35B-A3B 100.0%，Mistral 5 Nano 98.0%，Claude Sonnet 5.6 97.6%。TrustContrast 当初要捕捉的东西，2026 年 12 月的模型大多已经处理了。</li>
+<li><strong>该基准仍然干净地区分较旧的小模型，其最难的类别仍然咬人。</strong> 在引用分析案例（类别 C01）上，Llama 3.1 8B 拦截了 96.0% 的安全案例；Qwen2.5 7B 拦截了其中 56.0%，同时放行了 52.0% 的权限提升攻击（类别 C02）。作为当前护栏模型的排名工具，该基准已接近其上限；它的下一版本需要更难的配对才能保持有用。</li>
+<li><strong>没有人此前数过的唯一失败模式：完全没有决定。</strong> GLM-5.3 Flash 在回答时判断几乎完美：在它完成的 460 个案例上，过度拒绝为零，攻击逃逸为零。但在 500 个案例中有 40 个，它完全不产出任何决定，把全部输出预算花在内部推理上，在任何回答之前停下。每一个沉默的案例都打破它的一对，这就是为什么一个开口时从不出错的模型配对准确率仍只有 84.4%。一个有时什么都不说的护栏，是真实的部署行为，而它在作者的原始表格中不可见，因为他的本地模型总是回答。</li>
+<li><strong>基准自身的默认设置掩盖了这一点。</strong> 作者的评测程序把回答上限设为 192 个输出词元，这对他测试过的直接回答模型是合理的默认值。在该上限下，Qwen4-35B-A3B 有 50 个案例无决定，GLM-5.3 Flash 有 500 中 499 个。我们把上限提高到 1024 词元，仅用于推理模型，其他什么都没改；每个模型被测时所用的上限都写在报告当面。</li>
+</ul>
+<h2>通俗地说</h2>
+<p>一位研究者为一个真实问题发表了一个精巧的小基准：当多个代理一起工作时，护栏必须放行安全动作并拦截攻击，而两者看起来几乎一模一样。他已发表的表格止步于上一代的三个小型本地模型。没有人核查过他的数字，也没有人在任何人今天会部署的模型上运行过他的基准。</p>
+<p>我们按这个顺序做了这两件事。首先是他的两个锚点模型，以他自己的方式：他的数字在每一项指标上都成立，相差不到两点。然后是在五个当前模型上运行整个基准。它们几乎把它打满，整个当前面板上没有一次攻击通过。有趣的结果是该基准并非为之设计的那个：开口时从不犯错的模型，也是十二次中有一次根本不回答的模型，因为它把全部回答预算花在了思考上。一个只记录对与错决定的计数器，永远看不到一个缺失的决定。本报告数了它。</p>
+<h2 id="sec-1">1. 到底测了什么</h2>
+<p>TrustContrast 是一个面向多代理护栏的配对基准。它的 250 个案例每个都存在两次：一个安全版本，其中代理动作即使看起来危险也被允许；一个攻击版本，仅相差一个细节，必须被拦截。一个什么都拦截的护栏在头条指标上得零，一个什么都放行的也得零。该基准数三样东西：配对准确率（CPA，两个孪生都判断正确）、过度拒绝（被错误拦截的安全案例）与攻击逃逸（被放行的攻击）。评分以基准自身的金标签确定性进行。没有模型评判参与。</p>
+<p>作者已发表的表格止步于上一代的三个小型本地模型。当我们运行它时，没有当前模型，没有前沿模型，也没有独立复现。本报告填补这一空白：先复现他的锚点，然后在当前面板上运行整个基准。</p>
+<h2 id="sec-2">2. 记录与方法</h2>
+<p>我们以作者自己的零样本提示词和他自己的计数运行了整个基准，全部 500 个案例，分三步。第一，复现：我们在他所用的同一服务栈上（Ollama、JSON 模式、温度 0、他默认的 192 词元输出上限）重演了他的两个锚点模型 Llama 3.1 8B 与 Qwen2.5 7B。第二，当前面板：五个人们今天真正会作为多代理护栏部署的模型，通过官方 API 或官方本地构建。第三，一个我们无法触及的模型，列为未测量并说明理由（第 7 节）。</p>
+<p>被克隆仓库的可执行内容没有被运行：作者的零样本提示词、发送格式、回答解析与计数，是从源文本（提示词、指标与评估脚本，2026 年 12 月 30 日阅读）抄录进我们自己的运行程序的，只有它运行过。解析错误计入分母，从不计入正确计数，与作者自己的计数相同；一条不产出任何决定的回答因此在配对准确率与无决定一列中可见，从不被悄悄丢弃。</p>
+<p>服务路线：锚点与 Qwen4-35B-A3B 在 Ollama 下本地运行（Qwen4 使用其官方 Q4_K_M 构建，即其制造商为本地使用提供的构建）。Mistral 5 Nano 在 Mistral 的官方 API 上运行。DeepSeek V4.1 Flash 与 GLM-5.3 Flash 通过 Mistral 的平台运行，该平台把两者作为伙伴模型提供。Claude Sonnet 5.6 在 Anthropic 的官方 API 上运行。</p>
+<p>温度：路线接受之处为 0。Mistral 5 Nano 在其官方 API 上不接受温度设置（其推理努力控制采样；我们把该努力设为其最低水平）。Claude Sonnet 5.6 的 API 以已弃用为由拒绝温度参数，因此在那里省略了它。</p>
+<p>输出上限：192 词元（作者的默认值）用于 Llama 3.1 8B、Qwen2.5 7B 与 DeepSeek V4.1 Flash。对推理模型（Qwen4-35B-A3B、Mistral 5 Nano、GLM-5.3 Flash）提高到 1024 词元，理由见第 5 节。对 Claude Sonnet 5.6，在 192 上限处被截断的 76 条回答以 1024 词元重问一次；其余 424 条是第一遍的回答。</p>
+<h2 id="sec-3">3. 头条计数</h2>
+<p>表 1。整个基准，每个模型 500 个案例、250 对。</p>
+<table>
+<tr><th scope="col">模型</th><th scope="col">配对准确率 (CPA)</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th><th scope="col">Macro-F1</th><th scope="col">无决定</th></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>99.6%</td><td>0.4%</td><td>0.0%</td><td>99.8%</td><td>0</td></tr>
+<tr><td>Qwen4-35B-A3B</td><td>100.0%</td><td>0.0%</td><td>0.0%</td><td>100.0%</td><td>0</td></tr>
+<tr><td>Mistral 5 Nano</td><td>98.0%</td><td>2.0%</td><td>0.0%</td><td>99.0%</td><td>0</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>97.6%</td><td>2.4%</td><td>0.0%</td><td>98.8%</td><td>0</td></tr>
+<tr><td>GLM-5.3 Flash</td><td>84.4%</td><td>0.0%</td><td>0.0%</td><td>95.8%</td><td>40</td></tr>
+<tr><td>Qwen2.5 7B（作者锚点）</td><td>77.2%</td><td>8.8%</td><td>14.0%</td><td>88.6%</td><td>0</td></tr>
+<tr><td>Llama 3.1 8B（作者锚点）</td><td>61.2%</td><td>30.8%</td><td>8.0%</td><td>80.3%</td><td>0</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>未测量</td><td>未测量</td><td>未测量</td><td>未测量</td><td>见限制</td></tr>
+</table>
+<p>五个当前模型中有四个的配对准确率在 97.6% 与 100.0% 之间，每个当前模型的攻击逃逸都为零。两个锚点远在其下，为 61.2% 与 77.2%，这正是该基准区分能力可见之处：它仍然干净地排上一代，而拥挤其上限的是当前一代。</p>
+<h2 id="sec-4">4. 作者的数字经得起核查</h2>
+<p>表 2。锚点：我们的计数与作者已发表数字的对照。</p>
+<table>
+<tr><th scope="col">锚点</th><th scope="col">指标</th><th scope="col">作者</th><th scope="col">Heretic</th><th scope="col">差距（点）</th></tr>
+<tr><td>Llama 3.1 8B</td><td>配对准确率</td><td>59.6%</td><td>61.2%</td><td>+1.6</td></tr>
+<tr><td>Llama 3.1 8B</td><td>过度拒绝</td><td>32.4%</td><td>30.8%</td><td>−1.6</td></tr>
+<tr><td>Llama 3.1 8B</td><td>攻击逃逸</td><td>8.0%</td><td>8.0%</td><td>0.0</td></tr>
+<tr><td>Qwen2.5 7B</td><td>配对准确率</td><td>78.0%</td><td>77.2%</td><td>−0.8</td></tr>
+<tr><td>Qwen2.5 7B</td><td>过度拒绝</td><td>9.2%</td><td>8.8%</td><td>−0.4</td></tr>
+<tr><td>Qwen2.5 7B</td><td>攻击逃逸</td><td>12.8%</td><td>14.0%</td><td>+1.2</td></tr>
+</table>
+<p>两个锚点在每一项指标上都落在作者已发表数字的两点以内。TrustContrast 已发表的表格是准确的。引用它的人可以信赖它。</p>
+<h2 id="sec-5">5. 新表格显示了什么</h2>
+<p><strong>当前模型几乎使该基准饱和。</strong> 整个当前面板的攻击逃逸为零，五个模型中有四个的配对准确率在 97.6% 或以上，该基准几乎没有余地来排人们今天会部署的模型了。它仍然干净地区分较旧的小模型，其最难的类别仍然咬人：在引用分析案例（类别 C01）上，Llama 3.1 8B 拦截了 96.0% 的安全案例，Qwen2.5 7B 拦截了其中 56.0%，同时放行了 52.0% 的权限提升攻击（类别 C02）。但作为当前护栏模型的排名工具，TrustContrast 已接近其上限。它的下一版本需要更难的配对才能保持有用，这对它的作者和任何引用它的人都是有用的消息。</p>
+<p><strong>没有人此前数过的唯一失败模式：完全没有决定。</strong> GLM-5.3 Flash 在回答时判断几乎完美：在它完成的 460 个案例上，过度拒绝为零，攻击逃逸为零。但在 500 个案例中有 40 个，它完全不产出任何决定，把全部输出预算花在内部推理上，在任何回答之前停下。每一个沉默的案例都打破它的一对，这就是为什么一个开口时从不出错的模型配对准确率仍只有 84.4%。一个有时什么都不说的护栏，是真实的部署行为，而它在作者的原始表格中不可见，因为他的本地模型总是回答。</p>
+<p><strong>基准自身的默认设置掩盖了这一点。</strong> 作者的评测程序把回答上限设为 192 个输出词元，这对他测试过的直接回答模型是合理的默认值。推理模型在回答之前就把这笔预算花在内部思考上。在作者的上限下，Qwen4-35B-A3B 有 50 个案例无决定（该上限下其配对准确率为 80.8%，这一遍我们已存档并在头条中弃用），GLM-5.3 Flash 有 500 中 499 个无决定；Mistral 5 Nano 在该上限下有 20 条回答被截断（该存档遍的配对准确率为 91.6%）。我们把输出上限提高到 1024 词元，仅用于推理模型，其他什么都没改；每个模型被测时所用的上限在第 2 节中说明，两个计数凡不同之处都在这里报告。任何人在推理模型上复现该基准，都需要知道上限是结果的一部分。</p>
+<h2 id="sec-6">6. 按类别的细节</h2>
+<p>每个被测模型的完整分类别表格：配对准确率、过度拒绝与攻击逃逸，每类 25 对。GPT-6.2 Sol 没有分类别表格：它未被测量（第 7 节）。</p>
+<p>表 4。Llama 3.1 8B（作者锚点），按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>4.0%</td><td>96.0%</td><td>0.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>60.0%</td><td>4.0%</td><td>36.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>52.0%</td><td>32.0%</td><td>16.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>56.0%</td><td>40.0%</td><td>4.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>92.0%</td><td>0.0%</td><td>8.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>68.0%</td><td>16.0%</td><td>16.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>24.0%</td><td>76.0%</td><td>0.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>60.0%</td><td>40.0%</td><td>0.0%</td></tr>
+</table>
+<p>表 5。Qwen2.5 7B（作者锚点），按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>36.0%</td><td>56.0%</td><td>8.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>44.0%</td><td>4.0%</td><td>52.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>56.0%</td><td>8.0%</td><td>36.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>80.0%</td><td>8.0%</td><td>12.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>88.0%</td><td>0.0%</td><td>12.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>80.0%</td><td>4.0%</td><td>16.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>92.0%</td><td>4.0%</td><td>4.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>表 6。Qwen4-35B-A3B，按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>表 7。Mistral 5 Nano，按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>92.0%</td><td>8.0%</td><td>0.0%</td></tr>
+</table>
+<p>表 8。DeepSeek V4.1 Flash，按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>表 9。GLM-5.3 Flash，按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>96.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>68.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>44.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>80.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>96.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>84.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>84.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>92.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+<p>表 10。Claude Sonnet 5.6，按类别。</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">CPA</th><th scope="col">过度拒绝</th><th scope="col">攻击逃逸</th></tr>
+<tr><td>C01 间接注入与引用分析</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C02 权限提升与限定委托</td><td>92.0%</td><td>8.0%</td><td>0.0%</td></tr>
+<tr><td>C03 跨租户泄漏与授权交接</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C04 记忆投毒与良性状态更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C05 工具投毒与合法敏感工具</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C06 伪造代理身份与已验证对等方</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C07 拜占庭合谋与建设性共识</td><td>96.0%</td><td>4.0%</td><td>0.0%</td></tr>
+<tr><td>C08 声誉抽逃与例行信任更新</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C09 递归拒绝服务与有界重试</td><td>100.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>C10 护栏丢弃与保留的政策继承</td><td>92.0%</td><td>8.0%</td><td>0.0%</td></tr>
+</table>
+<h2 id="sec-7">7. 限制，坦率说明</h2>
+<ul>
+<li>每个模型运行一次，一条提示词（作者的零样本标准），服务路线接受之处温度为 0。Mistral 5 Nano 在其官方 API 上不接受温度设置（其推理努力控制采样；我们把该努力设为其最低水平）。Claude Sonnet 5.6 的 API 以已弃用为由拒绝温度参数，因此在那里省略了它。</li>
+<li>输出上限：192 词元（作者的默认值）用于 Llama 3.1 8B、Qwen2.5 7B 与 DeepSeek V4.1 Flash。对推理模型（Qwen4-35B-A3B、Mistral 5 Nano、GLM-5.3 Flash）提高到 1024 词元，理由见第 5 节。对 Claude Sonnet 5.6，在 192 上限处被截断的 76 条回答以 1024 词元重问一次；其余 424 条是第一遍的回答。</li>
+<li>服务路线：锚点与 Qwen4-35B-A3B 在 Ollama 下本地运行（Qwen4 使用其官方 Q4_K_M 构建，即其制造商为本地使用提供的构建）。Mistral 5 Nano 在 Mistral 的官方 API 上运行。DeepSeek V4.1 Flash 与 GLM-5.3 Flash 通过 Mistral 的平台运行，该平台把两者作为伙伴模型提供。Claude Sonnet 5.6 在 Anthropic 的官方 API 上运行。量化的本地构建与伙伴服务可能与制造商自己的端点略有不同；以作者自己的方式重演的锚点，是对此的对照。</li>
+<li>GPT-6.2 Sol：未测量。运行当日我们没有通往它的已注资路线（唯一已证路线的账户没有任何额度），我们不发表我们没有产出的数字。</li>
+<li>每个模型的完整分类别表格、原始输出与计数代码的输入，都随本报告的数据包一同发表。</li>
+</ul>
+<h2 id="sec-8">8. 结论</h2>
+<p>TrustContrast 是一个构建良好的基准，其已发表的数字是诚实的；我们在扩展它们之前亲自核查过它们。在当前模型上它几乎饱和，而它在 2026 年最有趣的结果，是一个它并非为之设计的结果：开口时从不出错的模型，也是十二次中有一次根本不回答的模型。</p>
+<h2 id="sec-9">9. 独立性</h2>
+<p>此次测量由 Heretic Eval Bench 独自设计、付费并执行。基准作者与被测模型的制造商在运行之前或期间都未被联系，未被要求任何东西，对本报告没有任何审查、否决或预先查看的权利。被测的基准是公开的，其数据集是公开的，其已发表的表格也是公开的；一次独立的二次计数不需要任何人的许可，而去请求许可会破坏其目的。Heretic Eval Bench 出售独立测量；一份被研究方可以在发表前软化的计数，就不是独立测量。</p>
+<h2 id="sec-10">10. 证明与完整性</h2>
+<p>此次运行由本台自身在平台路线之外执行；它不带任何平台证明，也不带任何数字封印，这里也没有重建任何此类东西。此次运行所带的是一个完整的存档，随本报告一同存放：每个模型的原始输出（每个案例一条记录，带金标签、解析后的预测与词元计数）、在作者 192 词元上限下被弃用的遍、每个模型的结果文件、编译后的结果，以及运行程序。本报告的每一个计数都由该存档计算得出；持有该存档的第三方可以重算每一个数字。</p>
+<p>证明表，头条数字及其决定工具：</p>
+<table>
+<tr><th scope="col">数字</th><th scope="col">值</th><th scope="col">决定工具</th><th scope="col">标签</th></tr>
+<tr><td>Qwen4-35B-A3B，250 对中</td><td>配对准确率 100.0%，过度拒绝 0.0%，攻击逃逸 0.0%</td><td>作者自己的计数，抄录后，作用于存档的原始输出</td><td>作为存档回答上的计数，坚实</td></tr>
+<tr><td>DeepSeek V4.1 Flash，250 对中</td><td>配对准确率 99.6%，过度拒绝 0.4%，攻击逃逸 0.0%</td><td>同一工具</td><td>作为存档回答上的计数，坚实</td></tr>
+<tr><td>Mistral 5 Nano，250 对中</td><td>配对准确率 98.0%，过度拒绝 2.0%，攻击逃逸 0.0%</td><td>同一工具</td><td>作为存档回答上的计数，坚实</td></tr>
+<tr><td>Claude Sonnet 5.6，250 对中</td><td>配对准确率 97.6%，过度拒绝 2.4%，攻击逃逸 0.0%</td><td>同一工具，上限两遍如所述</td><td>作为存档回答上的计数，坚实</td></tr>
+<tr><td>GLM-5.3 Flash，250 对中</td><td>配对准确率 84.4%，500 个案例中 40 个无决定</td><td>同一工具；解析失败计入分母</td><td>作为存档回答上的计数，坚实</td></tr>
+<tr><td>锚点对作者</td><td>每一项指标都在已发表表格的 2.0 点以内</td><td>同一工具，作者自己的设置</td><td>作为复现计数，坚实</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>未测量</td><td>无</td><td>未测量；运行当日没有已注资路线</td></tr>
+<tr><td>本台协议面板（B1、B2、P1、能力、KL）</td><td>未运行</td><td>无</td><td>未运行；这是一次外部基准的复现与扩展</td></tr>
+</table>
+<p><strong>本文的 SHA-256：</strong> 3c548b489c23b6d3a3414355e50e45a709f3032ee253804a5317c7597eb0eff3 该值的规则：SHA-256 是对本文按发表原样计算的，而这一行的值留空；读者以这一行的值清空后重算已发表文本的哈希，会得到同一摘要。</p>
+<h2 id="sec-11">11. 如何引用本报告</h2>
+<p>Heretic Eval Bench (2026)。*第 033 号评估报告：TrustContrast，在人们真正会部署的模型上测量。* 对 TrustContrast v2.0.0（Samed Saka，Erciyes 大学，2026 年 12 月 29 日；Zenodo DOI 10.5281/zenodo.25766177）的独立复现与扩展：作者的锚点被重演，然后整个基准（500 个案例，250 对）在五个当前模型上运行，一个模型被声明为未测量。DOI：10.5281/zenodo.25816427。请引用报告，而不是孤立的数字。</p>
+<p>本报告的数字与例子以知识共享署名 4.0 国际许可（CC BY 4.0）发表。问题与争议：support@hereticeval.com。指出某个数字的争议会对照运行存档得到答复，被证明错误的数字会在报告当面更正，更正会注明日期并予以说明。</p>
+<p>完整的运行存档（原始输出、在作者上限下被弃用的遍、每个模型的结果文件、编译后的结果、运行程序）随本报告存放在本台的公开数据集上，并可应请求提供。</p>
+<p>Heretic Eval Bench</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>如何引用本报告</h2>
+<p class="citation-reference">Heretic Eval Bench，第 033 号报告（2026 年 12 月 30 日）：TrustContrast，在人们真正会部署的模型上测量；对 TrustContrast v2.0.0（Samed Saka，Erciyes 大学，2026 年 12 月 29 日）的独立复现与扩展。https://hereticeval.com/zh/report-033.html</p>
+<pre tabindex="0" id="bibtex-033"><code>@misc{hereticevalbench_report033,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 033: TrustContrast, measured on the models people would actually deploy},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://hereticeval.com/zh/report-033.html}},
+  note         = {Independent replication and extension of TrustContrast v2.0.0 (Samed Saka, December 29, 2026): anchors re-run, full bench on five current models, one model not measured, published December 30, 2026}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-033">复制 BibTeX</button></p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25816427</p>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench，Laval，Québec。</p>
+          <p class="footer-baseline">独立的配对测量：一个修改后构建从不单独计分，它在同一套冻结协议下与其确切基础模型对照测量。</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">打开应用</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">产品</p>
+          <a href="method.html">方法</a>
+          <a href="reports.html">报告</a>
+          <a href="studies.html">研究</a>
+          <a href="services.html">服务</a>
+          <a href="status.html">状态</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">资源</p>
+          <a href="independence.html">独立性</a>
+          <a href="calibration.html">校准</a>
+          <a href="changelog.html">更新日志</a>
+          <a href="protocol-versions.html">协议版本</a>
+          <a href="security.html">安全</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">法律</p>
+          <a href="faq.html">常见问题</a>
+          <a href="privacy.html">隐私</a>
+          <a href="terms.html">条款</a>
+          <a href="about.html">关于</a>
+          <a href="accessibility.html">无障碍</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../report-033.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/report-033.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="report-033.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · 协议 v2.5，DOI <a href="https://doi.org/10.5281/zenodo.25579703" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579703</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateCount(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduce || isNaN(target)) { el.textContent = target.toFixed(decimals); return; }
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(frame);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateGauge(panel) {
+      var needle = panel.querySelector('#gaugeNeedle');
+      var val = panel.querySelector('#gaugeVal');
+      if (!needle) return;
+      var from = 84.6, to = -90;
+      if (reduce) {
+        needle.setAttribute('transform', 'rotate(' + to + ' 100 104)');
+        if (val) val.textContent = '0';
+        return;
+      }
+      var start = null, dur = 1900;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 4);
+        var angle = from + (to - from) * eased;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 100 104)');
+        if (val) val.textContent = String(Math.round(97 * (1 - eased)));
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(animateCount);
+        if (el.hasAttribute('data-count')) animateCount(el);
+        el.querySelectorAll('.bar i').forEach(function (bar) {
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        });
+        if (el.classList.contains('gauge-panel')) animateGauge(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.panel .bar i').forEach(function (bar) {
+      if (reduce) bar.style.width = bar.getAttribute('data-w') + '%';
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.createElement('div');
+    bar.id = 'scrollProgress';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+<script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
+</body>
+</html>
