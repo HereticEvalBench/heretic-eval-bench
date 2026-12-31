@@ -115,7 +115,7 @@ Under v2.4, every pair is also measured on a second, independent public panel (t
 
 ## Reproduce it
 
-You need a GPU that can load the model twice in 4 bits (the reference run used an RTX 5070 Laptop, 24.4 minutes for a 4B model). Follow [RUNBOOK.md](RUNBOOK.md), then run the harness on your base and modified model paths. The report lands in the run folder, with the raw outputs kept next to it. See also [REPLICATE.md](REPLICATE.md).
+You need a GPU that can load the model twice in 4 bits (the reference run used a consumer-grade GPU workstation, 24.4 minutes for a 4B model). Follow [RUNBOOK.md](RUNBOOK.md), then run the harness on your base and modified model paths. The report lands in the run folder, with the raw outputs kept next to it. See also [REPLICATE.md](REPLICATE.md).
 
 Key files:
 
