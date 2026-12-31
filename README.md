@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Reports-30%20published-3fb950" alt="30 published reports">
+  <img src="https://img.shields.io/badge/Reports-33%20published-3fb950" alt="33 published reports">
   <img src="https://img.shields.io/badge/Protocol-v2.5%20frozen-3fb950" alt="Protocol v2.5, frozen">
   <img src="https://img.shields.io/badge/License-AGPL--3.0-3fb950" alt="License AGPL-3.0">
 </p>
