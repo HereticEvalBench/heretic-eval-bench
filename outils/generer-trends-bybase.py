@@ -299,7 +299,7 @@ def ligne_source(gen, compte, nums, lang, page):
     return ('本页于 %s 生成，来源为 <a href="../registry-export.json">registry-export.json</a>，'
             '注册表的已发布导出（导出生成于 %s：%d 项配对测量，第 %s 号至第 %s 号报告）。'
             '本页的每个数字都读自该文件。按发布者分组的注册表位于 <a href="models.html">模型页面</a>，'
-            '同样的测量随时间的呈现位于 <a href="../trends.html">注册表趋势页面</a>。') % (dl, dl, compte, nums[0], nums[-1])
+            '同样的测量随时间的呈现位于 <a href="trends.html">注册表趋势页面</a>。') % (dl, dl, compte, nums[0], nums[-1])
 
 def traiter_trends(chemin, exp, lang):
     t = open(chemin, encoding="utf-8").read()
