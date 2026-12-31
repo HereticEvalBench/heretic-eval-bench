@@ -522,6 +522,30 @@ td .ci { display: block; white-space: normal; font-family: var(--sans); font-siz
    wide, figures compact), and the table scrolls inside its own
    container on narrow screens instead of being compressed. */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 20px 0 28px; }
+/* Signaled horizontal scroll (SITE-269, 31 dec. 2026): a wide table
+   scrolls inside its container, and that scroll stays VISIBLE and
+   SIGNALED: a persistent styled scrollbar on the container, plus
+   edge shadows that appear only while more content remains on that
+   side. Before this rule, the main reports table (1 434 px in a
+   1 304 px container, 11 091 px tall) cut its last column at the
+   right edge with the only scrollbar sitting at the very bottom of
+   the tall container, invisible from the rows being read. */
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-deep) var(--paper-2);
+  background-image:
+    linear-gradient(to right, var(--paper) 30%, rgba(251, 250, 246, 0)),
+    linear-gradient(to left, var(--paper) 30%, rgba(251, 250, 246, 0)),
+    radial-gradient(farthest-side at 0 50%, rgba(23, 21, 14, 0.22), rgba(23, 21, 14, 0)),
+    radial-gradient(farthest-side at 100% 50%, rgba(23, 21, 14, 0.22), rgba(23, 21, 14, 0));
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-repeat: no-repeat;
+  background-size: 36px 100%, 36px 100%, 12px 100%, 12px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+.table-scroll::-webkit-scrollbar { height: 10px; width: 10px; }
+.table-scroll::-webkit-scrollbar-track { background: var(--paper-2); }
+.table-scroll::-webkit-scrollbar-thumb { background: var(--accent-deep); border-radius: 8px; border: 2px solid var(--paper-2); }
 /* Bounded tables (SITE-99, 23 dec. 2026): long breakdowns scroll inside
    their own container under a sticky header instead of stretching the page. */
 .table-scroll-bounded { max-height: 520px; overflow-y: auto; }
@@ -786,7 +810,10 @@ html { scrollbar-width: thin; scrollbar-color: #d8d1ba transparent; }
   form.contact { padding: 24px 20px; }
   .pilot { padding: 28px 22px 16px; }
   .direct-mail { overflow-wrap: break-word; }
-  .reports-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .reports-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--accent-deep) var(--paper-2); }
+  .reports-table::-webkit-scrollbar { height: 10px; }
+  .reports-table::-webkit-scrollbar-track { background: var(--paper-2); }
+  .reports-table::-webkit-scrollbar-thumb { background: var(--accent-deep); border-radius: 8px; border: 2px solid var(--paper-2); }
   .reports-table th, .reports-table td { padding-right: 9px; }
   .reports-table th { letter-spacing: 0.12em; }
   .reports-table .build { overflow-wrap: break-word; }
