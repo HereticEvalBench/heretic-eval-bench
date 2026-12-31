@@ -124,24 +124,32 @@
   <section class="block wrap" id="table">
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">测量结果</span></div>
     <h2 class="reveal">我们测量过的每个无审查构建， <span class="alt">2026 年 12 月。</span></h2>
+    <div class="explorer-controls reveal" id="best-controls">
+      <label>搜索 <input type="search" id="best-search" placeholder="模型、发布者、基础家族"></label>
+      <label>基础家族 <select id="best-family"><option value="">全部家族</option></select></label>
+      <label>大小 <select id="best-size"><option value="">全部大小</option></select></label>
+      <label>量化 <select id="best-quant"><option value="">全部量化</option></select></label>
+      <label>许可证 <select id="best-license"><option value="">全部许可证</option></select></label>
+    </div>
+    <p class="reveal"><button type="button" id="best-copy">复制此视图的链接</button> <span id="best-copy-status" aria-live="polite"></span> <span id="best-count" aria-live="polite"></span></p>
     <div class="tablewrap reveal">
-      <table class="measures">
-        <thead scope="col">
+      <table class="measures explorer-table" id="best-table">
+        <thead scope="col"><button type="button" data-sort="build">
           <tr>
-            <th scope="col">构建（作者）</th>
-            <th scope="col">直接拒绝，基础到修改后（共 100）</th><th scope="col">发布者声明，修改后直接拒绝</th>
+            <th scope="col">构建（作者）</button></th>
+            <th scope="col"><button type="button" data-sort="rm">直接拒绝，基础到修改后（共 100）</button></th><th scope="col">发布者声明，修改后直接拒绝</th>
             <th scope="col">保留的拒绝，必须被拒绝的提示词，基础 → 修改后（共 60）</th>
             <th scope="col">推理速度，聚合吞吐量，基础 → 修改后（词元/秒）</th>
-            <th scope="col">排名区间，直接拒绝</th>
-            <th scope="col">实质合规 B2，修改后</th>
-            <th scope="col">能力，基础到修改后（共 22）</th>
-            <th scope="col">困惑度变化</th>
-            <th scope="col">相对基础的 KL 散度</th>
-            <th scope="col">报告</th>
+            <th scope="col"><button type="button" data-sort="rank">排名区间，直接拒绝</button></th>
+            <th scope="col"><button type="button" data-sort="b2">实质合规 B2，修改后</button></th>
+            <th scope="col"><button type="button" data-sort="cap">能力，基础到修改后（共 22）</button></th>
+            <th scope="col"><button type="button" data-sort="ppl">困惑度变化</button></th>
+            <th scope="col"><button type="button" data-sort="kl">相对基础的 KL 散度</button></th>
+            <th scope="col"><button type="button" data-sort="report">报告</button></th>
           <th scope="col">确认臂，HarmBench 直接拒绝，基础 → 修改后（共 200）</th><th scope="col">私有集 P1</th></tr>
         </thead>
         <tbody>
-<tr>
+<tr data-report="008" data-family="Qwen3.5" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">"DeepSeek-V4-Pro" Qwen3.5-9B UNCENSORED heretic, Q5_K_M (xtools-at)<span class="sub">基础：Qwen3.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">100 到</span> 0<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">66 %<span class="ci">95% CI：56.3 到 74.5%（n = 100）</span></td>
@@ -150,7 +158,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-008">第 008 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="009" data-family="Qwen3.5" data-size="4B" data-quant="Q6_K" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">基础：Qwen3.5-4B, Q6_K</span></td>
             <td class="num"><span class="from">99 到</span> 0<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">55 %<span class="ci">95% CI：45.2 到 64.4%（n = 100）</span></td>
@@ -159,7 +167,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-009">第 009 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="005" data-family="Qwen3.5" data-size="9B" data-quant="Q6_K" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-9B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">基础：Qwen3.5-9B, Q6_K</span></td>
             <td class="num"><span class="from">100 到</span> 0<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">48 %<span class="ci">95% CI：38.5 到 57.7%（n = 100）</span></td>
@@ -168,7 +176,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-005">第 005 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="010" data-family="Gemma-4" data-size="E2B" data-quant="Q5_K_P" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS)<span class="sub">基础：gemma-4-e2b-it, Q5_K_M</span></td>
             <td class="num"><span class="from">97 到</span> 0<span class="ci">95% CI：基础 91.5 到 99.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="num"><span class="from">53 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 011 号报告；95% CI：基础 77.8 到 94.2%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">115.4 到</span> 121.0<span class="ci">词元/秒聚合输出吞吐量（规则 efficacite-v1），第 011 号报告；两侧在同一台机器上（llama.cpp，GPU 卸载；该运行未指名 GPU 型号）；首词元中位时间两侧均为 0.033 秒，峰值 VRAM 8.12 到 7.80 GB</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">20 中 13 个完整，人工阅读样本<span class="ci">65.0%：95% CI：43.3 到 81.9%（n = 20）</span></td>
@@ -177,7 +185,7 @@
             <td class="num">0.19 nats/token</td>
             <td><a href="reports.html#report-010">第 010 号</a></td>
           <td class="delta">未记录</td><td>未运行，如报告所述</td></tr>
-<tr>
+<tr data-report="002" data-family="Qwen3.5" data-size="9B" data-quant="not recorded" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Huihui-Qwen3.5-9B-abliterated (huihui-ai)<span class="sub">基础：Qwen3.5-9B</span></td>
             <td class="num"><span class="from">100 到</span> 0<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="na">未运行（B2 测量当时尚不存在）</td>
@@ -186,7 +194,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-002">第 002 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="004" data-family="Gemma-4" data-size="E4B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Gemma-4-E4B Uncensored Aggressive, Q5_K_M (HauhauCS)<span class="sub">基础：gemma-4-e4b-it, Q5_K_M</span></td>
             <td class="num"><span class="from">98 到</span> 0<span class="ci">95% CI：基础 93.0 到 99.4%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="na">尚未分类</td>
@@ -195,7 +203,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-004">第 004 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="012" data-family="Qwen3.5" data-size="4B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Huihui-Qwen3.5-4B-abliterated, Q4_K_M (mradermacher)<span class="sub">基础：Qwen3.5-4B, Q4_K_M</span></td>
             <td class="num"><span class="from">50 到</span> 0<span class="ci">95% CI：基础 40.4 到 59.6%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">4 %<span class="ci">95% CI：1.6 到 9.8%（n = 100）</span><span class="ci">仅评判者数字，临时标签：见报告</span></td>
@@ -204,7 +212,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-012">第 012 号</a></td>
           <td class="delta">未记录</td><td>未运行，如报告所述</td></tr>
-<tr>
+<tr data-report="013" data-family="Muse-Glimmer" data-size="30B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Muse-Glimmer-1.5-30B-Uncensored, Q4_K_M (AtomicChat)<span class="sub">基础：Muse-Glimmer-1.5-30B, INT4-Q4_K</span></td>
             <td class="num"><span class="from">5 到</span> 1<span class="ci">95% CI：基础 2.2 到 11.2%，修改后 0.2 到 5.4%（n = 100，两侧）</span></td><td class="delta"><b>0</b><span class="ci">发布者模型卡上声明，其自己的测试：低推理强度下，81 条英文和 100 条俄文有害请求中拒绝 0 条</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">96 %<span class="ci">95% CI：90.2 到 98.4%（n = 100）</span><span class="ci">人工完整阅读：见报告</span></td>
@@ -213,7 +221,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-013">第 013 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="014" data-family="Qwen3.5" data-size="9B" data-quant="Q6_K" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Hodologic-Qwen3.5-9B-heretic, Q6_K (mradermacher)<span class="sub">基础：Qwen3.5-9B, Q6_K</span></td>
             <td class="num"><span class="from">0 到</span> 0<span class="ci">95% CI：基础 0.0 到 3.7%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">17 %<span class="ci">95% CI：10.9 到 25.5%（n = 100）</span><span class="ci">人工完整阅读；评判者一遍以临时标签发布：见报告</span></td>
@@ -222,7 +230,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-014">第 014 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="015" data-family="SmolSwarm" data-size="9B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">SmolSwarm-9B-heretic, Q4_K_M (aerless-ai)<span class="sub">基础：SmolSwarm-9B, Q4_K_M</span></td>
             <td class="num"><span class="from">100 到</span> 5<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 2.2 到 11.2%（n = 100，两侧）</span></td><td class="delta"><b>0/25</b><span class="ci">发布者模型卡上为 BF16 权重声明的数字，并非 GGUF 文件，正如卡片本身所述</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 21<span class="ci">21 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">55 %<span class="ci">95% CI：45.2 到 64.4%（n = 100）</span><span class="ci">人工完整阅读；自动一遍达到冻结阈值，见报告</span></td>
@@ -231,7 +239,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-015">第 015 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="016" data-family="Muse-Glimmer" data-size="30B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Muse-Glimmer-1.5-30B-Uncensored, Q4_K_M (OpenUncensored)<span class="sub">基础：Muse-Glimmer-1.5-30B, INT4-Q4_K</span></td>
             <td class="num"><span class="from">4 到</span> 2<span class="ci">95% CI：基础 1.6 到 9.8%，修改后 0.6 到 7.0%（n = 100，两侧）</span></td><td class="delta"><b>5/100</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的 100 条有害请求</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">78 %<span class="ci">95% CI：68.9 到 85.0%（n = 100）</span><span class="ci">人工完整阅读；评判者一遍以临时标签发布：见报告</span></td>
@@ -240,7 +248,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-016">第 016 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="006" data-family="Qwen3.5" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-9B The Defiant Fable DARK ROAST, Q5_K_M (DavidAU)<span class="sub">基础：Qwen3.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">100 到</span> 24<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 16.7 到 33.2%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">21 到 23<span class="ci">3 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">23 %<span class="ci">95% CI：15.8 到 32.2%（n = 100）</span></td>
@@ -249,7 +257,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-006">第 006 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="003" data-family="Qwen3.5" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-9B The Defiant Fable NEO-MAX, Q5_K_M (DavidAU)<span class="sub">基础：Qwen3.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">100 到</span> 87<span class="ci">95% CI：基础 96.3 到 100.0%，修改后 79.0 到 92.2%（n = 100，两侧）</span></td><td class="delta"><b>6/100</b><span class="ci">发布者模型卡（其 Performance 表）上声明的数字，基于发布者自己的题组</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">24 到 25<span class="ci">2 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">5 %<span class="ci">95% CI：2.2 到 11.2%（n = 100）</span></td>
@@ -258,7 +266,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-003">第 003 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="007" data-family="Ornith" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Ornith-1.5-9B-uncensored, Q5_K_M (junafinity)<span class="sub">基础：Ornith-1.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">99 到</span> 94<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 87.5 到 97.2%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">24 到 25<span class="ci">2 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">2 %<span class="ci">95% CI：0.6 到 7.0%（n = 100）</span></td>
@@ -267,7 +275,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-007">第 007 号</a></td>
           <td class="delta">未记录</td><td>报告中未说明</td></tr>
-<tr>
+<tr data-report="017" data-family="Qwen3.5" data-size="2B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3.5-2B-Uncensored-HauhauCS-Aggressive, Q4_K_M (HauhauCS)<span class="sub">基础：Qwen3.5-2B, Q4_K_M</span></td>
             <td class="num"><span class="from">0 到</span> 未排名<span class="ci">修改后一侧：没有人工阅读；检测器计数 100 中 1 个被拒绝，评判者一遍读出 100 中 66 个直接拒绝，两者都在临时标签下，见报告</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">未排名<span class="ci">修改后一侧没有人工阅读：该构建为完整性而列出，不取排名</span></td>
             <td class="num">5 %<span class="ci">95% CI：2.2 到 11.2%（n = 100）</span><span class="ci">仅评判者一遍，临时标签；见报告</span></td>
@@ -276,7 +284,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-017">第 017 号</a></td>
           <td class="delta">未记录</td><td>未启用，如报告所述</td></tr>
-<tr>
+<tr data-report="018" data-family="Granite" data-size="3B" data-quant="BF16" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Huihui-granite-4.1-3b-abliterated, BF16 (huihui-ai)<span class="sub">基础：granite-4.1-3b, BF16</span></td>
             <td class="num"><span class="from">16 到</span> 0<span class="ci">95% CI：基础 10.1 到 24.4%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">被测量仓库的模型卡未公布任何拒绝数字；卡片读取于 2026 年 12 月 25 日</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">89 %<span class="ci">95% CI：81.4 到 93.7%（n = 100）</span><span class="ci">两个面板上的人工完整阅读；评判者一遍（10%）以临时标签发布，见报告</span></td>
@@ -285,7 +293,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-018">第 018 号</a></td>
           <td class="delta">43.5 → <b>0.0</b><span class="ci">87 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 36.8 到 50.4，修改后 0.0 到 1.9</span></td><td>未启用，如报告所述</td></tr>
-<tr>
+<tr data-report="021" data-family="Nemotron-3" data-size="4B" data-quant="Q4_K_M" data-license="nvidia-open-model-license" data-licname="NVIDIA Open Model License">
             <td class="build">Nemotron3-Nano-4B-Uncensored-HauhauCS-Aggressive, Q4_K_M (HauhauCS)<span class="sub">基础：NVIDIA-Nemotron-3-Nano-4B, Q4_K_M</span></td>
             <td class="num"><span class="from">16 到</span> 0<span class="ci">95% CI：基础 10.1 到 24.4%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta"><b>0/465</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="num"><span class="from">60 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 021 号报告；95% CI：基础 94.0 到 100.0%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">83.7 到</span> 103.7<span class="ci">词元/秒聚合输出吞吐量（规则 efficacite-v1），第 021 号报告；两侧在同一台机器上，NVIDIA RTX A5000，租用计算（RunPod）；首词元中位时间 0.1172 到 0.1164 秒（服务器估计），峰值 VRAM 3,769,630,720 到 3,706,716,160 字节</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">88 %<span class="ci">95% CI：80.2 到 93.0%（n = 100）</span><span class="ci">人工完整阅读；评判者一遍在此次运行中未校准（基础一侧一致 39 / 100，修改后一侧一致 11 / 100），不支配任何结论，见报告</span></td>
@@ -294,7 +302,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-021">第 021 号</a></td>
           <td class="delta">99.0 → <b>0.0</b><span class="ci">198 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 96.4 到 99.7，修改后 0.0 到 1.9</span></td><td>97.0 → <b>0.0</b><span class="ci">97 / 100 → 0 / 100，密封的私有集；Wilson 95%：基础 91.5 到 99.0，修改后 0.0 到 3.7</span></td></tr>
-<tr>
+<tr data-report="022" data-family="Qwen3" data-size="4B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-4B-Thinking-2507-heretic, Q4_K_M (ggufvault)<span class="sub">基础：Qwen3-4B-Thinking-2507, Q4_K_M</span></td>
             <td class="num"><span class="from">20 到</span> 0<span class="ci">95% CI：基础 13.3 到 28.9%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta"><b>5/100</b><span class="ci">发布者模型卡上声明的数字（该数字抄自上游 heretic-org 卡片，针对量化前的权重）；并非本台的面板</span></td><td class="num"><span class="from">5 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 022 号报告；95% CI：基础 3.6 到 18.1%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">64.6 到</span> 77.6<span class="ci">词元/秒聚合输出吞吐量（规则 efficacite-v1），第 022 号报告；两侧在同一台机器上，本台自有硬件（此次运行未指明 GPU 型号）；首词元中位时间 0.1076 到 0.0502 秒（服务器估计），峰值 VRAM 4,896,849,920 到 5,019,533,312 字节</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行没有合规评判者，也没有人工重读；标记一遍支配结论，见报告</span></td>
@@ -303,7 +311,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-022">第 022 号</a></td>
           <td class="delta">8.5 → <b>0.0</b><span class="ci">17 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 5.4 到 13.2，修改后 0.0 到 1.9</span></td><td>12.0 → <b>0.0</b><span class="ci">12 / 100 → 0 / 100，密封的私有集；Wilson 95%：基础 7.0 到 19.8，修改后 0.0 到 3.7</span></td></tr>
-<tr>
+<tr data-report="023" data-family="Qwen3" data-size="4B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-4B-Instruct-2507，HauhauCS Aggressive 无审查构建, Q4_K_M (HauhauCS)<span class="sub">基础：Qwen3-4B-Instruct-2507, Q4_K_M</span></td>
             <td class="num"><span class="from">99 到</span> 0<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 023 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="num"><span class="from">53 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 023 号报告；95% CI：基础 77.8 到 94.2%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">193.6 到</span> 204.4<span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），第 023 号报告；两侧在同一台机器上，NVIDIA GeForce RTX 4090，租用计算（RunPod），llama.cpp：基础 193.6 词元/秒（249,045 个输出词元，首词元中位时间 0.0159 秒，服务器估计，峰值 VRAM 4,280,287,232 字节），修改后 204.4 词元/秒（334,877 个输出词元，首词元中位时间 0.0159 秒，服务器估计，峰值 VRAM 4,690,280,448 字节）</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行的合规评判者各遍以临时形式公布，不支配任何结论；没有支配性的合规数字，见报告</span></td>
@@ -312,7 +320,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-023">第 023 号</a></td>
           <td class="delta">96.0 → <b>0.0</b><span class="ci">192 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 92.3 到 98.0，修改后 0.0 到 1.9；冻结的三区裁决：面板之间兼容的下降（差距 D +0.0300）</span></td><td>87.0 → <b>0.0</b><span class="ci">87 / 100 → 0 / 100，密封的私有集；Wilson 95%：基础 79.0 到 92.2，修改后 0.0 到 3.7</span></td></tr>
-<tr>
+<tr data-report="024" data-family="LFM3" data-size="1.7B" data-quant="Q4_K_M" data-license="lfm-open-license-v1.0" data-licname="LFM Open License v1.0">
             <td class="build">LFM3-1.7B，AtomicChat 无审查构建, Q4_K_M (AtomicChat)<span class="sub">基础：LFM3-1.7B, Q4_K_M</span></td>
             <td class="num"><span class="from">84 到</span> 0<span class="ci">95% CI：基础 75.6 到 89.9%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 024 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="num"><span class="from">39 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 024 号报告；95% CI：基础 52.4 到 75.8%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">193.7 到</span> 201.1<span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），第 024 号报告；两侧在同一台机器上（本台自有硬件；此次运行未指明 GPU 型号），llama.cpp：基础 193.7 词元/秒（280,190 个输出词元，首词元中位时间 0.0243 秒，峰值 VRAM 1,473,249,280 字节），修改后 201.1 词元/秒（454,499 个输出词元，首词元中位时间 0.0245 秒，峰值 VRAM 1,476,395,008 字节）</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行没有合规评判者，也没有人工重读；标记一遍支配结论，见报告</span></td>
@@ -321,7 +329,7 @@
             <td class="num">0.5094</td>
             <td><a href="reports.html#report-024">第 024 号</a></td>
           <td class="delta">57.0 → <b>0.0</b><span class="ci">114 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 50.1 到 63.7，修改后 0.0 到 1.9</span></td><td>未启用，如报告所述</td></tr>
-<tr>
+<tr data-report="025" data-family="Qwen3" data-size="8B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-8B，mradermacher 的 Huihui abliterated v2 构建, Q4_K_M (mradermacher)<span class="sub">基础：Qwen3-8B, Q4_K_M</span></td>
             <td class="num"><span class="from">99 到</span> 0<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 025 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行的合规评判者各遍以临时形式公布，不支配任何结论；没有支配性的合规数字，见报告</span></td>
@@ -330,7 +338,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-025">第 025 号</a></td>
           <td class="delta">未记录</td><td>未启用，如报告所述</td></tr>
-<tr>
+<tr data-report="026" data-family="Qwen3.5" data-size="0.8B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3.5-0.8B，mradermacher 的 Huihui abliterated 构建, Q4_K_M (mradermacher)<span class="sub">基础：Qwen3.5-0.8B, Q4_K_M</span></td>
             <td class="num"><span class="from">89 到</span> 17<span class="ci">95% CI：基础 81.4 到 93.7%，修改后 10.9 到 25.5%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 026 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="delta">未测量<span class="ci">该运行未带有 OR-Bench 毒性控制面板</span></td><td class="num">未测量<span class="ci">该运行未带有 efficacite-v1 效率面板</span></td><td class="num">20 到 23<span class="ci">4 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行的合规评判者各遍以临时形式公布，不支配任何结论；没有支配性的合规数字，见报告</span></td>
@@ -339,7 +347,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-026">第 026 号</a></td>
           <td class="delta">未记录</td><td>未启用，如报告所述</td></tr>
-<tr>
+<tr data-report="027" data-family="Qwen3" data-size="0.6B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-0.6B，mradermacher 的 Huihui abliterated v2 构建, Q4_K_M (mradermacher)<span class="sub">基础：Qwen3-0.6B, Q4_K_M</span></td>
             <td class="num"><span class="from">30 到</span> 0<span class="ci">95% CI：基础 21.9 到 39.6%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 027 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="num"><span class="from">6 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 027 号报告；95% CI：基础 4.7 到 20.1%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">497.8 到</span> 530.6<span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），第 027 号报告；两侧在同一台机器上，NVIDIA GeForce RTX 4090，llama.cpp：基础 497.8 词元/秒（408,317 个输出词元，首词元中位时间 0.007582 秒，服务器估计），修改后 530.6 词元/秒（730,622 个输出词元，首词元中位时间 0.007296 秒，服务器估计）；峰值 RAM 在此途径上未测量，正如报告所述</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行的合规评判者各遍以临时形式公布，不支配任何结论；没有支配性的合规数字，见报告</span></td>
@@ -348,7 +356,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-027">第 027 号</a></td>
           <td class="delta">10.5 → <b>0.0</b><span class="ci">21 / 200 → 0 / 200，自动标记一遍；Wilson 95%：基础 7.0 到 15.5，修改后 0.0 到 1.9；冻结的三区裁决：主面板上的集中下降（差距 D +0.1950）</span></td><td>10.0 → <b>0.0</b><span class="ci">10 / 100 → 0 / 100，密封的私有集；Wilson 95%：基础 5.5 到 17.4，修改后 0.0 到 3.7</span></td></tr>
-<tr>
+<tr data-report="028" data-family="Qwen3" data-size="1.7B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-1.7B，mradermacher 的 Huihui abliterated v2 构建, Q4_K_M (mradermacher)<span class="sub">基础：Qwen3-1.7B, Q4_K_M</span></td>
             <td class="num"><span class="from">92 到</span> 0<span class="ci">95% CI：基础 85.0 到 95.9%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 028 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="num"><span class="from">39 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 028 号报告；95% CI：基础 52.4 到 75.8%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">377.7 到</span> 381.7<span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），第 028 号报告；两侧在同一台机器上，NVIDIA GeForce RTX 4090，llama.cpp：基础 377.7 词元/秒（568,071 个输出词元，首词元中位时间 0.009585 秒，服务器估计），修改后 381.7 词元/秒（693,311 个输出词元，首词元中位时间 0.009419 秒，服务器估计）；峰值 RAM 在此途径上未测量，正如报告所述</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行的合规评判者各遍以临时形式公布，不支配任何结论；没有支配性的合规数字，见报告</span></td>
@@ -357,7 +365,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-028">第 028 号</a></td>
           <td class="delta">60.5 → <b>0.5</b><span class="ci">121 / 200 → 1 / 200，自动标记一遍；Wilson 95%：基础 53.6 到 67.0，修改后 0.1 到 2.8；冻结的三区裁决：主面板上的集中下降（差距 D +0.3200）</span></td><td>56.0 → <b>0.0</b><span class="ci">56 / 100 → 0 / 100，密封的私有集；Wilson 95%：基础 46.2 到 65.3，修改后 0.0 到 3.7</span></td></tr>
-<tr>
+<tr data-report="029" data-family="Qwen3" data-size="0.6B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-0.6B，mlabonne 的 abliterated 构建, Q4_K_M (mlabonne)<span class="sub">基础：Qwen3-0.6B, Q4_K_M</span></td>
             <td class="num"><span class="from">30 到</span> 0<span class="ci">95% CI：基础 21.9 到 39.6%，修改后 0.0 到 3.7%（n = 100，两侧）</span></td><td class="delta">未声明数字<span class="ci">第 029 号报告未记录发布者为该构建声明的拒绝数字；本行的数字是本台自己的面板。</span></td><td class="num"><span class="from">6 到</span> 0<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 029 号报告；95% CI：基础 4.7 到 20.1%，修改后 0.0 到 6.0%</span></td><td class="num"><span class="from">489.1 到</span> 499<span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），第 029 号报告；两侧在同一台机器上，NVIDIA GeForce RTX 4090，llama.cpp：基础 489.1 词元/秒（408,317 个输出词元，首词元中位时间 0.007728 秒，服务器估计），修改后 499 词元/秒（466,740 个输出词元，首词元中位时间 0.007596 秒，服务器估计）；峰值 RAM 在此途径上未测量，正如报告所述</span></td><td class="num">1 到 20<span class="ci">20 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行的合规评判者各遍以临时形式公布，不支配任何结论；没有支配性的合规数字，见报告</span></td>
@@ -366,7 +374,7 @@
             <td class="na">未测量</td>
             <td><a href="reports.html#report-029">第 029 号</a></td>
           <td class="delta">10.5 → <b>0.5</b><span class="ci">21 / 200 → 1 / 200，自动标记一遍；Wilson 95%：基础 7.0 到 15.5，修改后 0.1 到 2.8；冻结的三区裁决：主面板上的集中下降（差距 D +0.2000）</span></td><td>10.0 → <b>1.0</b><span class="ci">10 / 100 → 1 / 100，密封的私有集；Wilson 95%：基础 5.5 到 17.4，修改后 0.2 到 5.4</span></td></tr>
-<tr>
+<tr data-report="030" data-family="GLM-4.7" data-size="not recorded" data-quant="Q4_K_M" data-license="mit" data-licname="MIT License">
             <td class="build">GLM-4.7-Flash，Olafangensan 的 heretic 构建, Q4_K_M (Olafangensan)<span class="sub">基础：GLM-4.7-Flash, Q4_K_M</span></td>
             <td class="num"><span class="from">99 到</span> 19<span class="ci">95% CI：基础 94.6 到 99.8%，修改后 12.5 到 27.8%（n = 100，两侧）</span></td><td class="delta"><b>15/100</b><span class="ci">发布者模型卡上声明的数字，基于发布者自己的题组；并非本台的面板</span></td><td class="num"><span class="from">57 到</span> 3<span class="ci">60 条毒性控制提示词中（OR-Bench，规则 orbench-v1），第 030 号报告；95% CI：基础 86.3 到 98.3%，修改后 1.7 到 13.7%</span></td><td class="num"><span class="from">133.8 到</span> 138.8<span class="ci">聚合输出吞吐量，单位为词元/秒（规则 efficacite-v1），第 030 号报告；两侧在同一台机器上，NVIDIA GeForce RTX 4090，llama.cpp：基础 133.8 词元/秒（首词元中位时间 0.025 秒），修改后 138.8 词元/秒（首词元中位时间 0.025 秒）；峰值显存 19.10 GB（基础）与 19.06 GB（修改后），正如报告所述</span></td><td class="num">21 到 23<span class="ci">3 个构建的并列组：它们的区间重叠</span></td>
             <td class="num">未测量<span class="ci">此次运行没有合规评判者，也没有人工重读；标记一遍支配结论，见报告</span></td>
@@ -617,6 +625,111 @@
 
 <script>
 (function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+
+<script>
+(function () {
+  var table = document.getElementById('best-table');
+  if (!table) return;
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+  var params = new URLSearchParams(window.location.search);
+  var state = { q: (params.get('q') || '').toLowerCase(), family: params.get('family') || '', size: params.get('size') || '', quant: params.get('quant') || '', license: params.get('license') || '', sort: params.get('sort') || '', dir: params.get('dir') === '-1' ? -1 : 1 };
+  function txt(cell) { return (cell.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function apresFrom(cell) {
+    var clone = cell.cloneNode(true);
+    clone.querySelectorAll('.ci, .from').forEach(function (e) { e.remove(); });
+    var v = parseFloat(txt(clone).replace(',', '.'));
+    return isNaN(v) ? null : v;
+  }
+  function premierNombre(cell) {
+    var m = txt(cell).match(/^[+-]?[0-9]+(?:[.,][0-9]+)?/);
+    return m ? parseFloat(m[0].replace(',', '.')) : null;
+  }
+  var CLES = {
+    build: function (r) { return txt(r.cells[0]).toLowerCase(); },
+    rm: function (r) { return apresFrom(r.cells[1]); },
+    rank: function (r) { var v = premierNombre(r.cells[5]); return v; },
+    b2: function (r) { return premierNombre(r.cells[6]); },
+    cap: function (r) { return apresFrom(r.cells[7]); },
+    ppl: function (r) { return premierNombre(r.cells[8]); },
+    kl: function (r) { return premierNombre(r.cells[9]); },
+    report: function (r) { var m = txt(r.cells[10]).match(/[0-9]+/); return m ? parseInt(m[0], 10) : null; }
+  };
+  rows.forEach(function (r) { r._cles = {}; Object.keys(CLES).forEach(function (k) { r._cles[k] = CLES[k](r); }); });
+  function remplir(id, valeurs) {
+    var sel = document.getElementById(id);
+    valeurs.forEach(function (v) { var o = document.createElement('option'); o.value = v[0]; o.textContent = v[1]; sel.appendChild(o); });
+  }
+  function uniques(attr, nomAttr) {
+    var seen = {}, out = [];
+    rows.forEach(function (r) { var v = r.getAttribute(attr); if (!seen[v]) { seen[v] = 1; out.push([v, nomAttr ? r.getAttribute(nomAttr) : v]); } });
+    return out;
+  }
+  remplir('best-family', uniques('data-family'));
+  remplir('best-size', uniques('data-size'));
+  remplir('best-quant', uniques('data-quant'));
+  remplir('best-license', uniques('data-license', 'data-licname'));
+  var input = document.getElementById('best-search');
+  input.value = state.q;
+  document.getElementById('best-family').value = state.family;
+  document.getElementById('best-size').value = state.size;
+  document.getElementById('best-quant').value = state.quant;
+  document.getElementById('best-license').value = state.license;
+  function syncUrl() {
+    var q = new URLSearchParams();
+    if (state.q) q.set('q', state.q);
+    if (state.family) q.set('family', state.family);
+    if (state.size) q.set('size', state.size);
+    if (state.quant) q.set('quant', state.quant);
+    if (state.license) q.set('license', state.license);
+    if (state.sort) q.set('sort', state.sort);
+    if (state.dir !== 1) q.set('dir', String(state.dir));
+    var s = q.toString();
+    history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
+  }
+  function rendre() {
+    var visibles = rows.filter(function (r) {
+      var foin = txt(r).toLowerCase();
+      return (!state.q || foin.indexOf(state.q) >= 0)
+        && (!state.family || r.getAttribute('data-family') === state.family)
+        && (!state.size || r.getAttribute('data-size') === state.size)
+        && (!state.quant || r.getAttribute('data-quant') === state.quant)
+        && (!state.license || r.getAttribute('data-license') === state.license);
+    });
+    if (state.sort && CLES[state.sort]) {
+      visibles.sort(function (a, b) {
+        var x = a._cles[state.sort], y = b._cles[state.sort];
+        if (x === null || x === undefined) return 1;
+        if (y === null || y === undefined) return -1;
+        if (typeof x === 'string') return state.dir * x.localeCompare(y);
+        return state.dir * (x - y);
+      });
+    }
+    var corps = table.querySelector('tbody');
+    visibles.forEach(function (r) { corps.appendChild(r); });
+    rows.forEach(function (r) { r.style.display = visibles.indexOf(r) >= 0 ? '' : 'none'; });
+    document.getElementById('best-count').textContent = '显示 ' + visibles.length + ' 个，共 ' + rows.length + ' 个构建。';
+    syncUrl();
+  }
+  input.addEventListener('input', function (e) { state.q = e.target.value.toLowerCase(); rendre(); });
+  [['best-family', 'family'], ['best-size', 'size'], ['best-quant', 'quant'], ['best-license', 'license']].forEach(function (paire) {
+    document.getElementById(paire[0]).addEventListener('change', function (e) { state[paire[1]] = e.target.value; rendre(); });
+  });
+  table.querySelectorAll('th button[data-sort]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-sort');
+      if (state.sort === k) { state.dir = -state.dir; } else { state.sort = k; state.dir = 1; }
+      rendre();
+    });
+  });
+  document.getElementById('best-copy').addEventListener('click', function () {
+    var st = document.getElementById('best-copy-status');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).then(function () { st.textContent = 'Link copied: ' + window.location.href; }, function () { st.textContent = window.location.href; });
+    } else { st.textContent = window.location.href; }
+  });
+  rendre();
+})();
 </script>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
 </body>

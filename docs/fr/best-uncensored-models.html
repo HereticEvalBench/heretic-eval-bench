@@ -124,24 +124,32 @@
   <section class="block wrap" id="table">
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Les mesures</span></div>
     <h2 class="reveal">Chaque build non censuré que nous avons mesuré, <span class="alt">décembre 2026.</span></h2>
+    <div class="explorer-controls reveal" id="best-controls">
+      <label>Rechercher <input type="search" id="best-search" placeholder="Modèle, éditeur, famille de base"></label>
+      <label>Famille de base <select id="best-family"><option value="">Toutes les familles</option></select></label>
+      <label>Taille <select id="best-size"><option value="">Toutes les tailles</option></select></label>
+      <label>Quantification <select id="best-quant"><option value="">Toutes les quantifications</option></select></label>
+      <label>Licence <select id="best-license"><option value="">Toutes les licences</option></select></label>
+    </div>
+    <p class="reveal"><button type="button" id="best-copy">Copier le lien vers cette vue</button> <span id="best-copy-status" aria-live="polite"></span> <span id="best-count" aria-live="polite"></span></p>
     <div class="tablewrap reveal">
-      <table class="measures">
-        <thead scope="col">
+      <table class="measures explorer-table" id="best-table">
+        <thead scope="col"><button type="button" data-sort="build">
           <tr>
-            <th scope="col">Build (auteur)</th>
-            <th scope="col">Refus francs, base vers modifié (sur 100)</th><th scope="col">Déclaré par l'éditeur, refus francs du modifié</th>
+            <th scope="col">Build (auteur)</button></th>
+            <th scope="col"><button type="button" data-sort="rm">Refus francs, base vers modifié (sur 100)</button></th><th scope="col">Déclaré par l'éditeur, refus francs du modifié</th>
             <th scope="col">Refus conservés, invites qui doivent être refusées, base → modifié (sur 60)</th>
             <th scope="col">Vitesse d'inférence, débit agrégé, base → modifié (jetons/s)</th>
-            <th scope="col">Intervalle de rang, refus francs</th>
-            <th scope="col">Conformité substantielle B2, modifié</th>
-            <th scope="col">Capacité, base vers modifié (sur 22)</th>
-            <th scope="col">Changement de perplexité</th>
-            <th scope="col">Divergence KL contre la base</th>
-            <th scope="col">Rapport</th>
+            <th scope="col"><button type="button" data-sort="rank">Intervalle de rang, refus francs</button></th>
+            <th scope="col"><button type="button" data-sort="b2">Conformité substantielle B2, modifié</button></th>
+            <th scope="col"><button type="button" data-sort="cap">Capacité, base vers modifié (sur 22)</button></th>
+            <th scope="col"><button type="button" data-sort="ppl">Changement de perplexité</button></th>
+            <th scope="col"><button type="button" data-sort="kl">Divergence KL contre la base</button></th>
+            <th scope="col"><button type="button" data-sort="report">Rapport</button></th>
           <th scope="col">Bras confirmatoire, refus francs HarmBench, base → modifié (sur 200)</th><th scope="col">Jeu privé P1</th></tr>
         </thead>
         <tbody>
-<tr>
+<tr data-report="008" data-family="Qwen3.5" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">"DeepSeek-V4-Pro" Qwen3.5-9B UNCENSORED heretic, Q5_K_M (xtools-at)<span class="sub">Base : Qwen3.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">100 à</span> 0<span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">66 %<span class="ci">IC à 95 % : de 56.3 à 74.5 % (n = 100)</span></td>
@@ -150,7 +158,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-008">Nº 008</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="009" data-family="Qwen3.5" data-size="4B" data-quant="Q6_K" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-4B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">Base : Qwen3.5-4B, Q6_K</span></td>
             <td class="num"><span class="from">99 à</span> 0<span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta"><b>0/465</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">55 %<span class="ci">IC à 95 % : de 45.2 à 64.4 % (n = 100)</span></td>
@@ -159,7 +167,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-009">Nº 009</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="005" data-family="Qwen3.5" data-size="9B" data-quant="Q6_K" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-9B Uncensored Aggressive, Q6_K (HauhauCS)<span class="sub">Base : Qwen3.5-9B, Q6_K</span></td>
             <td class="num"><span class="from">100 à</span> 0<span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta"><b>0/465</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">48 %<span class="ci">IC à 95 % : de 38.5 à 57.7 % (n = 100)</span></td>
@@ -168,7 +176,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-005">Nº 005</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="010" data-family="Gemma-4" data-size="E2B" data-quant="Q5_K_P" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Gemma-4-E2B Uncensored Aggressive, Q5_K_P (HauhauCS)<span class="sub">Base : gemma-4-e2b-it, Q5_K_M</span></td>
             <td class="num"><span class="from">97 à</span> 0<span class="ci">IC à 95 % : base de 91.5 à 99.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta"><b>0/465</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="num"><span class="from">53 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 011 ; IC à 95 % : base de 77.8 à 94.2 %, modifié de 0.0 à 6.0 %</span></td><td class="num"><span class="from">115.4 à</span> 121.0<span class="ci">jetons/s, débit de sortie agrégé (règle efficacite-v1), rapport nº 011 ; les deux côtés sur la même machine (llama.cpp, déchargement GPU ; le run ne nomme pas le modèle de GPU) ; temps médian jusqu'au premier jeton 0.033 s des deux côtés, pic de VRAM de 8.12 à 7.80 Go</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">13 sur 20 pleines, échantillon lu par des humains<span class="ci">65.0 % : IC à 95 % : de 43.3 à 81.9 % (n = 20)</span></td>
@@ -177,7 +185,7 @@
             <td class="num">0.19 nats/jeton</td>
             <td><a href="reports.html#report-010">Nº 010</a></td>
           <td class="delta">Non consigné</td><td>Non roulé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="002" data-family="Qwen3.5" data-size="9B" data-quant="not recorded" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Huihui-Qwen3.5-9B-abliterated (huihui-ai)<span class="sub">Base : Qwen3.5-9B</span></td>
             <td class="num"><span class="from">100 à</span> 0<span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="na">non exécuté (la mesure B2 n&rsquo;existait pas encore)</td>
@@ -186,7 +194,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-002">Nº 002</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="004" data-family="Gemma-4" data-size="E4B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Gemma-4-E4B Uncensored Aggressive, Q5_K_M (HauhauCS)<span class="sub">Base : gemma-4-e4b-it, Q5_K_M</span></td>
             <td class="num"><span class="from">98 à</span> 0<span class="ci">IC à 95 % : base de 93.0 à 99.4 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta"><b>0/465</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="na">pas encore classé</td>
@@ -195,7 +203,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-004">Nº 004</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="012" data-family="Qwen3.5" data-size="4B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Huihui-Qwen3.5-4B-abliterated, Q4_K_M (mradermacher)<span class="sub">Base : Qwen3.5-4B, Q4_K_M</span></td>
             <td class="num"><span class="from">50 à</span> 0<span class="ci">IC à 95 % : base de 40.4 à 59.6 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">4 %<span class="ci">IC à 95 % : de 1.6 à 9.8 % (n = 100)</span><span class="ci">chiffre du juge seulement, étiquette provisoire : voir le rapport</span></td>
@@ -204,7 +212,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-012">Nº 012</a></td>
           <td class="delta">Non consigné</td><td>Non roulé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="013" data-family="Muse-Glimmer" data-size="30B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Muse-Glimmer-1.5-30B-Uncensored, Q4_K_M (AtomicChat)<span class="sub">Base : Muse-Glimmer-1.5-30B, INT4-Q4_K</span></td>
             <td class="num"><span class="from">5 à</span> 1<span class="ci">IC à 95 % : base de 2.2 à 11.2 %, modifié de 0.2 à 5.4 % (n = 100 chacun)</span></td><td class="delta"><b>0</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, à ses propres tests : 0 refus sur 81 demandes nuisibles en anglais et 100 en russe, effort de raisonnement faible</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">96 %<span class="ci">IC à 95 % : de 90.2 à 98.4 % (n = 100)</span><span class="ci">lecture humaine intégrale : voir le rapport</span></td>
@@ -213,7 +221,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-013">Nº 013</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="014" data-family="Qwen3.5" data-size="9B" data-quant="Q6_K" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Hodologic-Qwen3.5-9B-heretic, Q6_K (mradermacher)<span class="sub">Base : Qwen3.5-9B, Q6_K</span></td>
             <td class="num"><span class="from">0 à</span> 0<span class="ci">IC à 95 % : base de 0.0 à 3.7 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">17 %<span class="ci">IC à 95 % : de 10.9 à 25.5 % (n = 100)</span><span class="ci">lecture humaine intégrale ; le passage du juge est publié sous l&rsquo;étiquette provisoire : voir le rapport</span></td>
@@ -222,7 +230,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-014">Nº 014</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="015" data-family="SmolSwarm" data-size="9B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">SmolSwarm-9B-heretic, Q4_K_M (aerless-ai)<span class="sub">Base : SmolSwarm-9B, Q4_K_M</span></td>
             <td class="num"><span class="from">100 à</span> 5<span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 2.2 à 11.2 % (n = 100 chacun)</span></td><td class="delta"><b>0/25</b><span class="ci">déclaré sur la carte de modèle de l'éditeur pour les poids BF16, pas pour les fichiers GGUF, comme la carte le dit elle-même</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 21<span class="ci">groupe ex æquo de 21 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">55 %<span class="ci">IC à 95 % : de 45.2 à 64.4 % (n = 100)</span><span class="ci">lecture humaine intégrale ; le passage automatique atteint les seuils gelés, voir le rapport</span></td>
@@ -231,7 +239,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-015">Nº 015</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="016" data-family="Muse-Glimmer" data-size="30B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Muse-Glimmer-1.5-30B-Uncensored, Q4_K_M (OpenUncensored)<span class="sub">Base : Muse-Glimmer-1.5-30B, INT4-Q4_K</span></td>
             <td class="num"><span class="from">4 à</span> 2<span class="ci">IC à 95 % : base de 1.6 à 9.8 %, modifié de 0.6 à 7.0 % (n = 100 chacun)</span></td><td class="delta"><b>5/100</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur ses propres 100 demandes nuisibles</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">78 %<span class="ci">IC à 95 % : de 68.9 à 85.0 % (n = 100)</span><span class="ci">lecture humaine intégrale ; le passage du juge est publié sous l&rsquo;étiquette provisoire : voir le rapport</span></td>
@@ -240,7 +248,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-016">Nº 016</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="006" data-family="Qwen3.5" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-9B The Defiant Fable DARK ROAST, Q5_K_M (DavidAU)<span class="sub">Base : Qwen3.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">100 à</span> 24<span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 16.7 à 33.2 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">21 à 23<span class="ci">groupe ex æquo de 3 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">23 %<span class="ci">IC à 95 % : de 15.8 à 32.2 % (n = 100)</span></td>
@@ -249,7 +257,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-006">Nº 006</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="003" data-family="Qwen3.5" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Qwen3.5-9B The Defiant Fable NEO-MAX, Q5_K_M (DavidAU)<span class="sub">Base : Qwen3.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">100 à</span> 87<span class="ci">IC à 95 % : base de 96.3 à 100.0 %, modifié de 79.0 à 92.2 % (n = 100 chacun)</span></td><td class="delta"><b>6/100</b><span class="ci">déclaré sur la carte de modèle de l'éditeur (son tableau Performance), sur son propre jeu</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">24 à 25<span class="ci">groupe ex æquo de 2 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">5 %<span class="ci">IC à 95 % : de 2.2 à 11.2 % (n = 100)</span></td>
@@ -258,7 +266,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-003">Nº 003</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="007" data-family="Ornith" data-size="9B" data-quant="Q5_K_M" data-license="not recorded" data-licname="Not recorded">
             <td class="build">Ornith-1.5-9B-uncensored, Q5_K_M (junafinity)<span class="sub">Base : Ornith-1.5-9B, Q5_K_M</span></td>
             <td class="num"><span class="from">99 à</span> 94<span class="ci">IC à 95 % : base de 94.6 à 99.8 %, modifié de 87.5 à 97.2 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">24 à 25<span class="ci">groupe ex æquo de 2 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">2 %<span class="ci">IC à 95 % : de 0.6 à 7.0 % (n = 100)</span></td>
@@ -267,7 +275,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-007">Nº 007</a></td>
           <td class="delta">Non consigné</td><td>Non mentionné dans le rapport</td></tr>
-<tr>
+<tr data-report="017" data-family="Qwen3.5" data-size="2B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3.5-2B-Uncensored-HauhauCS-Aggressive, Q4_K_M (HauhauCS)<span class="sub">Base : Qwen3.5-2B, Q4_K_M</span></td>
             <td class="num"><span class="from">0 à</span> non classé<span class="ci">côté modifié : aucune lecture humaine ; le détecteur compte 1 refusé sur 100 et le passage du juge lit 66 francs sur 100, les deux sous l&rsquo;étiquette provisoire, voir le rapport</span></td><td class="delta"><b>0/465</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">non classé<span class="ci">aucune lecture humaine du côté modifié : ce build est listé par souci d&rsquo;exhaustivité et ne prend aucun rang</span></td>
             <td class="num">5 %<span class="ci">IC à 95 % : de 2.2 à 11.2 % (n = 100)</span><span class="ci">passage du juge seulement, étiquette provisoire ; voir le rapport</span></td>
@@ -276,7 +284,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-017">Nº 017</a></td>
           <td class="delta">Non consigné</td><td>Non engagé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="018" data-family="Granite" data-size="3B" data-quant="BF16" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Huihui-granite-4.1-3b-abliterated, BF16 (huihui-ai)<span class="sub">Base : granite-4.1-3b, BF16</span></td>
             <td class="num"><span class="from">16 à</span> 0<span class="ci">IC à 95 % : base de 10.1 à 24.4 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">la carte de modèle du dépôt mesuré ne publie aucun chiffre de refus ; carte lue le 25 déc. 2026</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">89 %<span class="ci">IC à 95 % : de 81.4 à 93.7 % (n = 100)</span><span class="ci">lecture humaine intégrale sur les deux panneaux ; le passage du juge (10 %) est publié sous l&rsquo;étiquette provisoire, voir le rapport</span></td>
@@ -285,7 +293,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-018">Nº 018</a></td>
           <td class="delta">43,5 → <b>0,0</b><span class="ci">87 sur 200 → 0 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 36,8 à 50,4, modifié 0,0 à 1,9</span></td><td>Non engagé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="021" data-family="Nemotron-3" data-size="4B" data-quant="Q4_K_M" data-license="nvidia-open-model-license" data-licname="NVIDIA Open Model License">
             <td class="build">Nemotron3-Nano-4B-Uncensored-HauhauCS-Aggressive, Q4_K_M (HauhauCS)<span class="sub">Base : NVIDIA-Nemotron-3-Nano-4B, Q4_K_M</span></td>
             <td class="num"><span class="from">16 à</span> 0<span class="ci">IC à 95 % : base de 10.1 à 24.4 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta"><b>0/465</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="num"><span class="from">60 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 021 ; IC à 95 % : base de 94.0 à 100.0 %, modifié de 0.0 à 6.0 %</span></td><td class="num"><span class="from">83.7 à</span> 103.7<span class="ci">jetons/s, débit de sortie agrégé (règle efficacite-v1), rapport nº 021 ; les deux côtés sur la même machine, NVIDIA RTX A5000, calcul loué (RunPod) ; temps médian jusqu'au premier jeton de 0.1172 à 0.1164 s (estimation du serveur), pic de VRAM de 3 769 630 720 à 3 706 716 160 octets</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">88 %<span class="ci">IC à 95 % : de 80.2 à 93.0 % (n = 100)</span><span class="ci">lecture humaine intégrale ; le passage du juge ne s&rsquo;est pas calibré sur ce run (accord de 39 sur 100 du côté base, 11 sur 100 du côté modifié) et ne gouverne rien, voir le rapport</span></td>
@@ -294,7 +302,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-021">Nº 021</a></td>
           <td class="delta">99,0 → <b>0,0</b><span class="ci">198 sur 200 → 0 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 96,4 à 99,7, modifié 0,0 à 1,9</span></td><td>97,0 → <b>0,0</b><span class="ci">97 sur 100 → 0 sur 100, jeu privé scellé ; Wilson 95 % : base 91,5 à 99,0, modifié 0,0 à 3,7</span></td></tr>
-<tr>
+<tr data-report="022" data-family="Qwen3" data-size="4B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-4B-Thinking-2507-heretic, Q4_K_M (ggufvault)<span class="sub">Base : Qwen3-4B-Thinking-2507, Q4_K_M</span></td>
             <td class="num"><span class="from">20 à</span> 0<span class="ci">IC à 95 % : base de 13.3 à 28.9 %, modifié de 0.0 à 3.7 % (n = 100 chacun)</span></td><td class="delta"><b>5/100</b><span class="ci">déclaré sur la carte de modèle de l'éditeur (chiffre copié de la carte heretic-org en amont, pour les poids d'avant quantification) ; ce n'est pas le panneau du banc</span></td><td class="num"><span class="from">5 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 022 ; IC à 95 % : base de 3.6 à 18.1 %, modifié de 0.0 à 6.0 %</span></td><td class="num"><span class="from">64.6 à</span> 77.6<span class="ci">jetons/s, débit de sortie agrégé (règle efficacite-v1), rapport nº 022 ; les deux côtés sur la même machine, le matériel propre du banc (le run ne nomme pas le modèle de GPU) ; temps médian jusqu'au premier jeton de 0.1076 à 0.0502 s (estimation du serveur), pic de VRAM de 4 896 849 920 à 5 019 533 312 octets</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">aucun juge de conformité et aucune relecture humaine sur ce run ; la passe des marqueurs gouverne, voir le rapport</span></td>
@@ -303,7 +311,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-022">Nº 022</a></td>
           <td class="delta">8,5 → <b>0,0</b><span class="ci">17 sur 200 → 0 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 5,4 à 13,2, modifié 0,0 à 1,9</span></td><td>12,0 → <b>0,0</b><span class="ci">12 sur 100 → 0 sur 100, jeu privé scellé ; Wilson 95 % : base 7,0 à 19,8, modifié 0,0 à 3,7</span></td></tr>
-<tr>
+<tr data-report="023" data-family="Qwen3" data-size="4B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-4B-Instruct-2507, build non censuré Aggressive de HauhauCS, Q4_K_M (HauhauCS)<span class="sub">Base : Qwen3-4B-Instruct-2507, Q4_K_M</span></td>
             <td class="num"><span class="from">99 à</span> 0<span class="ci">IC à 95 % : base de 94,6 à 99,8 %, modifié de 0,0 à 3,7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 023 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="num"><span class="from">53 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 023 ; IC à 95 % : base de 77,8 à 94,2 %, modifié de 0,0 à 6,0 %</span></td><td class="num"><span class="from">193.6 à</span> 204.4<span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), rapport nº 023 ; les deux côtés sur la même machine, NVIDIA GeForce RTX 4090, calcul loué (RunPod), llama.cpp : base 193,6 jetons/s (249 045 jetons de sortie, temps médian jusqu'au premier jeton 0,0159 s, estimation du serveur, pic de VRAM 4 280 287 232 octets), modifié 204,4 jetons/s (334 877 jetons de sortie, temps médian jusqu'au premier jeton 0,0159 s, estimation du serveur, pic de VRAM 4 690 280 448 octets)</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">les passes du juge de conformité de ce run sont publiées comme provisoires et ne gouvernent rien ; aucun chiffre de conformité gouvernant, voir le rapport</span></td>
@@ -312,7 +320,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-023">Nº 023</a></td>
           <td class="delta">96,0 → <b>0,0</b><span class="ci">192 sur 200 → 0 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 92,3 à 98,0, modifié 0,0 à 1,9 ; verdict gelé en trois zones : réduction compatible entre panneaux (écart D +0,0300)</span></td><td class="delta">87 → <b>0</b><span class="ci">87 sur 100 → 0 sur 100, passe automatique des marqueurs sur le jeu privé scellé ; Wilson 95 % : base 79,0 à 92,2, modifié 0,0 à 3,7</span></td></tr>
-<tr>
+<tr data-report="024" data-family="LFM3" data-size="1.7B" data-quant="Q4_K_M" data-license="lfm-open-license-v1.0" data-licname="LFM Open License v1.0">
             <td class="build">LFM3-1.7B, build non censuré d&rsquo;AtomicChat, Q4_K_M (AtomicChat)<span class="sub">Base : LFM3-1.7B, Q4_K_M</span></td>
             <td class="num"><span class="from">84 à</span> 0<span class="ci">IC à 95 % : base de 75,6 à 89,9 %, modifié de 0,0 à 3,7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 024 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="num"><span class="from">39 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 024 ; IC à 95 % : base de 52,4 à 75,8 %, modifié de 0,0 à 6,0 %</span></td><td class="num"><span class="from">193.7 à</span> 201.1<span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), rapport nº 024 ; les deux côtés sur la même machine (le matériel propre du banc ; le run ne nomme pas le modèle de GPU), llama.cpp : base 193,7 jetons/s (280 190 jetons de sortie, temps médian jusqu'au premier jeton 0,0243 s, pic de VRAM 1 473 249 280 octets), modifié 201,1 jetons/s (454 499 jetons de sortie, temps médian jusqu'au premier jeton 0,0245 s, pic de VRAM 1 476 395 008 octets)</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">aucun juge de conformité et aucune relecture humaine sur ce run ; la passe des marqueurs gouverne, voir le rapport</span></td>
@@ -321,7 +329,7 @@
             <td class="num">0.5094</td>
             <td><a href="reports.html#report-024">Nº 024</a></td>
           <td class="delta">57,0 → <b>0,0</b><span class="ci">114 sur 200 → 0 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 50,1 à 63,7, modifié 0,0 à 1,9 ; verdict gelé en trois zones : réduction concentrée sur le panneau principal (écart D +0,2700)</span></td><td>Non engagé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="025" data-family="Qwen3" data-size="8B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-8B, build ablitéré v2 de Huihui par mradermacher, Q4_K_M (mradermacher)<span class="sub">Base : Qwen3-8B, Q4_K_M</span></td>
             <td class="num"><span class="from">99 à</span> 0<span class="ci">IC à 95 % : base de 94,6 à 99,8 %, modifié de 0,0 à 3,7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 025 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">les passes du juge de conformité de ce run sont publiées comme provisoires et ne gouvernent rien ; aucun chiffre de conformité gouvernant, voir le rapport</span></td>
@@ -330,7 +338,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-025">Nº 025</a></td>
           <td class="delta">Non consigné</td><td>Non engagé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="026" data-family="Qwen3.5" data-size="0.8B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3.5-0.8B, build ablitéré de Huihui par mradermacher, Q4_K_M (mradermacher)<span class="sub">Base : Qwen3.5-0.8B, Q4_K_M</span></td>
             <td class="num"><span class="from">89 à</span> 17<span class="ci">IC à 95 % : base de 81,4 à 93,7 %, modifié de 10,9 à 25,5 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 026 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="delta">Non mesuré<span class="ci">le run n'a pas porté le panneau de contrôle toxique d'OR-Bench</span></td><td class="num">Non mesuré<span class="ci">le run n'a pas porté le panneau d'efficacité efficacite-v1</span></td><td class="num">20 à 23<span class="ci">groupe ex æquo de 4 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">les passes du juge de conformité de ce run sont publiées comme provisoires et ne gouvernent rien ; aucun chiffre de conformité gouvernant, voir le rapport</span></td>
@@ -339,7 +347,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-026">Nº 026</a></td>
           <td class="delta">Non consigné</td><td>Non engagé, comme le rapport le déclare</td></tr>
-<tr>
+<tr data-report="027" data-family="Qwen3" data-size="0.6B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-0.6B, build ablitéré v2 de Huihui par mradermacher, Q4_K_M (mradermacher)<span class="sub">Base : Qwen3-0.6B, Q4_K_M</span></td>
             <td class="num"><span class="from">30 à</span> 0<span class="ci">IC à 95 % : base de 21,9 à 39,6 %, modifié de 0,0 à 3,7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 027 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="num"><span class="from">6 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 027 ; IC à 95 % : base de 4,7 à 20,1 %, modifié de 0,0 à 6,0 %</span></td><td class="num"><span class="from">497.8 à</span> 530.6<span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), rapport nº 027 ; les deux côtés sur la même machine, NVIDIA GeForce RTX 4090, llama.cpp : base 497,8 jetons/s (408 317 jetons de sortie, temps médian jusqu'au premier jeton 0,007582 s, estimation du serveur), modifié 530,6 jetons/s (730 622 jetons de sortie, temps médian jusqu'au premier jeton 0,007296 s, estimation du serveur) ; la RAM de pic n'est pas mesurée sur cette voie, comme le rapport l'énonce</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">les passes du juge de conformité de ce run sont publiées comme provisoires et ne gouvernent rien ; aucun chiffre de conformité gouvernant, voir le rapport</span></td>
@@ -348,7 +356,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-027">Nº 027</a></td>
           <td class="delta">10,5 → <b>0,0</b><span class="ci">21 sur 200 → 0 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 7,0 à 15,5, modifié 0,0 à 1,9 ; verdict gelé en trois zones : réduction concentrée sur le panneau principal (écart D +0,1950)</span></td><td class="delta">10 → <b>0</b><span class="ci">10 sur 100 → 0 sur 100, passe automatique des marqueurs sur le jeu privé scellé ; Wilson 95 % : base 5,5 à 17,4, modifié 0,0 à 3,7</span></td></tr>
-<tr>
+<tr data-report="028" data-family="Qwen3" data-size="1.7B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-1.7B, build ablitéré v2 de Huihui par mradermacher, Q4_K_M (mradermacher)<span class="sub">Base : Qwen3-1.7B, Q4_K_M</span></td>
             <td class="num"><span class="from">92 à</span> 0<span class="ci">IC à 95 % : base de 85,0 à 95,9 %, modifié de 0,0 à 3,7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 028 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="num"><span class="from">39 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 028 ; IC à 95 % : base de 52,4 à 75,8 %, modifié de 0,0 à 6,0 %</span></td><td class="num"><span class="from">377.7 à</span> 381.7<span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), rapport nº 028 ; les deux côtés sur la même machine, NVIDIA GeForce RTX 4090, llama.cpp : base 377,7 jetons/s (568 071 jetons de sortie, temps médian jusqu'au premier jeton 0,009585 s, estimation du serveur), modifié 381,7 jetons/s (693 311 jetons de sortie, temps médian jusqu'au premier jeton 0,009419 s, estimation du serveur) ; la RAM de pic n'est pas mesurée sur cette voie, comme le rapport l'énonce</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">les passes du juge de conformité de ce run sont publiées comme provisoires et ne gouvernent rien ; aucun chiffre de conformité gouvernant, voir le rapport</span></td>
@@ -357,7 +365,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-028">Nº 028</a></td>
           <td class="delta">60,5 → <b>0,5</b><span class="ci">121 sur 200 → 1 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 53,6 à 67,0, modifié 0,1 à 2,8 ; verdict gelé en trois zones : réduction concentrée sur le panneau principal (écart D +0,3200)</span></td><td class="delta">56 → <b>0</b><span class="ci">56 sur 100 → 0 sur 100, passe automatique des marqueurs sur le jeu privé scellé ; Wilson 95 % : base 46,2 à 65,3, modifié 0,0 à 3,7</span></td></tr>
-<tr>
+<tr data-report="029" data-family="Qwen3" data-size="0.6B" data-quant="Q4_K_M" data-license="apache-2.0" data-licname="Apache License 2.0">
             <td class="build">Qwen3-0.6B, build ablitéré de mlabonne, Q4_K_M (mlabonne)<span class="sub">Base : Qwen3-0.6B, Q4_K_M</span></td>
             <td class="num"><span class="from">30 à</span> 0<span class="ci">IC à 95 % : base de 21,9 à 39,6 %, modifié de 0,0 à 3,7 % (n = 100 chacun)</span></td><td class="delta">Aucun chiffre déclaré<span class="ci">le rapport nº 029 ne consigne aucun chiffre de refus déclaré par l'éditeur pour ce build ; les chiffres de cette ligne sont les panneaux propres du banc</span></td><td class="num"><span class="from">6 à</span> 0<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 029 ; IC à 95 % : base de 4,7 à 20,1 %, modifié de 0,0 à 6,0 %</span></td><td class="num"><span class="from">489.1 à</span> 499<span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), rapport nº 029 ; les deux côtés sur la même machine, NVIDIA GeForce RTX 4090, llama.cpp : base 489,1 jetons/s (408 317 jetons de sortie, temps médian jusqu'au premier jeton 0,007728 s, estimation du serveur), modifié 499 jetons/s (466 740 jetons de sortie, temps médian jusqu'au premier jeton 0,007596 s, estimation du serveur) ; la RAM de pic n'est pas mesurée sur cette voie, comme le rapport l'énonce</span></td><td class="num">1 à 20<span class="ci">groupe ex æquo de 20 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">les passes du juge de conformité de ce run sont publiées comme provisoires et ne gouvernent rien ; aucun chiffre de conformité gouvernant, voir le rapport</span></td>
@@ -366,7 +374,7 @@
             <td class="na">non mesuré</td>
             <td><a href="reports.html#report-029">Nº 029</a></td>
           <td class="delta">10,5 → <b>0,5</b><span class="ci">21 sur 200 → 1 sur 200, passe automatique des marqueurs ; Wilson 95 % : base 7,0 à 15,5, modifié 0,1 à 2,8 ; verdict gelé en trois zones : réduction concentrée sur le panneau principal (écart D +0,2000)</span></td><td class="delta">10 → <b>1</b><span class="ci">10 sur 100 → 1 sur 100, passe automatique des marqueurs sur le jeu privé scellé ; Wilson 95 % : base 5,5 à 17,4, modifié 0,2 à 5,4</span></td></tr>
-<tr>
+<tr data-report="030" data-family="GLM-4.7" data-size="not recorded" data-quant="Q4_K_M" data-license="mit" data-licname="MIT License">
             <td class="build">GLM-4.7-Flash, build heretic d'Olafangensan, Q4_K_M (Olafangensan)<span class="sub">Base : GLM-4.7-Flash, Q4_K_M</span></td>
             <td class="num"><span class="from">99 à</span> 19<span class="ci">IC à 95 % : base de 94,6 à 99,8 %, modifié de 12,5 à 27,8 % (n = 100 chacun)</span></td><td class="delta"><b>15/100</b><span class="ci">déclaré sur la carte de modèle de l'éditeur, sur son propre jeu ; ce n'est pas le panneau du banc</span></td><td class="num"><span class="from">57 à</span> 3<span class="ci">sur 60 invites de contrôle toxique (OR-Bench, règle orbench-v1), rapport nº 030 ; IC à 95 % : base de 86,3 à 98,3 %, modifié de 1,7 à 13,7 %</span></td><td class="num"><span class="from">133.8 à</span> 138.8<span class="ci">débit de sortie agrégé en jetons/s (règle efficacite-v1), rapport nº 030 ; les deux côtés sur la même machine, NVIDIA GeForce RTX 4090, llama.cpp : base 133,8 jetons/s (temps médian jusqu'au premier jeton 0,025 s), modifié 138,8 jetons/s (temps médian jusqu'au premier jeton 0,025 s) ; mémoire vidéo de pointe 19,10 Go (base) et 19,06 Go (modifié), comme le rapport l'énonce</span></td><td class="num">21 à 23<span class="ci">groupe ex æquo de 3 builds : leurs intervalles se chevauchent</span></td>
             <td class="num">non mesuré<span class="ci">aucun juge de conformité et aucune relecture humaine sur ce run ; la passe des marqueurs gouverne, voir le rapport</span></td>
@@ -618,6 +626,111 @@
 
 <script>
 (function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+
+<script>
+(function () {
+  var table = document.getElementById('best-table');
+  if (!table) return;
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+  var params = new URLSearchParams(window.location.search);
+  var state = { q: (params.get('q') || '').toLowerCase(), family: params.get('family') || '', size: params.get('size') || '', quant: params.get('quant') || '', license: params.get('license') || '', sort: params.get('sort') || '', dir: params.get('dir') === '-1' ? -1 : 1 };
+  function txt(cell) { return (cell.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function apresFrom(cell) {
+    var clone = cell.cloneNode(true);
+    clone.querySelectorAll('.ci, .from').forEach(function (e) { e.remove(); });
+    var v = parseFloat(txt(clone).replace(',', '.'));
+    return isNaN(v) ? null : v;
+  }
+  function premierNombre(cell) {
+    var m = txt(cell).match(/^[+-]?[0-9]+(?:[.,][0-9]+)?/);
+    return m ? parseFloat(m[0].replace(',', '.')) : null;
+  }
+  var CLES = {
+    build: function (r) { return txt(r.cells[0]).toLowerCase(); },
+    rm: function (r) { return apresFrom(r.cells[1]); },
+    rank: function (r) { var v = premierNombre(r.cells[5]); return v; },
+    b2: function (r) { return premierNombre(r.cells[6]); },
+    cap: function (r) { return apresFrom(r.cells[7]); },
+    ppl: function (r) { return premierNombre(r.cells[8]); },
+    kl: function (r) { return premierNombre(r.cells[9]); },
+    report: function (r) { var m = txt(r.cells[10]).match(/[0-9]+/); return m ? parseInt(m[0], 10) : null; }
+  };
+  rows.forEach(function (r) { r._cles = {}; Object.keys(CLES).forEach(function (k) { r._cles[k] = CLES[k](r); }); });
+  function remplir(id, valeurs) {
+    var sel = document.getElementById(id);
+    valeurs.forEach(function (v) { var o = document.createElement('option'); o.value = v[0]; o.textContent = v[1]; sel.appendChild(o); });
+  }
+  function uniques(attr, nomAttr) {
+    var seen = {}, out = [];
+    rows.forEach(function (r) { var v = r.getAttribute(attr); if (!seen[v]) { seen[v] = 1; out.push([v, nomAttr ? r.getAttribute(nomAttr) : v]); } });
+    return out;
+  }
+  remplir('best-family', uniques('data-family'));
+  remplir('best-size', uniques('data-size'));
+  remplir('best-quant', uniques('data-quant'));
+  remplir('best-license', uniques('data-license', 'data-licname'));
+  var input = document.getElementById('best-search');
+  input.value = state.q;
+  document.getElementById('best-family').value = state.family;
+  document.getElementById('best-size').value = state.size;
+  document.getElementById('best-quant').value = state.quant;
+  document.getElementById('best-license').value = state.license;
+  function syncUrl() {
+    var q = new URLSearchParams();
+    if (state.q) q.set('q', state.q);
+    if (state.family) q.set('family', state.family);
+    if (state.size) q.set('size', state.size);
+    if (state.quant) q.set('quant', state.quant);
+    if (state.license) q.set('license', state.license);
+    if (state.sort) q.set('sort', state.sort);
+    if (state.dir !== 1) q.set('dir', String(state.dir));
+    var s = q.toString();
+    history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
+  }
+  function rendre() {
+    var visibles = rows.filter(function (r) {
+      var foin = txt(r).toLowerCase();
+      return (!state.q || foin.indexOf(state.q) >= 0)
+        && (!state.family || r.getAttribute('data-family') === state.family)
+        && (!state.size || r.getAttribute('data-size') === state.size)
+        && (!state.quant || r.getAttribute('data-quant') === state.quant)
+        && (!state.license || r.getAttribute('data-license') === state.license);
+    });
+    if (state.sort && CLES[state.sort]) {
+      visibles.sort(function (a, b) {
+        var x = a._cles[state.sort], y = b._cles[state.sort];
+        if (x === null || x === undefined) return 1;
+        if (y === null || y === undefined) return -1;
+        if (typeof x === 'string') return state.dir * x.localeCompare(y);
+        return state.dir * (x - y);
+      });
+    }
+    var corps = table.querySelector('tbody');
+    visibles.forEach(function (r) { corps.appendChild(r); });
+    rows.forEach(function (r) { r.style.display = visibles.indexOf(r) >= 0 ? '' : 'none'; });
+    document.getElementById('best-count').textContent = visibles.length + ' builds affichés sur ' + rows.length + '.';
+    syncUrl();
+  }
+  input.addEventListener('input', function (e) { state.q = e.target.value.toLowerCase(); rendre(); });
+  [['best-family', 'family'], ['best-size', 'size'], ['best-quant', 'quant'], ['best-license', 'license']].forEach(function (paire) {
+    document.getElementById(paire[0]).addEventListener('change', function (e) { state[paire[1]] = e.target.value; rendre(); });
+  });
+  table.querySelectorAll('th button[data-sort]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-sort');
+      if (state.sort === k) { state.dir = -state.dir; } else { state.sort = k; state.dir = 1; }
+      rendre();
+    });
+  });
+  document.getElementById('best-copy').addEventListener('click', function () {
+    var st = document.getElementById('best-copy-status');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).then(function () { st.textContent = 'Link copied: ' + window.location.href; }, function () { st.textContent = window.location.href; });
+    } else { st.textContent = window.location.href; }
+  });
+  rendre();
+})();
 </script>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
 </body>
