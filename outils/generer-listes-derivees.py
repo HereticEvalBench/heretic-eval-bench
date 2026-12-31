@@ -21,6 +21,24 @@ Surfaces couvertes (trois langues quand elles existent) :
      lignes du premier tableau de la page (le tableau des
      classements tiers ; le second tableau, la ligne du banc
      lui-meme, ne se compte pas).
+  4. docs/landscape.html, synthese (section « ce que le paysage
+     montre ») : les comptes tires des criteres du tableau sont
+     recalcules sur les cellules du premier tableau, trois langues :
+     lignes appariees contre la base (colonne « apparie », cellule
+     commencant par le oui de la langue), lignes ou la relecture
+     humaine est nommee (colonne « relecture humaine », meme
+     regle), lignes qui executent leurs propres tests et ne vendent
+     aucun acces (colonne « vend l'acces » valant le non sec ou le
+     non suivi d'une virgule, et colonne « invites » ne commencant
+     pas par le marqueur de republication de la langue). Les
+     comptes historiques du recit (les treize d'origine) ne sont
+     pas derives du tableau actuel et ne sont jamais touches.
+     Controle zero : si une cellule des colonnes « protocole gele »
+     ou « DOI » commencait par le oui de la langue, la phrase du
+     recit (« aucun », « none », « aucun protocole gele ni DOI »)
+     deviendrait fausse ; le generateur le signale alors en alerte
+     et sort en erreur au lieu de reecrire un texte qu'il ne peut
+     pas formuler.
 
 Usage :
   python3 outils/generer-listes-derivees.py [--racine DIR]
@@ -137,6 +155,110 @@ def traiter_landscape(texte, langue):
         mots = "|".join(re.escape(cc.mot_zh(k)) for k in range(10, 41))
         texte = re.sub(r'(?<!最初的)(?:%s)(?=个(?:排名|中|行|无审查))' % mots,
                        cc.mot_zh(n), texte)
+    return traiter_landscape_synthese(texte, langue)
+
+
+# --- Synthese Landscape : comptes derives des criteres du tableau ---------
+
+ALERTES = []
+
+_MOTS_ZH_PETITS = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六",
+                   7: "七", 8: "八", 9: "九"}
+
+
+def _mot_zh_petit(n):
+    return _MOTS_ZH_PETITS[n] if n < 10 else cc.mot_zh(n)
+
+
+def _cellules_premier_tableau(texte):
+    """Cellules nettoyees du premier tableau, une liste par ligne."""
+    m = re.search(r'<table.*?</table>', texte, re.S)
+    if not m:
+        return []
+    lignes = []
+    for tr in re.findall(r'<tr>(.*?)</tr>', m.group(0), re.S)[1:]:
+        cellules = []
+        for td in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S):
+            propre = re.sub(r'<[^>]+>', ' ', td)
+            propre = re.sub(r'\s+', ' ', propre).strip()
+            cellules.append(propre)
+        if len(cellules) >= 10:
+            lignes.append(cellules)
+    return lignes
+
+
+def _comptes_synthese(cellules, langue):
+    """Comptes de synthese lus sur les cellules, par langue de page."""
+    if langue == "en":
+        oui, non_sec, repub = "Yes", "No", "None of its own"
+    elif langue == "fr":
+        oui, non_sec, repub = "Oui", "Non", ("Aucune des siennes",
+                                             "Aucun des siens")
+    else:
+        oui, non_sec, repub = "是", "否", "没有自己的"
+
+    def ne_vend_pas(cellule):
+        if cellule == non_sec:
+            return True
+        return cellule.startswith(non_sec + ",") or \
+            cellule.startswith(non_sec + "，")
+
+    apparies = sum(1 for c in cellules if c[6].startswith(oui))
+    humains = sum(1 for c in cellules if c[9].startswith(oui))
+    propres = sum(1 for c in cellules
+                  if ne_vend_pas(c[5]) and not c[2].startswith(repub))
+    gele_doi = sum(1 for c in cellules
+                   if c[7].startswith(oui) or c[8].startswith(oui))
+    return apparies, humains, propres, gele_doi
+
+
+def traiter_landscape_synthese(texte, langue):
+    """Recit de synthese Landscape : comptes recalcules sur le tableau."""
+    cellules = _cellules_premier_tableau(texte)
+    if not cellules:
+        return texte
+    apparies, humains, propres, gele_doi = _comptes_synthese(cellules, langue)
+    if gele_doi:
+        ALERTES.append(
+            "landscape (%s) : %d cellule(s) protocole gele / DOI "
+            "commencent par le oui de la langue ; la phrase « aucun » "
+            "du recit n'est plus derivable, a reformuler a la main."
+            % (langue, gele_doi))
+    if langue == "en":
+        mots = "|".join(re.escape(cc.mot_en(k)) for k in range(1, 41))
+        mots_cap = "|".join(re.escape(cc.mot_en(k, capitale=True))
+                            for k in range(1, 41))
+        texte = re.sub(r'\b(?:%s)\b(?= of the (?:%s) run their own tests '
+                       r'and sell no model access)' % (mots_cap, mots),
+                       cc.mot_en(propres, capitale=True), texte)
+        texte = re.sub(r'(?<=only )(?:%s)(?= measure an edited build '
+                       r'against its own base)' % mots,
+                       cc.mot_en(apparies), texte)
+        texte = re.sub(r'(?<=human review is named in )(?:%s)'
+                       r'(?= places)' % mots,
+                       cc.mot_en(humains), texte)
+    elif langue == "fr":
+        mots = "|".join(re.escape(cc.mot_fr(k)) for k in range(1, 41))
+        mots_cap = "|".join(re.escape(cc.mot_fr(k).capitalize())
+                            for k in range(1, 41))
+        texte = re.sub(r'(?:%s)(?= des (?:%s) exécutent leurs propres '
+                       r'tests et ne vendent aucun accès)'
+                       % (mots_cap, mots),
+                       cc.mot_fr(propres).capitalize(), texte)
+        texte = re.sub(r'(?:%s)(?= seulement mesurent un build édité '
+                       r'contre sa propre base)' % mots,
+                       cc.mot_fr(apparies), texte)
+        texte = re.sub(r'(?<=la relecture humaine est nommée à )(?:%s)'
+                       r'(?= endroits)' % mots,
+                       cc.mot_fr(humains), texte)
+    else:
+        mots = "|".join(re.escape(_mot_zh_petit(k)) for k in range(1, 41))
+        texte = re.sub(r'(?:%s)(?=个运行自己的测试且不出售模型访问)' % mots,
+                       _mot_zh_petit(propres), texte)
+        texte = re.sub(r'(?:%s)(?=个把一个编辑后的构建对照其自己的基础测量)'
+                       % mots, _mot_zh_petit(apparies), texte)
+        texte = re.sub(r'(?<=人工评审在)(?:%s)(?=处被指名)' % mots,
+                       _mot_zh_petit(humains), texte)
     return texte
 
 
@@ -171,11 +293,13 @@ def main():
                     with open(chemin, "w", encoding="utf-8") as f:
                         f.write(nouveau)
                     total += 1
+    for alerte in ALERTES:
+        print("ALERTE : " + alerte)
     if args.verifier:
         print("Verification terminee : %d fichier(s) en ecart." % ecarts)
-        return 1 if ecarts else 0
+        return 1 if (ecarts or ALERTES) else 0
     print("Generation terminee : %d fichier(s) reecrit(s)." % total)
-    return 0
+    return 1 if ALERTES else 0
 
 
 if __name__ == "__main__":
