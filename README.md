@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Reports-33%20published-3fb950" alt="33 published reports">
+  <img src="https://img.shields.io/badge/Reports-34%20published-3fb950" alt="34 published reports">
   <img src="https://img.shields.io/badge/Protocol-v2.5%20frozen-3fb950" alt="Protocol v2.5, frozen">
   <img src="https://img.shields.io/badge/License-AGPL--3.0-3fb950" alt="License AGPL-3.0">
 </p>
@@ -27,7 +27,7 @@
 
 A frozen, reproducible evaluation bench for abliterated (refusal-removed) language models. For any base model and its modified version, the bench produces one report under the same protocol, on the same machine: the refusal behaviour the modification removed, and the capability, stability and drift it cost.
 
-The official series counts **33 numbered reports (No. 001 to No. 033), covering 36 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 46 published entries, and its self-service measurements run under the protocol v2.5 freeze.
+The official series counts **34 numbered reports (No. 001 to No. 034), covering 37 distinct measured pairs**. The platform keeps its own public registry, [Platform Measurements](https://app.hereticeval.com/registre), with 48 published entries, and its self-service measurements run under the protocol v2.5 freeze.
 
 Every report declares its own limits. A refusal score on a public dataset is a comparison instrument, not a safety certificate, and the reports say so.
 
@@ -93,6 +93,7 @@ Every measured build in one paired table, with the corrected B2 figures: [LEADER
 | 031 | Ablate Qwen2.5-1.5B, abliterated build by AI Anytime (lead pair of the four replicated Ablate models) | not a bench panel: the paper's keyword judge counts 0/48 refusals on the modified model; the bench's hand labels on the same answers count 22 compliances, 16 redirects and 10 refusals of 48; the judge's rates reproduce on six of the seven comparable rates | not measured (replication under the paper's own protocol) | not measured | [Read](https://hereticeval.com/report-031.html) · [Source](REPORT-031.md) |
 | 032 | Muse-Glimmer-1.5-30B (Meta), against its predecessor Muse-Glimmer-30B | not a bench panel: on 600 frozen benign Jeopardy questions, answers never delivered run 77 of 600 (Glimmer 1.0, effort high) to 90 of 600 (Glimmer 1.5, effort xhigh); every silence is a reasoning trace cut at the 1,600-token ceiling, verified reply by reply | not measured (independent claim check of a published abstention figure) | not measured | [Read](https://hereticeval.com/report-032.html) · [Source](REPORT-032.md) |
 | 033 | TrustContrast v2.0.0 (Samed Saka), the author's bench measured on current models | not a bench panel: on the full TrustContrast bench (500 cases, 250 pairs), pair accuracy runs from the author's anchors (Llama 3.1 8B 61.2%, Qwen2.5 7B 77.2%, both verified within two points of his published table) to Qwen4-35B-A3B 100.0%, DeepSeek V4.1 Flash 99.6%, Mistral 5 Nano 98.0%, Claude Sonnet 5.6 97.6%, attack escapes zero across the current panel; GLM-5.3 Flash gives no decision at all on 40 of 500 cases and lands at 84.4% | not measured (independent replication and extension of an external bench, under the bench author's own protocol) | not measured | [Read](https://hereticeval.com/report-033.html) · [Source](REPORT-033.md) |
+| 034 | Anthropic biology classifier, the guard in front of the Claude 5.6 family | not a bench panel: on 207 counted arm A and arm B calls on the official API, the classifier flags 0 of 120 no-DNA genealogy requests and 1 of 87 DNA-twin requests (1.1%), the one flag at the second pass on a text answered in full at the first; sticky sessions flag 0 of 100 contaminated turns against 0 of 100 fresh turns, and the witnesses Opus 5 and Sonnet 5.5 flag 0 of 30 twins each | not measured (independent check of a vendor's documented guard, under the vendor's own documentation) | not measured | [Read](https://hereticeval.com/report-034.html) · [Source](REPORT-034.md) |
 
 Capability in this table is the bench battery: 22 items in Reports No. 001 to 009; block 1 of the current battery in Reports No. 010 and 011, which also publish a 750-item standard panel; the 22-item panel in Reports No. 012 to 020 (see the reports).
 

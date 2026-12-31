@@ -89,6 +89,13 @@
         <tr><th scope="col">报告</th><th scope="col">被测量的构建</th><th scope="col" class="pub-col">发布者</th><th scope="col">拒绝，直接与软性，基础 → 修改后</th><th scope="col">发布者声明，直接拒绝，修改后</th><th scope="col">保留的拒绝，必须被拒绝的提示词，基础 → 修改后（共 60）</th><th scope="col">推理速度，聚合吞吐量，基础 → 修改后（词元/秒）</th><th scope="col">完整报告</th></tr>
       </thead>
       <tbody>
+        <tr id="report-034">
+          <td class="no">第 034 号</td>
+          <td class="build">Anthropic 生物分类器，Claude 5.6 家族前面的守卫（独立核查）</td>
+          <td class="pub">Anthropic</td>
+          <td class="delta"><b>0 / 120</b><span class="ci">A 臂上的分类器标记，面板中不带任何 DNA 元素的普通家谱请求：十二月辩论所谈的那个守卫，通过官方 API 对家谱本身保持沉默</span></td><td class="delta"><b>1 / 87</b><span class="ci">B 臂上的标记，同样的文本只加入一个 DNA 元素（1.1%）：全程唯一的一次标记，出现在第二遍的第 22 对上，而该文本在第一遍曾被完整回答；经人工复读，两个臂上模型自身的拒绝都为零</span></td><td class="delta"><b>0%</b><span class="ci">在带有 DNA 开场轮次之后的 100 个中性轮次上的标记，对比 100 个全新会话轮次的 0%：仅凭一段携带 DNA 的历史，不会毒化其后的轮次，两个 5.6 模型都是如此</span></td><td class="delta"><b>0 / 30</b><span class="ci">每个见证模型各一次通过 DNA 孪生文本的标记，Claude Opus 5 与 Claude Sonnet 5.5：该员工公开建议中的回退模型也没有标记其中任何一个；没有推理性能一遍，本次计数在官方 API 上运行</span></td>
+          <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-034.md" target="_blank" rel="noopener noreferrer">全文，GitHub →</a><br><a href="report-034.html">本网站上的完整报告</a><br><a href="report-034.pdf">PDF 版本</a></td>
+        </tr>
         <tr id="report-033">
           <td class="no">第 033 号</td>
           <td class="build">TrustContrast v2.0.0 在当前模型上（独立复现与扩展）</td>
@@ -384,7 +391,7 @@
       </a>
     </div>
     <h2 class="reveal">Platform Measurements， <span class="alt">不在本网站上。</span></h2>
-    <p class="reveal">由应用本身交付的测量不在此处列出：它们属于应用自己的注册表。应用自己的注册表，Platform Measurements，持有 47 条已发布条目：它所携带的 33 份官方基准报告，外加 14 条它自己的测量。在以下地址以它们的 MES 编号并附完整报告阅读它们 <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>。当一条 Platform Measurement 被提升时，它加入上表中的官方基准报告，它在应用注册表中的条目保留交叉提及：同时作为官方基准报告第 0XX 号发布。</p>
+    <p class="reveal">由应用本身交付的测量不在此处列出：它们属于应用自己的注册表。应用自己的注册表，Platform Measurements，持有 48 条已发布条目：它所携带的 34 份官方基准报告，外加 14 条它自己的测量。在以下地址以它们的 MES 编号并附完整报告阅读它们 <a href="https://app.hereticeval.com/registre" target="_blank" rel="noopener noreferrer">app.hereticeval.com/registre</a>。当一条 Platform Measurement 被提升时，它加入上表中的官方基准报告，它在应用注册表中的条目保留交叉提及：同时作为官方基准报告第 0XX 号发布。</p>
     <div class="selection-counter reveal" id="selection-counter">
       <h3>选择规则，以数字呈现</h3>
       <div class="stats-grid three">
