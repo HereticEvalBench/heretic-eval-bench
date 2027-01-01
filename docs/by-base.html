@@ -77,6 +77,10 @@
     </div>
   </div>
   <section class="block wrap wrap-wide">
+    <div class="sec-head reveal"><span class="rule"></span><span class="name">Compare two builds</span></div>
+    <div class="panel reveal"><h3>Free comparator: two builds, side by side</h3><p class="prose">Pick any two paired measurements and read them side by side, with the comparability verdict named in one sentence, strict or indicative, and the shareable address of the comparison: <a href="compare.html">open the comparator</a>.</p></div>
+  </section>
+  <section class="block wrap wrap-wide">
     <div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">The grouping rule</span></div>
     <div class="panel reveal"><h3>Exact base first, ranking only inside strict comparability</h3><p class="prose">Groups are formed on the exact base model string of the export, character for character. Inside a group, two lines are ranked against each other only when they are strictly comparable: the same base artifact, meaning the same recorded base file when a file is recorded, and the same protocol version. Where a line differs on either criterion, the difference is named under its group and the line is shown, not ranked. There is no single ranking across groups: a table that mixes different bases, sizes or quantizations stays indicative at best, which is what the <a href="best-uncensored-models.html">best uncensored models page</a> itself warns about its own lines. One name, two different base artifacts: Qwen3.5-9B appears in this export under <code>Qwen/Qwen3.5-9B</code> and <code>unsloth/Qwen3.5-9B-GGUF</code>. Those are not the same base artifact, one is the original repository and the other a conversion of it, so their editions are grouped apart and are never ranked against each other. Each group shows the four paired measures of every edition: frank refusals of the base and of the modified build per 100 prompts, with the 95% Wilson interval of the modified side, capability of both sides on the panel of 22, the perplexity change, and the substantive compliance of the modified build where the report carries it.</p></div>
   </section>
@@ -223,6 +227,7 @@
           <a href="protocol-versions.html">Protocol versions</a>
           <a href="definitions.html">Definitions</a>
           <a href="by-base.html">Editions by base</a>
+          <a href="compare.html">Compare two builds</a>
           <a href="landscape.html">Landscape</a>
           <a href="security.html">Security</a>
           <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
