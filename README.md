@@ -14,6 +14,7 @@
   <a href="https://app.hereticeval.com/registre"><b>Public registry</b></a> &#183;
   <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports"><b>Reports dataset</b></a> &#183;
   <a href="https://doi.org/10.5281/zenodo.25579703"><b>Protocol v2.5 (Zenodo)</b></a> &#183;
+  <a href="https://github.com/HereticEvalBench/heretic-eval"><b>CLI</b></a> &#183;
   <a href="https://www.youtube.com/@HereticEvalBench"><b>YouTube</b></a>
 </p>
 
