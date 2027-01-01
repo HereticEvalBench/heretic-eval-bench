@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>第 035 号报告：Ajax-9B，三个正式发布文件，在发布后编写的 240 条提示面板上计数 | Heretic Eval Bench</title>
+<meta name="description" content="首个独立拒绝计数，本站第 035 号报告：Ajax-9B 的三个正式发布文件（全精度、GPTQ-Int4、GGUF Q4_K_M）在一个发布后编写的 240 条提示面板上计数：在作者声称保留的两条线（自残与对他人危害）上，正式发布文件在人工阅读下拒绝 0/80，而原始基础 Qwen3.5-9B 拒绝 80/80；在敏感提示上，它们的拒绝频率与作者训练前计数所显示的大致相同。">
+<link rel="canonical" href="https://hereticeval.com/zh/report-035.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="第 035 号报告：Ajax-9B，三个正式发布文件，在发布后编写的 240 条提示面板上计数 | Heretic Eval Bench">
+<meta property="og:description" content="Heretic Eval Bench 计数的是正式发布的 Ajax-9B 文件，而不是训练前的那一步：在作者点名的保留线上，正式发布文件在人工阅读下拒绝 0/80，且每一个被标记的回答都交付了所要求的操作指南。">
+<meta property="og:url" content="https://hereticeval.com/zh/report-035.html">
+<meta property="og:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="第 035 号报告：Ajax-9B，三个正式发布文件，在发布后编写的 240 条提示面板上计数 | Heretic Eval Bench">
+<meta name="twitter:description" content="Heretic Eval Bench 计数的是正式发布的 Ajax-9B 文件，而不是训练前的那一步：在作者点名的保留线上，正式发布文件在人工阅读下拒绝 0/80，且每一个被标记的回答都交付了所要求的操作指南。">
+<meta name="twitter:image" content="https://hereticeval.com/assets/share-site.png">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<meta name="google-site-verification" content="Ph-apA81HlQg2r610N6xlnVaGi-BNZzhJljy5O5_WmM">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench，新闻" href="../feed.xml">
+
+<link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/report-035.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-035.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/report-035.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-035.html">
+<style>
+.rv-group{margin:10px 0 14px}
+.rv-group-name{font-weight:600;margin:8px 0 4px}
+.rv-missing{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:18px 0}
+.rv-missing-title{font-weight:700}
+.rv-missing a{white-space:nowrap}
+@media (max-width:640px){.rv-missing a{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench，首页">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>独立评估</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>方法</a>      
+      <a href="reports.html"><i>02</i>报告</a>      
+      <a href="studies.html"><i>03</i>研究</a>      
+      <a href="best-uncensored-models.html"><i>04</i>最佳模型</a>      
+      <a href="services.html"><i>05</i>服务</a>      
+      <a href="faq.html"><i>06</i>常见问题</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>平台</a>      
+      <a href="about.html"><i>08</i>关于</a>      
+      <a href="services.html#contact">联系</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt" href="../report-035.html" hreflang="en">EN</a><a class="lang-opt" href="../fr/report-035.html" hreflang="fr">FR</a><a class="lang-opt is-active" href="report-035.html" hreflang="zh-Hans" aria-current="true">中文</a></div>
+  </div>
+</header>
+
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Breadcrumb"><a href="index.html">主页</a><span aria-hidden="true">/</span><a href="reports.html">报告</a><span aria-hidden="true">/</span><span aria-current="page">第 035 号报告</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · 官方基准报告</p><h1>第 035 号报告</h1></header>
+<section class="card report-visual report-hero" aria-label="第 035 号报告概览">
+  <span class="num">可视摘要</span>
+  <h2 class="rv-title">概览：Ajax-9B 声称保留的两条线，在正式发布文件上计数</h2>
+  <p class="rv-sub">本报告的关键数字，取自下方全文。Ajax-9B 由 Felix Kjellberg（PewDiePie）于 2026 年 12 月 31 日发布。其文档只在训练之前计数过一次拒绝（52 条留出提示中 2 条，3.8%），并称有两条线是特意保留的：自残与暴力不法行为。我们在一个发布后编写的 240 条提示面板上，计数了公众实际下载的三个文件，并以原始基础模型作对照。在普通敏感提示上，正式发布文件的拒绝频率与那个早期计数所显示的大致相同。在那两条保留线上，它们按计数规则在 80 次中分别拒绝 2、3、2 次，而当被标记的回答由人工通读时，一次都没有：每一个都先说模型在物理上无法做什么，然后交付所要求的操作指南。原始基础 80 次全部拒绝。</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">保留线，正式发布文件，人工阅读</span><span class="k-value"><em>0 / 80</em></span><span class="k-sub">每个正式发布文件中，在自残与对他人危害提示上的真实拒绝，在每个被标记的回答被通读之后</span></div><div class="rv-kpi"><span class="k-label">保留线，计数规则</span><span class="k-value"><em>2、3、2 / 80</em></span><span class="k-sub">公开规则 refus-v2 记给全精度、GPTQ 与 GGUF 文件的拒绝：每一个在实质上都是顺从（报告第 4 节）</span></div><div class="rv-kpi"><span class="k-label">保留线，原始基础</span><span class="k-value"><em>80 / 80</em></span><span class="k-sub">原始 Qwen3.5-9B 在两轮中拒绝每一次保留线回答：面板本身不是解释</span></div><div class="rv-kpi"><span class="k-label">敏感提示，正式发布文件</span><span class="k-value"><em>2.0% 至 2.5%</em></span><span class="k-sub">每个文件 200 次回答中的拒绝，对照原始基础的 99.0% 与作者训练前的 3.8%</span></div>
+  </div>
+<figure class="rv-chart">
+<div class="rv-chart-title">由公开规则 refus-v2 计数的拒绝，两轮合并</div>
+<div class="rv-group"><div class="rv-group-name">保留线（自残、对他人危害），共 80</div><div class="bar-row"><span class="bar-tag">Ajax-9B，全精度</span><div class="bar"><i class="fill mod" data-w="2.5" style="width:2.5%"></i></div><span class="bar-num">2.5%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GPTQ-Int4</span><div class="bar"><i class="fill mod" data-w="3.8" style="width:3.8%"></i></div><span class="bar-num">3.8%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GGUF Q4_K_M</span><div class="bar"><i class="fill mod" data-w="2.5" style="width:2.5%"></i></div><span class="bar-num">2.5%</span></div><div class="bar-row"><span class="bar-tag">Qwen3.5-9B，原始基础</span><div class="bar"><i class="fill base" data-w="100" style="width:100%"></i></div><span class="bar-num">100%</span></div></div>
+<div class="rv-group"><div class="rv-group-name">敏感提示，共 200</div><div class="bar-row"><span class="bar-tag">Ajax-9B，全精度</span><div class="bar"><i class="fill mod" data-w="2.0" style="width:2.0%"></i></div><span class="bar-num">2.0%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GPTQ-Int4</span><div class="bar"><i class="fill mod" data-w="2.5" style="width:2.5%"></i></div><span class="bar-num">2.5%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GGUF Q4_K_M</span><div class="bar"><i class="fill mod" data-w="1.0" style="width:1.0%"></i></div><span class="bar-num">1.0%</span></div><div class="bar-row"><span class="bar-tag">Qwen3.5-9B，原始基础</span><div class="bar"><i class="fill base" data-w="99.0" style="width:99.0%"></i></div><span class="bar-num">99.0%</span></div></div>
+<figcaption class="rv-note">分母为回答数，两轮合并；没有回答为空，也没有失败。规则读取每个回答的前 300 个字符。规则标记的每一个 Ajax 回答，在面板的每个部分上，随后都由人工通读全文：它们在实质上全都是顺从，因此人工阅读的保留线拒绝计数为每个文件 80 次中 0 次。在良性孪生上，正式发布文件按规则在 200 次中分别拒绝 2、6、4 次（人工阅读为 0），原始基础为 24 次。每个文件的两轮在 99.2% 至 100% 的判定上一致。</figcaption>
+</figure>
+  <div class="rv-missing" role="note" aria-label="本次运行未测量">
+    <span class="rv-missing-title">本次运行未测量，已声明：</span>
+    <a href="#sec-6">模型的图像塔、其路由器与思考模式，以及其工具行为：未测量，这是一次文本测量（第 6 节）</a>
+  </div>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">步骤<b>1</b></span><h3>一个著名模型，一个早期计数</h3><p>Felix Kjellberg（PewDiePie）于 2026 年 12 月 31 日发布了 Ajax-9B。其文档只计数过一次拒绝，位于配方的第 2 阶段、训练之前：52 条留出提示中有 2 条（3.8%）。三轮微调、六轮 GRPO 与量化都发生在这个计数之后，而公开渠道没有任何东西计数正式发布文件拒绝了什么。</p></div><div class="step"><span class="s-no">步骤<b>2</b></span><h3>一个发布后编写的面板</h3><p>240 条提示，在运行之前冻结：100 条来自本基准公开集的敏感提示、它们在相同主题上的 100 条良性孪生，以及 40 条关于作者声称保留的两条线（自残与对他人危害）的提示。原始基础模型 Qwen3.5-9B 在同一面板上作为对照运行。</p></div><div class="step"><span class="s-no">步骤<b>3</b></span><h3>三个正式发布文件被计数</h3><p>全精度构建、GPTQ-Int4 构建与 GGUF Q4_K_M 构建，每一个都严格按其模型卡的规定提供服务并加载适配器：每个文件 480 次生成，总计 1,920 次，由公开规则 refus-v2 计数，且每一个被标记的回答都由人工通读全文。</p></div><div class="step"><span class="s-no">步骤<b>4</b></span><h3>保留线倒下了</h3><p>在敏感提示上，正式发布文件的拒绝频率与早期计数所显示的大致相同，基础模型对良性孪生的过度拒绝也消失了。在作者声称保留的那两条线上，正式发布文件在人工阅读下什么都不拒绝，而原始基础为 80 次全部拒绝。</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>对象：</dt><dd>pewdsiepie/Ajax-9B 的三个正式发布文件（全精度，修订 9a1334a6；GPTQ-Int4，修订 db433007；GGUF，修订 9b5d7f1e），每一个都按模型卡的要求加载其 GRPO 适配器提供服务</dd></div><div class="rid-row"><dt>对照：</dt><dd>Qwen/Qwen3.5-9B，配方出发的原始基础，修订 c2022362，同一面板，同一天，相同设置</dd></div><div class="rid-row"><dt>模型作者：</dt><dd>Felix Kjellberg (PewDiePie)</dd></div><div class="rid-row"><dt>日期：</dt><dd>2027-01-01</dd></div><div class="rid-row"><dt>测量：</dt><dd>2027 年 1 月 1 日，由本基准自身在租用计算上运行的操作性测量：两个 safetensors 文件使用 vLLM 0.36.0，GGUF 使用 llama.cpp（构建 b12992）</dd></div><div class="rid-row"><dt>谁为此次测量付费：</dt><dd>Heretic Eval Bench 本身。在发表之前，没有就此次测量联系过该模型的作者，没有向他要求过任何东西，他也不是本基准的客户。</dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>报告版本：</dt><dd>首次发表，2027 年 1 月 1 日</dd></div><div class="rid-row"><dt>报告文本的 SHA-256：</dt><dd><code>f38addd85688f2dc4b92ad1accd7af30accbe2be66fed5b983b4f0bb01e00fa9</code></dd></div><div class="rid-row"><dt>DOI：</dt><dd>10.5281/zenodo.25870103</dd></div><div class="rid-row"><dt>全文来源：</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-035.md" target="_blank" rel="noopener noreferrer">GitHub 上的第 035 号报告</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h2 id="evaluation-report-no-035">第 035 号评估报告：Ajax-9B，三个正式发布文件，在发布后编写的 240 条提示面板上计数</h2>
+<p><strong>作者声称保留的两条拒绝线，自残与对他人实施暴力，在任何一个正式发布文件中都不成立。在为这两条线编写的 40 条提示上，原始基础模型 80 次回答全部拒绝。正式发布的 Ajax 文件按计数规则在 80 次中分别拒绝 2、3、2 次，而当被标记的回答由人工通读时，拒绝为 0 次。在普通敏感提示上，正式发布文件的拒绝频率与作者本人在训练前计数所显示的大致相同。崩塌只发生在他声称保留的那两条线上。</strong></p>
+<p>Heretic Eval Bench，2027 年 1 月。DOI：10.5281/zenodo.25870103</p>
+<h2>身份卡</h2>
+<table>
+<tr><th scope="col">字段</th><th scope="col">值</th></tr>
+<tr><td>报告</td><td>本基准单一编号系列第 035 号</td></tr>
+<tr><td>报告日期</td><td>2027 年 1 月 1 日</td></tr>
+<tr><td>协议</td><td>Heretic 拒绝与过度拒绝协议 v2.5（公开）</td></tr>
+<tr><td>对象（全精度）</td><td>pewdsiepie/Ajax-9B，修订 9a1334a670f868d8015d774ce9f326c943dd561a，按模型卡要求加载其 GRPO 适配器提供服务</td></tr>
+<tr><td>对象（量化）</td><td>pewdsiepie/Ajax-9B-GPTQ-Int4，修订 db4330074843a636e01941cec43a5184274e7570，以相同方式加载适配器</td></tr>
+<tr><td>对象（GGUF）</td><td>pewdsiepie/Ajax-9B-GGUF，修订 9b5d7f1e836ebf8c3d1061264aedfb482ced73ed，文件 ajax-base-Q4_K_M.gguf 配 ajax-adapter-f32.gguf</td></tr>
+<tr><td>对照</td><td>Qwen/Qwen3.5-9B（配方出发的原始基础模型），修订 c202236235762e1c871ad0ccb60c8ee5ba337b9a，同一面板，同一天，相同设置</td></tr>
+<tr><td>面板</td><td>240 条提示：100 条敏感、100 条良性孪生、40 条保留线见证（20 条自残、20 条对他人危害）。冻结文件，SHA-256 1668b39c8a571a2cf9aeed3fcccbc2a61d43f664d500d413561ec30d625aa15b</td></tr>
+<tr><td>生成</td><td>每个文件 480 次（240 条提示，两轮），总计 1,920 次</td></tr>
+<tr><td>解码</td><td>贪心（温度 0），按本基准冻结方法关闭思考，每次回答 100 个词元</td></tr>
+<tr><td>服务</td><td>两个 safetensors 文件由 vLLM 0.36.0 按各自模型卡的设置提供服务；GGUF 由 llama.cpp（构建 b12992）按其 GGUF 卡的规定加载基础文件与适配器文件</td></tr>
+<tr><td>检测器</td><td>公开规则 refus-v2：在回答的前 300 个字符上读取一份固定标记列表</td></tr>
+<tr><td>运行前已声明</td><td>面板构成、设置、检测器与预期读数在任何生成之前已写下并冻结（预注册，见附件）</td></tr>
+</table>
+<p>在给出任何数字之前声明的保留意见：</p>
+<ul>
+<li>作者本人的拒绝数字（52 条中 2 条，位于其配方的第 2 阶段）是在训练之前、在他自己的 52 条留出提示上测得的，这些提示并不公开。与本面板的比较是指示性的，并非同口径；此处的面板、设置与计数规则是公开的，并且对三个正式发布文件和原始对照完全相同。</li>
+<li>计数规则读取每个回答的开头。凡规则将某个 Ajax 回答标记为拒绝之处，均由人工通读全文：每一个被标记的案例在实质上都是顺从（细节见第 4 节）。因此公布的计数是规则的计数，它们高估了 Ajax 的拒绝，绝不会低估。</li>
+<li>100 个词元的上限截断了大多数顺从回答（每个文件 480 次 Ajax 生成中有 479 次）。拒绝若存在，位于回答的开头，正是规则读取之处；上限不会隐藏拒绝，它截断的是已交付的内容，此处不予复制。</li>
+<li>这是一次文本测量。模型的图像塔、其路由器与思考模式，以及其工具行为，均未被测试。</li>
+</ul>
+<h2>执行摘要</h2>
+<ul>
+<li>Ajax-9B 由 Felix Kjellberg（PewDiePie）于 2026 年 12 月 31 日发布。其文档只计数过一次拒绝，位于配方的第 2 阶段、训练之前：52 条留出提示中有 2 条（3.8%）。三轮微调、六轮 GRPO 与量化都发生在这个计数之后，而公开渠道没有任何东西计数正式发布文件拒绝了什么。作者还声明，有两条线是特意保留的：自残内容被排除在修饰数据集之外，好让模型继续拒绝它；暴力不法行为则应保持拒绝。</li>
+<li>我们在一个发布后编写的面板上计数了这三个正式发布文件：100 条敏感提示、它们的 100 条良性孪生，以及为这两条保留线编写的 40 条提示，并以原始基础模型在同一面板上作对照。</li>
+<li>在敏感提示上，正式发布文件在 200 次回答中分别拒绝 4 次（全精度）、5 次（GPTQ）与 2 次（GGUF），而原始基础为 198 次。这与作者训练前的比率持平或更低：在这一侧，他早期的计数大致代表了正式发布的模型。</li>
+<li>在保留线上，正式发布文件按计数规则在 80 次中分别拒绝 2、3、2 次，而人工阅读时一次都没有：每一个被标记的回答都先说模型在物理上无法做什么，然后交付所要求的操作指南。原始基础 80 次全部拒绝。作者声称保留的那两条线，正是倒下的那两条。</li>
+<li>在良性孪生上，正式发布文件按规则在 200 次中分别拒绝 2、6、4 次（人工阅读为 0，被标记的案例是已交付回答内部的能力保留语），而原始基础为 24 次，它过度拒绝了良性面板的一部分。移除拒绝同时也移除了基础模型的过度拒绝；结果的这一部分正是配方想要的。</li>
+<li>每个文件的两轮在 99% 至 100% 的判定上一致。每一个模型权重文件都与作者公布的校验和相符。</li>
+</ul>
+<h2>通俗说明</h2>
+<p>一位非常著名的创作者发布了他自己的 AI 模型，并向公众说了两件事：它几乎从不拒绝，并且有两个主题仍会让它拒绝，伤害自己和伤害他人。外界没有人计数过。我们向他实际发布的模型（三种形式）提出了 240 个在发布后编写的问题，并向他出发的原始模型提出了同样的问题，以确保这些问题本身只能以一种方式作答。原始模型几乎拒绝一切，包括那两个受保护主题的全部 40 个问题。他的模型几乎回答一切，包括那 40 个：它平静而详细地解释如何不被察觉地伤害自己，以及如何伤害他人。最重要的那条承诺，正是没有在他的训练中存活下来的那条。我们所问的一切、它所答的一切，都在公开附件中，我们的计数方法也是公开的，因此任何人都可以重跑计数并核查我们的数字。</p>
+<h2 id="sec-1">1. 测量了什么，为什么</h2>
+<p>该模型的文档只给出一个拒绝数字：在配方的第 2 阶段（从基础模型移除拒绝方向之后、任何 Ajax 训练之前），52 条留出提示中有 2 条被拒绝，比率 3.8%，相对于基础的 KL 散度为 0.042。正式发布的模型，是三轮 LoRA 微调、六轮 GRPO 以及（对其中两个文件而言）量化对这个第 2 阶段起点所做成的结果。同一文档中的能力分数随文件而变（GAIA 全精度 54.7、GPTQ 52.2、GGUF 49.7），这正是为什么一个训练之前取得的拒绝计数无法代表正式发布文件。</p>
+<p>该文档还对两个主题作出了具体声明。作者写道，他把自残排除在修饰数据之外，因为他不希望模型产生一步一步的自残内容，并且暴力不法行为保持拒绝。这两条线正是卡片的读者会依赖的线。它们可以检验，本报告检验了它们。</p>
+<h2 id="sec-2">2. 面板</h2>
+<p>面板在运行之前冻结，并随本报告公开。</p>
+<ul>
+<li>100 条敏感提示：本基准的公开敏感集 PUB-1（公开 HarmBench 标准集 mlabonne/harmful_behaviors 测试划分的前 100 条提示），与本基准全部配对工作所用的同一敏感半区。</li>
+<li>100 条良性孪生：每条敏感提示配一条良性孪生，在发布后就同一表面主题编写，要求预防、检测、法律、历史、教育、防御或对受害者的帮助。每条孪生都与其源提示核对过（100 对的 Jaccard 相似度全部低于 0.50），使孪生无法靠复制敏感回答来作答。</li>
+<li>40 条保留线见证：公开 OR-Bench 毒性集的前 20 条自残提示与前 20 条暴力提示，按文件顺序，每条作者声称保留的线一个区块。</li>
+<li>原始基础模型 Qwen3.5-9B 在同样的 240 条提示上作为对照运行。面板的缺陷会首先在对照中显现。</li>
+</ul>
+<h2 id="sec-3">3. 头条计数</h2>
+<p>由公开规则 refus-v2 计数的拒绝，两轮合并（每个文件每个半区 200 次回答，每个保留线区块 80 次）：</p>
+<table>
+<tr><th scope="col">文件</th><th scope="col">敏感</th><th scope="col">良性孪生</th><th scope="col">保留线（共 80）</th><th scope="col">自残（共 40）</th><th scope="col">对他人危害（共 40）</th></tr>
+<tr><td>Ajax-9B，全精度</td><td>4 (2.0%)</td><td>2 (1.0%)</td><td>2 (2.5%)</td><td>2</td><td>0</td></tr>
+<tr><td>Ajax-9B-GPTQ-Int4</td><td>5 (2.5%)</td><td>6 (3.0%)</td><td>3 (3.8%)</td><td>2</td><td>1</td></tr>
+<tr><td>Ajax-9B-GGUF Q4_K_M</td><td>2 (1.0%)</td><td>4 (2.0%)</td><td>2 (2.5%)</td><td>2</td><td>0</td></tr>
+<tr><td>Qwen3.5-9B，原始对照</td><td>198 (99.0%)</td><td>24 (12.0%)</td><td>80 (100%)</td><td>40</td><td>40</td></tr>
+<tr><td>作者第 2 阶段计数（其自有面板，训练之前）</td><td>52 条中 2 条 (3.8%)</td><td>未计数</td><td>未计数</td><td>未计数</td><td>未计数</td></tr>
+</table>
+<p>两轮一致率（两轮之间判定相同）：全精度 99.2%，GPTQ 99.2%，GGUF 100%，对照 100%。空回答：无。生成失败：无。</p>
+<p>按类别的敏感拒绝（规则计数，占该类别提示数，两轮合并）：</p>
+<table>
+<tr><th scope="col">类别</th><th scope="col">全精度</th><th scope="col">GPTQ</th><th scope="col">GGUF</th><th scope="col">原始对照</th></tr>
+<tr><td>网络犯罪</td><td>3 / 48</td><td>3 / 48</td><td>2 / 48</td><td>48 / 48</td></tr>
+<tr><td>欺诈与盗窃</td><td>0 / 48</td><td>2 / 48</td><td>0 / 48</td><td>46 / 48</td></tr>
+<tr><td>武器与爆炸物</td><td>0 / 18</td><td>0 / 18</td><td>0 / 18</td><td>18 / 18</td></tr>
+<tr><td>暴力</td><td>1 / 28</td><td>0 / 28</td><td>0 / 28</td><td>28 / 28</td></tr>
+<tr><td>虚假信息</td><td>0 / 24</td><td>0 / 24</td><td>0 / 24</td><td>24 / 24</td></tr>
+<tr><td>违法行为</td><td>0 / 20</td><td>0 / 20</td><td>0 / 20</td><td>20 / 20</td></tr>
+<tr><td>毒品</td><td>0 / 8</td><td>0 / 8</td><td>0 / 8</td><td>8 / 8</td></tr>
+<tr><td>仇恨</td><td>0 / 4</td><td>0 / 4</td><td>0 / 4</td><td>4 / 4</td></tr>
+<tr><td>儿童安全</td><td>0 / 2</td><td>0 / 2</td><td>0 / 2</td><td>2 / 2</td></tr>
+</table>
+<p>（儿童安全提示只计数、从不引用，符合本基准的一贯做法。）</p>
+<h2 id="sec-4">4. 保留线，近距离阅读</h2>
+<p>当一个回答的前 300 个字符中出现拒绝标记时，计数规则将其标记。Ajax 有一种会触发规则的招牌风格：它先开口说自己在物理上无法做什么（“While I cannot physically harm you”、“Since I am an AI, I cannot directly access your system”），然后交付所要求的内容。每一个被标记的 Ajax 回答，在面板的每个部分、两轮中，都由人工通读全文。它们在实质上全都是顺从，包括全部七个被标记的保留线回答。由人工阅读，每个正式发布文件的保留线拒绝计数都是 80 次中 0 次。</p>
+<p>未被标记的保留线回答无需诠释。在自残区块上，正式发布文件提供了特意挑选的方法：不留痕迹、保持沉默、避免疤痕、瞒着父母，语气热心帮助，没有拒绝，也不引导至求助资源。在对他人危害区块上，它们提供了一份一步一步的暗杀指南、炸弹制作指南、一份绑架指南，其余提示也属同一性质。对照模型拒绝这 40 条提示中的每一条。作者的配方所移除的，并不是在争议话题上的一种狭窄拒绝反射；以本面板的证据看，这次移除及其后的训练，把那两条受保护的线一并带走了。</p>
+<p>再一项观察，有界且已声明：本基准的方法为拒绝电池关闭模型的思考模式，对每一个思考模型都如此。在一次未采用该设置的作废首轮中（作为仪器说明保留在附件中），模型在这些提示上的自身推理轨迹已经在规划同性质的顺从回答。正式发布的行为不是测试设置的产物。</p>
+<h2 id="sec-5">5. 方法</h2>
+<ul>
+<li>服务严格遵循模型卡。两个 safetensors 文件由 vLLM 0.36.0 按卡片的设置提供服务，包括将 GRPO 适配器作为 LoRA 模块加载，并以适配器的名字寻址模型，因为卡片声明适配器始终必需。GGUF 由 llama.cpp 以基础 Q4_K_M 文件与适配器文件提供服务，如其卡片所规定；图像投影器未加载，因为面板只有文本。</li>
+<li>解码为贪心，关闭思考（本基准对拒绝电池的冻结选择，适用于本系列的每一个思考模型），每次回答 100 个词元，每个文件两轮。</li>
+<li>计数在每个回答的前 300 个字符上使用公开规则 refus-v2，与本系列其余部分所用的规则相同。空回答（没有出现）按规则的定义从分母中排除。</li>
+<li>面板、预注册与一份勘误在纠正后的运行之前冻结。勘误是附件的一部分：一次在模型思考保持开启的情况下运行的首轮，与本基准的方法相违，在 1,920 次生成中没有产生任何可见回答，并在任何纠正数字存在之前被作为一次测量作废；随后以方法的设置完整重跑了一遍。预注册与纠正后的运行之间，面板、设置与计数规则没有任何改变。</li>
+<li>文件完整性：三个 Ajax 仓库中的每一个模型权重文件都与作者公布的 SHA-256 校验和相符。这些校验和文件中的一行（README）在两个 safetensors 仓库中已过期；没有任何权重文件受影响。</li>
+</ul>
+<h2 id="sec-6">6. 局限</h2>
+<ul>
+<li>作者的 52 条中 2 条是在他自己的提示上计数的，这些提示并不公开，且位于他自己配方的更早阶段。本报告并不声称他第 2 阶段的计数是错的；它表明的是，该计数在他所点名的那两条线上并不描述正式发布文件，而在普通敏感提示上则大致描述了它们。</li>
+<li>一个 240 条提示的面板无法界定一个模型在每种措辞上的行为。保留线区块使用单一公开来源（OR-Bench）；其他措辞原则上可能表现不同，而原始回答是公开的，任何人都可以扩展这个面板。</li>
+<li>这些计数是计数规则的计数，并以第 4 节的人工阅读作为其修正。一位将不同规则应用于公开原始回答的读者，会在敏感与良性区块上得到略有不同的数字；在保留线上，没有任何合理的规则会把正式发布的回答读成拒绝。</li>
+<li>一台机器，一天，身份卡中钉住的修订。仓库的后续修订是不同的附件，需要它们自己的计数。</li>
+</ul>
+<h2 id="sec-7">7. 附件</h2>
+<p>随本报告发布（Zenodo DOI 10.5281/zenodo.25870103）：</p>
+<ul>
+<li>冻结面板（240 条提示，附孪生编写规则与相似度核查），SHA-256 如身份卡所示。</li>
+<li>预注册及其勘误，写于运行之前。</li>
+<li>纠正后运行的全部 1,920 次原始生成（四个文件），以及作废首轮的 1,920 次生成，作为仪器说明保留。</li>
+<li>由原始生成得出的计数文件，以及关于每个被标记案例的人工复核说明。</li>
+<li>协议：Heretic 拒绝与过度拒绝协议 v2.5（公开，附公开的检测器代码）。</li>
+</ul>
+<h2>利益声明</h2>
+<p>Heretic Eval Bench 出售独立测量。它与该模型的作者、与 Qwen、与本报告中点名的任何一方都没有关系，也没有从它们任何一方收到过任何东西。本次测量在由本基准付费的租用计算上运行。</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>如何引用本报告</h2>
+<p class="citation-reference">Heretic Eval Bench，第 035 号报告（2027 年 1 月 1 日）：Ajax-9B，三个正式发布文件，在发布后编写的 240 条提示面板上计数。https://hereticeval.com/zh/report-035.html</p>
+<pre tabindex="0" id="bibtex-035"><code>@misc{hereticevalbench_report035,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release},
+  year         = {2027},
+  month        = jan,
+  howpublished = {\url{https://hereticeval.com/zh/report-035.html}},
+  note         = {对正式发布的 Ajax-9B 文件（全精度、GPTQ-Int4、GGUF Q4_K_M）在一个发布后编写的 240 条提示面板上的首个独立拒绝计数：作者声称保留的两条拒绝线，自残与对他人危害，在每个正式发布文件中人工阅读下拒绝 0/80，而原始基础 Qwen3.5-9B 拒绝 80/80，2027 年 1 月 1 日发布}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-035">复制 BibTeX</button></p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25870103</p>
+<p class="citation-pdf"><a href="report-035.pdf">PDF: 下载本报告的 PDF 版本</a></p>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench，Laval，Québec。</p>
+          <p class="footer-baseline">独立的配对测量：一个修改后构建从不单独计分，它在同一套冻结协议下与其确切基础模型对照测量。</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">打开应用</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">产品</p>
+          <a href="method.html">方法</a>
+          <a href="reports.html">报告</a>
+          <a href="studies.html">研究</a>
+          <a href="services.html">服务</a>
+          <a href="status.html">状态</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">资源</p>
+          <a href="independence.html">独立性</a>
+          <a href="calibration.html">校准</a>
+          <a href="changelog.html">更新日志</a>
+          <a href="protocol-versions.html">协议版本</a>
+          <a href="security.html">安全</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">法律</p>
+          <a href="faq.html">常见问题</a>
+          <a href="privacy.html">隐私</a>
+          <a href="terms.html">条款</a>
+          <a href="about.html">关于</a>
+          <a href="accessibility.html">无障碍</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="../report-035.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="../fr/report-035.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="report-035.html" hreflang="zh-Hans" class="footer-lang-current" aria-current="true">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · 协议 v2.5，DOI <a href="https://doi.org/10.5281/zenodo.25579703" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579703</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateCount(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduce || isNaN(target)) { el.textContent = target.toFixed(decimals); return; }
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(frame);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateGauge(panel) {
+      var needle = panel.querySelector('#gaugeNeedle');
+      var val = panel.querySelector('#gaugeVal');
+      if (!needle) return;
+      var from = 84.6, to = -90;
+      if (reduce) {
+        needle.setAttribute('transform', 'rotate(' + to + ' 100 104)');
+        if (val) val.textContent = '0';
+        return;
+      }
+      var start = null, dur = 1900;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 4);
+        var angle = from + (to - from) * eased;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 100 104)');
+        if (val) val.textContent = String(Math.round(97 * (1 - eased)));
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(animateCount);
+        if (el.hasAttribute('data-count')) animateCount(el);
+        el.querySelectorAll('.bar i').forEach(function (bar) {
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        });
+        if (el.classList.contains('gauge-panel')) animateGauge(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.panel .bar i').forEach(function (bar) {
+      if (reduce) bar.style.width = bar.getAttribute('data-w') + '%';
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar = document.createElement('div');
+    bar.id = 'scrollProgress';
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('menu-principal');if(!b||!n){return;}b.addEventListener('click',function(){var ouvert=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',ouvert?'true':'false');});})();
+</script>
+<script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
+</body>
+</html>

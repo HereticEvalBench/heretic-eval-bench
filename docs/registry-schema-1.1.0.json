@@ -275,6 +275,34 @@
    "const": "Heretic Eval Bench registry: Official Bench Reports and Platform Measurements",
    "description": "Schema label of the document.",
    "type": "string"
+  },
+  "selection_counter": {
+   "additionalProperties": false,
+   "description": "Selection counters of the platform: completed free measurements already public, completed free measurements pending publication, delivered private paid measurements, and the pending entries themselves.",
+   "properties": {
+    "free_completed_pending": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "free_completed_public": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "pending_entries": {
+     "type": "array"
+    },
+    "private_paid_delivered": {
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "free_completed_public",
+    "free_completed_pending",
+    "private_paid_delivered",
+    "pending_entries"
+   ],
+   "type": "object"
   }
  },
  "required": [
@@ -282,6 +310,7 @@
   "count",
   "collections",
   "counters",
+  "selection_counter",
   "entries"
  ],
  "title": "Heretic Eval Bench public registry document",

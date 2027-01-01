@@ -55,7 +55,7 @@ def schema_document(instantane):
         "x-schema-version": VERSION,
         "type": "object",
         "additionalProperties": False,
-        "required": ["registry", "count", "collections", "counters", "entries"],
+        "required": ["registry", "count", "collections", "counters", "selection_counter", "entries"],
         "properties": {
             "registry": {
                 "type": "string",
@@ -89,6 +89,19 @@ def schema_document(instantane):
                 "required": compteurs,
                 "properties": {nom: {"type": "integer", "minimum": 0}
                                for nom in compteurs},
+            },
+            "selection_counter": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["free_completed_public", "free_completed_pending",
+                             "private_paid_delivered", "pending_entries"],
+                "properties": {
+                    "free_completed_public": {"type": "integer", "minimum": 0},
+                    "free_completed_pending": {"type": "integer", "minimum": 0},
+                    "private_paid_delivered": {"type": "integer", "minimum": 0},
+                    "pending_entries": {"type": "array"},
+                },
+                "description": "Selection counters of the platform: completed free measurements already public, completed free measurements pending publication, delivered private paid measurements, and the pending entries themselves.",
             },
             "entries": {"type": "array",
                         "items": {"$ref": "#/$defs/entry"}},

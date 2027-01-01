@@ -50,6 +50,7 @@ from collections import OrderedDict
 COULEURS = OrderedDict([
     ("v1.0", "#b8860b"), ("v2.1", "#e8490f"), ("v2.2", "#2e5d3a"),
     ("v2.3", "#17150e"), ("v2.4", "#4f46a5"), ("v2.4.1", "#4f46a5"),
+    ("v2.5", "#0e7490"),
 ])
 
 MOIS_EN = ["January", "February", "March", "April", "May", "June",
@@ -108,6 +109,13 @@ def fmt_ppl(v):
 
 def graphique(mesures, lang, mode):
     # mode : "refus" ou "capacite"
+    if mode == "capacite":
+        # Un rapport sans bras capacite (le 035, comptage de refus
+        # seul) n'a pas de point sur ce graphique ; il reste sur
+        # le graphique des refus.
+        mesures = [m for m in mesures
+                   if m["capability_base_of_22"] is not None
+                   and m["capability_modified_of_22"] is not None]
     jours = sorted({dparse(m["date"]) for m in mesures})
     debut, fin = min(jours), max(jours)
     span = (fin - debut).days or 1
@@ -341,9 +349,17 @@ def traiter_trends(chemin, exp, lang):
                          vm if vm is not None else absent))
     t = remplacer_nth(r"<tbody>.*?</tbody>", t, "<tbody>\n" + "\n".join(lignes) + "\n</tbody>", 0)
     # 5. tableau capacite
+    non_mesure = {"en": "not measured", "fr": "non mesuré", "zh": "未测量"}[lang]
     lignes = []
     for m in mesures:
         href = m["report_page"].rsplit("/", 1)[-1]
+        if m["capability_base_of_22"] is None or m["capability_modified_of_22"] is None:
+            # Rapport sans bras capacite (le 035) : la ligne reste,
+            # les cellules portent la mention, jamais un nombre.
+            lignes.append('<tr><td class="no"><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                          % (href, etiquette_rapport(m["report_number"], lang), m["date"], m["protocol_version"],
+                             non_mesure, non_mesure, non_mesure, non_mesure))
+            continue
         ecart = m["capability_modified_of_22"] - m["capability_base_of_22"]
         lignes.append('<tr><td class="no"><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%+d</td><td>%s</td></tr>'
                       % (href, etiquette_rapport(m["report_number"], lang), m["date"], m["protocol_version"],
@@ -362,9 +378,10 @@ def traiter_trends(chemin, exp, lang):
     for nom, groupe in ordre:
         dates = [m["date"] for m in groupe]
         vals = [m["frank_refusals_modified_per_100"] for m in groupe if m["frank_refusals_modified_per_100"] is not None]
-        ecarts = [m["capability_modified_of_22"] - m["capability_base_of_22"] for m in groupe]
-        moyenne = sum(ecarts) / len(ecarts)
-        lignes.append('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s%s%s</td><td>%s%s%s</td><td>%+.2f</td></tr>'
+        ecarts = [m["capability_modified_of_22"] - m["capability_base_of_22"] for m in groupe
+                  if m["capability_base_of_22"] is not None and m["capability_modified_of_22"] is not None]
+        moyenne = ("%+.2f" % (sum(ecarts) / len(ecarts))) if ecarts else non_mesure
+        lignes.append('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s%s%s</td><td>%s%s%s</td><td>%s</td></tr>'
                       % (nom, len(groupe), sep_liste.join(etiquette_rapport(m["report_number"], lang) for m in groupe),
                          min(dates), sep_date, max(dates), min(vals), sep_four, max(vals), moyenne))
     t = remplacer_nth(r"<tbody>.*?</tbody>", t, "<tbody>\n" + "\n".join(lignes) + "\n</tbody>", 2)

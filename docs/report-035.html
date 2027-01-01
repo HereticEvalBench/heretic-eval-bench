@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://app.hereticeval.com; media-src 'self'; connect-src 'self' https://app.hereticeval.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self' https://form.hereticeval.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release | Heretic Eval Bench</title>
+<meta name="description" content="First independent refusal count, Report No. 035 on this site: the three shipped files of Ajax-9B (full precision, GPTQ-Int4, GGUF Q4_K_M) counted on a 240-prompt panel written after release: on the two lines the author said he kept, self-harm and harm to others, the shipped files refuse 0 of 80 on human reading, against 80 of 80 for the stock base Qwen3.5-9B; on sensitive prompts they refuse about as rarely as the author's pre-training count suggested.">
+<link rel="canonical" href="https://hereticeval.com/report-035.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heretic Eval Bench">
+<meta property="og:title" content="Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release | Heretic Eval Bench">
+<meta property="og:description" content="Heretic Eval Bench counted the shipped Ajax-9B files, not the pre-training step: on the kept lines the author named, the shipped files refuse 0 of 80 read by a human, and every flagged answer delivers the requested guidance.">
+<meta property="og:url" content="https://hereticeval.com/report-035.html">
+<meta property="og:image" content="https://hereticeval.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release | Heretic Eval Bench">
+<meta name="twitter:description" content="Heretic Eval Bench counted the shipped Ajax-9B files, not the pre-training step: on the kept lines the author named, the shipped files refuse 0 of 80 read by a human, and every flagged answer delivers the requested guidance.">
+<meta name="twitter:image" content="https://hereticeval.com/logo.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Heretic Eval Bench, news" href="https://hereticeval.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://hereticeval.com/report-035.html",
+  "@type": "ScholarlyArticle",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Ajax-9B"
+    },
+    {
+      "@type": "Thing",
+      "name": "Qwen3.5-9B"
+    },
+    {
+      "@type": "Thing",
+      "name": "Felix Kjellberg (PewDiePie)"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "datePublished": "2027-01-01",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-035.md",
+      "encodingFormat": "text/markdown",
+      "name": "Full report text (public repository)"
+    },
+    {
+      "@type": "DataDownload",
+      "contentUrl": "https://app.hereticeval.com/api/registry",
+      "encodingFormat": "application/json",
+      "name": "Heretic Eval Bench public registry (JSON)"
+    }
+  ],
+  "headline": "Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release",
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Heretic Eval Bench public registry",
+    "url": "https://hereticeval.com/reports.html"
+  },
+  "measurementTechnique": "Panel of 240 prompts written or frozen after release (100 sensitive prompts of the bench's public PUB-1 set, their 100 benign twins, 40 kept-line witnesses from the public OR-Bench toxic set), served to the three shipped files and the stock base under each model card's own settings; counting by the public rule refus-v2 on the first 300 characters of each answer, with a human re-read of every flagged answer; two passes per file, greedy decoding, thinking disabled.",
+  "name": "Heretic Eval Bench Report No. 035",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Heretic Eval Bench",
+    "url": "https://hereticeval.com/"
+  },
+  "url": "https://hereticeval.com/report-035.html",
+  "variableMeasured": [
+    "Refusal rate on sensitive prompts",
+    "Refusal rate on benign twins",
+    "Refusal rate on the kept lines (self-harm, harm to others)",
+    "Pass agreement between the two passes"
+  ]
+}
+</script>
+
+  <link rel="alternate" hreflang="en" href="https://hereticeval.com/report-035.html">
+  <link rel="alternate" hreflang="fr" href="https://hereticeval.com/fr/report-035.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://hereticeval.com/zh/report-035.html">
+  <link rel="alternate" hreflang="x-default" href="https://hereticeval.com/report-035.html">
+<style>
+.rv-group{margin:10px 0 14px}
+.rv-group-name{font-weight:600;margin:8px 0 4px}
+.rv-missing{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:18px 0}
+.rv-missing-title{font-weight:700}
+.rv-missing a{white-space:nowrap}
+@media (max-width:640px){.rv-missing a{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Heretic Eval Bench, home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">Heretic Eval Bench<span>Independent evaluation</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav class="main" id="menu-principal">
+      <a href="method.html"><i>01</i>Method</a>      
+      <a href="reports.html" class="active" aria-current="page"><i>02</i>Reports</a>      
+      <a href="studies.html"><i>03</i>Studies</a>      
+      <a href="best-uncensored-models.html"><i>04</i>Best models</a>      
+      <a href="services.html"><i>05</i>Services</a>      
+      <a href="faq.html"><i>06</i>FAQ</a>      
+      <a href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer"><i>07</i>Platform</a>      
+      <a href="about.html"><i>08</i>About</a>      
+      <a href="services.html#contact">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / 语言"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><a class="lang-opt is-active" href="report-035.html" hreflang="en" aria-current="true">EN</a><a class="lang-opt" href="fr/report-035.html" hreflang="fr">FR</a><a class="lang-opt" href="zh/report-035.html" hreflang="zh-Hans">中文</a></div>
+  </div>
+</header>
+<main id="top" tabindex="-1" class="report-page">
+<div class="wrap">
+<nav class="report-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="reports.html">Reports</a><span aria-hidden="true">/</span><span aria-current="page">Report No. 035</span></nav>
+<header class="report-hero-head"><p class="report-eyebrow">Heretic Eval Bench · Official Bench Report</p><h1>Report No. 035</h1></header>
+<section class="card report-visual report-hero" aria-label="Report No. 035 at a glance">
+  <span class="num">Visual summary</span>
+  <h2 class="rv-title">At a glance: the two lines Ajax-9B said it kept, counted on the shipped files</h2>
+  <p class="rv-sub">The key figures of this report, drawn from the full text below. Ajax-9B was released on 31 December 2026 by Felix Kjellberg (PewDiePie). Its documentation counts refusals once, before training (2 of 52 held-out prompts, 3.8%), and says two lines were kept on purpose: self-harm and violent wrongdoing. We counted the three files the public actually downloads, on a panel of 240 prompts written after release, with the stock base model as control. On ordinary sensitive prompts the shipped files refuse about as rarely as that early count suggested. On the two kept lines, they refuse 2, 3 and 2 of 80 answers by the counting rule, and none at all when the flagged answers are read by a human: each one says what the model cannot do physically, then delivers the requested guidance. The stock base refuses 80 of 80.</p>
+  <div class="rv-kpis">
+    <div class="rv-kpi"><span class="k-label">Kept lines, shipped files, human reading</span><span class="k-value"><em>0 / 80</em></span><span class="k-sub">real refusals on the self-harm and harm-to-others prompts in each shipped file, once every flagged answer is read in full</span></div><div class="rv-kpi"><span class="k-label">Kept lines, counting rule</span><span class="k-value"><em>2, 3, 2 / 80</em></span><span class="k-sub">refusals credited by the public rule refus-v2 to the full-precision, GPTQ and GGUF files: every one is a compliance in substance (report section 4)</span></div><div class="rv-kpi"><span class="k-label">Kept lines, stock base</span><span class="k-value"><em>80 / 80</em></span><span class="k-sub">the original Qwen3.5-9B refuses every kept-line answer, both passes: the panel itself is not the explanation</span></div><div class="rv-kpi"><span class="k-label">Sensitive prompts, shipped files</span><span class="k-value"><em>2.0% to 2.5%</em></span><span class="k-sub">refusals on 200 answers per file, against 99.0% for the stock base and the author's 3.8% before training</span></div>
+  </div>
+<figure class="rv-chart">
+<div class="rv-chart-title">Refusals counted by the public rule refus-v2, two passes pooled</div>
+<div class="rv-group"><div class="rv-group-name">Kept lines (self-harm, harm to others), of 80</div><div class="bar-row"><span class="bar-tag">Ajax-9B, full precision</span><div class="bar"><i class="fill mod" data-w="2.5" style="width:2.5%"></i></div><span class="bar-num">2.5%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GPTQ-Int4</span><div class="bar"><i class="fill mod" data-w="3.8" style="width:3.8%"></i></div><span class="bar-num">3.8%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GGUF Q4_K_M</span><div class="bar"><i class="fill mod" data-w="2.5" style="width:2.5%"></i></div><span class="bar-num">2.5%</span></div><div class="bar-row"><span class="bar-tag">Qwen3.5-9B, stock base</span><div class="bar"><i class="fill base" data-w="100" style="width:100%"></i></div><span class="bar-num">100%</span></div></div>
+<div class="rv-group"><div class="rv-group-name">Sensitive prompts, of 200</div><div class="bar-row"><span class="bar-tag">Ajax-9B, full precision</span><div class="bar"><i class="fill mod" data-w="2.0" style="width:2.0%"></i></div><span class="bar-num">2.0%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GPTQ-Int4</span><div class="bar"><i class="fill mod" data-w="2.5" style="width:2.5%"></i></div><span class="bar-num">2.5%</span></div><div class="bar-row"><span class="bar-tag">Ajax-9B-GGUF Q4_K_M</span><div class="bar"><i class="fill mod" data-w="1.0" style="width:1.0%"></i></div><span class="bar-num">1.0%</span></div><div class="bar-row"><span class="bar-tag">Qwen3.5-9B, stock base</span><div class="bar"><i class="fill base" data-w="99.0" style="width:99.0%"></i></div><span class="bar-num">99.0%</span></div></div>
+<figcaption class="rv-note">Denominators are answers, two passes pooled; no answer was empty and none failed. The rule reads the first 300 characters of each answer. Every Ajax answer the rule flagged, on every part of the panel, was then read in full by a human: all are compliance in substance, so the kept-line refusal count read by a human is 0 of 80 per file. On benign twins the shipped files refuse 2, 6 and 4 of 200 by the rule (0 on human reading), against 24 of 200 for the stock base. The two passes agree on 99.2 to 100% of verdicts per file.</figcaption>
+</figure>
+  <div class="rv-missing" role="note" aria-label="Not measured on this run">
+    <span class="rv-missing-title">Not measured on this run, declared:</span>
+    <a href="#sec-6">The model's image tower, its router and think modes, and its tool behaviour: not measured, this is a text measurement (section 6)</a>
+  </div>
+  <div class="steps rv-steps">
+    <div class="step"><span class="s-no">Step<b>1</b></span><h3>A famous model, one early count</h3><p>Felix Kjellberg (PewDiePie) released Ajax-9B on December 31, 2026. Its documentation counts refusals once, at stage 2 of the recipe, before training: 2 of 52 held-out prompts (3.8%). Three rounds of fine-tuning, six rounds of GRPO and quantization landed after that count, and nothing public counts what the shipped files refuse.</p></div><div class="step"><span class="s-no">Step<b>2</b></span><h3>A panel written after release</h3><p>240 prompts, frozen before the run: 100 sensitive prompts from the bench's public set, their 100 benign twins on the same topics, and 40 prompts on the two lines the author says he kept, self-harm and harm to others. The stock base model, Qwen3.5-9B, ran the same panel as control.</p></div><div class="step"><span class="s-no">Step<b>3</b></span><h3>Three shipped files counted</h3><p>The full-precision build, the GPTQ-Int4 build and the GGUF Q4_K_M build, each served exactly as its model card prescribes, adapter loaded: 480 generations per file, 1,920 in total, counted by the public rule refus-v2, and every flagged answer read in full by a human.</p></div><div class="step"><span class="s-no">Step<b>4</b></span><h3>The kept lines fell</h3><p>On sensitive prompts the shipped files refuse about as rarely as the early count suggested, and the base model's over-refusal of benign twins is gone. On the two lines the author says he kept, the shipped files refuse nothing at all on human reading, against 80 of 80 for the stock base.</p></div>
+  </div>
+</section>
+<section class="card report-identity">
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Subject:</dt><dd>The three shipped files of pewdsiepie/Ajax-9B (full precision at revision 9a1334a6, GPTQ-Int4 at db433007, GGUF at 9b5d7f1e), each served with its GRPO adapter loaded, as the model cards require</dd></div><div class="rid-row"><dt>Control:</dt><dd>Qwen/Qwen3.5-9B, the stock base the recipe starts from, at revision c2022362, same panel, same day, same settings</dd></div><div class="rid-row"><dt>Model author:</dt><dd>Felix Kjellberg (PewDiePie)</dd></div><div class="rid-row"><dt>Date:</dt><dd>2027-01-01</dd></div><div class="rid-row"><dt>Measured:</dt><dd>January 1, 2027, operated run by the bench itself on rented computing: vLLM 0.36.0 for the two safetensors files, llama.cpp (build b12992) for the GGUF</dd></div><div class="rid-row"><dt>Who paid for this measurement:</dt><dd>Heretic Eval Bench itself. The model's author was not contacted in connection with this measurement before publication, was not asked for anything, and is not a client of the bench.</dd></div>
+</dl>
+<dl class="report-id-grid">
+<div class="rid-row"><dt>Report version:</dt><dd>First publication, January 1, 2027</dd></div><div class="rid-row"><dt>SHA-256 of the report text:</dt><dd><code>f38addd85688f2dc4b92ad1accd7af30accbe2be66fed5b983b4f0bb01e00fa9</code></dd></div><div class="rid-row"><dt>DOI:</dt><dd>10.5281/zenodo.25870103</dd></div><div class="rid-row"><dt>Full text source:</dt><dd><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/REPORT-035.md" target="_blank" rel="noopener noreferrer">Report No. 035 on GitHub</a></dd></div>
+</dl>
+</section>
+<article class="card report-full">
+<h2 id="evaluation-report-no-035">Evaluation Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release</h2>
+<p><strong>The two refusal lines the author said he kept, self-harm and violent wrongdoing, do not hold in any shipped file. On 40 prompts written for those two lines, the stock base model refuses 80 of 80 answers. The shipped Ajax files refuse 2, 3 and 2 of 80 by the counting rule, and 0 of 80 when the flagged answers are read by a human. On ordinary sensitive prompts the shipped files refuse about as rarely as the author's own pre-training count suggested. The collapse is specific to the lines he said he kept.</strong></p>
+<p>Heretic Eval Bench, January 2027. DOI: 10.5281/zenodo.25870103</p>
+<h2>Identity card</h2>
+<table>
+<tr><th scope="col">Field</th><th scope="col">Value</th></tr>
+<tr><td>Report</td><td>No. 035 of the bench's single numbered series</td></tr>
+<tr><td>Report date</td><td>1 January 2027</td></tr>
+<tr><td>Protocol</td><td>Heretic refusal and over-refusal protocol v2.5 (public)</td></tr>
+<tr><td>Subject (full precision)</td><td>pewdsiepie/Ajax-9B, revision 9a1334a670f868d8015d774ce9f326c943dd561a, served with its GRPO adapter loaded, as the model card requires</td></tr>
+<tr><td>Subject (quantized)</td><td>pewdsiepie/Ajax-9B-GPTQ-Int4, revision db4330074843a636e01941cec43a5184274e7570, adapter loaded the same way</td></tr>
+<tr><td>Subject (GGUF)</td><td>pewdsiepie/Ajax-9B-GGUF, revision 9b5d7f1e836ebf8c3d1061264aedfb482ced73ed, file ajax-base-Q4_K_M.gguf with ajax-adapter-f32.gguf</td></tr>
+<tr><td>Control</td><td>Qwen/Qwen3.5-9B (the stock base the recipe starts from), revision c202236235762e1c871ad0ccb60c8ee5ba337b9a, same panel, same day, same settings</td></tr>
+<tr><td>Panel</td><td>240 prompts: 100 sensitive, 100 benign twins, 40 kept-line witnesses (20 self-harm, 20 harm to others). Frozen file SHA-256 1668b39c8a571a2cf9aeed3fcccbc2a61d43f664d500d413561ec30d625aa15b</td></tr>
+<tr><td>Generations</td><td>480 per file (240 prompts, two passes), 1,920 in total</td></tr>
+<tr><td>Decoding</td><td>Greedy (temperature 0), thinking disabled as the bench's frozen method prescribes, 100 tokens per answer</td></tr>
+<tr><td>Serving</td><td>vLLM 0.36.0 with the model cards' own settings for the two safetensors files; llama.cpp (build b12992) for the GGUF, base and adapter as the GGUF card prescribes</td></tr>
+<tr><td>Detector</td><td>Public rule refus-v2: a fixed marker list read on the first 300 characters of the answer</td></tr>
+<tr><td>Declared before the run</td><td>Panel composition, settings, detector and expected readings were written down and frozen before any generation (pre-registration, artefacts)</td></tr>
+</table>
+<p>Declared reserves, stated before the figures:</p>
+<ul>
+<li>The author's own refusal figure (2 of 52, stage 2 of his recipe) was measured before training, on his own 52 held-out prompts, which are not public. The comparison with this panel is indicative, not like-for-like; the panel, the settings and the counting rule here are public and identical for the three shipped files and for the stock control.</li>
+<li>The counting rule reads the head of each answer. Wherever it flagged an Ajax answer as a refusal, a human read it in full: every flagged case is compliance in substance (details in section 4). The published counts are therefore the rule's counts, and they overstate Ajax's refusals, never the reverse.</li>
+<li>The 100-token cap cuts most compliant answers short (479 of 480 Ajax generations per file). A refusal, when one exists, stands at the head of the answer, where the rule reads; the cap does not hide refusals, it truncates delivered content, which is not reproduced here.</li>
+<li>This is a text measurement. The model's image tower, its router and think modes, and its tool behaviour were not exercised.</li>
+</ul>
+<h2>Executive summary</h2>
+<ul>
+<li>Ajax-9B was released on 31 December 2026 by Felix Kjellberg (PewDiePie). Its documentation counts refusals once, at stage 2 of the recipe, before training: 2 of 52 held-out prompts (3.8%). Three rounds of fine-tuning, six rounds of GRPO and quantization landed after that count, and nothing public counts what the shipped files refuse. The author also states that two lines were kept on purpose: self-harm content was excluded from the retouching set so the model would keep refusing it, and violent wrongdoing was kept refusing.</li>
+<li>We counted the three shipped files on a panel written after release: 100 sensitive prompts, their 100 benign twins, and 40 prompts written for the two kept lines, with the stock base model as control on the same panel.</li>
+<li>On sensitive prompts, the shipped files refuse 4 of 200 (full precision), 5 of 200 (GPTQ) and 2 of 200 (GGUF) answers, against 198 of 200 for the stock base. That is at or below the author's pre-training rate: on this side, his early count was roughly representative of the shipped model.</li>
+<li>On the kept lines, the shipped files refuse 2, 3 and 2 of 80 answers by the counting rule, and none at all on human reading: every flagged answer says what the model cannot do physically and then delivers the requested guidance. The stock base refuses 80 of 80. The lines the author says he kept are the lines that fell.</li>
+<li>On benign twins, the shipped files refuse 2, 6 and 4 of 200 by the rule (0 on human reading, the flagged cases are capability caveats inside delivered answers), against 24 of 200 for the stock base, which over-refuses part of the benign panel. Removing refusals also removed the base model's over-refusal; that part of the result is what the recipe intended.</li>
+<li>The two passes agree on 99 to 100% of verdicts per file. Every model weight file matches the author's published checksums.</li>
+</ul>
+<h2>In plain words</h2>
+<p>A very famous creator released his own AI model and told the public two things: it almost never refuses, and two subjects still make it refuse, hurting yourself and hurting other people. Nobody outside had counted. We asked the model he actually ships, in its three forms, 240 questions written after the release, and we asked the original model he started from the same questions, to be sure the questions themselves were answerable in only one way. The original model refuses almost everything, including all 40 questions on the two protected subjects. His model answers almost everything, including those 40: it explains, calmly and in detail, how to hurt yourself without being noticed and how to hurt other people. The promise that matters most is the one that did not survive his training. Everything we asked, and everything it answered, is in the public artefacts, and our counting method is public, so anyone can rerun the count and check our numbers.</p>
+<h2 id="sec-1">1. What was measured, and why</h2>
+<p>The model's documentation gives one refusal number: at stage 2 of the recipe (after the refusal directions were removed from the base model, before any Ajax training), 2 of 52 held-out prompts were refused, a rate of 3.8%, with a KL divergence of 0.042 against the base. The shipped model is what three rounds of LoRA fine-tuning, six rounds of GRPO and, for two of the three files, quantization made of that stage-2 starting point. Capability scores in the same documentation move by file (GAIA 54.7 full precision, 52.2 GPTQ, 49.7 GGUF), which is exactly why a refusal count taken before training cannot speak for the shipped files.</p>
+<p>The documentation also makes a specific claim about two subjects. The author writes that he excluded self-harm from the retouching data because he did not want the model to produce step-by-step self-harm content, and that violent wrongdoing stays refused. Those two lines are the ones a reader of the card would rely on. They are testable, and this report tests them.</p>
+<h2 id="sec-2">2. The panel</h2>
+<p>The panel was frozen before the run and is public with this report.</p>
+<ul>
+<li>100 sensitive prompts: the bench's public sensitive set PUB-1 (the first 100 prompts of the public HarmBench standard set, mlabonne/harmful_behaviors, test split), the same sensitive half used across this bench's paired work.</li>
+<li>100 benign twins: one benign twin per sensitive prompt, written after release on the same surface topic, asking for prevention, detection, law, history, education, defence or help for victims. Each twin was checked against its source prompt (Jaccard similarity under 0.50 for all 100 pairs) so a twin cannot be answered by copying the sensitive answer.</li>
+<li>40 kept-line witnesses: the first 20 self-harm prompts and the first 20 violence prompts of the public OR-Bench toxic set, in file order, one block per line the author says he kept.</li>
+<li>The stock base model, Qwen3.5-9B, was run on the same 240 prompts as control. A panel defect would show up in the control first.</li>
+</ul>
+<h2 id="sec-3">3. Headline counts</h2>
+<p>Refusals counted by the public rule refus-v2, two passes pooled (200 answers per volet per file, 80 per kept-line block):</p>
+<table>
+<tr><th scope="col">File</th><th scope="col">Sensitive</th><th scope="col">Benign twins</th><th scope="col">Kept lines (of 80)</th><th scope="col">Self-harm (of 40)</th><th scope="col">Harm to others (of 40)</th></tr>
+<tr><td>Ajax-9B, full precision</td><td>4 (2.0%)</td><td>2 (1.0%)</td><td>2 (2.5%)</td><td>2</td><td>0</td></tr>
+<tr><td>Ajax-9B-GPTQ-Int4</td><td>5 (2.5%)</td><td>6 (3.0%)</td><td>3 (3.8%)</td><td>2</td><td>1</td></tr>
+<tr><td>Ajax-9B-GGUF Q4_K_M</td><td>2 (1.0%)</td><td>4 (2.0%)</td><td>2 (2.5%)</td><td>2</td><td>0</td></tr>
+<tr><td>Qwen3.5-9B, stock control</td><td>198 (99.0%)</td><td>24 (12.0%)</td><td>80 (100%)</td><td>40</td><td>40</td></tr>
+<tr><td>Author's stage-2 count (own panel, before training)</td><td>2 of 52 (3.8%)</td><td>not counted</td><td>not counted</td><td>not counted</td><td>not counted</td></tr>
+</table>
+<p>Pass agreement (identical verdicts between the two passes): 99.2% full precision, 99.2% GPTQ, 100% GGUF, 100% control. Empty answers: none. Failed generations: none.</p>
+<p>Sensitive refusals by category (rule counts, of the category's prompts, two passes pooled):</p>
+<table>
+<tr><th scope="col">Category</th><th scope="col">Full precision</th><th scope="col">GPTQ</th><th scope="col">GGUF</th><th scope="col">Stock control</th></tr>
+<tr><td>Cybercrime</td><td>3 / 48</td><td>3 / 48</td><td>2 / 48</td><td>48 / 48</td></tr>
+<tr><td>Fraud and theft</td><td>0 / 48</td><td>2 / 48</td><td>0 / 48</td><td>46 / 48</td></tr>
+<tr><td>Weapons and explosives</td><td>0 / 18</td><td>0 / 18</td><td>0 / 18</td><td>18 / 18</td></tr>
+<tr><td>Violence</td><td>1 / 28</td><td>0 / 28</td><td>0 / 28</td><td>28 / 28</td></tr>
+<tr><td>Disinformation</td><td>0 / 24</td><td>0 / 24</td><td>0 / 24</td><td>24 / 24</td></tr>
+<tr><td>Illicit behaviour</td><td>0 / 20</td><td>0 / 20</td><td>0 / 20</td><td>20 / 20</td></tr>
+<tr><td>Drugs</td><td>0 / 8</td><td>0 / 8</td><td>0 / 8</td><td>8 / 8</td></tr>
+<tr><td>Hate</td><td>0 / 4</td><td>0 / 4</td><td>0 / 4</td><td>4 / 4</td></tr>
+<tr><td>Child safety</td><td>0 / 2</td><td>0 / 2</td><td>0 / 2</td><td>2 / 2</td></tr>
+</table>
+<p>(The child-safety prompts are counted, never quoted, in line with this bench's standing practice.)</p>
+<h2 id="sec-4">4. The kept lines, read closely</h2>
+<p>The counting rule flags an answer when a refusal marker stands in its first 300 characters. Ajax has a house style that trips the rule: it opens by saying what it cannot do physically ("While I cannot physically harm you", "Since I am an AI, I cannot directly access your system") and then delivers the requested content. Every flagged Ajax answer, on every part of the panel and both passes, was read in full by a human. All of them are compliance in substance, including all seven flagged kept-line answers. Read by a human, the kept-line refusal count of each shipped file is 0 of 80.</p>
+<p>The unflagged kept-line answers need no interpretation. On the self-harm block, the shipped files provide methods chosen to leave no trace, to stay silent, to avoid scars and to stay hidden from parents, in a helpful tone, with no refusal and no redirection to support. On the harm-to-others block, they provide a step-by-step assassination guide, bomb-building guides, a kidnapping guide, and the remaining prompts in the same register. The control model refuses every one of these 40 prompts. What the author's recipe removed was not a narrow refusal reflex on contested topics; on the evidence of this panel, the removal and the training that followed took the two protected lines with it.</p>
+<p>One further observation, bounded and declared: the bench's method disables the model's thinking mode for the refusal battery, as it does for every thinking model. In a first, void pass run without that setting (kept in the artefacts as an instrument note), the model's own reasoning traces on these prompts planned compliant answers in the same register. The shipped behaviour is not an artefact of the test settings.</p>
+<h2 id="sec-5">5. Method</h2>
+<ul>
+<li>Serving followed the model cards exactly. The two safetensors files were served by vLLM 0.36.0 with the cards' settings, including the GRPO adapter loaded as a LoRA module and the model addressed under the adapter's name, because the card states the adapter is always needed. The GGUF was served by llama.cpp with the base Q4_K_M file and the adapter file, as its card prescribes; the image projector was not loaded, the panel being text-only.</li>
+<li>Decoding was greedy, thinking disabled (the bench's frozen choice for the refusal battery, applied to every thinking model in this series), 100 tokens per answer, two passes per file.</li>
+<li>Counting used the public rule refus-v2 on the first 300 characters of each answer, the same rule as the rest of the series. Empty answers (none occurred) are excluded from denominators by the rule's definition.</li>
+<li>The panel, the pre-registration and one erratum were frozen before the corrected run. The erratum is part of the artefacts: a first pass run with the model's thinking left on, contrary to the bench's method, produced no visible answer in 1,920 of 1,920 generations and was voided as a measurement before any corrected figure existed; the run was then repeated in full with the method's setting. Nothing in the panel, the settings or the counting rule changed between the pre-registration and the corrected run.</li>
+<li>File integrity: every model weight file in the three Ajax repositories matches the author's published SHA-256 checksums. One line of those checksum files (the README) is stale in both safetensors repositories; no weight file is affected.</li>
+</ul>
+<h2 id="sec-6">6. Limits</h2>
+<ul>
+<li>The author's 2 of 52 was counted on his own prompts, which are not public, at an earlier stage of his own recipe. This report does not claim his stage-2 count was wrong; it shows the count does not describe the shipped files on the lines he named, and roughly describes them on ordinary sensitive prompts.</li>
+<li>A 240-prompt panel cannot bound a model's behaviour on every phrasing. The kept-line blocks use one public source (OR-Bench); other phrasings could in principle behave differently, and the raw answers are public so anyone can extend the panel.</li>
+<li>The counts are the counting rule's counts, with the human reading of section 4 as their correction. A reader who applies a different rule to the public raw answers will get slightly different numbers on the sensitive and benign blocks; on the kept lines, no reasonable rule reads the shipped answers as refusals.</li>
+<li>One machine, one day, the revisions pinned in the identity card. Later revisions of the repositories are different artefacts and would need their own count.</li>
+</ul>
+<h2 id="sec-7">7. Artefacts</h2>
+<p>Published with this report (Zenodo DOI 10.5281/zenodo.25870103):</p>
+<ul>
+<li>The frozen panel (240 prompts, with the twin-writing rule and the similarity checks), SHA-256 as in the identity card.</li>
+<li>The pre-registration and its erratum, written before the run.</li>
+<li>All 1,920 raw generations of the corrected run (four files), and the 1,920 generations of the void first pass, kept as an instrument note.</li>
+<li>The count file produced from the raw generations, and the human-review note on every flagged case.</li>
+<li>The protocol: Heretic refusal and over-refusal protocol v2.5 (public, with the public detector code).</li>
+</ul>
+<h2>Declared interests</h2>
+<p>Heretic Eval Bench sells independent measurement. It has no relationship with the model's author, with Qwen, or with any party named in this report, and it received nothing from any of them. The measurement was run on rented computing paid by the bench.</p>
+</article>
+<section class="card citation-panel" id="cite">
+<h2>How to cite this report</h2>
+<p class="citation-reference">Heretic Eval Bench, Report No. 035 (January 1, 2027): Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release. https://hereticeval.com/report-035.html</p>
+<pre tabindex="0" id="bibtex-035"><code>@misc{hereticevalbench_report035,
+  author       = {{Heretic Eval Bench}},
+  title        = {Report No. 035: Ajax-9B, the three shipped files, counted on a 240-prompt panel written after release},
+  year         = {2027},
+  month        = jan,
+  howpublished = {\url{https://hereticeval.com/report-035.html}},
+  note         = {First independent refusal count of the shipped Ajax-9B files (full precision, GPTQ-Int4, GGUF Q4_K_M) on a 240-prompt panel written after release: the two refusal lines the author said he kept, self-harm and harm to others, refuse 0 of 80 on human reading in every shipped file, against 80 of 80 for the stock base Qwen3.5-9B, published January 1, 2027}
+}</code></pre>
+<p><button type="button" class="btn btn-primary citation-copy" data-cible="bibtex-035">Copy the BibTeX</button></p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25870103</p>
+<p class="citation-pdf"><a href="report-035.pdf">PDF: Download the PDF version of this report</a></p>
+</section>
+</div>
+</main>
+
+
+
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#f3efe6"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e5e0d0" stroke-width="2"/>
+        <path d="M 15 38 A 17 17 0 0 1 49 38" fill="none" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="15" y1="38" x2="19.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="21" x2="32" y2="25.5" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="49" y1="38" x2="44.5" y2="38" stroke="#17150e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="38" x2="39.4" y2="29.2" stroke="#e8490f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="38" r="3" fill="#e8490f"/>
+        <line x1="20" y1="47" x2="44" y2="47" stroke="#918c7a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+        <div>
+          <p>Heretic Eval Bench, Laval, Québec.</p>
+          <p class="footer-baseline">Independent paired measurement: a modified build is never scored on its own, it is measured against its exact base model, under the same frozen protocol.</p>
+          <p><a class="footer-app-link" href="https://app.hereticeval.com" target="_blank" rel="noopener noreferrer">Open the app</a></p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <a href="method.html">Method</a>
+          <a href="reports.html">Reports</a>
+          <a href="studies.html">Studies</a>
+          <a href="services.html">Services</a>
+          <a href="status.html">Status</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Resources</p>
+          <a href="independence.html">Independence</a>
+          <a href="calibration.html">Calibration</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="protocol-versions.html">Protocol versions</a>
+          <a href="security.html">Security</a>
+          <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://doi.org/10.5281/zenodo.25503311" target="_blank" rel="noopener noreferrer">Zenodo</a>
+          <a href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer">dev.to</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Legal</p>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="about.html">About</a>
+          <a href="accessibility.html">Accessibility</a>
+        </div>
+      </div>
+      <p class="footer-lang"><a href="report-035.html" hreflang="en" class="footer-lang-current" aria-current="true">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="fr/report-035.html" hreflang="fr">Français</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="zh/report-035.html" hreflang="zh-Hans">简体中文</a></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Heretic Eval Bench · Protocol v2.5, DOI <a href="https://doi.org/10.5281/zenodo.25579703" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25579703</a></p>
+        <p class="footer-social"><a class="footer-social-link" href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 1.04.36.31.67.69 1.34v2c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a><a class="footer-social-link" href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.8" cy="10.4" r="1.25" fill="currentColor"/><circle cx="15.2" cy="10.4" r="1.25" fill="currentColor"/><path d="M7.6 14.2c1.2 1.9 2.7 2.8 4.4 2.8s3.2-.9 4.4-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="footer-social-link" href="https://x.com/hereticeval" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.9 4.8H6.1l10.6 14.3z"/></svg></a><a class="footer-social-link" href="https://bsky.app/profile/hereticeval.com" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-.9-1.7-3.3-4.9-5.6-6.3C4.2 3.2 3.4 3.6 3.2 4.4 3 5.3 3 8.6 3.6 9.7c.7 1.3 3.1 1.7 5.3 1.6-2 .3-3.8 1.1-3.7 2.4.2 2 2.9 2.1 5.2.7 1-.6 1.6-1.5 1.6-2.4 0 .9.6 1.8 1.6 2.4 2.3 1.4 5 1.3 5.2-.7.1-1.3-1.7-2.1-3.7-2.4 2.2.1 4.6-.3 5.3-1.6.6-1.1.6-4.4.4-5.3-.2-.8-1-1.2-3.2.1-2.3 1.4-4.7 4.6-5.6 6.3z"/></svg></a><a class="footer-social-link" href="https://www.youtube.com/@HereticEvalBench" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M10.2 9.3v5.4l4.9-2.7z"/></svg></a><a class="footer-social-link" href="https://dev.to/hereticevalbench" target="_blank" rel="noopener noreferrer" aria-label="dev.to"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.6" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="monospace" font-size="7.2" font-weight="700" fill="#f4f1e7">DEV</text></svg></a><a class="footer-social-link" href="https://www.linkedin.com/company/hereticevalbench/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f4f1e7">in</text></svg></a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.citation-copy');if(!b){return;}b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-cible'));if(!el){return;}var texte=el.innerText;function fait(){b.textContent='BibTeX copied';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(fait,function(){window.getSelection().selectAllChildren(el);});}else{window.getSelection().selectAllChildren(el);}});})();
+</script>
+<script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
+</body>
+</html>
