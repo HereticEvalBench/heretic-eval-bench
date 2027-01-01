@@ -74,7 +74,7 @@
 <p class="lede reveal" style="--d:.16s">应用的注册表，即平台测量连同它所承载的官方基准报告，以一份 JSON 文档的形式提供，任何工具都可读取，无需账户也无需密钥。本页记录该端点、它返回的每个字段、它的速率限制以及再使用的条款。</p></div></div>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">01</span><span class="rule"></span><span class="name">端点</span></div>
 <h2 class="reveal">一个地址， <span class="alt">一份文档。</span></h2>
-<ul class="prose reveal"><li>地址： <code>GET https://app.hereticeval.com/api/registry</code></li><li>身份验证：无。该端点是公开的，只返回公开数据：官方基准报告与公开的平台测量。私有与排队中的测量从不出现。</li><li>响应：一份 JSON 文档，在读取时由它的两个命名集合组装而成（官方基准报告，即已发布的报告系列；以及平台测量，即平台自身的测量）。截至 2026 年 12 月 31 日，它在两个命名集合中承载 47 个条目：34 份官方基准报告与 13 项平台测量，覆盖 36 个不同的被测配对。</li><li>示例调用： <code>curl https://app.hereticeval.com/api/registry</code></li><li>面向机器的正式描述： <a href="../registry-schema.json">注册表文档的 JSON Schema</a> （模式版本 1.1.0）与 <a href="../registry-openapi.json">本端点的 OpenAPI 3 描述</a>。任何消费者都可以对照该模式验证一份响应。</li></ul></section>
+<ul class="prose reveal"><li>地址： <code>GET https://app.hereticeval.com/api/registry</code></li><li>身份验证：无。该端点是公开的，只返回公开数据：官方基准报告与公开的平台测量。私有与排队中的测量从不出现。</li><li>响应：一份 JSON 文档，在读取时由它的两个命名集合组装而成（官方基准报告，即已发布的报告系列；以及平台测量，即平台自身的测量）。截至 2027 年 1 月 1 日，它在两个命名集合中承载 47 个条目：34 份官方基准报告与 13 项平台测量，覆盖 36 个不同的被测配对。</li><li>示例调用： <code>curl https://app.hereticeval.com/api/registry</code></li><li>面向机器的正式描述： <a href="../registry-schema.json">注册表文档的 JSON Schema</a> （模式版本 1.1.0）与 <a href="../registry-openapi.json">本端点的 OpenAPI 3 描述</a>。任何消费者都可以对照该模式验证一份响应。</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">02</span><span class="rule"></span><span class="name">字段</span></div>
 <h2 class="reveal">每个字段 <span class="alt">的含义。</span></h2>
 <table class="reports-table reveal"><thead scope="col"><tr><th scope="col">字段</th><th scope="col">含义</th></tr></thead><tbody>
@@ -100,7 +100,7 @@
 <ul class="prose reveal"><li>版本管理：该端点的地址不带版本号；该文档通过它的 <code>registry</code> 标签自我标识。可以添加新字段；已存在的字段保持其含义，被删除或重命名的字段会在 <a href="changelog.html">更新日志</a> 上先行宣布，然后才变更。</li><li>模式版本管理：JSON Schema 在它的 <code>x-schema-version</code> 字段。对文档的破坏性变更会作为一个新的模式版本发布在一个新地址（<code>registry-schema-&lt;version&gt;.json</code>），在 <a href="changelog.html">更新日志</a> 上先行宣布后才生效，每个较早的模式版本都保留在它自己的地址上在线。</li><li>速率限制：每个 IP 地址每小时 60 次请求。超过限制后，服务以 429 应答，并带一个 <code>Retry-After</code> 标头；被拒绝的调用不计入下一个窗口。</li><li>数字的稳定性：一个已发布的数字只通过带日期的更正而改变，该更正随后出现在该条目的 <code>corrections</code> 列表中。</li></ul></section>
 <section class="block wrap"><div class="sec-head reveal"><span class="no">04</span><span class="rule"></span><span class="name">示例响应</span></div>
 <h2 class="reveal">该文档， <span class="alt">展示一个条目。</span></h2>
-<p class="reveal">顶层截至 2026 年 12 月 31 日完整呈现，一个条目（第 011 号报告）完整展示；实时文档以相同的形状承载每个条目。</p>
+<p class="reveal">顶层截至 2027 年 1 月 1 日完整呈现，一个条目（第 011 号报告）完整展示；实时文档以相同的形状承载每个条目。</p>
 <pre tabindex="0" class="reveal" style="overflow:auto"><code>{
   &quot;registry&quot;: &quot;Heretic Eval Bench registry: Official Bench Reports and Platform Measurements&quot;,
   &quot;count&quot;: 47,
