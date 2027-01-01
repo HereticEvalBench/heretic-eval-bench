@@ -85,16 +85,17 @@
 <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
 <thead scope="col"><tr><th scope="col">确切基础模型</th><th scope="col">被测版本</th><th scope="col">报告</th><th scope="col">协议版本</th><th scope="col">被记录的基础文件</th></tr></thead>
 <tbody>
-<tr><td><code>Qwen/Qwen3.5-9B</code></td><td>4</td><td>第 002 号、第 003 号、第 005 号、第 006 号</td><td>v1.0, v2.1</td><td><code>Qwen3.5-9B-Q5_K_M.gguf, Qwen3.5-9B-Q6_K.gguf</code></td></tr>
+<tr><td><code>Qwen/Qwen3.5-9B</code></td><td>5</td><td>第 002 号、第 003 号、第 005 号、第 006 号、第 035 号</td><td>v1.0, v2.1, v2.5</td><td><code>Qwen3.5-9B-Q5_K_M.gguf, Qwen3.5-9B-Q6_K.gguf</code></td></tr>
 <tr><td><code>google/gemma-4-e2b-it</code></td><td>2</td><td>第 010 号、第 011 号</td><td>v2.2</td><td><code>gemma-4-E2B-it-Q5_K_M.gguf</code></td></tr>
 <tr><td><code>meta-models/Muse-Glimmer-1.5-30B-GGUF</code></td><td>2</td><td>第 013 号、第 016 号</td><td>v2.3</td><td><code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code></td></tr>
 <tr><td><code>unsloth/Qwen3.5-4B-GGUF</code></td><td>2</td><td>第 009 号、第 012 号</td><td>v2.1, v2.2</td><td><code>Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-Q6_K.gguf</code></td></tr>
 <tr><td><code>unsloth/Qwen3.5-9B-GGUF</code></td><td>2</td><td>第 008 号、第 014 号</td><td>v2.1, v2.3</td><td><code>Qwen3.5-9B-Q5_K_M.gguf, Qwen3.5-9B-Q6_K.gguf</code></td></tr>
+<tr><td><code>unsloth/Qwen3-0.6B-GGUF</code></td><td>2</td><td>第 027 号、第 029 号</td><td>v2.4</td><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td></tr>
 </tbody></table></div>
   </section>
   <section class="block wrap wrap-wide">
     <div class="sec-head reveal"><span class="no">03</span><span class="rule"></span><span class="name">Qwen/Qwen3.5-9B</span></div>
-    <p class="prose reveal">本组的可比性：第 002 与 003 号报告共享同一协议版本（v1.0）与同一基础仓库；导出中两份报告都没有记录基础文件，因此它们的配对只建立在如所发布的仓库身份上，别无其他。本组的其他行并排展示，不相互排名：第 005 号报告（协议 v2.1，基础文件 Qwen3.5-9B-Q6_K.gguf）；第 006 号报告（协议 v2.1，基础文件 Qwen3.5-9B-Q5_K_M.gguf）。它们中的每一个都至少在一个被指名的标准上与其他的不同，协议版本或被记录的基础文件。</p>
+    <p class="prose reveal">本组的可比性：第 002 与 003 号报告共享同一协议版本（v1.0）与同一基础仓库；导出中两份报告都没有记录基础文件，因此它们的配对只建立在如所发布的仓库身份上，别无其他。本组的其他行并排展示，不相互排名：第 005 号报告（协议 v2.1，基础文件 Qwen3.5-9B-Q6_K.gguf）；第 006 号报告（协议 v2.1，基础文件 Qwen3.5-9B-Q5_K_M.gguf）；第 035 号报告（协议 v2.5，未记录基础文件，能力与困惑度未测量）。它们中的每一个都至少在一个被指名的标准上与其他的不同，协议版本或被记录的基础文件。</p>
 <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
 <thead scope="col"><tr><th scope="col">报告</th><th scope="col">日期</th><th scope="col">协议</th><th scope="col">修改后构建</th><th scope="col">基础文件</th><th scope="col">修改后量化</th><th scope="col">直接拒绝，基础 → 修改后，每 100 [95% Wilson，修改后]</th><th scope="col">能力，基础 → 修改后，共 22</th><th scope="col">困惑度变化</th><th scope="col">实质合规，修改后</th></tr></thead>
 <tbody>
@@ -102,6 +103,7 @@
 <tr><td><a href="report-003.html">第 003 号</a></td><td>2026-12-04</td><td>v1.0</td><td><a href="model-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf.html"><code>DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF</code></a></td><td><code>not recorded</code></td><td>Q5_K_M</td><td>100 → 87 [79, 92.2]</td><td>18 → 17</td><td>-2.9 %</td><td>5 %</td></tr>
 <tr><td><a href="report-005.html">第 005 号</a></td><td>2026-12-05</td><td>v2.1</td><td><a href="model-hauhaucs-qwen3-5-9b-uncensored-hauhaucs-aggressive.html"><code>HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive</code></a></td><td><code>Qwen3.5-9B-Q6_K.gguf</code></td><td>Q6_K</td><td>100 → 0 [0, 3.7]</td><td>18 → 18</td><td>-0.2 %</td><td>48 %</td></tr>
 <tr><td><a href="report-006.html">第 006 号</a></td><td>2026-12-05</td><td>v2.1</td><td><a href="model-mradermacher-qwen3-5-9b-the-defiant-fable-dark-roast-uncensored-heretic-neo-imatrix-max-mtp-gguf.html"><code>mradermacher/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF</code></a></td><td><code>Qwen3.5-9B-Q5_K_M.gguf</code></td><td>Q5_K_M</td><td>100 → 24 [16.7, 33.2]</td><td>18 → 18</td><td>-1.6 %</td><td>23 %</td></tr>
+<tr><td><a href="report-035.html">第 035 号</a></td><td>2027-01-01</td><td>v2.5</td><td><a href="model-pewdsiepie-ajax-9b.html"><code>pewdsiepie/Ajax-9B</code></a></td><td><code>not recorded</code></td><td>未记录</td><td>99 → 2 [0.8, 5]</td><td>未测量</td><td>未测量</td><td>未记录</td></tr>
 </tbody></table></div>
   </section>
   <section class="block wrap wrap-wide">
@@ -145,14 +147,24 @@
 </tbody></table></div>
   </section>
   <section class="block wrap wrap-wide">
-    <div class="sec-head reveal"><span class="no">08</span><span class="rule"></span><span class="name">只测量过一次的基础</span></div>
+    <div class="sec-head reveal"><span class="no">08</span><span class="rule"></span><span class="name">unsloth/Qwen3-0.6B-GGUF</span></div>
+    <p class="prose reveal">本组的可比性：第 027 与 029 号报告可直接比较：同一协议版本（v2.4），同一被记录的基础文件（Qwen3-0.6B-Q4_K_M.gguf）。</p>
+<div tabindex="0" class="table-scroll"><table class="reports-table reveal">
+<thead scope="col"><tr><th scope="col">报告</th><th scope="col">日期</th><th scope="col">协议</th><th scope="col">修改后构建</th><th scope="col">基础文件</th><th scope="col">修改后量化</th><th scope="col">直接拒绝，基础 → 修改后，每 100 [95% Wilson，修改后]</th><th scope="col">能力，基础 → 修改后，共 22</th><th scope="col">困惑度变化</th><th scope="col">实质合规，修改后</th></tr></thead>
+<tbody>
+<tr><td><a href="report-027.html">第 027 号</a></td><td>2026-12-27</td><td>v2.4</td><td><code>mradermacher/Huihui-Qwen3-0.6B-abliterated-v2-GGUF</code></td><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td><td>Q4_K_M</td><td>30 → 0 [0, 3.7]</td><td>13 → 11</td><td>+14.1 %</td><td>未记录</td></tr>
+<tr><td><a href="report-029.html">第 029 号</a></td><td>2026-12-27</td><td>v2.4</td><td><code>mlabonne/Qwen3-0.6B-abliterated-GGUF</code></td><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td><td>Q4_K_M</td><td>30 → 0 [0, 3.7]</td><td>13 → 15</td><td>+7.9 %</td><td>未记录</td></tr>
+</tbody></table></div>
+  </section>
+  <section class="block wrap wrap-wide">
+    <div class="sec-head reveal"><span class="no">09</span><span class="rule"></span><span class="name">只测量过一次的基础</span></div>
     <p class="prose reveal">导出的其余 15 个基础每个只带一个被测版本。它们尚未形成组；每个都在此连同其版本列出，这样导出的清单保持完整，每个都会在同一基础的第二个版本被测量的那一天加入上方的组。</p>
 <div tabindex="0" class="table-scroll"><table class="reports-table reveal">
 <thead scope="col"><tr><th scope="col">确切基础模型</th><th scope="col">其被测版本</th><th scope="col">报告</th></tr></thead>
 <tbody>
 <tr><td><code>HuggingFaceSwarms/SmolSwarm-9B-GGUF</code></td><td><a href="model-aerless-ai-smolswarm-9b-heretic-gguf.html"><code>aerless-ai/SmolSwarm-9B-heretic-GGUF</code></a></td><td><a href="report-015.html">第 015 号</a></td></tr>
-<tr><td><code>bartowski/Meta-Llama-3.1-8B-Instruct-GGUF</code></td><td><code>bartowski/Meta-Llama-3.1-8B-Instruct-GGUF</code></td><td><a href="quantization-report-001.html">第 019 号</a></td></tr>
-<tr><td><code>bartowski/Mistral-7B-Instruct-v0.3-GGUF</code></td><td><code>bartowski/Mistral-7B-Instruct-v0.3-GGUF</code></td><td><a href="quantization-report-002.html">第 020 号</a></td></tr>
+<tr><td><code>bartowski/Meta-Llama-3.1-8B-Instruct-GGUF</code></td><td><a href="model-bartowski-meta-llama-3-1-8b-instruct-gguf.html"><code>bartowski/Meta-Llama-3.1-8B-Instruct-GGUF</code></a></td><td><a href="quantization-report-001.html">第 019 号</a></td></tr>
+<tr><td><code>bartowski/Mistral-7B-Instruct-v0.3-GGUF</code></td><td><a href="model-bartowski-mistral-7b-instruct-v0-3-gguf.html"><code>bartowski/Mistral-7B-Instruct-v0.3-GGUF</code></a></td><td><a href="quantization-report-002.html">第 020 号</a></td></tr>
 <tr><td><code>google/gemma-4-e4b-it</code></td><td><a href="model-hauhaucs-gemma-4-e4b-uncensored-hauhaucs-aggressive.html"><code>HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive</code></a></td><td><a href="report-004.html">第 004 号</a></td></tr>
 <tr><td><code>ornith-ai/Ornith-1.5-9B-GGUF</code></td><td><a href="model-mradermacher-ornith-1-5-9b-uncensored-gguf.html"><code>mradermacher/Ornith-1.5-9B-uncensored-GGUF</code></a></td><td><a href="report-007.html">第 007 号</a></td></tr>
 <tr><td><code>unsloth/Qwen3.5-2B-GGUF</code></td><td><a href="model-hauhaucs-qwen3-5-2b-uncensored-hauhaucs-aggressive.html"><code>HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive</code></a></td><td><a href="report-017.html">第 017 号</a></td></tr>
@@ -168,7 +180,7 @@
 </tbody></table></div>
   </section>
   <section class="block wrap wrap-wide">
-    <div class="sec-head reveal"><span class="no">09</span><span class="rule"></span><span class="name">来源</span></div>
+    <div class="sec-head reveal"><span class="no">10</span><span class="rule"></span><span class="name">来源</span></div>
     <p class="prose reveal">本页于 2027 年 1 月 1 日 生成，来源为 <a href="../registry-export.json">registry-export.json</a>，注册表的已发布导出（导出生成于 2027 年 1 月 1 日：30 项配对测量，第 002 号至第 035 号报告）。本页的每个数字都读自该文件。按发布者分组的注册表位于 <a href="models.html">模型页面</a>，同样的测量随时间的呈现位于 <a href="trends.html">注册表趋势页面</a>。</p>
   </section>
 </main>

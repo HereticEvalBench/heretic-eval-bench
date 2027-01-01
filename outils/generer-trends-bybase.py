@@ -469,6 +469,32 @@ def traiter_bybase(chemin, exp, lang):
         pat = r'本页于 .*?注册表趋势页面</a>。'
     assert re.search(pat, t, re.S), "ligne Source by-base introuvable (%s)" % lang
     t = re.sub(pat, lambda _: source, t, count=1, flags=re.S)
+    # 4. garde SITE-290 (1er janv. 2027) : le corps de la page doit
+    # montrer chaque mesure appariee de l'export exactement, groupes
+    # et bases uniques confondus, et chaque base partagee doit avoir
+    # sa section de groupe. Les groupes sont maintenus a la main :
+    # sans cette garde, l'introduction regeneree annoncait 15
+    # editions partagees sur 6 bases alors que le corps n'en montrait
+    # que 12 sur 5 (groupe Qwen3-0.6B absent, rapport 035 absent de
+    # son groupe). Ecart = generation bloquee, rien n'est ecrit.
+    par_fichier = {}
+    for m in mesures:
+        par_fichier[m["report_page"].rsplit("/", 1)[-1]] = m["report_number"]
+    montres = set()
+    for nom_fichier, numero in par_fichier.items():
+        if ('href="%s"' % nom_fichier) in t:
+            montres.add(numero)
+    attendus = {m["report_number"] for m in mesures}
+    manquants = sorted(attendus - montres)
+    en_trop = sorted(montres - attendus)
+    groupes_absents = [b for b in partages
+                       if ('<span class="name">%s</span>' % b) not in t]
+    if manquants or en_trop or groupes_absents:
+        raise SystemExit(
+            "SITE-290 garde by-base en echec (%s) : rapports manquants "
+            "au corps %s, en trop %s, groupes absents %s ; corriger les "
+            "groupes a la main avant de regenerer."
+            % (lang, manquants, en_trop, groupes_absents))
     open(chemin, "w", encoding="utf-8").write(t)
     print("by-base regenere :", chemin)
 
