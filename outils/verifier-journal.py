@@ -30,7 +30,12 @@ Contrôles EN seulement :
      compare l'horodatage du flux à celui des commits : tout commit
      touchant docs/ après l'updated du flux, et touchant au moins un
      fichier qui n'est pas un fichier du journal (changelog, flux,
-     sitemap exclus), est listé comme avertissement.
+     sitemap exclus), est listé comme avertissement. Un commit qui
+     touche lui-même un fichier du journal est le commit porteur de
+     l'entrée pour son propre contenu (son horodatage suit de quelques
+     minutes l'updated du flux, posé pendant la préparation) : il est
+     sauté, sinon toute publication intégrée serait un faux positif
+     (cas réel du rapport 035, 1er janvier 2027).
 
 Sortie : code 0 si tout passe, 1 sinon. Les avertissements du point 7
 font échouer le contrôle seulement avec --strict.
@@ -235,6 +240,20 @@ def main():
                      "--name-only", "-r", commit_hash],
                     capture_output=True, text=True, timeout=30,
                 ).stdout.split()
+                # Un commit qui touche lui-meme un fichier du journal
+                # est le commit de publication qui porte l'entree du
+                # journal pour son propre contenu : son horodatage est
+                # posterieur de quelques minutes a l'updated du flux,
+                # pose pendant la preparation, sans que rien ne soit
+                # hors journal (cas reel du rapport 035, 1er janv. 2027 :
+                # flux a 15 h 33, commit a 15 h 36, entree presente).
+                # Le signaler serait un faux positif systematique pour
+                # toute publication integree. On le saute et on continue
+                # le balayage des commits plus anciens posterieurs au
+                # flux : un commit de publication sans aucun fichier du
+                # journal reste signale (cas reel du 30 dec. 2026).
+                if any(f in journal_files for f in files):
+                    continue
                 uncovered = [
                     f for f in files
                     if f.startswith("docs/") and f not in journal_files

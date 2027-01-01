@@ -290,6 +290,11 @@ def main():
                         dois.update(re.findall(r"10\.5281/zenodo\.(\d+)", fh.read()))
                 except (OSError, UnicodeDecodeError):
                     continue
+        # Un depot cite sous deux DOI de versions (texte depose en
+        # v1, pages en v2, rapports 024 a 029) ne compte qu'une fois :
+        # ramener chaque DOI anterieur connu sur le DOI cite par les
+        # pages avant le recensement (DOI_VERSIONS_ANTERIEURES).
+        dois = {cc.DOI_VERSIONS_ANTERIEURES.get(d, d) for d in dois}
         if len(dois) != g["DEPOTS"]:
             ecart("docs/ (recensement DOI)",
                   "%d DOI distincts cites" % len(dois),

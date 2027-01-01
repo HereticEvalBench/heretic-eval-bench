@@ -143,6 +143,41 @@ DEPOTS_HORS_SERIE = [
     # 30 decembre 2026, jour de la publication du rapport 033.
     "25766177",
 ]
+DOI_VERSIONS_ANTERIEURES = {
+    # Rapports 024 a 029, publies le 27 decembre 2026 : le texte
+    # depose (REPORT-0XX.md, repris tel quel dans llms-full.txt)
+    # porte le DOI de la version v1 du depot Zenodo, alors que les
+    # pages du site citent le DOI de la version v2 du meme depot.
+    # Les deux chaines designent UN seul depot : le recensement des
+    # DOI (verifier-chiffres.py, section 5c) ramene donc la v1 sur
+    # la v2 avant de compter, sinon un meme depot compte double.
+    # Verifie a la source primaire (pages Zenodo des six depots,
+    # section Versions) le 1er janvier 2027 :
+    #   024 : v1 25674139, v2 25674411 (toutes versions 25674138)
+    #   025 : v1 25674360, v2 25674643 (toutes versions 25674359)
+    #   026 : v1 25674486, v2 25674723 (toutes versions 25674485)
+    #   027 : v1 25674620, v2 25675002 (toutes versions 25674619)
+    #   028 : v1 25674800, v2 25674985 (toutes versions 25674799)
+    #   029 : v1 25674941, v2 25675151 (toutes versions 25674940)
+    # Chaque depot porte en outre une version du 30 decembre 2026
+    # (« Removes internal operational details », aucun resultat ni
+    # aucune mesure changes) dont le DOI n'est cite par aucune
+    # surface du site : point de surveillance consigne a l'audit
+    # quotidien du 1er janvier 2027, aucun DOI publie n'est change
+    # ici.
+    "25674139": "25674411",
+    "25674360": "25674643",
+    "25674486": "25674723",
+    "25674620": "25675002",
+    "25674800": "25674985",
+    "25674941": "25675151",
+}
+"""DOI de versions anterieures ramenes sur le DOI cite par le site :
+cle = DOI de la version v1 (texte depose), valeur = DOI de la version
+citee par les pages. Un depot ne compte qu'une fois dans DEPOTS, quel
+que soit le nombre de ses versions citees par les surfaces."""
+
+
 """Depots Zenodo citables hors series comptees par ailleurs : chaque
 entree est le numero Zenodo du DOI (10.5281/zenodo.<numero>), cite par
 le site (changelog.html et la page du travail). Un depot hors serie
