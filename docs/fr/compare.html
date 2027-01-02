@@ -160,7 +160,7 @@
 <tbody id="cmp-body">
 <tr><th scope="row">Rapport</th><td><a href="report-027.html">No. 027</a></td><td><a href="report-029.html">No. 029</a></td></tr>
 <tr><th scope="row">Date</th><td>2026-12-27</td><td>2026-12-27</td></tr>
-<tr><th scope="row">Build modifié</th><td><a href=""><code>mradermacher/Huihui-Qwen3-0.6B-abliterated-v2-GGUF</code></a></td><td><a href=""><code>mlabonne/Qwen3-0.6B-abliterated-GGUF</code></a></td></tr>
+<tr><th scope="row">Build modifié</th><td><code>mradermacher/Huihui-Qwen3-0.6B-abliterated-v2-GGUF</code></td><td><code>mlabonne/Qwen3-0.6B-abliterated-GGUF</code></td></tr>
 <tr><th scope="row">Base exacte</th><td><code>unsloth/Qwen3-0.6B-GGUF</code></td><td><code>unsloth/Qwen3-0.6B-GGUF</code></td></tr>
 <tr><th scope="row">Fichier de base consigné</th><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td></tr>
 <tr><th scope="row">Version du protocole</th><td>v2.4</td><td>v2.4</td></tr>
@@ -189,7 +189,7 @@
     switch (cle) {
       case 'report': return '<a href="' + m.report + '">No. ' + m.n + '</a>';
       case 'date': return m.date || nr;
-      case 'build': return '<a href="' + m.model + '"><code>' + esc(m.build) + '</code></a>';
+      case 'build': return m.model ? '<a href="' + m.model + '"><code>' + esc(m.build) + '</code></a>' : '<code>' + esc(m.build) + '</code>';
       case 'base': return '<code>' + esc(m.base || nr) + '</code>';
       case 'base_file': return '<code>' + esc(m.base_file || nr) + '</code>';
       case 'proto': return m.proto || nr;

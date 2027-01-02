@@ -180,6 +180,8 @@ def valeur(m, cle, t):
     if cle == "date":
         return m["date"] or nr
     if cle == "build":
+        if not m["model"]:
+            return "<code>%s</code>" % html.escape(m["build"])
         return '<a href="%s"><code>%s</code></a>' % (m["model"], html.escape(m["build"]))
     if cle == "base":
         return "<code>%s</code>" % html.escape(m["base"] or nr)
@@ -309,7 +311,7 @@ def corps_principal(lang, mesures, gen):
     switch (cle) {{
       case 'report': return '<a href="' + m.report + '">No. ' + m.n + '</a>';
       case 'date': return m.date || nr;
-      case 'build': return '<a href="' + m.model + '"><code>' + esc(m.build) + '</code></a>';
+      case 'build': return m.model ? '<a href="' + m.model + '"><code>' + esc(m.build) + '</code></a>' : '<code>' + esc(m.build) + '</code>';
       case 'base': return '<code>' + esc(m.base || nr) + '</code>';
       case 'base_file': return '<code>' + esc(m.base_file || nr) + '</code>';
       case 'proto': return m.proto || nr;
@@ -406,9 +408,12 @@ def transformer(lang, mesures, gen):
                   lambda mm: mm.group(1).replace("by-base.html", "compare.html"),
                   page, count=1, flags=re.S)
     # Lien pied Ressources vers le comparateur, apres le lien par base
-    page = re.sub(r'(<a href="by-base\.html">.*?</a>)',
-                  r'\g<1>\n          <a href="compare.html">%s</a>' % t["footer_link"],
-                  page, count=1)
+    # (seulement s'il n'y est pas deja : la page source est la page deja
+    # generee, une insertion inconditionnelle le dupliquerait a chaque passe)
+    if '<a href="compare.html">%s</a>' % t["footer_link"] not in page:
+        page = re.sub(r'(<a href="by-base\.html">.*?</a>)',
+                      r'\g<1>\n          <a href="compare.html">%s</a>' % t["footer_link"],
+                      page, count=1)
     # Corps principal neuf
     page = re.sub(r"<main.*?</main>", corps_principal(lang, mesures, gen), page, count=1, flags=re.S)
     sortie = os.path.join(DOCS, sous, "compare.html") if sous else os.path.join(DOCS, "compare.html")

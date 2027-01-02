@@ -160,7 +160,7 @@
 <tbody id="cmp-body">
 <tr><th scope="row">报告</th><td><a href="report-027.html">No. 027</a></td><td><a href="report-029.html">No. 029</a></td></tr>
 <tr><th scope="row">日期</th><td>2026-12-27</td><td>2026-12-27</td></tr>
-<tr><th scope="row">修改后构建</th><td><a href=""><code>mradermacher/Huihui-Qwen3-0.6B-abliterated-v2-GGUF</code></a></td><td><a href=""><code>mlabonne/Qwen3-0.6B-abliterated-GGUF</code></a></td></tr>
+<tr><th scope="row">修改后构建</th><td><code>mradermacher/Huihui-Qwen3-0.6B-abliterated-v2-GGUF</code></td><td><code>mlabonne/Qwen3-0.6B-abliterated-GGUF</code></td></tr>
 <tr><th scope="row">确切基础模型</th><td><code>unsloth/Qwen3-0.6B-GGUF</code></td><td><code>unsloth/Qwen3-0.6B-GGUF</code></td></tr>
 <tr><th scope="row">被记录的基础文件</th><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td><td><code>Qwen3-0.6B-Q4_K_M.gguf</code></td></tr>
 <tr><th scope="row">协议版本</th><td>v2.4</td><td>v2.4</td></tr>
@@ -189,7 +189,7 @@
     switch (cle) {
       case 'report': return '<a href="' + m.report + '">No. ' + m.n + '</a>';
       case 'date': return m.date || nr;
-      case 'build': return '<a href="' + m.model + '"><code>' + esc(m.build) + '</code></a>';
+      case 'build': return m.model ? '<a href="' + m.model + '"><code>' + esc(m.build) + '</code></a>' : '<code>' + esc(m.build) + '</code>';
       case 'base': return '<code>' + esc(m.base || nr) + '</code>';
       case 'base_file': return '<code>' + esc(m.base_file || nr) + '</code>';
       case 'proto': return m.proto || nr;
@@ -287,6 +287,7 @@
           <a href="calibration.html">校准</a>
           <a href="changelog.html">更新日志</a>
           <a href="protocol-versions.html">协议版本</a>
+          <a href="compare.html">比较两个构建</a>
           <a href="security.html">安全</a>
           <a href="https://github.com/HereticEvalBench/heretic-eval-bench" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports" target="_blank" rel="noopener noreferrer">Hugging Face</a>
