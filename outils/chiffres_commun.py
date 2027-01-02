@@ -1222,9 +1222,51 @@ REGLES = [
      lambda g, c: "Un point par rapport apparié, rapports nº 002 "
                   "à %s" % g["APPAIRES_MAX"]),
     ("docs/zh/reports.html",
-     r"共发布了 \d+ 份公开报告：一个单一系列中的 \d+ 份编号报告",
+     r"共发布了 \d+ 份公开报告：一个单一系中的 \d+ 份编号报告",
      lambda g, c: "共发布了 %d 份公开报告：一个单一系中的 %d 份编号报告"
                   % (g["TOTAL_PUBLICS"], g["SERIE"])),
+    # SITE-298 (2 janvier 2027) : reports.html miroirs, titre, metas,
+    # donnees structurees, lede et titre de section : la serie en
+    # toutes lettres n'etait gouvernee que pour l'anglais, les
+    # miroirs affichaient 29, 30 et 33 rapports au meme moment pour
+    # une serie vraie de 35. La regle ZH du total ci-dessus etait
+    # morte avant ce lot : son motif portait « 系列中 » quand le
+    # texte, et sa propre sortie, portent « 系中 ».
+    ("docs/fr/reports.html",
+     _ALTERN_FR_CAP + r" rapports numérotés",
+     lambda g, c: "%s rapports numérotés" % _serie_mot_fr_cap(g, c)),
+    ("docs/fr/reports.html",
+     _ALTERN_FR_CAP + r" rapports publics numérotés",
+     lambda g, c: "%s rapports publics numérotés" % _serie_mot_fr_cap(g, c)),
+    ("docs/fr/reports.html",
+     r"Les " + _ALTERN_FR + r" rapports publics numérotés",
+     lambda g, c: "Les %s rapports publics numérotés" % mot_fr(g["SERIE"])),
+    ("docs/fr/reports.html",
+     r"Les " + _ALTERN_FR + r" rapports numérotés",
+     lambda g, c: "Les %s rapports numérotés" % mot_fr(g["SERIE"])),
+    ("docs/fr/reports.html",
+     r"the " + _ALTERN_EN + r" numbered reports",
+     lambda g, c: "the %s numbered reports" % mot_en(g["SERIE"])),
+    ("docs/fr/reports.html",
+     r"\"name\": \"(?:Official Bench Reports: )?" + _ALTERN_EN_CAP + r" numbered reports\"",
+     lambda g, c: "\"name\": \"Official Bench Reports: %s numbered reports\""
+                  % mot_en(g["SERIE"], capitale=True)),
+    ("docs/zh/reports.html",
+     _ALTERN_ZH + r"份编号报告",
+     lambda g, c: "%s份编号报告" % mot_zh(g["SERIE"])),
+    ("docs/zh/reports.html",
+     _ALTERN_ZH + r"份编号的公开",
+     lambda g, c: "%s份编号的公开" % mot_zh(g["SERIE"])),
+    ("docs/zh/reports.html",
+     _ALTERN_ZH + r"份编号公开报告",
+     lambda g, c: "%s份编号公开报告" % mot_zh(g["SERIE"])),
+    ("docs/zh/reports.html",
+     r"the " + _ALTERN_EN + r" numbered reports",
+     lambda g, c: "the %s numbered reports" % mot_en(g["SERIE"])),
+    ("docs/zh/reports.html",
+     r"\"name\": \"(?:Official Bench Reports: )?" + _ALTERN_EN_CAP + r" numbered reports\"",
+     lambda g, c: "\"name\": \"Official Bench Reports: %s numbered reports\""
+                  % mot_en(g["SERIE"], capitale=True)),
     ("docs/zh/reports.html",
      r"\d+ 条已发布条目：它所携带的 \d+ 份官方基准报告，外加 \d+ 条它自己的测量",
      lambda g, c: "%d 条已发布条目：它所携带的 %d 份官方基准报告，外加 %d 条它自己的测量"
