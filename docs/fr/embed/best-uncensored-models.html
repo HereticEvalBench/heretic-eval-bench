@@ -22,6 +22,10 @@ h1 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 600;
 h2 { margin: 22px 0 8px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; }
 .meta { margin: 0 0 14px; color: #6f6a5e; font-size: 12.5px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; scrollbar-width: thin; scrollbar-color: #b93a08 #e7e2d6; }
+.table-scroll::-webkit-scrollbar { height: 10px; }
+.table-scroll::-webkit-scrollbar-track { background: #e7e2d6; }
+.table-scroll::-webkit-scrollbar-thumb { background: #b93a08; border-radius: 8px; border: 2px solid #e7e2d6; }
 th, td { padding: 8px 10px; text-align: left; vertical-align: top;
   border-bottom: 1px solid #e7e2d6; }
 thead th { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
@@ -53,7 +57,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <p class="eyebrow">Heretic Eval Bench · Intégration</p>
 <h1>Meilleurs modèles non censurés, mesurés</h1>
 <p class="meta">Mesures appariées publiées par Heretic Eval Bench, extraites de la page complète le 24 décembre 2026. Mesuré, pas déclaré.</p>
-<table class="measures">
+<div class="table-scroll" tabindex="0"><table class="measures">
         <thead scope="col">
           <tr>
             <th scope="col">Build (auteur)</th>
@@ -233,7 +237,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           </tr>
 
           </tbody>
-      </table>
+      </table></div>
 <p class="foot">Page complète, méthode et chaque rapport : <a href="../best-uncensored-models.html" target="_blank" rel="noopener">hereticeval.com/best-uncensored-models.html</a> · Intégration générée le 24 décembre 2026.</p>
 <p class="footer-lang"><a href="../../embed/best-uncensored-models.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="best-uncensored-models.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a></p>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>

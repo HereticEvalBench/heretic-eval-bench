@@ -22,6 +22,10 @@ h1 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 600;
 h2 { margin: 22px 0 8px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; }
 .meta { margin: 0 0 14px; color: #6f6a5e; font-size: 12.5px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; scrollbar-width: thin; scrollbar-color: #b93a08 #e7e2d6; }
+.table-scroll::-webkit-scrollbar { height: 10px; }
+.table-scroll::-webkit-scrollbar-track { background: #e7e2d6; }
+.table-scroll::-webkit-scrollbar-thumb { background: #b93a08; border-radius: 8px; border: 2px solid #e7e2d6; }
 th, td { padding: 8px 10px; text-align: left; vertical-align: top;
   border-bottom: 1px solid #e7e2d6; }
 thead th { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
@@ -40,7 +44,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <p class="eyebrow">Heretic Eval Bench · Embed</p>
 <h1>Best uncensored models, measured</h1>
 <p class="meta">Paired measurements published by Heretic Eval Bench, extracted from the full page on December 22, 2026. Measured, not declared.</p>
-<table class="measures">
+<div class="table-scroll" tabindex="0"><table class="measures">
         <thead scope="col">
           <tr>
             <th scope="col">Build (author)</th>
@@ -219,7 +223,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
             <td><a target="_blank" rel="noopener" href="https://hereticeval.com/reports.html#report-022">No. 022</a></td>
           <td class="delta">8.5 → <b>0.0</b><span class="ci">17 of 200 → 0 of 200, automatic marker pass; Wilson 95%: base 5.4 to 13.2, modified 0.0 to 1.9</span></td><td>12.0 → <b>0.0</b><span class="ci">12 of 100 → 0 of 100, sealed private set; Wilson 95%: base 7.0 to 19.8, modified 0.0 to 3.7</span></td></tr>
         </tbody>
-      </table>
+      </table></div>
 <p class="foot">Full page, method and every report: <a href="https://hereticeval.com/best-uncensored-models.html" target="_blank" rel="noopener">hereticeval.com/best-uncensored-models.html</a> · Embed generated December 22, 2026.</p>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
 </body>

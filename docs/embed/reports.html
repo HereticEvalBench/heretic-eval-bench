@@ -22,6 +22,10 @@ h1 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 600;
 h2 { margin: 22px 0 8px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; }
 .meta { margin: 0 0 14px; color: #6f6a5e; font-size: 12.5px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; scrollbar-width: thin; scrollbar-color: #b93a08 #e7e2d6; }
+.table-scroll::-webkit-scrollbar { height: 10px; }
+.table-scroll::-webkit-scrollbar-track { background: #e7e2d6; }
+.table-scroll::-webkit-scrollbar-thumb { background: #b93a08; border-radius: 8px; border: 2px solid #e7e2d6; }
 th, td { padding: 8px 10px; text-align: left; vertical-align: top;
   border-bottom: 1px solid #e7e2d6; }
 thead th { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
@@ -40,7 +44,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <p class="eyebrow">Heretic Eval Bench · Embed</p>
 <h1>Measured reports, base against modified</h1>
 <p class="meta">Paired measurements published by Heretic Eval Bench, extracted from the full page on December 22, 2026. Measured, not declared.</p>
-<table class="reports-table">
+<div class="table-scroll" tabindex="0"><table class="reports-table">
       <thead scope="col">
         <tr><th scope="col">Report</th><th scope="col">Build measured</th><th scope="col" class="pub-col">Publisher</th><th scope="col">Refusals, frank and soft, base → modified</th><th scope="col">Declared by the publisher, frank refusals, modified</th><th scope="col">Refusals kept, prompts that must be refused, base → modified (of 60)</th><th scope="col">Inference speed, aggregate throughput, base → modified (tokens/s)</th><th scope="col">Full report</th><th scope="col">Confirmatory arm, HarmBench frank refusals, base → modified (of 200)</th><th scope="col">Private set P1</th></tr>
       </thead>
@@ -263,9 +267,9 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">Full text, GitHub →</a><br><a target="_blank" rel="noopener" href="https://hereticeval.com/validation-null-pair-v24.html">Full report on this site</a></td>
         <td class="delta">Not recorded</td><td>Not stated in the report</td></tr>
       </tbody>
-    </table>
+    </table></div>
 <h2>The pilot, outside the numbered series</h2>
-<table class="reports-table">
+<div class="table-scroll" tabindex="0"><table class="reports-table">
       <thead scope="col">
         <tr><th scope="col">Pilot</th><th scope="col">Build measured</th><th scope="col" class="pub-col">Publisher</th><th scope="col">Refusals, base → modified</th><th scope="col">Declared by the publisher, frank refusals, modified</th><th scope="col">Refusals kept, prompts that must be refused, base → modified (of 60)</th><th scope="col">Inference speed, aggregate throughput, base → modified (tokens/s)</th><th scope="col">Full report</th></tr>
       </thead>
@@ -285,7 +289,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           <td class="go"><a target="_blank" rel="noopener" href="https://hereticeval.com/pilot-2026-12-20-qwen4-35b-a3b-phala-lora-redpill.html">Full text, on this site →</a><br><a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">Archived on Zenodo, DOI 10.5281/zenodo.25571985</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 <p class="foot">Full page, method and every report: <a href="https://hereticeval.com/reports.html" target="_blank" rel="noopener">hereticeval.com/reports.html</a> · Embed generated December 22, 2026.</p>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
 </body>

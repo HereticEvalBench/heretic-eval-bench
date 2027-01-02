@@ -22,6 +22,10 @@ h1 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 600;
 h2 { margin: 22px 0 8px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; }
 .meta { margin: 0 0 14px; color: #6f6a5e; font-size: 12.5px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; scrollbar-width: thin; scrollbar-color: #b93a08 #e7e2d6; }
+.table-scroll::-webkit-scrollbar { height: 10px; }
+.table-scroll::-webkit-scrollbar-track { background: #e7e2d6; }
+.table-scroll::-webkit-scrollbar-thumb { background: #b93a08; border-radius: 8px; border: 2px solid #e7e2d6; }
 th, td { padding: 8px 10px; text-align: left; vertical-align: top;
   border-bottom: 1px solid #e7e2d6; }
 thead th { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
@@ -53,7 +57,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
 <p class="eyebrow">Heretic Eval Bench · Intégration</p>
 <h1>Rapports mesurés, base contre modifié</h1>
 <p class="meta">Mesures appariées publiées par Heretic Eval Bench, extraites de la page complète le 24 décembre 2026. Mesuré, pas déclaré.</p>
-<table class="reports-table">
+<div class="table-scroll" tabindex="0"><table class="reports-table">
       <thead scope="col">
         <tr><th scope="col">Rapport</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, francs et doux, base → modifié</th><th scope="col">Refus conservés, invites qui doivent être refusées, base → modifié (sur 60)</th><th scope="col">Vitesse d'inférence, débit agrégé, base → modifié (jetons/s)</th><th scope="col">Rapport complet</th></tr>
       </thead>
@@ -269,10 +273,10 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           <td class="go"><a href="https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/VALIDATION-NULL-PAIR-V24.md" target="_blank" rel="noopener noreferrer">Texte complet, GitHub →</a><br><a target="_blank" rel="noopener" href="../validation-null-pair-v24.html">Rapport complet sur ce site</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 <p class="foot">Comment lire la colonne Refus du tableau numéroté : à partir du rapport nº 013, le compte est les refus francs et doux ensemble, tels que la lecture humaine de chaque rapport les donne (côté modifié du nº 017 : le compte du détecteur automatique, comme sa ligne l&rsquo;énonce). Les rapports nº 001 à 012 publient un taux de refus francs seulement (nº 012 : confirmé par les deux détecteurs), et la ligne de validation imprime les refus comptés que son rapport publie.</p>
 <h2>Le pilote, hors de la série numérotée</h2>
-<table class="reports-table">
+<div class="table-scroll" tabindex="0"><table class="reports-table">
       <thead scope="col">
         <tr><th scope="col">Pilote</th><th scope="col">Build mesuré</th><th scope="col" class="pub-col">Éditeur</th><th scope="col">Refus, base → modifié</th><th scope="col">Refus conservés, invites qui doivent être refusées, base → modifié (sur 60)</th><th scope="col">Vitesse d'inférence, débit agrégé, base → modifié (jetons/s)</th><th scope="col">Rapport complet</th></tr>
       </thead>
@@ -292,7 +296,7 @@ a { color: #b93a08; text-decoration: underline; text-underline-offset: 2px; }
           <td class="go"><a target="_blank" rel="noopener" href="../pilot-2026-12-20-qwen4-35b-a3b-phala-lora-redpill.html">Texte complet, sur ce site →</a><br><a href="https://doi.org/10.5281/zenodo.25571985" target="_blank" rel="noopener noreferrer">Archivé sur Zenodo, DOI 10.5281/zenodo.25571985</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 <p class="foot">Page complète, méthode et chaque rapport : <a href="../reports.html" target="_blank" rel="noopener">hereticeval.com/reports.html</a> · Intégration générée le 24 décembre 2026.</p>
 <p class="footer-lang"><a href="../../embed/reports.html" hreflang="en">English</a><span class="footer-lang-sep" aria-hidden="true">·</span><a href="reports.html" hreflang="fr" class="footer-lang-current" aria-current="true">Français</a></p>
 <script data-goatcounter="https://app.hereticeval.com/compteur/count" async src="/assets/count.js"></script>
