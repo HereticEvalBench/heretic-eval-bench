@@ -97,6 +97,13 @@ pre {
 code { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
 
+/* Citation panels (SITE-300, 2 jan. 2027) : the BibTeX block wraps
+   its long lines instead of scrolling sideways inside its box, so
+   a long title or note can never stretch the report page. The copy
+   button reads the text, not the layout, so copying is unchanged. */
+.citation-panel pre { white-space: pre-wrap; }
+.citation-panel pre code { overflow-wrap: anywhere; }
+
 /* Report body prose : hashes and identifiers also appear as plain
    text in paragraphs, list items and table cells (verification
    sections), where no <code> element carries them ; those strings
